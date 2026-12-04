@@ -586,43 +586,43 @@ export default function MockInterview() {
   return (
     <main
       ref={containerRef}
-      className="min-h-screen bg-[#FEF9CF] u-background-grid-yellow text-[#0D0431] overflow-x-hidden w-full font-sans selection:bg-[#FEDF6A] selection:text-[#0D0431]"
+      className="min-h-screen bg-canvas text-ink overflow-x-hidden w-full font-sans"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 space-y-8">
         {/* TOP HERO SECTION */}
         <div className="text-center space-y-4">
-          <GpBadge theme="light-purple" dot={true}>
+          <GpBadge theme="indigo" dot={true}>
             AI Video Mock Interview Simulator
           </GpBadge>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-black text-[#0D0431] tracking-tight max-w-5xl mx-auto leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-ink tracking-tight max-w-5xl mx-auto leading-tight">
             {interviewMentor.heading}
           </h1>
-          <p className="text-sm md:text-base text-[#0D0431]/80 max-w-3xl mx-auto leading-relaxed font-sans font-medium">
+          <p className="text-sm md:text-base text-ink-muted max-w-3xl mx-auto leading-relaxed font-sans">
             {interviewMentor.subtitle}
           </p>
         </div>
 
         {/* GLOBAL SUB-NAVIGATION BAR */}
-        <nav className="flex items-center justify-center gap-3 overflow-x-auto pb-2 font-sans text-xs">
+        <nav className="flex items-center justify-center gap-2.5 overflow-x-auto pb-2 font-sans text-xs">
           <Link
             to="/app/interview"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold whitespace-nowrap bg-[#0D0431] text-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold whitespace-nowrap bg-cta text-cta-fg border border-transparent shadow-[var(--gp-shadow-sm)] transition-colors"
           >
-            <BrainCog className="w-4 h-4 text-[#FEDF6A]" />
+            <BrainCog className="w-4 h-4" />
             <span>Mock Interview Simulator</span>
           </Link>
           <Link
             to="/app/hr-prep"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold whitespace-nowrap bg-white text-[#0D0431] hover:bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium whitespace-nowrap bg-surface text-ink-muted hover:text-ink hover:bg-surface-hover border border-line transition-colors"
           >
-            <Building className="w-4 h-4 text-[#896EE2]" />
-            <span>HR & Leadership Prep</span>
+            <Building className="w-4 h-4 text-indigo-ink" />
+            <span>HR &amp; Leadership Prep</span>
           </Link>
           <Link
             to="/app/company-intel"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold whitespace-nowrap bg-white text-[#0D0431] hover:bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium whitespace-nowrap bg-surface text-ink-muted hover:text-ink hover:bg-surface-hover border border-line transition-colors"
           >
-            <Layers className="w-4 h-4 text-[#896EE2]" />
+            <Layers className="w-4 h-4 text-indigo-ink" />
             <span>Company Intelligence</span>
           </Link>
         </nav>
@@ -631,106 +631,106 @@ export default function MockInterview() {
         {phase === "lobby" && (
           <div className="space-y-8 max-w-4xl mx-auto gsap-fade-in">
             {/* Configuration Box */}
-            <div className="bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] rounded-3xl p-6 sm:p-8 space-y-6">
-              <div className="space-y-1 pb-4 border-b-2 border-[#0D0431]">
-                <h2 className="text-xl font-heading font-black text-[#0D0431]">
+            <div className="bg-surface border border-line shadow-[var(--gp-shadow-md)] rounded-2xl p-6 sm:p-8 space-y-6">
+              <div className="space-y-1 pb-4 border-b border-line">
+                <h2 className="text-xl font-heading font-bold text-ink">
                   Configure Simulation Chamber
                 </h2>
-                <p className="text-xs sm:text-sm text-[#0D0431]/70">
+                <p className="text-xs sm:text-sm text-ink-muted">
                   Select employer benchmarks, technical domain depth, round focus, and question count.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
                 {/* 1. Target Enterprise */}
-                <div className="space-y-2 bg-[#FEF9CF]/40 border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-2xl p-4">
-                  <label className="text-xs font-heading font-black text-[#0D0431] flex items-center gap-2">
-                    <Building className="w-4 h-4 text-[#896EE2]" />
+                <div className="space-y-2 bg-surface-2 border border-line rounded-xl p-4">
+                  <label className="text-xs font-heading font-semibold text-ink flex items-center gap-2">
+                    <Building className="w-4 h-4 text-indigo-ink" />
                     Target Enterprise
                   </label>
                   <select
                     value={selectedCompany}
                     onChange={(e) => setSelectedCompany(e.target.value)}
-                    className="w-full bg-white border-2 border-[#0D0431] rounded-xl px-3.5 py-2.5 text-xs font-bold text-[#0D0431] focus:outline-none focus:bg-[#FEF9CF]"
+                    className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-xs font-medium text-ink focus:outline-none focus:border-indigo-accent cursor-pointer"
                   >
                     {TARGET_COMPANIES.map((c) => (
-                      <option key={c} value={c}>
+                      <option key={c} value={c} className="bg-surface text-ink">
                         {c}
                       </option>
                     ))}
                   </select>
-                  <p className="text-[11px] text-[#0D0431]/70 font-medium">
+                  <p className="text-[11px] text-ink-muted">
                     Calibrates evaluation criteria to target hiring bars.
                   </p>
                 </div>
 
                 {/* 2. Target Role */}
-                <div className="space-y-2 bg-[#FEF9CF]/40 border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-2xl p-4">
-                  <label className="text-xs font-heading font-black text-[#0D0431] flex items-center gap-2">
-                    <User className="w-4 h-4 text-[#896EE2]" />
+                <div className="space-y-2 bg-surface-2 border border-line rounded-xl p-4">
+                  <label className="text-xs font-heading font-semibold text-ink flex items-center gap-2">
+                    <User className="w-4 h-4 text-indigo-ink" />
                     Target Role
                   </label>
                   <select
                     value={selectedRole}
                     onChange={(e) => setSelectedRole(e.target.value)}
-                    className="w-full bg-white border-2 border-[#0D0431] rounded-xl px-3.5 py-2.5 text-xs font-bold text-[#0D0431] focus:outline-none focus:bg-[#FEF9CF]"
+                    className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-xs font-medium text-ink focus:outline-none focus:border-indigo-accent cursor-pointer"
                   >
                     {TARGET_ROLES.map((r) => (
-                      <option key={r} value={r}>
+                      <option key={r} value={r} className="bg-surface text-ink">
                         {r}
                       </option>
                     ))}
                   </select>
-                  <p className="text-[11px] text-[#0D0431]/70 font-medium">
+                  <p className="text-[11px] text-ink-muted">
                     Adjusts technical depth and domain expectations.
                   </p>
                 </div>
 
                 {/* 3. Round Track */}
-                <div className="space-y-2 bg-[#FEF9CF]/40 border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-2xl p-4">
-                  <label className="text-xs font-heading font-black text-[#0D0431] flex items-center gap-2">
-                    <Sliders className="w-4 h-4 text-[#896EE2]" />
+                <div className="space-y-2 bg-surface-2 border border-line rounded-xl p-4">
+                  <label className="text-xs font-heading font-semibold text-ink flex items-center gap-2">
+                    <Sliders className="w-4 h-4 text-indigo-ink" />
                     Round Track
                   </label>
                   <select
                     value={interviewType}
                     onChange={(e) => setInterviewType(e.target.value)}
-                    className="w-full bg-white border-2 border-[#0D0431] rounded-xl px-3.5 py-2.5 text-xs font-bold text-[#0D0431] focus:outline-none focus:bg-[#FEF9CF]"
+                    className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-xs font-medium text-ink focus:outline-none focus:border-indigo-accent cursor-pointer"
                   >
-                    <option value="Mixed">Mixed (Architecture + Behavioral)</option>
-                    <option value="HR">Behavioral & Leadership (STAR)</option>
-                    <option value="Technical">Technical Execution & Concepts</option>
-                    <option value="System Design">System Design & Scalability</option>
+                    <option value="Mixed" className="bg-surface text-ink">Mixed (Architecture + Behavioral)</option>
+                    <option value="HR" className="bg-surface text-ink">Behavioral &amp; Leadership (STAR)</option>
+                    <option value="Technical" className="bg-surface text-ink">Technical Execution &amp; Concepts</option>
+                    <option value="System Design" className="bg-surface text-ink">System Design &amp; Scalability</option>
                   </select>
-                  <p className="text-[11px] text-[#0D0431]/70 font-medium">
+                  <p className="text-[11px] text-ink-muted">
                     Sets question distribution and rubric focus.
                   </p>
                 </div>
 
                 {/* 4. Difficulty */}
-                <div className="space-y-2 bg-[#FEF9CF]/40 border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-2xl p-4">
-                  <label className="text-xs font-heading font-black text-[#0D0431] flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-[#896EE2]" />
+                <div className="space-y-2 bg-surface-2 border border-line rounded-xl p-4">
+                  <label className="text-xs font-heading font-semibold text-ink flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-indigo-ink" />
                     Difficulty Tier
                   </label>
                   <select
                     value={difficulty}
                     onChange={(e) => setDifficulty(e.target.value)}
-                    className="w-full bg-white border-2 border-[#0D0431] rounded-xl px-3.5 py-2.5 text-xs font-bold text-[#0D0431] focus:outline-none focus:bg-[#FEF9CF]"
+                    className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-xs font-medium text-ink focus:outline-none focus:border-indigo-accent cursor-pointer"
                   >
-                    <option value="Easy">Easy (Foundation Check)</option>
-                    <option value="Medium">Medium (Standard SDE)</option>
-                    <option value="Hard">Hard (Tier-1 Super Dream)</option>
+                    <option value="Easy" className="bg-surface text-ink">Easy (Foundation Check)</option>
+                    <option value="Medium" className="bg-surface text-ink">Medium (Standard SDE)</option>
+                    <option value="Hard" className="bg-surface text-ink">Hard (Tier-1 Super Dream)</option>
                   </select>
-                  <p className="text-[11px] text-[#0D0431]/70 font-medium">
-                    Adjusts algorithmic & architectural complexity.
+                  <p className="text-[11px] text-ink-muted">
+                    Adjusts algorithmic &amp; architectural complexity.
                   </p>
                 </div>
 
                 {/* 5. Question Count */}
-                <div className="space-y-2 bg-[#FEF9CF]/40 border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-2xl p-4 sm:col-span-2 lg:col-span-2">
-                  <label className="text-xs font-heading font-black text-[#0D0431] flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-[#896EE2]" />
+                <div className="space-y-2 bg-surface-2 border border-line rounded-xl p-4 sm:col-span-2 lg:col-span-2">
+                  <label className="text-xs font-heading font-semibold text-ink flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-indigo-ink" />
                     Questions in Session
                   </label>
                   <div className="grid grid-cols-3 gap-3">
@@ -743,13 +743,13 @@ export default function MockInterview() {
                         key={item.count}
                         type="button"
                         onClick={() => setQuestionCount(item.count)}
-                        className={`p-2.5 rounded-xl border-2 font-sans transition-all text-center cursor-pointer ${
+                        className={`p-2.5 rounded-lg border font-sans transition-colors text-center cursor-pointer ${
                           questionCount === item.count
-                            ? "bg-[#FEDF6A] text-[#0D0431] border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] font-bold"
-                            : "bg-white text-[#0D0431]/70 border-[#0D0431] hover:bg-[#FEF9CF]"
+                            ? "bg-indigo-soft text-indigo-ink border-indigo-line font-semibold"
+                            : "bg-surface text-ink-muted border-line hover:bg-surface-hover hover:text-ink"
                         }`}
                       >
-                        <div className="text-xs font-heading font-black">{item.label}</div>
+                        <div className="text-xs font-heading font-semibold">{item.label}</div>
                         <div className="text-[10px] opacity-75 font-mono">{item.duration}</div>
                       </button>
                     ))}
@@ -758,25 +758,25 @@ export default function MockInterview() {
               </div>
 
               {/* Dynamic Mentor Guidance Tip */}
-              <div className="bg-[#E4CDFB]/40 border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
-                <Sparkles className="w-5 h-5 text-[#896EE2] shrink-0 mt-0.5" />
+              <div className="bg-indigo-soft/50 border border-indigo-line rounded-xl p-4 sm:p-5 flex items-start gap-3.5">
+                <Sparkles className="w-5 h-5 text-indigo-ink shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <span className="text-xs font-heading font-black text-[#0D0431] uppercase tracking-wider block">
+                  <span className="text-xs font-mono font-semibold text-indigo-ink uppercase tracking-wider block">
                     Mentor Strategy Note:
                   </span>
-                  <p className="text-xs sm:text-sm text-[#0D0431]/80 leading-relaxed font-medium">
+                  <p className="text-xs sm:text-sm text-ink leading-relaxed">
                     {interviewMentor.mentorTip}
                   </p>
                 </div>
               </div>
 
               {evalError && (
-                <div className="p-4 bg-[#FFE8E5] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-2xl text-xs text-[#C7382B] font-bold flex items-center justify-between gap-3 font-mono">
+                <div className="p-4 bg-coral-soft border border-coral-line rounded-xl text-xs text-coral-ink font-medium flex items-center justify-between gap-3 font-mono">
                   <span>{evalError}</span>
                   <button
                     type="button"
                     onClick={handleStartInterview}
-                    className="px-3 py-1.5 bg-[#C7382B] text-white rounded-xl font-bold text-xs shrink-0 cursor-pointer"
+                    className="px-3 py-1.5 bg-coral-accent text-white rounded-lg font-semibold text-xs shrink-0 cursor-pointer"
                   >
                     Retry
                   </button>
@@ -789,9 +789,9 @@ export default function MockInterview() {
                   type="button"
                   onClick={handleStartInterview}
                   disabled={evaluatingAnswer}
-                  className="w-full py-4 bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431] font-heading font-black text-base rounded-2xl border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] hover:shadow-[2px_2px_0_0_#0D0431] hover:translate-x-[2px] hover:translate-y-[2px] transition-all cursor-pointer flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full py-3.5 bg-cta hover:bg-cta-hover text-cta-fg font-heading font-semibold text-sm sm:text-base rounded-xl shadow-[var(--gp-shadow-sm)] transition-all cursor-pointer flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  <Play className="w-4 h-4 fill-current text-[#0D0431]" />
+                  <Play className="w-4 h-4 fill-current" />
                   <span>
                     {evaluatingAnswer
                       ? "Calibrating Simulation Chamber..."
@@ -803,38 +803,38 @@ export default function MockInterview() {
 
             {/* Simulation Highlights Bento */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="bg-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] rounded-2xl p-5 space-y-2">
-                <div className="w-9 h-9 rounded-xl bg-[#D4FDF7] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center text-[#0D0431]">
+              <div className="bg-surface border border-line rounded-xl p-5 space-y-2 shadow-[var(--gp-shadow-sm)]">
+                <div className="w-9 h-9 rounded-lg bg-emerald-soft border border-emerald-line flex items-center justify-center text-emerald-ink">
                   <Video className="w-4 h-4" />
                 </div>
-                <h3 className="text-xs font-heading font-black text-[#0D0431]">
-                  Live Video & Telemetry
+                <h3 className="text-xs font-heading font-semibold text-ink">
+                  Live Video &amp; Telemetry
                 </h3>
-                <p className="text-xs text-[#0D0431]/75 leading-relaxed">
+                <p className="text-xs text-ink-muted leading-relaxed">
                   Real-time posture and gaze alignment indicators while you articulate engineering concepts.
                 </p>
               </div>
 
-              <div className="bg-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] rounded-2xl p-5 space-y-2">
-                <div className="w-9 h-9 rounded-xl bg-[#E4CDFB] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center text-[#0D0431]">
+              <div className="bg-surface border border-line rounded-xl p-5 space-y-2 shadow-[var(--gp-shadow-sm)]">
+                <div className="w-9 h-9 rounded-lg bg-indigo-soft border border-indigo-line flex items-center justify-center text-indigo-ink">
                   <Sparkles className="w-4 h-4" />
                 </div>
-                <h3 className="text-xs font-heading font-black text-[#0D0431]">
+                <h3 className="text-xs font-heading font-semibold text-ink">
                   Multi-Axis AI Grading
                 </h3>
-                <p className="text-xs text-[#0D0431]/75 leading-relaxed">
+                <p className="text-xs text-ink-muted leading-relaxed">
                   Instant STAR compliance, technical depth verification, filler word metrics, and follow-up probes.
                 </p>
               </div>
 
-              <div className="bg-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] rounded-2xl p-5 space-y-2">
-                <div className="w-9 h-9 rounded-xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center text-[#0D0431]">
+              <div className="bg-surface border border-line rounded-xl p-5 space-y-2 shadow-[var(--gp-shadow-sm)]">
+                <div className="w-9 h-9 rounded-lg bg-amber-soft border border-amber-line flex items-center justify-center text-amber-ink">
                   <Award className="w-4 h-4" />
                 </div>
-                <h3 className="text-xs font-heading font-black text-[#0D0431]">
-                  Executive Report & PDF
+                <h3 className="text-xs font-heading font-semibold text-ink">
+                  Executive Report &amp; PDF
                 </h3>
-                <p className="text-xs text-[#0D0431]/75 leading-relaxed">
+                <p className="text-xs text-ink-muted leading-relaxed">
                   Comprehensive 5-axis competency score card with itemized transcripts ready to export.
                 </p>
               </div>
@@ -846,25 +846,25 @@ export default function MockInterview() {
         {phase === "room" && questions.length > 0 && (
           <div className="space-y-6 max-w-6xl mx-auto gsap-fade-in">
             {/* Top Status & Cockpit Header */}
-            <div className="flex flex-wrap items-center justify-between gap-4 bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] px-6 py-4 rounded-2xl">
+            <div className="flex flex-wrap items-center justify-between gap-4 bg-surface border border-line shadow-[var(--gp-shadow-sm)] px-6 py-4 rounded-xl">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="w-3 h-3 rounded-full bg-[#0D7A68] animate-pulse" />
-                <span className="font-heading font-black text-sm text-[#0D0431]">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-accent animate-pulse" />
+                <span className="font-heading font-semibold text-sm text-ink">
                   {selectedCompany} • {selectedRole}
                 </span>
-                <GpBadge theme="light-purple">{interviewType} Track</GpBadge>
-                <span className="px-3 py-1 bg-[#FEF9CF] text-[#0D0431] border-2 border-[#0D0431] rounded-full text-xs font-mono font-bold shadow-[2px_2px_0_0_#0D0431]">
+                <GpBadge theme="indigo">{interviewType} Track</GpBadge>
+                <span className="px-3 py-1 bg-surface-2 text-ink border border-line rounded-full text-xs font-mono font-semibold">
                   Question {currentIndex + 1} of {questions.length}
                 </span>
               </div>
 
-              <div className="flex items-center gap-3 text-xs font-mono">
+              <div className="flex items-center gap-2.5 text-xs font-mono">
                 {/* Timer Pill */}
                 <div
-                  className={`px-3.5 py-1.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center gap-2 font-bold ${
+                  className={`px-3 py-1.5 rounded-lg border flex items-center gap-2 font-semibold ${
                     timeRemaining < 30
-                      ? "bg-[#FFE8E5] text-[#C7382B] animate-pulse"
-                      : "bg-[#FEF9CF] text-[#0D0431]"
+                      ? "bg-coral-soft text-coral-ink border-coral-line animate-pulse"
+                      : "bg-surface-2 text-ink border-line"
                   }`}
                 >
                   <Clock className="w-3.5 h-3.5" />
@@ -878,10 +878,10 @@ export default function MockInterview() {
                 <button
                   type="button"
                   onClick={() => setAudioMuted(!audioMuted)}
-                  className={`p-2 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer ${
+                  className={`p-2 rounded-lg border transition-colors cursor-pointer ${
                     audioMuted
-                      ? "bg-[#FFE8E5] text-[#C7382B]"
-                      : "bg-white hover:bg-[#FEF9CF] text-[#0D0431]"
+                      ? "bg-coral-soft text-coral-ink border-coral-line"
+                      : "bg-surface-2 hover:bg-surface-hover text-ink border-line"
                   }`}
                   title={audioMuted ? "Unmute Interviewer Voice" : "Mute Interviewer Voice"}
                 >
@@ -896,7 +896,7 @@ export default function MockInterview() {
                       setPhase("lobby");
                     }
                   }}
-                  className="px-3 py-1.5 bg-white hover:bg-[#FFE8E5] text-[#C7382B] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-xl text-xs font-bold font-sans transition-all cursor-pointer"
+                  className="px-3 py-1.5 bg-surface-2 hover:bg-coral-soft text-coral-ink border border-line hover:border-coral-line rounded-lg text-xs font-semibold font-sans transition-colors cursor-pointer"
                 >
                   Exit
                 </button>
@@ -906,54 +906,54 @@ export default function MockInterview() {
             {/* 2-Column Split: AI Interviewer (Left) & Candidate Stream (Right) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* LEFT: AI INTERVIEWER TERMINAL */}
-              <div className="col-span-12 lg:col-span-6 bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] rounded-3xl p-6 flex flex-col justify-between space-y-6">
+              <div className="col-span-12 lg:col-span-6 bg-surface border border-line shadow-[var(--gp-shadow-sm)] rounded-2xl p-6 flex flex-col justify-between space-y-6">
                 <div className="space-y-5">
                   {/* Interviewer State Header */}
-                  <div className="flex items-center justify-between border-b-2 border-[#0D0431] pb-3">
+                  <div className="flex items-center justify-between border-b border-line pb-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center font-heading font-black text-xs text-[#0D0431]">
+                      <div className="w-10 h-10 rounded-lg bg-indigo-soft border border-indigo-line flex items-center justify-center font-mono font-bold text-xs text-indigo-ink">
                         AI
                       </div>
                       <div>
-                        <h3 className="text-xs font-heading font-black text-[#0D0431] uppercase tracking-wider">
+                        <h3 className="text-xs font-mono font-semibold text-ink uppercase tracking-wider">
                           AI Lead Interviewer
                         </h3>
-                        <span className="text-[11px] text-[#0D0431]/70 font-mono font-bold">
+                        <span className="text-[11px] text-ink-muted font-mono">
                           {interviewerSpeaking ? "Speaking Prompt..." : "Awaiting Candidate Response..."}
                         </span>
                       </div>
                     </div>
 
                     {interviewerSpeaking && (
-                      <div className="flex items-center gap-1 bg-[#D4FDF7] border-2 border-[#0D0431] px-2.5 py-1 rounded-full shadow-[2px_2px_0_0_#0D0431]">
-                        <span className="w-1 h-3 bg-[#0D0431] rounded-full animate-bounce" />
-                        <span className="w-1 h-5 bg-[#0D0431] rounded-full animate-bounce delay-100" />
-                        <span className="w-1 h-2 bg-[#0D0431] rounded-full animate-bounce delay-200" />
+                      <div className="flex items-center gap-1 bg-emerald-soft border border-emerald-line px-2.5 py-1 rounded-full">
+                        <span className="w-1 h-3 bg-emerald-accent rounded-full animate-bounce" />
+                        <span className="w-1 h-5 bg-emerald-accent rounded-full animate-bounce delay-100" />
+                        <span className="w-1 h-2 bg-emerald-accent rounded-full animate-bounce delay-200" />
                       </div>
                     )}
                   </div>
 
                   {/* Question Container */}
-                  <div className="bg-[#FEF9CF]/50 border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-2xl p-5 space-y-4">
+                  <div className="bg-surface-2 border border-line rounded-xl p-5 space-y-4">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0D0431] bg-[#FEDF6A] px-2.5 py-0.5 rounded-full border-2 border-[#0D0431]">
+                      <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-ink bg-indigo-soft px-2.5 py-0.5 rounded-full border border-indigo-line">
                         {questions[currentIndex]?.category || "Engineering Focus"}
                       </span>
-                      <span className="text-xs font-mono font-bold text-[#0D0431]/70">
+                      <span className="text-xs font-mono text-ink-muted">
                         Tier: {questions[currentIndex]?.difficulty || difficulty}
                       </span>
                     </div>
 
-                    <h2 className="text-base sm:text-lg font-heading font-black text-[#0D0431] leading-snug">
+                    <h2 className="text-base sm:text-lg font-heading font-semibold text-ink leading-snug">
                       "{questions[currentIndex]?.question}"
                     </h2>
 
                     {(questions[currentIndex]?.what_to_look_for || questions[currentIndex]?.why_asked) && (
-                      <div className="text-xs text-[#0D0431]/80 border-t-2 border-[#0D0431]/20 pt-3 space-y-1">
-                        <span className="text-xs font-heading font-black text-[#0D0431] block uppercase tracking-wider">
+                      <div className="text-xs text-ink-muted border-t border-line pt-3 space-y-1">
+                        <span className="text-[11px] font-mono font-semibold text-ink block uppercase tracking-wider">
                           Interviewer Evaluation Criteria:
                         </span>
-                        <p className="text-xs text-[#0D0431]/80 leading-relaxed font-sans">
+                        <p className="text-xs text-ink-muted leading-relaxed font-sans">
                           {questions[currentIndex]?.what_to_look_for || questions[currentIndex]?.why_asked}
                         </p>
                       </div>
@@ -962,43 +962,43 @@ export default function MockInterview() {
 
                   {/* Strategy Hint Accordion */}
                   {showHint && questions[currentIndex]?.star_tips && (
-                    <div className="p-4 bg-[#E4CDFB]/40 border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-2xl text-xs text-[#0D0431] space-y-1.5 gsap-fade-in">
-                      <span className="font-heading font-black text-[#0D0431] flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
-                        <HelpCircle className="w-4 h-4 text-[#896EE2]" />
+                    <div className="p-4 bg-indigo-soft/50 border border-indigo-line rounded-xl text-xs text-ink space-y-1.5 gsap-fade-in">
+                      <span className="font-mono font-semibold text-indigo-ink flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
+                        <HelpCircle className="w-4 h-4" />
                         STAR Guidance Tip:
                       </span>
-                      <p className="text-xs text-[#0D0431]/80 leading-relaxed font-sans font-medium">
+                      <p className="text-xs text-ink-muted leading-relaxed font-sans">
                         {questions[currentIndex]?.star_tips}
                       </p>
                     </div>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-4 border-t-2 border-[#0D0431] text-xs font-sans">
+                <div className="flex items-center justify-between pt-4 border-t border-line text-xs font-sans">
                   <button
                     type="button"
                     onClick={() => speakQuestion(questions[currentIndex]?.question)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#FEF9CF] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-xl font-bold transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-surface-2 hover:bg-surface-hover text-ink border border-line rounded-lg font-medium transition-colors cursor-pointer"
                   >
-                    <Volume2 className="w-3.5 h-3.5 text-[#896EE2]" />
+                    <Volume2 className="w-3.5 h-3.5 text-indigo-ink" />
                     Replay Prompt
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setShowHint(!showHint)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-[#FEF9CF] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-xl font-bold transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-surface-2 hover:bg-surface-hover text-ink border border-line rounded-lg font-medium transition-colors cursor-pointer"
                   >
-                    <HelpCircle className="w-3.5 h-3.5 text-[#896EE2]" />
+                    <HelpCircle className="w-3.5 h-3.5 text-indigo-ink" />
                     {showHint ? "Hide Hint" : "Reveal Strategy Hint"}
                   </button>
                 </div>
               </div>
 
               {/* RIGHT: CANDIDATE VIDEO FEED & TRANSCRIPTION WORKSPACE */}
-              <div className="col-span-12 lg:col-span-6 bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] rounded-3xl p-6 flex flex-col justify-between space-y-5">
+              <div className="col-span-12 lg:col-span-6 bg-surface border border-line shadow-[var(--gp-shadow-sm)] rounded-2xl p-6 flex flex-col justify-between space-y-5">
                 {/* Webcam Panel with HUD */}
-                <div className="relative rounded-2xl overflow-hidden bg-[#0D0431] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] aspect-video flex items-center justify-center">
+                <div className="relative rounded-xl overflow-hidden bg-zinc-950 border border-line-strong aspect-video flex items-center justify-center">
                   {cameraActive ? (
                     <video
                       ref={videoRef}
@@ -1008,9 +1008,9 @@ export default function MockInterview() {
                       className="w-full h-full object-cover transform -scale-x-100"
                     />
                   ) : (
-                    <div className="flex flex-col items-center justify-center text-white/60 space-y-2">
-                      <User className="w-12 h-12 text-[#FEDF6A]" />
-                      <span className="text-xs font-mono font-bold text-white/80">
+                    <div className="flex flex-col items-center justify-center text-zinc-400 space-y-2">
+                      <User className="w-12 h-12 text-amber-accent" />
+                      <span className="text-xs font-mono font-medium text-zinc-300">
                         Camera Stream Standby
                       </span>
                     </div>
@@ -1020,21 +1020,21 @@ export default function MockInterview() {
                   <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2">
                     {cameraActive ? (
                       <>
-                        <span className="px-2.5 py-1 bg-[#0D0431]/80 backdrop-blur-md rounded-lg text-[11px] font-mono font-bold text-[#D4FDF7] border border-[#D4FDF7]/40 flex items-center gap-1.5 shadow">
-                          <span className="w-2 h-2 rounded-full bg-[#0D7A68] animate-pulse" />
+                        <span className="px-2.5 py-1 bg-black/75 backdrop-blur-md rounded-md text-[11px] font-mono font-medium text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                           Visual Stream Active
                         </span>
-                        <span className="px-2.5 py-1 bg-[#0D0431]/80 backdrop-blur-md rounded-lg text-[11px] font-mono font-bold text-[#FEDF6A] border border-[#FEDF6A]/40 shadow">
+                        <span className="px-2.5 py-1 bg-black/75 backdrop-blur-md rounded-md text-[11px] font-mono font-medium text-amber-300 border border-amber-500/30">
                           Camera Calibrated
                         </span>
                       </>
                     ) : (
                       <>
-                        <span className="px-2.5 py-1 bg-[#0D0431]/80 backdrop-blur-md rounded-lg text-[11px] font-mono font-bold text-[#FFC5B7] border border-[#FFC5B7]/40 flex items-center gap-1.5 shadow">
-                          <span className="w-2 h-2 rounded-full bg-[#E57373]" />
+                        <span className="px-2.5 py-1 bg-black/75 backdrop-blur-md rounded-md text-[11px] font-mono font-medium text-rose-300 border border-rose-500/30 flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-rose-400" />
                           Telemetry Inactive / Visual Standby
                         </span>
-                        <span className="px-2.5 py-1 bg-[#0D0431]/80 backdrop-blur-md rounded-lg text-[11px] font-mono font-bold text-[#FEDF6A] border border-[#FEDF6A]/40 shadow">
+                        <span className="px-2.5 py-1 bg-black/75 backdrop-blur-md rounded-md text-[11px] font-mono font-medium text-amber-300 border border-amber-500/30">
                           Audio/Text Mode
                         </span>
                       </>
@@ -1046,13 +1046,13 @@ export default function MockInterview() {
                     <button
                       type="button"
                       onClick={() => setCameraActive(!cameraActive)}
-                      className="p-2 bg-[#0D0431]/80 hover:bg-[#0D0431] backdrop-blur-md rounded-xl text-white transition border border-white/20 shadow cursor-pointer"
+                      className="p-2 bg-black/75 hover:bg-black backdrop-blur-md rounded-lg text-white transition border border-white/20 cursor-pointer"
                       title={cameraActive ? "Turn Camera Off" : "Turn Camera On"}
                     >
                       {cameraActive ? (
                         <Video className="w-4 h-4 text-white" />
                       ) : (
-                        <VideoOff className="w-4 h-4 text-[#FFC5B7]" />
+                        <VideoOff className="w-4 h-4 text-rose-300" />
                       )}
                     </button>
                   </div>
@@ -1061,10 +1061,10 @@ export default function MockInterview() {
                 {/* Candidate Response Workspace */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-heading font-black text-[#0D0431] flex items-center gap-2 uppercase tracking-wider">
+                    <label className="text-xs font-mono font-semibold text-ink flex items-center gap-2 uppercase tracking-wider">
                       <span>Candidate Response</span>
                       {isRecordingAudio && (
-                        <span className="text-[11px] text-[#C7382B] animate-pulse font-mono font-bold">
+                        <span className="text-[11px] text-coral-ink animate-pulse font-mono font-semibold">
                           Transcribing Voice...
                         </span>
                       )}
@@ -1073,10 +1073,10 @@ export default function MockInterview() {
                     <button
                       type="button"
                       onClick={handleToggleAudioRecording}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-bold border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer ${
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-colors cursor-pointer ${
                         isRecordingAudio
-                          ? "bg-[#FFE8E5] text-[#C7382B] animate-pulse"
-                          : "bg-[#FEF9CF] hover:bg-[#FEDF6A] text-[#0D0431]"
+                          ? "bg-coral-soft text-coral-ink border-coral-line animate-pulse"
+                          : "bg-surface-2 hover:bg-surface-hover text-ink border-line"
                       }`}
                     >
                       {isRecordingAudio ? (
@@ -1086,7 +1086,7 @@ export default function MockInterview() {
                         </>
                       ) : (
                         <>
-                          <Mic className="w-3.5 h-3.5 text-[#0D0431]" />
+                          <Mic className="w-3.5 h-3.5 text-indigo-ink" />
                           Record Voice
                         </>
                       )}
@@ -1098,10 +1098,10 @@ export default function MockInterview() {
                     value={currentAnswer}
                     onChange={(e) => setCurrentAnswer(e.target.value)}
                     placeholder="Speak using microphone or type your response here using the STAR method (Situation, Task, Action, Result)..."
-                    className="w-full p-3.5 bg-[#F8F8F5] border-2 border-[#0D0431] rounded-2xl text-xs sm:text-sm text-[#0D0431] placeholder-[#6F6A80] focus:outline-none focus:bg-white focus:shadow-[2px_2px_0_0_#0D0431] transition-all resize-none leading-relaxed font-sans"
+                    className="w-full p-3.5 bg-surface-2 border border-line rounded-xl text-xs sm:text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:bg-surface focus:border-indigo-accent transition-colors resize-none leading-relaxed font-sans"
                   />
 
-                  <div className="flex items-center justify-between text-[11px] font-mono text-[#0D0431]/70 px-1">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-ink-muted px-1">
                     <span>{wordCount} words drafted</span>
                     <span>Aim for 120-180 words for structured impact</span>
                   </div>
@@ -1110,32 +1110,32 @@ export default function MockInterview() {
                     type="button"
                     onClick={handleSubmitAnswer}
                     disabled={evaluatingAnswer || !currentAnswer.trim()}
-                    className={`w-full py-3.5 rounded-2xl font-heading font-black text-xs sm:text-sm flex items-center justify-center gap-2 border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] hover:shadow-[1px_1px_0_0_#0D0431] hover:translate-x-[2px] hover:translate-y-[2px] transition-all cursor-pointer ${
+                    className={`w-full py-3 rounded-xl font-heading font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 border transition-all cursor-pointer ${
                       evaluatingAnswer || !currentAnswer.trim()
-                        ? "bg-[#E2DEEC] text-[#6F6A80] cursor-not-allowed border-[#0D0431]"
-                        : "bg-[#0D0431] hover:bg-[#17103D] text-white"
+                        ? "bg-surface-2 text-ink-subtle border-line cursor-not-allowed"
+                        : "bg-cta hover:bg-cta-hover text-cta-fg border-transparent shadow-[var(--gp-shadow-sm)]"
                     }`}
                   >
                     {evaluatingAnswer ? (
                       <>
-                        <Sparkles className="w-4 h-4 animate-spin text-[#FEDF6A]" />
-                        <span>Evaluating Technical & STAR Depth...</span>
+                        <Sparkles className="w-4 h-4 animate-spin" />
+                        <span>Evaluating Technical &amp; STAR Depth...</span>
                       </>
                     ) : (
                       <>
-                        <CheckCircle2 className="w-4 h-4 text-[#FEDF6A]" />
+                        <CheckCircle2 className="w-4 h-4" />
                         <span>Submit Answer for Evaluation</span>
                       </>
                     )}
                   </button>
 
                   {evalError && (
-                    <div className="p-3.5 bg-[#FFE8E5] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-2xl text-xs text-[#C7382B] flex items-center justify-between gap-3 font-mono font-bold">
+                    <div className="p-3.5 bg-coral-soft border border-coral-line rounded-xl text-xs text-coral-ink flex items-center justify-between gap-3 font-mono font-medium">
                       <span>{evalError}</span>
                       <button
                         type="button"
                         onClick={handleSubmitAnswer}
-                        className="px-3 py-1.5 bg-[#C7382B] text-white rounded-xl text-xs font-bold shrink-0 cursor-pointer"
+                        className="px-3 py-1.5 bg-coral-accent text-white rounded-lg text-xs font-semibold shrink-0 cursor-pointer"
                       >
                         Retry
                       </button>
@@ -1147,30 +1147,30 @@ export default function MockInterview() {
 
             {/* LIVE EVALUATION POPUP MODAL */}
             {liveFeedback && (
-              <div className="fixed inset-0 bg-[#0D0431]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                <div className="bg-white border-3 border-[#0D0431] shadow-[8px_8px_0_0_#0D0431] rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-5 max-h-[88vh] overflow-y-auto gsap-fade-in">
+              <div className="fixed inset-0 bg-overlay backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                <div className="bg-surface border border-line-strong shadow-[var(--gp-shadow-lg)] rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-5 max-h-[88vh] overflow-y-auto gsap-fade-in">
                   {/* Modal Header */}
-                  <div className="flex items-center justify-between border-b-2 border-[#0D0431] pb-4">
+                  <div className="flex items-center justify-between border-b border-line pb-4">
                     <div className="flex items-center gap-3.5">
-                      <div className="w-12 h-12 rounded-2xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] flex flex-col items-center justify-center text-[#0D0431] font-mono font-black text-base shrink-0">
+                      <div className="w-12 h-12 rounded-xl bg-indigo-soft border border-indigo-line flex flex-col items-center justify-center text-indigo-ink font-mono font-bold text-base shrink-0">
                         <span>{liveFeedback.score}</span>
-                        <span className="text-[9px] leading-none opacity-70">/100</span>
+                        <span className="text-[9px] leading-none opacity-75">/100</span>
                       </div>
                       <div>
-                        <h3 className="text-base font-heading font-black text-[#0D0431]">
+                        <h3 className="text-base font-heading font-semibold text-ink">
                           Question Evaluation Feedback
                         </h3>
                         <div className="flex items-center gap-2 mt-0.5">
-                          <span className="text-xs font-mono font-bold text-[#0D0431]/70">
+                          <span className="text-xs font-mono text-ink-muted">
                             Verdict:
                           </span>
                           <span
-                            className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider border-2 border-[#0D0431] ${
+                            className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wider border ${
                               liveFeedback.overall_verdict === "Strong"
-                                ? "bg-[#D4FDF7] text-[#0D0431]"
+                                ? "bg-emerald-soft text-emerald-ink border-emerald-line"
                                 : liveFeedback.overall_verdict === "Passable"
-                                ? "bg-[#FEDF6A] text-[#0D0431]"
-                                : "bg-[#FFC5B7] text-[#0D0431]"
+                                ? "bg-amber-soft text-amber-ink border-amber-line"
+                                : "bg-coral-soft text-coral-ink border-coral-line"
                             }`}
                           >
                             {liveFeedback.overall_verdict}
@@ -1180,7 +1180,7 @@ export default function MockInterview() {
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="px-3 py-1 text-xs rounded-full bg-[#E4CDFB] text-[#0D0431] border-2 border-[#0D0431] font-mono font-bold shadow-[2px_2px_0_0_#0D0431]">
+                      <span className="px-3 py-1 text-xs rounded-full bg-indigo-soft text-indigo-ink border border-indigo-line font-mono font-semibold">
                         STAR: {liveFeedback.star_compliance?.score || 75}%
                       </span>
                     </div>
@@ -1188,8 +1188,8 @@ export default function MockInterview() {
 
                   <div className="space-y-4">
                     {/* STAR Compliance Checklist */}
-                    <div className="bg-[#FEF9CF]/40 border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-2xl p-3.5 space-y-2">
-                      <span className="text-[11px] font-heading font-black uppercase tracking-wider text-[#0D0431] block">
+                    <div className="bg-surface-2 border border-line rounded-xl p-3.5 space-y-2">
+                      <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-muted block">
                         STAR Framework Compliance:
                       </span>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
@@ -1203,16 +1203,16 @@ export default function MockInterview() {
                           return (
                             <div
                               key={pillar.key}
-                              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl border-2 border-[#0D0431] text-[11px] font-bold ${
+                              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-semibold ${
                                 detected
-                                  ? "bg-[#D4FDF7] text-[#0D0431]"
-                                  : "bg-[#FFE8E5] text-[#C7382B]"
+                                  ? "bg-emerald-soft text-emerald-ink border-emerald-line"
+                                  : "bg-coral-soft text-coral-ink border-coral-line"
                               }`}
                             >
                               {detected ? (
-                                <CheckCircle2 className="w-3.5 h-3.5 text-[#0D7A68]" />
+                                <CheckCircle2 className="w-3.5 h-3.5" />
                               ) : (
-                                <AlertTriangle className="w-3.5 h-3.5 text-[#C7382B]" />
+                                <AlertTriangle className="w-3.5 h-3.5" />
                               )}
                               <span>{pillar.label}</span>
                             </div>
@@ -1223,31 +1223,31 @@ export default function MockInterview() {
 
                     {/* Strengths & Areas to Improve Bento */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                      <div className="p-3.5 bg-[#D4FDF7]/40 border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-2xl space-y-1.5">
-                        <span className="text-xs font-heading font-black text-[#0D0431] flex items-center gap-1.5 uppercase tracking-wider">
-                          <CheckCircle2 className="w-4 h-4 text-[#0D7A68]" />
+                      <div className="p-3.5 bg-emerald-soft/50 border border-emerald-line rounded-xl space-y-1.5">
+                        <span className="text-xs font-mono font-semibold text-emerald-ink flex items-center gap-1.5 uppercase tracking-wider">
+                          <CheckCircle2 className="w-4 h-4" />
                           Demonstrated Strengths
                         </span>
-                        <ul className="text-xs text-[#0D0431]/80 space-y-1 font-sans">
+                        <ul className="text-xs text-ink-muted space-y-1 font-sans">
                           {liveFeedback.strengths?.slice(0, 3).map((s, i) => (
                             <li key={i} className="flex items-start gap-1.5">
-                              <span className="text-[#0D7A68] font-bold">•</span>
-                              <span className="leading-snug">{s}</span>
+                              <span className="text-emerald-ink font-bold">•</span>
+                              <span className="leading-snug text-ink">{s}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
-                      <div className="p-3.5 bg-[#FFE8E5]/60 border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-2xl space-y-1.5">
-                        <span className="text-xs font-heading font-black text-[#0D0431] flex items-center gap-1.5 uppercase tracking-wider">
-                          <AlertTriangle className="w-4 h-4 text-[#C7382B]" />
+                      <div className="p-3.5 bg-coral-soft/50 border border-coral-line rounded-xl space-y-1.5">
+                        <span className="text-xs font-mono font-semibold text-coral-ink flex items-center gap-1.5 uppercase tracking-wider">
+                          <AlertTriangle className="w-4 h-4" />
                           Areas for Growth
                         </span>
-                        <ul className="text-xs text-[#0D0431]/80 space-y-1 font-sans">
+                        <ul className="text-xs text-ink-muted space-y-1 font-sans">
                           {liveFeedback.areas_for_improvement?.slice(0, 3).map((a, i) => (
                             <li key={i} className="flex items-start gap-1.5">
-                              <span className="text-[#C7382B] font-bold">•</span>
-                              <span className="leading-snug">{a}</span>
+                              <span className="text-coral-ink font-bold">•</span>
+                              <span className="leading-snug text-ink">{a}</span>
                             </li>
                           ))}
                         </ul>
@@ -1256,12 +1256,12 @@ export default function MockInterview() {
 
                     {/* Dynamic Follow-up Challenge Question */}
                     {liveFeedback.follow_up_question && (
-                      <div className="p-3.5 bg-[#FEDF6A]/40 border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-2xl space-y-1">
-                        <span className="text-xs font-heading font-black text-[#0D0431] flex items-center gap-1.5 uppercase tracking-wider">
-                          <BrainCog className="w-4 h-4 text-[#896EE2]" />
+                      <div className="p-3.5 bg-amber-soft/50 border border-amber-line rounded-xl space-y-1">
+                        <span className="text-xs font-mono font-semibold text-amber-ink flex items-center gap-1.5 uppercase tracking-wider">
+                          <BrainCog className="w-4 h-4" />
                           Interviewer Follow-up Probe:
                         </span>
-                        <p className="text-xs text-[#0D0431] italic font-serif">
+                        <p className="text-xs text-ink italic">
                           "{liveFeedback.follow_up_question}"
                         </p>
                       </div>
@@ -1273,7 +1273,7 @@ export default function MockInterview() {
                         <button
                           type="button"
                           onClick={() => setShowLiveModelAnswer(!showLiveModelAnswer)}
-                          className="text-xs font-heading font-black text-[#896EE2] hover:text-[#0D0431] flex items-center gap-1 cursor-pointer underline"
+                          className="text-xs font-semibold text-indigo-ink hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <span>
                             {showLiveModelAnswer
@@ -1287,11 +1287,11 @@ export default function MockInterview() {
                           )}
                         </button>
                         {showLiveModelAnswer && (
-                          <div className="p-4 bg-[#F8F8F5] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-2xl space-y-1.5 gsap-fade-in">
-                            <span className="text-xs font-heading font-black text-[#0D0431] uppercase tracking-wider">
+                          <div className="p-4 bg-surface-2 border border-line rounded-xl space-y-1.5 gsap-fade-in">
+                            <span className="text-xs font-mono font-semibold text-ink uppercase tracking-wider">
                               Exemplary STAR Model Answer:
                             </span>
-                            <p className="text-xs text-[#0D0431]/80 leading-relaxed font-sans">
+                            <p className="text-xs text-ink-muted leading-relaxed font-sans">
                               {liveFeedback.suggested_better_answer}
                             </p>
                           </div>
@@ -1301,11 +1301,11 @@ export default function MockInterview() {
                   </div>
 
                   {/* Modal Action Buttons */}
-                  <div className="pt-4 border-t-2 border-[#0D0431] flex justify-end">
+                  <div className="pt-4 border-t border-line flex justify-end">
                     <button
                       type="button"
                       onClick={handleNextQuestion}
-                      className="px-6 py-3 bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431] rounded-2xl text-xs sm:text-sm font-heading font-black border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] hover:shadow-[1px_1px_0_0_#0D0431] hover:translate-x-[2px] hover:translate-y-[2px] flex items-center gap-2 transition-all cursor-pointer"
+                      className="px-5 py-2.5 bg-cta hover:bg-cta-hover text-cta-fg rounded-lg text-xs sm:text-sm font-semibold shadow-[var(--gp-shadow-sm)] flex items-center gap-2 transition-colors cursor-pointer"
                     >
                       <span>
                         {currentIndex + 1 < questions.length
@@ -1322,12 +1322,12 @@ export default function MockInterview() {
         )}
 
         {reportError && (
-          <div className="p-4 bg-[#FFE8E5] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] rounded-2xl text-xs text-[#C7382B] flex flex-col sm:flex-row items-center justify-between gap-3 font-mono font-bold max-w-5xl mx-auto">
+          <div className="p-4 bg-coral-soft border border-coral-line rounded-xl text-xs text-coral-ink flex flex-col sm:flex-row items-center justify-between gap-3 font-mono font-medium max-w-5xl mx-auto">
             <span>{reportError}</span>
             <button
               type="button"
               onClick={generateFinalReport}
-              className="px-4 py-2 bg-[#C7382B] text-white rounded-xl font-bold text-xs shrink-0 cursor-pointer"
+              className="px-4 py-2 bg-coral-accent text-white rounded-lg font-semibold text-xs shrink-0 cursor-pointer"
             >
               Retry Session Report Generation
             </button>
@@ -1338,35 +1338,35 @@ export default function MockInterview() {
         {phase === "report" && sessionReport && (
           <div className="space-y-8 max-w-6xl mx-auto gsap-fade-in">
             {/* Header Verdict Bento Card */}
-            <div className="bg-white border-2 border-[#0D0431] shadow-[6px_6px_0_0_#0D0431] rounded-3xl p-6 sm:p-8 space-y-6">
+            <div className="bg-surface border border-line shadow-[var(--gp-shadow-md)] rounded-2xl p-6 sm:p-8 space-y-6">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div className="flex items-center gap-5">
-                  <div className="w-22 h-22 rounded-3xl bg-[#FEDF6A] border-3 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] flex flex-col items-center justify-center shrink-0">
-                    <span className="text-3xl font-heading font-black text-[#0D0431] leading-none">
+                  <div className="w-22 h-22 rounded-2xl bg-indigo-soft border border-indigo-line flex flex-col items-center justify-center shrink-0">
+                    <span className="text-3xl font-mono font-bold text-indigo-ink leading-none">
                       {sessionReport.overall_score || 82}
                     </span>
-                    <span className="text-[10px] font-mono font-bold text-[#0D0431]/70 mt-1">
+                    <span className="text-[10px] font-mono text-ink-muted mt-1">
                       / 100
                     </span>
                   </div>
 
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <h2 className="text-xl sm:text-2xl font-heading font-black text-[#0D0431]">
+                      <h2 className="text-xl sm:text-2xl font-heading font-bold text-ink">
                         Interview Assessment Report
                       </h2>
                       <span
-                        className={`px-3.5 py-1 text-xs font-heading font-black rounded-full border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] uppercase tracking-wider ${
+                        className={`px-3 py-0.5 text-xs font-mono font-semibold rounded-full border uppercase tracking-wider ${
                           (sessionReport.recommendation || "").toLowerCase().includes("hire") &&
                           !(sessionReport.recommendation || "").toLowerCase().includes("no")
-                            ? "bg-[#D4FDF7] text-[#0D0431]"
-                            : "bg-[#FFC5B7] text-[#0D0431]"
+                            ? "bg-emerald-soft text-emerald-ink border-emerald-line"
+                            : "bg-coral-soft text-coral-ink border-coral-line"
                         }`}
                       >
                         {sessionReport.recommendation || "Hire"}
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#0D0431]/80 max-w-xl leading-relaxed font-sans font-medium">
+                    <p className="text-xs sm:text-sm text-ink-muted max-w-xl leading-relaxed font-sans">
                       {sessionReport.hiring_verdict_summary}
                     </p>
                   </div>
@@ -1376,15 +1376,15 @@ export default function MockInterview() {
                   <button
                     type="button"
                     onClick={handleDownloadReportPDF}
-                    className="flex items-center gap-2 px-5 py-2.5 bg-[#0D0431] hover:bg-[#17103D] text-white rounded-xl text-xs font-heading font-bold border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] hover:shadow-[1px_1px_0_0_#0D0431] hover:translate-x-[2px] hover:translate-y-[2px] transition-all cursor-pointer"
+                    className="flex items-center gap-2 px-4 py-2 bg-cta hover:bg-cta-hover text-cta-fg rounded-lg text-xs font-semibold shadow-[var(--gp-shadow-sm)] transition-colors cursor-pointer"
                   >
-                    <Download className="w-4 h-4 text-[#FEDF6A]" />
+                    <Download className="w-4 h-4" />
                     Export PDF
                   </button>
                   <button
                     type="button"
                     onClick={() => setPhase("lobby")}
-                    className="flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-[#FEF9CF] text-[#0D0431] rounded-xl text-xs font-heading font-bold border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] hover:shadow-[1px_1px_0_0_#0D0431] hover:translate-x-[2px] hover:translate-y-[2px] transition-all cursor-pointer"
+                    className="flex items-center gap-2 px-4 py-2 bg-surface-2 hover:bg-surface-hover text-ink rounded-lg text-xs font-medium border border-line transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
                     Start New Session
@@ -1394,19 +1394,19 @@ export default function MockInterview() {
 
               {/* 5-Axis Competency Scores Bar Grid */}
               {sessionReport.radar_scores && (
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-6 border-t-2 border-[#0D0431]">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 pt-6 border-t border-line">
                   {Object.entries(sessionReport.radar_scores).map(([comp, score]) => (
                     <div
                       key={comp}
-                      className="bg-[#FEF9CF]/60 p-4 rounded-2xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] space-y-2"
+                      className="bg-surface-2 p-4 rounded-xl border border-line space-y-2"
                     >
-                      <div className="flex items-center justify-between text-xs font-mono font-bold">
-                        <span className="text-[11px] text-[#0D0431]">{comp}</span>
-                        <span className="text-[#0D0431]">{score}%</span>
+                      <div className="flex items-center justify-between text-xs font-mono font-semibold">
+                        <span className="text-[11px] text-ink-muted">{comp}</span>
+                        <span className="text-ink">{score}%</span>
                       </div>
-                      <div className="w-full bg-white rounded-full h-2.5 border border-[#0D0431] overflow-hidden">
+                      <div className="w-full bg-surface rounded-full h-2 border border-line overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#0D0431] transition-all duration-700"
+                          className="h-full rounded-full bg-indigo-accent transition-all duration-700"
                           style={{ width: `${score}%` }}
                         />
                       </div>
@@ -1419,15 +1419,15 @@ export default function MockInterview() {
             {/* Strengths & Growth Areas & Next Steps Bento */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {/* Demonstrated Strengths */}
-              <div className="bg-[#D4FDF7]/50 border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] rounded-3xl p-6 space-y-3">
-                <h3 className="text-xs font-heading font-black text-[#0D0431] uppercase tracking-wider flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0D7A68]" />
+              <div className="bg-emerald-soft/40 border border-emerald-line rounded-2xl p-6 space-y-3">
+                <h3 className="text-xs font-mono font-semibold text-emerald-ink uppercase tracking-wider flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4" />
                   Demonstrated Strengths
                 </h3>
-                <ul className="space-y-2 text-xs font-sans text-[#0D0431]/80">
+                <ul className="space-y-2 text-xs font-sans text-ink">
                   {sessionReport.strengths?.map((s, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#0D7A68] mt-1.5 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-accent mt-1.5 shrink-0" />
                       <span>{s}</span>
                     </li>
                   ))}
@@ -1435,15 +1435,15 @@ export default function MockInterview() {
               </div>
 
               {/* Areas for Improvement */}
-              <div className="bg-[#FFE8E5]/70 border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] rounded-3xl p-6 space-y-3">
-                <h3 className="text-xs font-heading font-black text-[#0D0431] uppercase tracking-wider flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 text-[#C7382B]" />
+              <div className="bg-coral-soft/40 border border-coral-line rounded-2xl p-6 space-y-3">
+                <h3 className="text-xs font-mono font-semibold text-coral-ink uppercase tracking-wider flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4" />
                   Key Growth Areas
                 </h3>
-                <ul className="space-y-2 text-xs font-sans text-[#0D0431]/80">
+                <ul className="space-y-2 text-xs font-sans text-ink">
                   {sessionReport.key_growth_areas?.map((g, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#C7382B] mt-1.5 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-coral-accent mt-1.5 shrink-0" />
                       <span>{g}</span>
                     </li>
                   ))}
@@ -1451,19 +1451,19 @@ export default function MockInterview() {
               </div>
 
               {/* Next Preparation Steps */}
-              <div className="bg-[#E4CDFB]/40 border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] rounded-3xl p-6 space-y-3">
-                <h3 className="text-xs font-heading font-black text-[#0D0431] uppercase tracking-wider flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-[#896EE2]" />
+              <div className="bg-indigo-soft/40 border border-indigo-line rounded-2xl p-6 space-y-3">
+                <h3 className="text-xs font-mono font-semibold text-indigo-ink uppercase tracking-wider flex items-center gap-2">
+                  <Zap className="w-4 h-4" />
                   Next Preparation Steps
                 </h3>
-                <ul className="space-y-2 text-xs font-sans text-[#0D0431]/80">
+                <ul className="space-y-2 text-xs font-sans text-ink">
                   {(sessionReport.next_prep_steps || [
                     "Practice structuring answers into concise 90-second blocks.",
                     "Quantify system scale, throughput, and business metrics.",
                     "Review top employer principles in the Company Frameworks tab.",
                   ]).map((step, idx) => (
                     <li key={idx} className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#896EE2] mt-1.5 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-accent mt-1.5 shrink-0" />
                       <span>{step}</span>
                     </li>
                   ))}
@@ -1472,13 +1472,13 @@ export default function MockInterview() {
             </div>
 
             {/* Question-by-Question Transcript Breakdown */}
-            <div className="bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] rounded-3xl p-6 sm:p-8 space-y-6">
-              <div className="flex items-center justify-between pb-3 border-b-2 border-[#0D0431]">
-                <h3 className="text-sm sm:text-base font-heading font-black text-[#0D0431] uppercase tracking-wider flex items-center gap-2">
-                  <BarChart2 className="w-5 h-5 text-[#896EE2]" />
-                  Question Transcript & Model Answer Breakdown
+            <div className="bg-surface border border-line shadow-[var(--gp-shadow-sm)] rounded-2xl p-6 sm:p-8 space-y-6">
+              <div className="flex items-center justify-between pb-3 border-b border-line">
+                <h3 className="text-sm sm:text-base font-heading font-semibold text-ink flex items-center gap-2">
+                  <BarChart2 className="w-5 h-5 text-indigo-ink" />
+                  Question Transcript &amp; Model Answer Breakdown
                 </h3>
-                <span className="text-xs font-mono font-bold text-[#0D0431]/70">
+                <span className="text-xs font-mono text-ink-muted">
                   {answersHistory.length} Items Evaluated
                 </span>
               </div>
@@ -1487,45 +1487,45 @@ export default function MockInterview() {
                 {answersHistory.map((ans, idx) => (
                   <div
                     key={idx}
-                    className="bg-[#FEF9CF]/40 border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] p-5 sm:p-6 rounded-2xl space-y-4"
+                    className="bg-surface-2 border border-line p-5 sm:p-6 rounded-xl space-y-4"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5">
-                        <span className="px-2.5 py-0.5 bg-[#FEDF6A] text-[#0D0431] border-2 border-[#0D0431] rounded-full text-xs font-mono font-bold shadow-[1px_1px_0_0_#0D0431]">
+                        <span className="px-2.5 py-0.5 bg-indigo-soft text-indigo-ink border border-indigo-line rounded-full text-xs font-mono font-semibold shrink-0">
                           Item {idx + 1}
                         </span>
-                        <h4 className="text-sm font-heading font-black text-[#0D0431]">
+                        <h4 className="text-sm font-heading font-semibold text-ink">
                           {ans.question}
                         </h4>
                       </div>
-                      <span className="text-xs font-mono font-bold text-[#0D0431] bg-white px-3 py-1 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] self-start sm:self-auto">
+                      <span className="text-xs font-mono font-semibold text-ink bg-surface px-3 py-1 rounded-lg border border-line self-start sm:self-auto shrink-0">
                         Score: {ans.score}/100
                       </span>
                     </div>
 
-                    <div className="bg-white border-2 border-[#0D0431] p-4 rounded-xl space-y-1">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0D0431]/70 block">
+                    <div className="bg-surface border border-line p-4 rounded-lg space-y-1">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-ink-subtle block">
                         Candidate Response:
                       </span>
-                      <p className="text-xs text-[#0D0431] leading-relaxed font-sans">
+                      <p className="text-xs text-ink leading-relaxed font-sans">
                         "{ans.answer}"
                       </p>
                     </div>
 
                     {ans.suggested_better_answer && (
-                      <div className="bg-[#E4CDFB]/30 border-2 border-[#0D0431] p-4 rounded-xl space-y-2">
+                      <div className="bg-indigo-soft/40 border border-indigo-line p-4 rounded-lg space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0D0431] block">
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-indigo-ink block">
                             Suggested Exemplary Model Answer:
                           </span>
                           <button
                             type="button"
                             onClick={() => handleCopyText(ans.suggested_better_answer, idx)}
-                            className="flex items-center gap-1 text-[11px] font-mono font-bold text-[#896EE2] hover:text-[#0D0431] cursor-pointer"
+                            className="flex items-center gap-1 text-[11px] font-mono font-semibold text-indigo-ink hover:text-ink cursor-pointer"
                           >
                             {copiedAnswerIndex === idx ? (
                               <>
-                                <Check className="w-3.5 h-3.5 text-[#0D7A68]" />
+                                <Check className="w-3.5 h-3.5 text-emerald-ink" />
                                 Copied
                               </>
                             ) : (
@@ -1536,7 +1536,7 @@ export default function MockInterview() {
                             )}
                           </button>
                         </div>
-                        <p className="text-xs text-[#0D0431]/90 leading-relaxed font-sans">
+                        <p className="text-xs text-ink leading-relaxed font-sans">
                           "{ans.suggested_better_answer}"
                         </p>
                       </div>

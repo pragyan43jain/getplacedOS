@@ -96,26 +96,28 @@ export default function SpotlightCommandPalette({ isOpen, onClose }) {
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#17103D]/30 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-overlay backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-xl bg-white rounded-2xl shadow-[0_20px_50px_rgba(23,16,61,0.18)] border border-[#E2DEEC] overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-150">
+      <div className="relative w-full max-w-xl bg-surface rounded-2xl shadow-[var(--gp-shadow-lg)] border border-line-strong overflow-hidden z-10 animate-in fade-in zoom-in-95 duration-150">
         {/* Search Header */}
-        <div className="flex items-center px-4 py-3.5 border-b border-[#E2DEEC] bg-[#F8F8F5]/50 gap-3">
-          <Search className="w-4 h-4 text-[#6F6A80] shrink-0" />
+        <div className="flex items-center px-4 py-3.5 border-b border-line bg-surface-2/60 gap-3">
+          <Search className="w-4 h-4 text-ink-subtle shrink-0" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search platform, tools, problem sheets, or companies... (Esc to close)"
             autoFocus
-            className="w-full bg-transparent text-sm font-medium text-[#17103D] placeholder-[#6F6A80]/60 focus:outline-none"
+            className="w-full bg-transparent text-sm font-medium text-ink placeholder-ink-subtle focus:outline-none"
           />
           <button
+            type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-[#6F6A80] hover:bg-[#E2DEEC]/50 hover:text-[#17103D] transition-colors"
+            aria-label="Close quick search"
+            className="p-1 rounded-lg text-ink-subtle hover:bg-surface-hover hover:text-ink transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -124,7 +126,7 @@ export default function SpotlightCommandPalette({ isOpen, onClose }) {
         {/* Results List */}
         <div className="max-h-80 overflow-y-auto p-2 space-y-1">
           {filteredItems.length === 0 ? (
-            <div className="py-8 text-center text-sm text-[#6F6A80]">
+            <div className="py-8 text-center text-sm text-ink-muted">
               No matching tools or pages found for "{query}".
             </div>
           ) : (
@@ -134,6 +136,7 @@ export default function SpotlightCommandPalette({ isOpen, onClose }) {
               return (
                 <button
                   key={item.id}
+                  type="button"
                   onClick={() => {
                     navigate(item.url);
                     onClose();
@@ -141,27 +144,23 @@ export default function SpotlightCommandPalette({ isOpen, onClose }) {
                   onMouseEnter={() => setSelectedIndex(idx)}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm transition-all cursor-pointer ${
                     isSelected
-                      ? "bg-[#17103D] text-white shadow-sm"
-                      : "text-[#17103D] hover:bg-[#F2F0FA]"
+                      ? "bg-indigo-soft text-ink border border-indigo-line"
+                      : "text-ink hover:bg-surface-2 border border-transparent"
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                      className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border ${
                         isSelected
-                          ? "bg-white/15 text-white"
-                          : "bg-[#F2F0FA] text-[#17103D]"
+                          ? "bg-indigo-accent text-white border-indigo-accent"
+                          : "bg-surface-2 text-ink-muted border-line"
                       }`}
                     >
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="truncate">
-                      <div className="font-semibold truncate">{item.title}</div>
-                      <div
-                        className={`text-xs truncate ${
-                          isSelected ? "text-white/70" : "text-[#6F6A80]"
-                        }`}
-                      >
+                      <div className="font-medium truncate">{item.title}</div>
+                      <div className="text-[11px] font-mono truncate text-ink-subtle">
                         {item.category}
                       </div>
                     </div>
@@ -169,8 +168,8 @@ export default function SpotlightCommandPalette({ isOpen, onClose }) {
                   <ArrowRight
                     className={`w-4 h-4 shrink-0 transition-transform ${
                       isSelected
-                        ? "text-white translate-x-0.5"
-                        : "text-[#6F6A80]/40 opacity-0"
+                        ? "text-indigo-ink translate-x-0.5"
+                        : "text-ink-subtle opacity-0"
                     }`}
                   />
                 </button>
@@ -180,13 +179,13 @@ export default function SpotlightCommandPalette({ isOpen, onClose }) {
         </div>
 
         {/* Footer shortcuts */}
-        <div className="px-4 py-2 border-t border-[#E2DEEC] bg-[#F8F8F5] flex items-center justify-between text-[11px] text-[#6F6A80] font-mono">
+        <div className="px-4 py-2 border-t border-line bg-surface-2/60 flex items-center justify-between text-[11px] text-ink-subtle font-mono">
           <div className="flex items-center gap-3">
             <span>↑↓ Navigate</span>
             <span>↵ Select</span>
             <span>Esc Close</span>
           </div>
-          <span>GetPlaced Quick Search</span>
+          <span>getPlaced Quick Search</span>
         </div>
       </div>
     </div>

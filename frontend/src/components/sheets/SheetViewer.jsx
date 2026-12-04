@@ -222,21 +222,21 @@ export default function SheetViewer({ sheetId, onBack }) {
   if (loading) {
     return (
       <div className="py-24 flex flex-col items-center justify-center space-y-4">
-        <div className="w-8 h-8 rounded-full border-3 border-[#0D0431] border-t-transparent animate-spin" />
-        <p className="text-xs font-mono font-bold text-[#0D0431]">Loading curriculum...</p>
+        <div className="w-8 h-8 rounded-full border-2 border-indigo-accent border-t-transparent animate-spin" />
+        <p className="text-xs font-mono font-medium text-ink-muted">Loading curriculum...</p>
       </div>
     );
   }
 
   if (error || !sheet) {
     return (
-      <div className="py-20 text-center space-y-4 bg-white border-2 border-[#0D0431] rounded-3xl p-8 shadow-[6px_6px_0_0_#0D0431]">
-        <h3 className="text-lg font-heading font-black text-[#0D0431]">Sheet Not Found</h3>
-        <p className="text-xs text-[#0D0431]/75 font-medium">{error || "Could not retrieve curriculum data."}</p>
+      <div className="py-20 text-center space-y-4 bg-surface border border-line rounded-2xl p-8">
+        <h3 className="text-lg font-heading font-bold text-ink">Sheet Not Found</h3>
+        <p className="text-xs text-ink-muted">{error || "Could not retrieve curriculum data."}</p>
         <button
           type="button"
           onClick={onBack}
-          className="px-5 py-2.5 rounded-xl bg-[#FEDF6A] text-xs font-mono font-bold text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] hover:bg-[#FFE995] transition-all cursor-pointer"
+          className="px-4 py-2 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-mono font-semibold transition-colors cursor-pointer"
         >
           Return to Curricula Hub
         </button>
@@ -251,7 +251,7 @@ export default function SheetViewer({ sheetId, onBack }) {
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0D0431] bg-white border-2 border-[#0D0431] px-4 py-2 rounded-xl shadow-[2px_2px_0_0_#0D0431] hover:bg-[#FEDF6A] hover:-translate-x-0.5 transition-all cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs font-mono font-medium text-ink bg-surface border border-line hover:border-line-strong hover:bg-surface-hover px-3.5 py-2 rounded-lg transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Sheets</span>
@@ -262,7 +262,7 @@ export default function SheetViewer({ sheetId, onBack }) {
             href={sheet.original_url}
             target="_blank"
             rel="noreferrer"
-            className="text-xs font-mono font-bold text-[#0D0431] hover:text-[#896EE2] transition-colors flex items-center gap-1 bg-[#FEF9CF] border-2 border-[#0D0431] px-3 py-1.5 rounded-xl shadow-[2px_2px_0_0_#0D0431]"
+            className="text-xs font-mono font-medium text-ink-muted hover:text-indigo-ink transition-colors flex items-center gap-1.5 bg-surface-2 border border-line hover:border-line-strong px-3 py-1.5 rounded-lg"
           >
             <span>takeuforward.org</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -271,49 +271,49 @@ export default function SheetViewer({ sheetId, onBack }) {
       </div>
 
       {/* Main Banner Card */}
-      <div className="p-6 md:p-8 rounded-3xl bg-white border-2 border-[#0D0431] shadow-[6px_6px_0_0_#0D0431] relative overflow-hidden space-y-6">
+      <div className="p-6 md:p-7 rounded-2xl bg-surface border border-line relative overflow-hidden space-y-6">
         <div className="space-y-5">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[10px] font-mono uppercase font-bold px-2.5 py-0.5 rounded-lg bg-[#FEF9CF] text-[#0D0431] border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431]">
+                <span className="text-[10px] font-mono uppercase font-semibold px-2.5 py-0.5 rounded-full bg-indigo-soft text-indigo-ink border border-indigo-line">
                   {sheet.category_title || "DSA Sheet"}
                 </span>
-                <span className="text-[11px] font-mono font-bold text-[#0D0431]/75">
+                <span className="text-[11px] font-mono font-medium text-ink-muted">
                   {sheet.total_sections} Sections · {sheet.total_problems} Problems & Lessons
                 </span>
                 {sheet.ide_runnable_count > 0 && (
-                  <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-lg bg-[#D3F8C6] text-[#0D0431] border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431] flex items-center gap-1">
-                    <Terminal className="w-3 h-3 text-[#0D0431]" /> {sheet.ide_runnable_count} IDE Sandbox
+                  <span className="text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-emerald-soft text-emerald-ink border border-emerald-line flex items-center gap-1">
+                    <Terminal className="w-3 h-3" /> {sheet.ide_runnable_count} IDE Sandbox
                   </span>
                 )}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-heading font-black text-[#0D0431] tracking-tight leading-tight">
+              <h1 className="text-2xl sm:text-3xl font-heading font-bold text-ink tracking-tight leading-tight">
                 {sheet.title}
               </h1>
 
               {sheet.description && (
-                <p className="text-xs sm:text-sm text-[#0D0431]/80 leading-relaxed font-sans font-medium">{sheet.description}</p>
+                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed font-sans">{sheet.description}</p>
               )}
             </div>
 
             {/* Overall Completion Gauge Card */}
-            <div className="p-5 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] shrink-0 min-w-[220px] space-y-3">
-              <div className="flex items-center justify-between text-xs font-mono font-bold text-[#0D0431]">
+            <div className="p-5 rounded-xl bg-surface-2 border border-line shrink-0 min-w-[220px] space-y-3">
+              <div className="flex items-center justify-between text-xs font-mono font-medium text-ink-muted">
                 <span>Completion</span>
-                <span className="font-heading font-black text-sm">{solvedPct}%</span>
+                <span className="font-heading font-bold text-sm text-ink">{solvedPct}%</span>
               </div>
 
               {/* Progress bar */}
-              <div className="w-full h-3 rounded-full bg-white border-2 border-[#0D0431] overflow-hidden p-[1px]">
+              <div className="w-full h-2 rounded-full bg-surface border border-line overflow-hidden">
                 <div
-                  className="h-full bg-[#896EE2] transition-all duration-500 rounded-full"
+                  className="h-full bg-indigo-accent transition-all duration-500 rounded-full"
                   style={{ width: `${solvedPct}%` }}
                 />
               </div>
 
-              <div className="flex items-center justify-between text-[11px] font-mono font-bold text-[#0D0431]/70">
+              <div className="flex items-center justify-between text-[11px] font-mono text-ink-muted">
                 <span>{solvedInSheet} Solved</span>
                 <span>{totalInSheet - solvedInSheet} Remaining</span>
               </div>
@@ -321,15 +321,15 @@ export default function SheetViewer({ sheetId, onBack }) {
           </div>
 
           {/* Difficulty Statistics Breakdown */}
-          <div className="flex items-center gap-2.5 flex-wrap pt-3 border-t-2 border-[#0D0431]/15 text-xs font-mono">
-            <span className="text-[#0D0431]/70 font-bold">Difficulty Breakdown:</span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#D3F8C6] text-[#0D0431] border-2 border-[#0D0431] font-bold shadow-[1px_1px_0_0_#0D0431]">
+          <div className="flex items-center gap-2.5 flex-wrap pt-3 border-t border-line text-xs font-mono">
+            <span className="text-ink-muted font-medium">Difficulty Breakdown:</span>
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-soft text-emerald-ink border border-emerald-line font-medium">
               Easy: {sheet.difficulty_breakdown?.easy || 0}
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#FEDF6A] text-[#0D0431] border-2 border-[#0D0431] font-bold shadow-[1px_1px_0_0_#0D0431]">
+            <span className="px-2.5 py-0.5 rounded-full bg-amber-soft text-amber-ink border border-amber-line font-medium">
               Medium: {sheet.difficulty_breakdown?.medium || 0}
             </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#FFC5B7] text-[#0D0431] border-2 border-[#0D0431] font-bold shadow-[1px_1px_0_0_#0D0431]">
+            <span className="px-2.5 py-0.5 rounded-full bg-coral-soft text-coral-ink border border-coral-line font-medium">
               Hard: {sheet.difficulty_breakdown?.hard || 0}
             </span>
           </div>
@@ -337,15 +337,15 @@ export default function SheetViewer({ sheetId, onBack }) {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between bg-white p-4 rounded-3xl border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431]">
+      <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between bg-surface p-4 rounded-xl border border-line">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#0D0431]/50 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search problems in this sheet (e.g., Two Sum, DP, Subarray, Tree)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#FEF9CF] border-2 border-[#0D0431] rounded-xl pl-10 pr-4 py-2 text-xs font-sans font-semibold text-[#0D0431] placeholder-[#0D0431]/50 shadow-[2px_2px_0_0_#0D0431] focus:outline-none focus:bg-white transition-all"
+            className="w-full bg-surface-2 border border-line rounded-lg pl-10 pr-4 py-2 text-xs font-sans text-ink placeholder:text-ink-subtle focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-all"
           />
         </div>
 
@@ -354,34 +354,34 @@ export default function SheetViewer({ sheetId, onBack }) {
           <select
             value={difficultyFilter}
             onChange={(e) => setDifficultyFilter(e.target.value)}
-            className="bg-white border-2 border-[#0D0431] text-xs font-mono font-bold text-[#0D0431] rounded-xl px-3 py-2 shadow-[2px_2px_0_0_#0D0431] focus:outline-none"
+            className="bg-surface-2 border border-line text-xs font-mono font-medium text-ink rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-accent cursor-pointer"
           >
-            <option value="all">All Difficulties</option>
-            <option value="easy">Easy Only</option>
-            <option value="medium">Medium Only</option>
-            <option value="hard">Hard Only</option>
+            <option value="all" className="bg-surface text-ink">All Difficulties</option>
+            <option value="easy" className="bg-surface text-ink">Easy Only</option>
+            <option value="medium" className="bg-surface text-ink">Medium Only</option>
+            <option value="hard" className="bg-surface text-ink">Hard Only</option>
           </select>
 
           {/* Status filter */}
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-white border-2 border-[#0D0431] text-xs font-mono font-bold text-[#0D0431] rounded-xl px-3 py-2 shadow-[2px_2px_0_0_#0D0431] focus:outline-none"
+            className="bg-surface-2 border border-line text-xs font-mono font-medium text-ink rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-accent cursor-pointer"
           >
-            <option value="all">All Status</option>
-            <option value="solved">Solved Only</option>
-            <option value="unsolved">Unsolved Only</option>
-            <option value="bookmarked">Bookmarked Only</option>
+            <option value="all" className="bg-surface text-ink">All Status</option>
+            <option value="solved" className="bg-surface text-ink">Solved Only</option>
+            <option value="unsolved" className="bg-surface text-ink">Unsolved Only</option>
+            <option value="bookmarked" className="bg-surface text-ink">Bookmarked Only</option>
           </select>
 
           {/* Only Runnable toggle */}
           <button
             type="button"
             onClick={() => setOnlyRunnable(!onlyRunnable)}
-            className={`px-3.5 py-2 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] ${
+            className={`px-3.5 py-2 rounded-lg text-xs font-mono font-medium flex items-center gap-1.5 transition-colors cursor-pointer border ${
               onlyRunnable
-                ? "bg-[#D3F8C6] text-[#0D0431]"
-                : "bg-white text-[#0D0431] hover:bg-[#FEF9CF]"
+                ? "bg-emerald-soft text-emerald-ink border-emerald-line"
+                : "bg-surface-2 text-ink-muted border-line hover:text-ink hover:bg-surface-hover"
             }`}
           >
             <Terminal className="w-3.5 h-3.5" />
@@ -393,12 +393,12 @@ export default function SheetViewer({ sheetId, onBack }) {
       {/* Hierarchical Sections Accordions */}
       <div className="space-y-4">
         {filteredSections.length === 0 ? (
-          <div className="p-12 text-center rounded-3xl bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center mx-auto">
-              <Filter className="w-6 h-6" />
+          <div className="p-12 text-center rounded-2xl bg-surface border border-line space-y-3">
+            <div className="w-11 h-11 rounded-xl bg-surface-2 border border-line text-ink-muted flex items-center justify-center mx-auto">
+              <Filter className="w-5 h-5" />
             </div>
-            <h4 className="text-base font-heading font-black text-[#0D0431]">No Matching Problems</h4>
-            <p className="text-xs text-[#0D0431]/70 font-medium">Try clearing filters or search query to view all problems.</p>
+            <h4 className="text-base font-heading font-semibold text-ink">No Matching Problems</h4>
+            <p className="text-xs text-ink-muted">Try clearing filters or search query to view all problems.</p>
           </div>
         ) : (
           filteredSections.map((sec, secIdx) => {
@@ -408,28 +408,30 @@ export default function SheetViewer({ sheetId, onBack }) {
             return (
               <div
                 key={secKey}
-                className="rounded-3xl bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] overflow-hidden transition-all"
+                className="rounded-2xl bg-surface border border-line overflow-hidden transition-all"
               >
                 {/* Section Header Trigger */}
                 <button
                   type="button"
                   onClick={() => toggleSection(secKey)}
-                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left bg-[#FEF9CF] hover:bg-[#FEDF6A] transition-colors cursor-pointer border-b-2 border-[#0D0431]"
+                  className={`w-full flex items-center justify-between p-4 sm:p-5 text-left bg-surface-2/60 hover:bg-surface-hover transition-colors cursor-pointer ${
+                    isExpanded ? "border-b border-line" : ""
+                  }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0 pr-4">
-                    <span className="w-7 h-7 rounded-lg bg-white border-2 border-[#0D0431] flex items-center justify-center text-xs font-mono font-black text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] shrink-0">
+                    <span className="w-7 h-7 rounded-lg bg-surface border border-line flex items-center justify-center text-xs font-mono font-semibold text-ink shrink-0">
                       {secIdx + 1}
                     </span>
                     <div className="min-w-0">
-                      <h3 className="text-sm sm:text-base font-heading font-black text-[#0D0431] truncate">{sec.section_name}</h3>
-                      <span className="text-[11px] font-mono font-bold text-[#0D0431]/70">
+                      <h3 className="text-sm sm:text-base font-heading font-semibold text-ink truncate">{sec.section_name}</h3>
+                      <span className="text-[11px] font-mono text-ink-muted">
                         {sec.visibleCount} problem{sec.visibleCount !== 1 ? "s" : ""}
                       </span>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
-                    <div className="w-7 h-7 rounded-lg bg-white border-2 border-[#0D0431] flex items-center justify-center text-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
+                    <div className="w-7 h-7 rounded-lg bg-surface border border-line flex items-center justify-center text-ink-muted">
                       <ChevronDown
                         className={`w-4 h-4 transition-transform duration-200 ${
                           isExpanded ? "rotate-180" : "rotate-0"
@@ -441,18 +443,18 @@ export default function SheetViewer({ sheetId, onBack }) {
 
                 {/* Section Content */}
                 {isExpanded && (
-                  <div className="p-4 sm:p-6 space-y-4 bg-white">
+                  <div className="p-4 sm:p-5 space-y-4 bg-surface">
                     {/* Render with subcategories */}
                     {sec.subcategories ? (
                       sec.subcategories.map((subcat, subIdx) => (
                         <div key={subcat.subcategory_id || `sub-${subIdx}`} className="space-y-2.5">
-                          <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#0D0431] px-1 pt-1">
-                            <span className="w-2 h-2 rounded-full bg-[#896EE2] border border-[#0D0431]" />
+                          <div className="flex items-center gap-2 text-xs font-mono font-semibold text-ink px-1 pt-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-indigo-accent shrink-0" />
                             <span>{subcat.subcategory_name}</span>
-                            <span className="text-[10px] text-[#0D0431]/60">({subcat.problems.length})</span>
+                            <span className="text-[10px] text-ink-subtle font-normal">({subcat.problems.length})</span>
                           </div>
 
-                          <div className="divide-y-2 divide-[#0D0431]/15 rounded-2xl border-2 border-[#0D0431] overflow-hidden bg-white shadow-[2px_2px_0_0_#0D0431]">
+                          <div className="divide-y divide-line rounded-xl border border-line overflow-hidden bg-surface">
                             {subcat.problems.map((prob) => (
                               <ProblemRowItem
                                 key={prob.problem_id || prob.problem_name}
@@ -472,7 +474,7 @@ export default function SheetViewer({ sheetId, onBack }) {
                       ))
                     ) : (
                       /* Direct problems without subcategories */
-                      <div className="divide-y-2 divide-[#0D0431]/15 rounded-2xl border-2 border-[#0D0431] overflow-hidden bg-white shadow-[2px_2px_0_0_#0D0431]">
+                      <div className="divide-y divide-line rounded-xl border border-line overflow-hidden bg-surface">
                         {sec.problems.map((prob) => (
                           <ProblemRowItem
                             key={prob.problem_id || prob.problem_name}
@@ -534,28 +536,28 @@ function ProblemRowItem({
   const diffLower = (problem.difficulty || "").toLowerCase();
   const diffBadgeStyle =
     diffLower === "easy"
-      ? "bg-[#D3F8C6] text-[#0D0431] border-2 border-[#0D0431]"
+      ? "bg-emerald-soft text-emerald-ink border border-emerald-line"
       : diffLower === "medium"
-      ? "bg-[#FEDF6A] text-[#0D0431] border-2 border-[#0D0431]"
-      : "bg-[#FFC5B7] text-[#0D0431] border-2 border-[#0D0431]";
+      ? "bg-amber-soft text-amber-ink border border-amber-line"
+      : "bg-coral-soft text-coral-ink border border-coral-line";
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 hover:bg-[#FEF9CF]/50 transition-colors">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 hover:bg-surface-hover transition-colors">
       {/* Left: Checkmark & Title */}
       <div className="flex items-center gap-3 min-w-0 pr-2">
         <button
           type="button"
           onClick={onToggleSolved}
-          className="shrink-0 cursor-pointer p-0.5 rounded-lg border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431] transition-transform hover:scale-105 active:scale-95"
+          className="shrink-0 cursor-pointer p-0.5 rounded-lg transition-transform hover:scale-105 active:scale-95"
           title={isSolved ? "Mark as unsolved" : "Mark as completed"}
         >
           {isSolved ? (
-            <div className="w-5 h-5 bg-[#D3F8C6] rounded flex items-center justify-center text-[#0D0431]">
-              <CheckCircle2 className="w-4 h-4 fill-current text-[#0D0431]" />
+            <div className="w-5 h-5 bg-emerald-soft border border-emerald-line rounded-md flex items-center justify-center text-emerald-ink">
+              <CheckCircle2 className="w-3.5 h-3.5" />
             </div>
           ) : (
-            <div className="w-5 h-5 bg-white rounded flex items-center justify-center text-[#0D0431]/40 hover:text-[#0D0431]">
-              <Circle className="w-4 h-4" />
+            <div className="w-5 h-5 bg-surface-2 border border-line rounded-md flex items-center justify-center text-ink-subtle hover:text-ink">
+              <Circle className="w-3.5 h-3.5" />
             </div>
           )}
         </button>
@@ -563,14 +565,14 @@ function ProblemRowItem({
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span
-              className={`text-xs sm:text-sm font-bold tracking-tight ${
-                isSolved ? "text-[#0D0431]/50 line-through font-sans" : "text-[#0D0431] font-sans font-bold"
+              className={`text-xs sm:text-sm tracking-tight ${
+                isSolved ? "text-ink-subtle line-through font-sans font-medium" : "text-ink font-sans font-semibold"
               }`}
             >
               {problem.problem_name}
             </span>
 
-            <span className={`text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full shadow-[1px_1px_0_0_#0D0431] ${diffBadgeStyle}`}>
+            <span className={`text-[10px] font-mono font-medium px-2 py-0.5 rounded-full ${diffBadgeStyle}`}>
               {problem.difficulty}
             </span>
           </div>
@@ -583,14 +585,14 @@ function ProblemRowItem({
         <button
           type="button"
           onClick={onToggleBookmark}
-          className={`inline-flex items-center gap-1 p-2 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer ${
+          className={`inline-flex items-center gap-1 p-2 rounded-lg border transition-colors cursor-pointer ${
             isBookmarked
-              ? "bg-[#FEDF6A] text-[#0D0431]"
-              : "bg-white text-[#0D0431]/40 hover:text-[#0D0431] hover:bg-[#FEF9CF]"
+              ? "bg-amber-soft text-amber-ink border-amber-line"
+              : "bg-surface-2 text-ink-subtle border-line hover:text-ink hover:bg-surface-hover"
           }`}
           title={isBookmarked ? "Remove bookmark" : "Bookmark problem"}
         >
-          <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? "fill-current text-[#0D0431]" : ""}`} />
+          <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? "fill-current" : ""}`} />
         </button>
 
         {/* Article Tutorial Reader Button */}
@@ -598,10 +600,10 @@ function ProblemRowItem({
           <button
             type="button"
             onClick={onOpenArticle}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#E4CDFB] hover:bg-[#D4B5F9] text-[#0D0431] text-xs font-mono font-bold border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-soft hover:bg-indigo-accent/20 text-indigo-ink text-xs font-mono font-medium border border-indigo-line transition-colors cursor-pointer"
             title="Read complete offline tutorial & code snippets"
           >
-            <BookOpen className="w-3.5 h-3.5 text-[#0D0431]" />
+            <BookOpen className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Tutorial</span>
           </button>
         )}
@@ -611,7 +613,7 @@ function ProblemRowItem({
           <button
             type="button"
             onClick={() => onOpenVideo(problem.youtube_url)}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#FFC5B7] hover:bg-[#FFB09F] text-[#0D0431] text-xs font-mono font-bold border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-coral-soft hover:bg-coral-accent/20 text-coral-ink text-xs font-mono font-medium border border-coral-line transition-colors cursor-pointer"
             title="Watch video lecture"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
@@ -623,7 +625,7 @@ function ProblemRowItem({
         {problem.is_ide_runnable && problem.leetcode_slug ? (
           <Link
             to={`/app/coding/${problem.leetcode_slug}`}
-            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431] text-xs font-mono font-bold border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-mono font-semibold transition-colors"
             title="Open in getPlaced live Monaco IDE & sandbox runner"
           >
             <Terminal className="w-3.5 h-3.5" />
@@ -634,21 +636,21 @@ function ProblemRowItem({
             href={problem.leetcode_url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white hover:bg-[#FEF9CF] text-[#0D0431] text-xs font-mono font-bold border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-2 hover:bg-surface-hover text-ink text-xs font-mono font-medium border border-line hover:border-line-strong transition-colors"
             title="Open problem on LeetCode"
           >
             <span>LeetCode</span>
-            <ExternalLink className="w-3 h-3" />
+            <ExternalLink className="w-3 h-3 text-ink-subtle" />
           </a>
         ) : problem.practice_url ? (
           <a
             href={problem.practice_url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white hover:bg-[#FEF9CF] text-[#0D0431] text-xs font-mono font-bold border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-2 hover:bg-surface-hover text-ink text-xs font-mono font-medium border border-line hover:border-line-strong transition-colors"
           >
             <span>Practice</span>
-            <ExternalLink className="w-3 h-3" />
+            <ExternalLink className="w-3 h-3 text-ink-subtle" />
           </a>
         ) : null}
       </div>

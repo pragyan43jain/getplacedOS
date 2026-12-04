@@ -98,7 +98,7 @@ const CATEGORY_FILTERS = [
 const DIFFICULTY_FILTERS = ["All Levels", "Easy", "Medium", "Hard"];
 
 export default function HRPrep() {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
   // Active Main Tab: "practice" | "frameworks" | "story-matrix" | "masterclass"
   const [activeTab, setActiveTab] = useState(
@@ -657,57 +657,57 @@ export default function HRPrep() {
   return (
     <main
       ref={containerRef}
-      className="overflow-x-hidden w-full max-w-full bg-[#FEF9CF] u-background-grid-dark-2 text-[#0D0431] min-h-screen font-sans selection:bg-[#FEDF6A] selection:text-[#0D0431]"
+      className="overflow-x-hidden w-full max-w-full bg-canvas text-ink min-h-screen font-sans"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 space-y-8">
         {/* Header Hero Section */}
         <div className="text-center space-y-4">
-          <GpBadge theme="light-purple" dot={true}>
-            Behavioral Strategy & Leadership Principles Hub
+          <GpBadge theme="indigo" dot={true}>
+            Behavioral Strategy &amp; Leadership Principles Hub
           </GpBadge>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-black text-[#0D0431] tracking-tight max-w-5xl mx-auto leading-tight">
-            Behavioral & Leadership Preparation
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-ink tracking-tight max-w-5xl mx-auto leading-tight">
+            Behavioral &amp; Leadership Preparation
           </h1>
-          <p className="text-sm md:text-base text-[#0D0431]/80 max-w-3xl mx-auto leading-relaxed font-sans font-medium">
+          <p className="text-sm md:text-base text-ink-muted max-w-3xl mx-auto leading-relaxed font-sans">
             Structured STAR response coaching calibrated against company-specific leadership frameworks (Amazon 16 LPs, Google Googliness, Meta Values) with speech analytics and story mapping.
           </p>
         </div>
 
         {/* Global Navigation Between Interview Hubs */}
-        <nav className="flex items-center justify-center gap-3 overflow-x-auto pb-2 font-sans text-xs">
+        <nav className="flex items-center justify-center gap-2.5 overflow-x-auto pb-2 font-sans text-xs">
           <Link
             to="/app/interview"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold whitespace-nowrap bg-white text-[#0D0431] hover:bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium whitespace-nowrap bg-surface text-ink-muted hover:text-ink hover:bg-surface-hover border border-line transition-colors"
           >
-            <BrainCog className="w-4 h-4 text-[#896EE2]" />
+            <BrainCog className="w-4 h-4 text-indigo-ink" />
             <span>Mock Interview Simulator</span>
           </Link>
           <Link
             to="/app/hr-prep"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold whitespace-nowrap bg-[#0D0431] text-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431]"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold whitespace-nowrap bg-cta text-cta-fg border border-transparent shadow-[var(--gp-shadow-sm)]"
           >
-            <Building className="w-4 h-4 text-[#FEDF6A]" />
-            <span>HR & Leadership Prep</span>
+            <Building className="w-4 h-4" />
+            <span>HR &amp; Leadership Prep</span>
           </Link>
           <Link
             to="/app/company-intel"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold whitespace-nowrap bg-white text-[#0D0431] hover:bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] transition-all"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium whitespace-nowrap bg-surface text-ink-muted hover:text-ink hover:bg-surface-hover border border-line transition-colors"
           >
-            <Layers className="w-4 h-4 text-[#896EE2]" />
+            <Layers className="w-4 h-4 text-indigo-ink" />
             <span>Company Intelligence</span>
           </Link>
         </nav>
 
         {/* 4-Tab Cockpit Switcher */}
         <div className="flex items-center justify-center gap-2 overflow-x-auto pb-1">
-          <div className="bg-white p-1.5 rounded-2xl border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] inline-flex items-center gap-1.5 flex-wrap justify-center">
+          <div className="bg-surface p-1.5 rounded-xl border border-line shadow-[var(--gp-shadow-sm)] inline-flex items-center gap-1.5 flex-wrap justify-center">
             <button
               type="button"
               onClick={() => setActiveTab("practice")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-heading font-black uppercase tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === "practice"
-                  ? "bg-[#FEDF6A] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]"
-                  : "text-[#0D0431]/70 hover:bg-[#FEF9CF] hover:text-[#0D0431] border border-transparent"
+                  ? "bg-amber-soft text-amber-ink border border-amber-line font-semibold"
+                  : "text-ink-muted hover:bg-surface-2 hover:text-ink border border-transparent"
               }`}
             >
               <BrainCog className="w-4 h-4" />
@@ -717,10 +717,10 @@ export default function HRPrep() {
             <button
               type="button"
               onClick={() => setActiveTab("frameworks")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-heading font-black uppercase tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === "frameworks"
-                  ? "bg-[#D4FDF7] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]"
-                  : "text-[#0D0431]/70 hover:bg-[#FEF9CF] hover:text-[#0D0431] border border-transparent"
+                  ? "bg-emerald-soft text-emerald-ink border border-emerald-line font-semibold"
+                  : "text-ink-muted hover:bg-surface-2 hover:text-ink border border-transparent"
               }`}
             >
               <Building className="w-4 h-4" />
@@ -730,10 +730,10 @@ export default function HRPrep() {
             <button
               type="button"
               onClick={() => setActiveTab("story-matrix")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-heading font-black uppercase tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === "story-matrix"
-                  ? "bg-[#E4CDFB] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]"
-                  : "text-[#0D0431]/70 hover:bg-[#FEF9CF] hover:text-[#0D0431] border border-transparent"
+                  ? "bg-indigo-soft text-indigo-ink border border-indigo-line font-semibold"
+                  : "text-ink-muted hover:bg-surface-2 hover:text-ink border border-transparent"
               }`}
             >
               <Layers className="w-4 h-4" />
@@ -743,10 +743,10 @@ export default function HRPrep() {
             <button
               type="button"
               onClick={() => setActiveTab("masterclass")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-heading font-black uppercase tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === "masterclass"
-                  ? "bg-[#FFC5B7] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]"
-                  : "text-[#0D0431]/70 hover:bg-[#FEF9CF] hover:text-[#0D0431] border border-transparent"
+                  ? "bg-coral-soft text-coral-ink border border-coral-line font-semibold"
+                  : "text-ink-muted hover:bg-surface-2 hover:text-ink border border-transparent"
               }`}
             >
               <BookOpen className="w-4 h-4" />
@@ -761,68 +761,68 @@ export default function HRPrep() {
         {activeTab === "practice" && (
           <div className="space-y-6">
             {/* STAR Formula Blueprint Banner */}
-            <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 md:p-8 shadow-[6px_6px_0_0_#0D0431] space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#0D0431] pb-4">
+            <div className="bg-surface border border-line rounded-2xl p-6 md:p-8 shadow-[var(--gp-shadow-sm)] space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-3 h-3 rounded-full bg-[#896EE2] border border-[#0D0431]" />
-                  <h3 className="font-heading font-black text-sm uppercase text-[#0D0431] tracking-wider">
+                  <span className="w-2.5 h-2.5 rounded-full bg-indigo-accent" />
+                  <h3 className="font-mono font-semibold text-xs uppercase text-ink tracking-wider">
                     STAR Response Framework Blueprint
                   </h3>
                 </div>
-                <span className="text-xs text-[#0D0431] font-mono font-bold bg-[#FEF9CF] px-3 py-1 rounded-full border border-[#0D0431]">
+                <span className="text-xs text-ink-muted font-mono bg-surface-2 px-3 py-1 rounded-full border border-line">
                   Target allocation for FAANG behavioral rounds
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {/* Situation */}
-                <div className="p-4 bg-[#FEF9CF] border-2 border-[#0D0431] rounded-2xl shadow-[3px_3px_0_0_#0D0431] space-y-2">
+                <div className="p-4 bg-surface-2 border border-line rounded-xl space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-heading font-black text-xs text-[#0D0431]">1. Situation</span>
-                    <span className="font-mono text-[11px] font-bold text-[#0D0431] bg-white px-2 py-0.5 rounded-md border border-[#0D0431]">
+                    <span className="font-heading font-semibold text-xs text-ink">1. Situation</span>
+                    <span className="font-mono text-[11px] font-semibold text-blue-ink bg-blue-soft px-2 py-0.5 rounded border border-blue-line">
                       20% Weight
                     </span>
                   </div>
-                  <p className="text-xs text-[#0D0431]/80 leading-relaxed font-sans font-medium">
+                  <p className="text-xs text-ink-muted leading-relaxed font-sans">
                     System scale, business stakes, architectural constraints, and initial problem bottleneck.
                   </p>
                 </div>
 
                 {/* Task */}
-                <div className="p-4 bg-[#D4FDF7] border-2 border-[#0D0431] rounded-2xl shadow-[3px_3px_0_0_#0D0431] space-y-2">
+                <div className="p-4 bg-surface-2 border border-line rounded-xl space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-heading font-black text-xs text-[#0D0431]">2. Task</span>
-                    <span className="font-mono text-[11px] font-bold text-[#0D0431] bg-white px-2 py-0.5 rounded-md border border-[#0D0431]">
+                    <span className="font-heading font-semibold text-xs text-ink">2. Task</span>
+                    <span className="font-mono text-[11px] font-semibold text-emerald-ink bg-emerald-soft px-2 py-0.5 rounded border border-emerald-line">
                       10% Weight
                     </span>
                   </div>
-                  <p className="text-xs text-[#0D0431]/80 leading-relaxed font-sans font-medium">
+                  <p className="text-xs text-ink-muted leading-relaxed font-sans">
                     Your specific personal mandate, primary engineering objective, and success criteria.
                   </p>
                 </div>
 
                 {/* Action */}
-                <div className="p-4 bg-[#FEDF6A] border-2 border-[#0D0431] rounded-2xl shadow-[3px_3px_0_0_#0D0431] space-y-2">
+                <div className="p-4 bg-surface-2 border border-line rounded-xl space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-heading font-black text-xs text-[#0D0431]">3. Action</span>
-                    <span className="font-mono text-[11px] font-bold text-[#0D0431] bg-white px-2 py-0.5 rounded-md border border-[#0D0431]">
+                    <span className="font-heading font-semibold text-xs text-ink">3. Action</span>
+                    <span className="font-mono text-[11px] font-semibold text-amber-ink bg-amber-soft px-2 py-0.5 rounded border border-amber-line">
                       50% Weight
                     </span>
                   </div>
-                  <p className="text-xs text-[#0D0431]/80 leading-relaxed font-sans font-medium">
+                  <p className="text-xs text-ink-muted leading-relaxed font-sans">
                     Technical decisions, trade-offs evaluated, tools, PRs, and individual execution steps (Use "I").
                   </p>
                 </div>
 
                 {/* Result */}
-                <div className="p-4 bg-[#E4CDFB] border-2 border-[#0D0431] rounded-2xl shadow-[3px_3px_0_0_#0D0431] space-y-2">
+                <div className="p-4 bg-surface-2 border border-line rounded-xl space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-heading font-black text-xs text-[#0D0431]">4. Result</span>
-                    <span className="font-mono text-[11px] font-bold text-[#0D0431] bg-white px-2 py-0.5 rounded-md border border-[#0D0431]">
+                    <span className="font-heading font-semibold text-xs text-ink">4. Result</span>
+                    <span className="font-mono text-[11px] font-semibold text-indigo-ink bg-indigo-soft px-2 py-0.5 rounded border border-indigo-line">
                       20% Weight
                     </span>
                   </div>
-                  <p className="text-xs text-[#0D0431]/80 leading-relaxed font-sans font-medium">
+                  <p className="text-xs text-ink-muted leading-relaxed font-sans">
                     Quantified metrics (latency, % improvement, revenue), uptime, and institutional learnings.
                   </p>
                 </div>
@@ -830,23 +830,23 @@ export default function HRPrep() {
             </div>
 
             {/* Filter & Control Bar */}
-            <div className="bg-white border-2 border-[#0D0431] p-4 md:p-5 rounded-2xl shadow-[4px_4px_0_0_#0D0431] space-y-4">
+            <div className="bg-surface border border-line p-4 md:p-5 rounded-xl shadow-[var(--gp-shadow-sm)] space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {/* Search input */}
                 <div className="relative">
-                  <Search className="w-4 h-4 text-[#0D0431]/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-4 h-4 text-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search questions or principles..."
-                    className="w-full pl-9 pr-4 py-2.5 bg-white text-[#0D0431] placeholder-[#0D0431]/40 border-2 border-[#0D0431] rounded-xl text-xs font-bold shadow-[2px_2px_0_0_#0D0431] focus:bg-[#FEF9CF] focus:outline-none transition-all"
+                    className="w-full pl-9 pr-8 py-2 bg-surface-2 text-ink placeholder:text-ink-subtle border border-line rounded-lg text-xs font-medium focus:bg-surface focus:border-indigo-accent focus:outline-none transition-colors"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#0D0431]/60 hover:text-[#0D0431] text-xs cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-ink text-xs cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -857,10 +857,10 @@ export default function HRPrep() {
                 <select
                   value={selectedCompany}
                   onChange={(e) => setSelectedCompany(e.target.value)}
-                  className="px-3.5 py-2.5 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-bold shadow-[2px_2px_0_0_#0D0431] focus:bg-[#FEF9CF] focus:outline-none transition-all cursor-pointer"
+                  className="px-3 py-2 bg-surface-2 text-ink border border-line rounded-lg text-xs font-medium focus:bg-surface focus:border-indigo-accent focus:outline-none transition-colors cursor-pointer"
                 >
                   {COMPANY_FILTERS.map((c) => (
-                    <option key={c} value={c}>
+                    <option key={c} value={c} className="bg-surface text-ink">
                       {c}
                     </option>
                   ))}
@@ -870,10 +870,10 @@ export default function HRPrep() {
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="px-3.5 py-2.5 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-bold shadow-[2px_2px_0_0_#0D0431] focus:bg-[#FEF9CF] focus:outline-none transition-all cursor-pointer"
+                  className="px-3 py-2 bg-surface-2 text-ink border border-line rounded-lg text-xs font-medium focus:bg-surface focus:border-indigo-accent focus:outline-none transition-colors cursor-pointer"
                 >
                   {CATEGORY_FILTERS.map((cat) => (
-                    <option key={cat} value={cat}>
+                    <option key={cat} value={cat} className="bg-surface text-ink">
                       {cat}
                     </option>
                   ))}
@@ -883,10 +883,10 @@ export default function HRPrep() {
                 <select
                   value={selectedDifficulty}
                   onChange={(e) => setSelectedDifficulty(e.target.value)}
-                  className="px-3.5 py-2.5 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-bold shadow-[2px_2px_0_0_#0D0431] focus:bg-[#FEF9CF] focus:outline-none transition-all cursor-pointer"
+                  className="px-3 py-2 bg-surface-2 text-ink border border-line rounded-lg text-xs font-medium focus:bg-surface focus:border-indigo-accent focus:outline-none transition-colors cursor-pointer"
                 >
                   {DIFFICULTY_FILTERS.map((diff) => (
-                    <option key={diff} value={diff}>
+                    <option key={diff} value={diff} className="bg-surface text-ink">
                       Level: {diff}
                     </option>
                   ))}
@@ -894,31 +894,31 @@ export default function HRPrep() {
               </div>
 
               {/* Secondary filter toggles and Refresh button */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#0D0431]/10">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-line">
                 <div className="flex items-center gap-2 flex-wrap">
                   <button
                     type="button"
                     onClick={() => setShowBookmarkedOnly(!showBookmarkedOnly)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                       showBookmarkedOnly
-                        ? "bg-[#FEDF6A] text-[#0D0431]"
-                        : "bg-white text-[#0D0431]/70 hover:bg-[#FEF9CF]"
+                        ? "bg-amber-soft text-amber-ink border-amber-line font-semibold"
+                        : "bg-surface-2 text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
                     }`}
                   >
-                    <Bookmark className="w-3.5 h-3.5 text-[#0D0431]" />
+                    <Bookmark className="w-3.5 h-3.5" />
                     <span>Saved Bookmarks ({bookmarkedIds.length})</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setShowPracticedOnly(!showPracticedOnly)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                       showPracticedOnly
-                        ? "bg-[#D4FDF7] text-[#0D0431]"
-                        : "bg-white text-[#0D0431]/70 hover:bg-[#FEF9CF]"
+                        ? "bg-emerald-soft text-emerald-ink border-emerald-line font-semibold"
+                        : "bg-surface-2 text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
                     }`}
                   >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0D0431]" />
+                    <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Practiced ({Object.keys(practiceHistory).length})</span>
                   </button>
                 </div>
@@ -927,7 +927,7 @@ export default function HRPrep() {
                   type="button"
                   onClick={fetchQuestions}
                   disabled={loading}
-                  className="flex items-center gap-1.5 text-xs text-[#0D0431] font-bold bg-[#FEDF6A] hover:bg-[#FFE995] px-4 py-2 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 text-xs text-cta-fg font-semibold bg-cta hover:bg-cta-hover px-4 py-2 rounded-lg shadow-[var(--gp-shadow-sm)] transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <RotateCcw
                     className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`}
@@ -939,12 +939,12 @@ export default function HRPrep() {
 
             {/* Questions Bento Grid */}
             {filteredQuestions.length === 0 ? (
-              <div className="p-12 text-center bg-white border-2 border-[#0D0431] rounded-3xl shadow-[4px_4px_0_0_#0D0431] space-y-3">
-                <HelpCircle className="w-10 h-10 text-[#896EE2] mx-auto" />
-                <h4 className="font-heading font-bold text-base text-[#0D0431]">
+              <div className="p-12 text-center bg-surface border border-line rounded-2xl shadow-[var(--gp-shadow-sm)] space-y-3">
+                <HelpCircle className="w-10 h-10 text-indigo-ink mx-auto" />
+                <h4 className="font-heading font-semibold text-base text-ink">
                   No questions match your active filters
                 </h4>
-                <p className="text-xs text-[#0D0431]/70 max-w-md mx-auto">
+                <p className="text-xs text-ink-muted max-w-md mx-auto">
                   Try adjusting your search query, clearing category filters, or clicking Refresh Prompts.
                 </p>
                 <button
@@ -956,7 +956,7 @@ export default function HRPrep() {
                     setShowBookmarkedOnly(false);
                     setShowPracticedOnly(false);
                   }}
-                  className="text-xs font-bold font-mono text-[#896EE2] underline hover:text-[#0D0431]"
+                  className="text-xs font-semibold font-mono text-indigo-ink underline hover:text-ink cursor-pointer"
                 >
                   Reset All Filters
                 </button>
@@ -971,21 +971,21 @@ export default function HRPrep() {
                   return (
                     <div
                       key={qKey}
-                      className="gsap-bento-card bg-white border-2 border-[#0D0431] hover:border-[#0D0431] rounded-3xl p-6 md:p-7 shadow-[4px_4px_0_0_#0D0431] hover:shadow-[6px_6px_0_0_#0D0431] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between space-y-4"
+                      className="gsap-bento-card bg-surface border border-line hover:border-line-strong rounded-2xl p-6 md:p-7 shadow-[var(--gp-shadow-sm)] transition-colors duration-150 flex flex-col justify-between space-y-4"
                     >
                       <div className="space-y-4">
                         {/* Top Badges & Actions */}
                         <div className="flex items-center justify-between flex-wrap gap-2">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <GpBadge theme="light-purple" size="sm">
+                            <GpBadge theme="indigo" size="sm">
                               {q.category || "Behavioral"}
                             </GpBadge>
                             {q.principle && (
-                              <GpBadge theme="yellow" size="sm">
+                              <GpBadge theme="amber" size="sm">
                                 {q.principle}
                               </GpBadge>
                             )}
-                            <GpBadge theme="mint" size="sm">
+                            <GpBadge theme="emerald" size="sm">
                               {q.difficulty || "Medium"}
                             </GpBadge>
                           </div>
@@ -993,12 +993,12 @@ export default function HRPrep() {
                           <div className="flex items-center gap-2">
                             {historyItem && (
                               <span
-                                className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border border-[#0D0431] ${
+                                className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full border ${
                                   (historyItem.score ?? 0) >= 80
-                                    ? "bg-[#D4FDF7] text-[#0D0431]"
+                                    ? "bg-emerald-soft text-emerald-ink border-emerald-line"
                                     : (historyItem.score ?? 0) >= 60
-                                    ? "bg-[#FFE995] text-[#0D0431]"
-                                    : "bg-[#FFC5B7] text-[#0D0431]"
+                                    ? "bg-amber-soft text-amber-ink border-amber-line"
+                                    : "bg-coral-soft text-coral-ink border-coral-line"
                                 }`}
                               >
                                 Last Score: {historyItem.score ?? 0}/100
@@ -1007,31 +1007,31 @@ export default function HRPrep() {
                             <button
                               type="button"
                               onClick={() => handleToggleBookmarkItem(q.id != null ? q.id : idx)}
-                              className="p-1.5 rounded-lg border-2 border-[#0D0431] bg-white hover:bg-[#FEF9CF] text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer"
+                              className="p-1.5 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover text-ink-muted hover:text-ink transition-colors cursor-pointer"
                               title={isBookmarked ? "Remove Bookmark" : "Save Bookmark"}
                             >
                               {isBookmarked ? (
-                                <BookmarkCheck className="w-3.5 h-3.5 text-[#896EE2] fill-current" />
+                                <BookmarkCheck className="w-3.5 h-3.5 text-indigo-ink fill-current" />
                               ) : (
-                                <Bookmark className="w-3.5 h-3.5 text-[#0D0431]/60" />
+                                <Bookmark className="w-3.5 h-3.5" />
                               )}
                             </button>
                           </div>
                         </div>
 
                         {/* Question Text */}
-                        <h3 className="text-base sm:text-lg font-heading font-bold text-[#0D0431] leading-snug">
+                        <h3 className="text-base sm:text-lg font-heading font-semibold text-ink leading-snug">
                           "{q.question}"
                         </h3>
 
                         {/* Evaluator Intent Box */}
                         {q.why_asked && (
-                          <div className="text-xs text-[#0D0431] bg-[#FEF9CF] border-2 border-[#0D0431] rounded-xl p-3.5 space-y-1 shadow-[2px_2px_0_0_#0D0431]">
-                            <span className="font-heading font-bold text-[#0D0431] flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
-                              <Target className="w-3.5 h-3.5 text-[#896EE2]" />
-                              Evaluator Intent & Green Flags:
+                          <div className="text-xs text-ink bg-surface-2 border border-line rounded-xl p-3.5 space-y-1">
+                            <span className="font-mono font-semibold text-indigo-ink flex items-center gap-1.5 uppercase tracking-wider text-[10px]">
+                              <Target className="w-3.5 h-3.5" />
+                              Evaluator Intent &amp; Green Flags:
                             </span>
-                            <p className="text-[#0D0431]/80 leading-relaxed font-sans font-medium">
+                            <p className="text-ink-muted leading-relaxed font-sans">
                               {q.why_asked}
                             </p>
                           </div>
@@ -1039,12 +1039,12 @@ export default function HRPrep() {
 
                         {/* STAR Strategy Tip Box */}
                         {q.star_tips && (
-                          <div className="p-3.5 bg-[#D4FDF7] border-2 border-[#0D0431] rounded-xl text-xs space-y-1 shadow-[2px_2px_0_0_#0D0431]">
-                            <span className="font-heading font-bold text-[#0D0431] flex items-center gap-1.5">
-                              <Lightbulb className="w-3.5 h-3.5 text-[#0D0431]" />
+                          <div className="p-3.5 bg-emerald-soft/40 border border-emerald-line rounded-xl text-xs space-y-1">
+                            <span className="font-heading font-semibold text-emerald-ink flex items-center gap-1.5">
+                              <Lightbulb className="w-3.5 h-3.5" />
                               STAR Blueprint Advice:
                             </span>
-                            <p className="text-[#0D0431]/80 font-mono text-[11px] leading-relaxed">
+                            <p className="text-ink-muted font-mono text-[11px] leading-relaxed">
                               {q.star_tips}
                             </p>
                           </div>
@@ -1052,23 +1052,23 @@ export default function HRPrep() {
                       </div>
 
                       {/* Action Bar */}
-                      <div className="pt-4 border-t-2 border-[#0D0431] flex items-center justify-between gap-3 flex-wrap">
+                      <div className="pt-4 border-t border-line flex items-center justify-between gap-3 flex-wrap">
                         {q.sample_answer ? (
                           <button
                             type="button"
                             onClick={() =>
                               handleCopyText(q.sample_answer, q.id || idx)
                             }
-                            className="flex items-center gap-1.5 text-xs text-[#0D0431] bg-white hover:bg-[#FEF9CF] px-3.5 py-2 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all font-mono font-bold cursor-pointer"
+                            className="flex items-center gap-1.5 text-xs text-ink bg-surface-2 hover:bg-surface-hover px-3.5 py-2 rounded-lg border border-line transition-colors font-mono font-medium cursor-pointer"
                           >
                             {copiedId === (q.id || idx) ? (
                               <>
-                                <Check className="w-3.5 h-3.5 text-[#0D0431]" />
+                                <Check className="w-3.5 h-3.5 text-emerald-ink" />
                                 <span>Copied Model</span>
                               </>
                             ) : (
                               <>
-                                <Copy className="w-3.5 h-3.5 text-[#896EE2]" />
+                                <Copy className="w-3.5 h-3.5 text-indigo-ink" />
                                 <span>Copy Model Answer</span>
                               </>
                             )}
@@ -1091,7 +1091,7 @@ export default function HRPrep() {
                             setFollowUpAnswer("");
                             setFollowUpSubmitted(false);
                           }}
-                          variant="stacked-yellow"
+                          variant="indigo"
                           size="sm"
                         >
                           Practice Response
@@ -1111,7 +1111,7 @@ export default function HRPrep() {
         {activeTab === "frameworks" && (
           <div className="space-y-6">
             {/* Company Selector Pills */}
-            <div className="bg-white border-2 border-[#0D0431] p-4 rounded-2xl shadow-[4px_4px_0_0_#0D0431] overflow-x-auto flex items-center gap-2">
+            <div className="bg-surface border border-line p-4 rounded-xl shadow-[var(--gp-shadow-sm)] overflow-x-auto flex items-center gap-2">
               {Object.keys(COMPANY_FRAMEWORKS).map((key) => {
                 const comp = COMPANY_FRAMEWORKS[key];
                 const isSelected = selectedFrameworkCompany === key;
@@ -1120,14 +1120,20 @@ export default function HRPrep() {
                     key={key}
                     type="button"
                     onClick={() => setSelectedFrameworkCompany(key)}
-                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-heading font-black text-xs uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
+                    className={`flex items-center gap-2 px-3.5 py-2 rounded-lg font-heading font-semibold text-xs transition-colors whitespace-nowrap cursor-pointer border ${
                       isSelected
-                        ? "bg-[#0D0431] text-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#FEDF6A]"
-                        : "bg-white text-[#0D0431] border-2 border-[#0D0431] hover:bg-[#FEF9CF] shadow-[2px_2px_0_0_#0D0431]"
+                        ? "bg-cta text-cta-fg border-transparent"
+                        : "bg-surface-2 text-ink border-line hover:bg-surface-hover"
                     }`}
                   >
                     <span>{comp.name}</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#FEDF6A] text-[#0D0431] font-bold">
+                    <span
+                      className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-semibold ${
+                        isSelected
+                          ? "bg-indigo-accent text-white"
+                          : "bg-indigo-soft text-indigo-ink"
+                      }`}
+                    >
                       {comp.principles.length} Principles
                     </span>
                   </button>
@@ -1136,16 +1142,16 @@ export default function HRPrep() {
             </div>
 
             {/* Selected Company Dossier Banner */}
-            <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 md:p-8 shadow-[6px_6px_0_0_#0D0431] space-y-4">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-[#0D0431] pb-4">
+            <div className="bg-surface border border-line rounded-2xl p-6 md:p-8 shadow-[var(--gp-shadow-sm)] space-y-4">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-line pb-4">
                 <div>
                   <div className="flex items-center gap-2.5 mb-1">
-                    <span className="w-3.5 h-3.5 rounded-full bg-[#FEDF6A] border border-[#0D0431]" />
-                    <h2 className="text-2xl font-heading font-black text-[#0D0431]">
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-accent" />
+                    <h2 className="text-2xl font-heading font-bold text-ink">
                       {selectedFrameworkData.name} Behavioral Architecture
                     </h2>
                   </div>
-                  <p className="text-xs font-mono font-bold text-[#896EE2]">
+                  <p className="text-xs font-mono font-semibold text-indigo-ink">
                     {selectedFrameworkData.tagline}
                   </p>
                 </div>
@@ -1160,7 +1166,7 @@ export default function HRPrep() {
                       );
                       setActiveTab("practice");
                     }}
-                    variant="stacked-yellow"
+                    variant="indigo"
                     size="sm"
                   >
                     Practice {selectedFrameworkData.name} Questions
@@ -1168,18 +1174,18 @@ export default function HRPrep() {
                 </div>
               </div>
 
-              <p className="text-sm text-[#0D0431]/90 leading-relaxed font-sans font-medium">
+              <p className="text-sm text-ink-muted leading-relaxed font-sans">
                 {selectedFrameworkData.description}
               </p>
 
               {/* Bar Raiser Pro-Tip */}
-              <div className="p-4 bg-[#FEF9CF] border-2 border-[#0D0431] rounded-2xl flex items-start gap-3 shadow-[3px_3px_0_0_#0D0431]">
-                <ShieldCheck className="w-5 h-5 text-[#896EE2] shrink-0 mt-0.5" />
+              <div className="p-4 bg-indigo-soft/40 border border-indigo-line rounded-xl flex items-start gap-3">
+                <ShieldCheck className="w-5 h-5 text-indigo-ink shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-heading font-black text-xs uppercase tracking-wider text-[#0D0431] block mb-0.5">
+                  <span className="font-mono font-semibold text-xs uppercase tracking-wider text-indigo-ink block mb-0.5">
                     {selectedFrameworkData.name} Bar Raiser Secret:
                   </span>
-                  <p className="text-xs text-[#0D0431]/80 leading-relaxed font-medium">
+                  <p className="text-xs text-ink leading-relaxed">
                     {selectedFrameworkData.barRaiserTip}
                   </p>
                 </div>
@@ -1193,22 +1199,22 @@ export default function HRPrep() {
                 return (
                   <div
                     key={pr.id}
-                    className="gsap-bento-card bg-white border-2 border-[#0D0431] rounded-3xl p-6 shadow-[4px_4px_0_0_#0D0431] hover:shadow-[6px_6px_0_0_#0D0431] transition-all space-y-4"
+                    className="gsap-bento-card bg-surface border border-line hover:border-line-strong rounded-2xl p-6 shadow-[var(--gp-shadow-sm)] transition-colors space-y-4"
                   >
                     {/* Principle Header */}
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1">
-                        <span className="font-mono text-[11px] font-bold text-[#896EE2] uppercase">
+                        <span className="font-mono text-[11px] font-semibold text-indigo-ink uppercase">
                           Pillar #{index + 1}
                         </span>
-                        <h3 className="font-heading font-black text-lg text-[#0D0431] leading-snug">
+                        <h3 className="font-heading font-semibold text-lg text-ink leading-snug">
                           {pr.name}
                         </h3>
                       </div>
                       <button
                         type="button"
                         onClick={() => togglePrincipleExpand(pr.id)}
-                        className="p-1.5 rounded-lg border-2 border-[#0D0431] bg-[#FEF9CF] hover:bg-[#FEDF6A] text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer"
+                        className="p-1.5 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover text-ink-muted hover:text-ink transition-colors cursor-pointer"
                         title={isExpanded ? "Collapse Details" : "Expand Details"}
                       >
                         {isExpanded ? (
@@ -1219,50 +1225,50 @@ export default function HRPrep() {
                       </button>
                     </div>
 
-                    <p className="text-xs text-[#0D0431]/80 leading-relaxed font-medium">
+                    <p className="text-xs text-ink-muted leading-relaxed">
                       {pr.summary}
                     </p>
 
                     {/* STAR Strategy Tip */}
-                    <div className="p-3 bg-[#D4FDF7] border-2 border-[#0D0431] rounded-xl text-xs space-y-1 shadow-[2px_2px_0_0_#0D0431]">
-                      <span className="font-heading font-bold text-[#0D0431] flex items-center gap-1.5 text-[11px]">
-                        <Lightbulb className="w-3.5 h-3.5 text-[#0D0431]" />
+                    <div className="p-3 bg-emerald-soft/40 border border-emerald-line rounded-xl text-xs space-y-1">
+                      <span className="font-heading font-semibold text-emerald-ink flex items-center gap-1.5 text-[11px]">
+                        <Lightbulb className="w-3.5 h-3.5" />
                         Master STAR Strategy:
                       </span>
-                      <p className="text-[#0D0431]/80 font-mono text-[11px] leading-relaxed">
+                      <p className="text-ink-muted font-mono text-[11px] leading-relaxed">
                         {pr.starTip}
                       </p>
                     </div>
 
                     {/* Expanded Details (Green Flags, Red Flags, Sample Questions) */}
                     {isExpanded && (
-                      <div className="space-y-4 pt-3 border-t-2 border-[#0D0431] animate-in fade-in duration-200">
+                      <div className="space-y-4 pt-3 border-t border-line animate-in fade-in duration-200">
                         {/* Green Flags vs Red Flags */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <div className="p-3.5 bg-[#EEFAEA] border-2 border-[#0D0431] rounded-xl shadow-[2px_2px_0_0_#0D0431] space-y-1.5">
-                            <span className="text-[11px] font-heading font-black text-[#0D7A68] flex items-center gap-1">
+                          <div className="p-3.5 bg-emerald-soft/50 border border-emerald-line rounded-xl space-y-1.5">
+                            <span className="text-[11px] font-mono font-semibold text-emerald-ink flex items-center gap-1">
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               Green Flags (Get Hired)
                             </span>
-                            <ul className="text-[11px] text-[#0D0431]/90 space-y-1 font-medium">
+                            <ul className="text-[11px] text-ink space-y-1">
                               {pr.greenFlags.map((gf, i) => (
                                 <li key={i} className="flex items-start gap-1.5">
-                                  <span>•</span>
+                                  <span className="text-emerald-ink">•</span>
                                   <span>{gf}</span>
                                 </li>
                               ))}
                             </ul>
                           </div>
 
-                          <div className="p-3.5 bg-[#FFE8E5] border-2 border-[#0D0431] rounded-xl shadow-[2px_2px_0_0_#0D0431] space-y-1.5">
-                            <span className="text-[11px] font-heading font-black text-[#C7382B] flex items-center gap-1">
+                          <div className="p-3.5 bg-coral-soft/50 border border-coral-line rounded-xl space-y-1.5">
+                            <span className="text-[11px] font-mono font-semibold text-coral-ink flex items-center gap-1">
                               <AlertTriangle className="w-3.5 h-3.5" />
                               Red Flags (Disqualifiers)
                             </span>
-                            <ul className="text-[11px] text-[#0D0431]/90 space-y-1 font-medium">
+                            <ul className="text-[11px] text-ink space-y-1">
                               {pr.redFlags.map((rf, i) => (
                                 <li key={i} className="flex items-start gap-1.5">
-                                  <span>•</span>
+                                  <span className="text-coral-ink">•</span>
                                   <span>{rf}</span>
                                 </li>
                               ))}
@@ -1272,17 +1278,17 @@ export default function HRPrep() {
 
                         {/* Sample Questions */}
                         {pr.sampleQuestions && (
-                          <div className="p-3.5 bg-white border-2 border-[#0D0431] rounded-xl shadow-[2px_2px_0_0_#0D0431] space-y-2">
-                            <span className="text-[11px] font-heading font-black text-[#0D0431] uppercase tracking-wider block">
+                          <div className="p-3.5 bg-surface-2 border border-line rounded-xl space-y-2">
+                            <span className="text-[11px] font-mono font-semibold text-ink-muted uppercase tracking-wider block">
                               Recruiter Prompts for this Principle:
                             </span>
                             <ul className="space-y-1.5">
                               {pr.sampleQuestions.map((sq, i) => (
                                 <li
                                   key={i}
-                                  className="text-xs font-sans font-semibold text-[#0D0431] flex items-start gap-2 bg-[#FEF9CF] p-2 rounded-lg border border-[#0D0431]"
+                                  className="text-xs font-sans font-medium text-ink flex items-start gap-2 bg-surface p-2.5 rounded-lg border border-line"
                                 >
-                                  <ChevronRight className="w-3.5 h-3.5 text-[#896EE2] shrink-0 mt-0.5" />
+                                  <ChevronRight className="w-3.5 h-3.5 text-indigo-ink shrink-0 mt-0.5" />
                                   <span>"{sq}"</span>
                                 </li>
                               ))}
@@ -1297,7 +1303,7 @@ export default function HRPrep() {
                       <button
                         type="button"
                         onClick={() => togglePrincipleExpand(pr.id)}
-                        className="text-xs font-bold text-[#896EE2] hover:text-[#0D0431] flex items-center gap-1 cursor-pointer"
+                        className="text-xs font-semibold text-indigo-ink hover:underline flex items-center gap-1 cursor-pointer"
                       >
                         <span>{isExpanded ? "Show Less" : "View Green/Red Flags & Prompts"}</span>
                       </button>
@@ -1313,7 +1319,7 @@ export default function HRPrep() {
                           setSearchQuery(pr.name);
                           setActiveTab("practice");
                         }}
-                        className="flex items-center gap-1 px-3 py-1.5 bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431] rounded-lg border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-xs font-bold transition-all cursor-pointer"
+                        className="flex items-center gap-1 px-3 py-1.5 bg-cta hover:bg-cta-hover text-cta-fg rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                       >
                         <span>Practice This</span>
                         <ArrowRight className="w-3 h-3" />
@@ -1332,23 +1338,23 @@ export default function HRPrep() {
         {activeTab === "story-matrix" && (
           <div className="space-y-6">
             {/* Story Matrix Banner */}
-            <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 md:p-8 shadow-[6px_6px_0_0_#0D0431] space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#0D0431] pb-4">
+            <div className="bg-surface border border-line rounded-2xl p-6 md:p-8 shadow-[var(--gp-shadow-sm)] space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-4">
                 <div>
                   <div className="flex items-center gap-2.5 mb-1">
-                    <span className="w-3.5 h-3.5 rounded-full bg-[#E4CDFB] border border-[#0D0431]" />
-                    <h2 className="text-2xl font-heading font-black text-[#0D0431]">
+                    <span className="w-2.5 h-2.5 rounded-full bg-indigo-accent" />
+                    <h2 className="text-2xl font-heading font-bold text-ink">
                       My STAR Story Matrix Vault
                     </h2>
                   </div>
-                  <p className="text-xs font-mono font-bold text-[#896EE2]">
+                  <p className="text-xs font-mono font-semibold text-indigo-ink">
                     FAANG Bar Raiser Strategy: Prepare 4–6 Master Stories to cover all 50+ Behavioral Prompts
                   </p>
                 </div>
 
                 <GpButton
                   onClick={() => handleOpenNewStoryModal()}
-                  variant="stacked-yellow"
+                  variant="indigo"
                   size="sm"
                 >
                   <Plus className="w-4 h-4" />
@@ -1356,8 +1362,8 @@ export default function HRPrep() {
                 </GpButton>
               </div>
 
-              <p className="text-xs md:text-sm text-[#0D0431]/80 leading-relaxed font-sans font-medium">
-                Top interview candidates do not memorize answers to 100 questions. Instead, they polish <strong>4–6 deep engineering stories</strong> covering: (1) Technical Scalability, (2) Production Incident / Mistake, (3) Disagreement / Conflict, (4) Ambiguity / Tight Deadline, and (5) Customer Advocacy.
+              <p className="text-xs md:text-sm text-ink-muted leading-relaxed font-sans">
+                Top interview candidates do not memorize answers to 100 questions. Instead, they polish <strong className="text-ink">4–6 deep engineering stories</strong> covering: (1) Technical Scalability, (2) Production Incident / Mistake, (3) Disagreement / Conflict, (4) Ambiguity / Tight Deadline, and (5) Customer Advocacy.
               </p>
             </div>
 
@@ -1366,18 +1372,18 @@ export default function HRPrep() {
               {savedStories.map((story) => (
                 <div
                   key={story.id}
-                  className="gsap-bento-card bg-white border-2 border-[#0D0431] rounded-3xl p-6 shadow-[4px_4px_0_0_#0D0431] hover:shadow-[6px_6px_0_0_#0D0431] transition-all flex flex-col justify-between space-y-4"
+                  className="gsap-bento-card bg-surface border border-line hover:border-line-strong rounded-2xl p-6 shadow-[var(--gp-shadow-sm)] transition-colors flex flex-col justify-between space-y-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-[#FEF9CF] px-2.5 py-1 rounded-full border border-[#0D0431]">
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider bg-surface-2 text-ink-muted px-2.5 py-1 rounded-full border border-line">
                         {story.project || "Master Project"}
                       </span>
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => handleOpenNewStoryModal(story)}
-                          className="p-1 rounded-lg border border-[#0D0431] bg-white hover:bg-[#FEF9CF] text-[#0D0431] cursor-pointer"
+                          className="p-1.5 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover text-ink-muted hover:text-ink cursor-pointer transition-colors"
                           title="Edit Story"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
@@ -1385,20 +1391,20 @@ export default function HRPrep() {
                         <button
                           type="button"
                           onClick={() => handleDeleteStory(story.id)}
-                          className="p-1 rounded-lg border border-[#0D0431] bg-white hover:bg-[#FFC5B7] text-[#0D0431] cursor-pointer"
+                          className="p-1.5 rounded-lg border border-line bg-surface-2 hover:bg-coral-soft hover:border-coral-line text-coral-ink cursor-pointer transition-colors"
                           title="Delete Story"
                         >
-                          <Trash2 className="w-3.5 h-3.5 text-[#C7382B]" />
+                          <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </div>
 
-                    <h3 className="font-heading font-bold text-base text-[#0D0431] leading-snug">
+                    <h3 className="font-heading font-semibold text-base text-ink leading-snug">
                       {story.title}
                     </h3>
 
                     {story.techStack && (
-                      <p className="text-[11px] font-mono text-[#896EE2] font-semibold">
+                      <p className="text-[11px] font-mono text-indigo-ink font-medium">
                         Stack: {story.techStack}
                       </p>
                     )}
@@ -1409,7 +1415,7 @@ export default function HRPrep() {
                         {story.competencies.map((tag, i) => (
                           <span
                             key={i}
-                            className="text-[10px] font-mono font-bold bg-[#D4FDF7] text-[#0D0431] px-2 py-0.5 rounded-md border border-[#0D0431]"
+                            className="text-[10px] font-mono font-medium bg-emerald-soft text-emerald-ink px-2 py-0.5 rounded-md border border-emerald-line"
                           >
                             {tag}
                           </span>
@@ -1418,30 +1424,30 @@ export default function HRPrep() {
                     )}
 
                     {/* Collapsible/Snippet preview of STAR */}
-                    <div className="space-y-2 pt-2 border-t border-[#0D0431]/10 text-xs">
-                      <div className="bg-[#FEF9CF] p-2.5 rounded-xl border border-[#0D0431] space-y-0.5">
-                        <span className="font-heading font-black text-[10px] uppercase text-[#0D0431]">
+                    <div className="space-y-2 pt-2 border-t border-line text-xs">
+                      <div className="bg-surface-2 p-2.5 rounded-lg border border-line space-y-0.5">
+                        <span className="font-mono font-semibold text-[10px] uppercase text-blue-ink">
                           SITUATION:
                         </span>
-                        <p className="text-[#0D0431]/80 line-clamp-2">{story.situation}</p>
+                        <p className="text-ink-muted line-clamp-2">{story.situation}</p>
                       </div>
-                      <div className="bg-[#FEDF6A]/50 p-2.5 rounded-xl border border-[#0D0431] space-y-0.5">
-                        <span className="font-heading font-black text-[10px] uppercase text-[#0D0431]">
+                      <div className="bg-surface-2 p-2.5 rounded-lg border border-line space-y-0.5">
+                        <span className="font-mono font-semibold text-[10px] uppercase text-amber-ink">
                           ACTION:
                         </span>
-                        <p className="text-[#0D0431]/80 line-clamp-2">{story.action}</p>
+                        <p className="text-ink-muted line-clamp-2">{story.action}</p>
                       </div>
-                      <div className="bg-[#E4CDFB]/60 p-2.5 rounded-xl border border-[#0D0431] space-y-0.5">
-                        <span className="font-heading font-black text-[10px] uppercase text-[#0D0431]">
+                      <div className="bg-surface-2 p-2.5 rounded-lg border border-line space-y-0.5">
+                        <span className="font-mono font-semibold text-[10px] uppercase text-indigo-ink">
                           RESULT:
                         </span>
-                        <p className="text-[#0D0431]/80 line-clamp-2">{story.result}</p>
+                        <p className="text-ink-muted line-clamp-2">{story.result}</p>
                       </div>
                     </div>
                   </div>
 
                   {/* Actions */}
-                  <div className="pt-3 border-t-2 border-[#0D0431] flex items-center justify-between gap-2">
+                  <div className="pt-3 border-t border-line flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() =>
@@ -1450,16 +1456,16 @@ export default function HRPrep() {
                           story.id
                         )
                       }
-                      className="text-xs font-mono font-bold text-[#0D0431] bg-white hover:bg-[#FEF9CF] px-3 py-1.5 rounded-lg border border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-mono font-medium text-ink bg-surface-2 hover:bg-surface-hover px-3 py-1.5 rounded-lg border border-line flex items-center gap-1 cursor-pointer transition-colors"
                     >
                       {copiedId === story.id ? (
                         <>
-                          <Check className="w-3 h-3 text-[#0D0431]" />
+                          <Check className="w-3 h-3 text-emerald-ink" />
                           <span>Copied</span>
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3 h-3 text-[#896EE2]" />
+                          <Copy className="w-3 h-3 text-indigo-ink" />
                           <span>Copy STAR</span>
                         </>
                       )}
@@ -1468,7 +1474,7 @@ export default function HRPrep() {
                     <button
                       type="button"
                       onClick={() => handlePracticeStory(story)}
-                      className="text-xs font-bold text-[#0D0431] bg-[#FEDF6A] hover:bg-[#FFE995] px-3 py-1.5 rounded-lg border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-semibold text-cta-fg bg-cta hover:bg-cta-hover px-3 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
                     >
                       <span>Practice Story</span>
                       <ArrowRight className="w-3 h-3" />
@@ -1486,53 +1492,53 @@ export default function HRPrep() {
         {activeTab === "masterclass" && (
           <div className="space-y-6">
             {/* Masterclass Hero */}
-            <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 md:p-8 shadow-[6px_6px_0_0_#0D0431] space-y-4">
+            <div className="bg-surface border border-line rounded-2xl p-6 md:p-8 shadow-[var(--gp-shadow-sm)] space-y-4">
               <div className="flex items-center gap-2.5">
-                <span className="w-3.5 h-3.5 rounded-full bg-[#FFC5B7] border border-[#0D0431]" />
-                <h2 className="text-2xl font-heading font-black text-[#0D0431]">
+                <span className="w-2.5 h-2.5 rounded-full bg-coral-accent" />
+                <h2 className="text-2xl font-heading font-bold text-ink">
                   FAANG Behavioral Interview Masterclass
                 </h2>
               </div>
-              <p className="text-sm text-[#0D0431]/80 leading-relaxed font-sans font-medium">
+              <p className="text-sm text-ink-muted leading-relaxed font-sans">
                 The definitive playbook on crafting executive-level STAR responses, eliminating verbal filler crutches, demonstrating radical accountability, and clearing the Bar Raiser threshold.
               </p>
             </div>
 
             {/* 3 Master Rules Bento */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 shadow-[4px_4px_0_0_#0D0431] space-y-3">
-                <div className="flex items-center gap-2 text-[#896EE2]">
+              <div className="bg-surface border border-line rounded-2xl p-6 shadow-[var(--gp-shadow-sm)] space-y-3">
+                <div className="flex items-center gap-2 text-indigo-ink">
                   <Target className="w-5 h-5" />
-                  <h3 className="font-heading font-black text-sm uppercase text-[#0D0431]">
+                  <h3 className="font-heading font-semibold text-sm uppercase text-ink">
                     The "I vs. We" Principle
                   </h3>
                 </div>
-                <p className="text-xs text-[#0D0431]/80 leading-relaxed font-medium">
-                  Recruiters hate candidates who only say "We built..." because they cannot determine your individual contribution. Use "We" only for team context (Situation); use <strong>"I architected", "I benchmarked", "I refactored"</strong> in Action.
+                <p className="text-xs text-ink-muted leading-relaxed">
+                  Recruiters hate candidates who only say "We built..." because they cannot determine your individual contribution. Use "We" only for team context (Situation); use <strong className="text-ink">"I architected", "I benchmarked", "I refactored"</strong> in Action.
                 </p>
               </div>
 
-              <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 shadow-[4px_4px_0_0_#0D0431] space-y-3">
-                <div className="flex items-center gap-2 text-[#896EE2]">
+              <div className="bg-surface border border-line rounded-2xl p-6 shadow-[var(--gp-shadow-sm)] space-y-3">
+                <div className="flex items-center gap-2 text-indigo-ink">
                   <Clock className="w-5 h-5" />
-                  <h3 className="font-heading font-black text-sm uppercase text-[#0D0431]">
+                  <h3 className="font-heading font-semibold text-sm uppercase text-ink">
                     The 2-Minute Window
                   </h3>
                 </div>
-                <p className="text-xs text-[#0D0431]/80 leading-relaxed font-medium">
-                  Optimal behavioral answers last between <strong>90 to 150 seconds</strong> (~180–300 words). Spending 4 minutes will bore the interviewer and leave no time for follow-up questions.
+                <p className="text-xs text-ink-muted leading-relaxed">
+                  Optimal behavioral answers last between <strong className="text-ink">90 to 150 seconds</strong> (~180–300 words). Spending 4 minutes will bore the interviewer and leave no time for follow-up questions.
                 </p>
               </div>
 
-              <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 shadow-[4px_4px_0_0_#0D0431] space-y-3">
-                <div className="flex items-center gap-2 text-[#896EE2]">
+              <div className="bg-surface border border-line rounded-2xl p-6 shadow-[var(--gp-shadow-sm)] space-y-3">
+                <div className="flex items-center gap-2 text-indigo-ink">
                   <TrendingUp className="w-5 h-5" />
-                  <h3 className="font-heading font-black text-sm uppercase text-[#0D0431]">
+                  <h3 className="font-heading font-semibold text-sm uppercase text-ink">
                     The Metrics Law
                   </h3>
                 </div>
-                <p className="text-xs text-[#0D0431]/80 leading-relaxed font-medium">
-                  Never end an answer with "and the users liked it." Always attach at least one concrete metric: <strong>Latency (ms), Availability (%), Memory (MB), Revenue ($), or Time saved (hours/week)</strong>.
+                <p className="text-xs text-ink-muted leading-relaxed">
+                  Never end an answer with "and the users liked it." Always attach at least one concrete metric: <strong className="text-ink">Latency (ms), Availability (%), Memory (MB), Revenue ($), or Time saved (hours/week)</strong>.
                 </p>
               </div>
             </div>
@@ -1540,10 +1546,10 @@ export default function HRPrep() {
             {/* Power Verbs vs Weak Phrases */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {/* Power Verbs */}
-              <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 shadow-[4px_4px_0_0_#0D0431] space-y-4">
-                <div className="flex items-center gap-2 border-b-2 border-[#0D0431] pb-3">
-                  <Sparkles className="w-4 h-4 text-[#896EE2]" />
-                  <h4 className="font-heading font-black text-sm uppercase text-[#0D0431]">
+              <div className="bg-surface border border-line rounded-2xl p-6 shadow-[var(--gp-shadow-sm)] space-y-4">
+                <div className="flex items-center gap-2 border-b border-line pb-3">
+                  <Sparkles className="w-4 h-4 text-emerald-ink" />
+                  <h4 className="font-heading font-semibold text-sm uppercase text-ink">
                     High-Impact Power Verbs
                   </h4>
                 </div>
@@ -1564,7 +1570,7 @@ export default function HRPrep() {
                   ].map((verb) => (
                     <span
                       key={verb}
-                      className="px-2.5 py-1.5 bg-[#D4FDF7] border border-[#0D0431] rounded-xl text-center text-xs font-mono font-bold shadow-[2px_2px_0_0_#0D0431]"
+                      className="px-2.5 py-1.5 bg-emerald-soft border border-emerald-line text-emerald-ink rounded-lg text-center text-xs font-mono font-semibold"
                     >
                       {verb}
                     </span>
@@ -1573,10 +1579,10 @@ export default function HRPrep() {
               </div>
 
               {/* Weak Hedging Phrases */}
-              <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 shadow-[4px_4px_0_0_#0D0431] space-y-4">
-                <div className="flex items-center gap-2 border-b-2 border-[#0D0431] pb-3">
-                  <AlertTriangle className="w-4 h-4 text-[#C7382B]" />
-                  <h4 className="font-heading font-black text-sm uppercase text-[#0D0431]">
+              <div className="bg-surface border border-line rounded-2xl p-6 shadow-[var(--gp-shadow-sm)] space-y-4">
+                <div className="flex items-center gap-2 border-b border-line pb-3">
+                  <AlertTriangle className="w-4 h-4 text-coral-ink" />
+                  <h4 className="font-heading font-semibold text-sm uppercase text-ink">
                     Hedging Phrases to Eliminate
                   </h4>
                 </div>
@@ -1589,10 +1595,10 @@ export default function HRPrep() {
                   ].map((item, idx) => (
                     <div
                       key={idx}
-                      className="p-2.5 bg-[#FFE8E5] border border-[#0D0431] rounded-xl flex items-center justify-between text-xs font-mono font-medium"
+                      className="p-2.5 bg-coral-soft/40 border border-coral-line rounded-lg flex items-center justify-between gap-2 text-xs font-mono"
                     >
-                      <span className="text-[#C7382B] line-through">{item.bad}</span>
-                      <span className="text-[#0D0431] font-bold">→ {item.good}</span>
+                      <span className="text-coral-ink line-through">{item.bad}</span>
+                      <span className="text-ink font-semibold">→ {item.good}</span>
                     </div>
                   ))}
                 </div>
@@ -1621,30 +1627,30 @@ export default function HRPrep() {
           >
             <div className="space-y-6">
               {/* Question Context Bento */}
-              <div className="p-4 md:p-5 bg-[#FEF9CF] border-2 border-[#0D0431] rounded-2xl shadow-[3px_3px_0_0_#0D0431] space-y-2">
+              <div className="p-4 md:p-5 bg-surface-2 border border-line rounded-xl space-y-2">
                 <div className="flex items-center justify-between flex-wrap gap-2">
-                  <span className="text-[10px] uppercase font-mono text-[#0D0431] font-bold bg-white px-2.5 py-0.5 rounded-full border border-[#0D0431]">
+                  <span className="text-[10px] uppercase font-mono text-indigo-ink font-semibold bg-indigo-soft px-2.5 py-0.5 rounded-full border border-indigo-line">
                     {activeQuestion.principle || "Target Competency"}
                   </span>
-                  <span className="text-[11px] font-mono font-bold text-[#896EE2]">
+                  <span className="text-[11px] font-mono font-medium text-ink-muted">
                     Company Bar: {selectedCompany.split(" ")[0]}
                   </span>
                 </div>
-                <h4 className="text-base md:text-lg font-heading font-black text-[#0D0431] leading-snug">
+                <h4 className="text-base md:text-lg font-heading font-semibold text-ink leading-snug">
                   "{activeQuestion.question}"
                 </h4>
               </div>
 
               {/* Mode Switcher: Guided STAR vs Freeform Speech/Text */}
-              <div className="flex items-center justify-between flex-wrap gap-3 border-b-2 border-[#0D0431] pb-3">
-                <div className="flex items-center gap-1.5 bg-[#FEF9CF] p-1 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
+              <div className="flex items-center justify-between flex-wrap gap-3 border-b border-line pb-3">
+                <div className="flex items-center gap-1.5 bg-surface-2 p-1 rounded-lg border border-line">
                   <button
                     type="button"
                     onClick={() => setPracticeMode("guided")}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-heading font-bold uppercase transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                       practiceMode === "guided"
-                        ? "bg-[#FEDF6A] text-[#0D0431] shadow-[1px_1px_0_0_#0D0431]"
-                        : "text-[#0D0431]/70 hover:text-[#0D0431]"
+                        ? "bg-cta text-cta-fg"
+                        : "text-ink-muted hover:text-ink"
                     }`}
                   >
                     Guided STAR Builder
@@ -1652,20 +1658,20 @@ export default function HRPrep() {
                   <button
                     type="button"
                     onClick={() => setPracticeMode("freeform")}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-heading font-bold uppercase transition-all cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                       practiceMode === "freeform"
-                        ? "bg-[#FEDF6A] text-[#0D0431] shadow-[1px_1px_0_0_#0D0431]"
-                        : "text-[#0D0431]/70 hover:text-[#0D0431]"
+                        ? "bg-cta text-cta-fg"
+                        : "text-ink-muted hover:text-ink"
                     }`}
                   >
-                    Freeform & Speech
+                    Freeform &amp; Speech
                   </button>
                 </div>
 
                 {/* Import from Story Matrix Dropdown if stories exist */}
                 {savedStories.length > 0 && (
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-[#0D0431]/70 font-bold hidden sm:inline">
+                    <span className="text-xs text-ink-muted font-medium hidden sm:inline">
                       Insert Story:
                     </span>
                     <select
@@ -1674,13 +1680,13 @@ export default function HRPrep() {
                         if (s) handleImportStoryToGuided(s);
                       }}
                       defaultValue=""
-                      className="px-2.5 py-1.5 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-bold shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                      className="px-2.5 py-1.5 bg-surface-2 text-ink border border-line rounded-lg text-xs font-medium cursor-pointer focus:outline-none focus:border-indigo-accent"
                     >
-                      <option value="" disabled>
+                      <option value="" disabled className="bg-surface text-ink">
                         Choose from Story Matrix...
                       </option>
                       {savedStories.map((s) => (
-                        <option key={s.id} value={s.id}>
+                        <option key={s.id} value={s.id} className="bg-surface text-ink">
                           {s.title}
                         </option>
                       ))}
@@ -1693,12 +1699,12 @@ export default function HRPrep() {
               {practiceMode === "guided" && (
                 <div className="space-y-4">
                   {/* Situation */}
-                  <div className="p-3.5 bg-[#FEF9CF] border-2 border-[#0D0431] rounded-2xl space-y-1.5 shadow-[2px_2px_0_0_#0D0431]">
+                  <div className="p-3.5 bg-surface-2 border border-line rounded-xl space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-heading font-black text-[#0D0431] uppercase">
+                      <label className="text-xs font-mono font-semibold text-blue-ink uppercase">
                         1. Situation (20% Weight ~ 40-60 words)
                       </label>
-                      <span className="text-[10px] font-mono text-[#0D0431]/70 font-bold">
+                      <span className="text-[10px] font-mono text-ink-muted">
                         {guidedStar.situation.split(/\s+/).filter(Boolean).length} words
                       </span>
                     </div>
@@ -1709,17 +1715,17 @@ export default function HRPrep() {
                         setGuidedStar({ ...guidedStar, situation: e.target.value })
                       }
                       placeholder="What was the business problem, system constraint, or critical scale challenge?..."
-                      className="w-full p-3 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-medium focus:outline-none transition-all resize-none"
+                      className="w-full p-3 bg-surface text-ink placeholder:text-ink-subtle border border-line-strong rounded-lg text-xs focus:border-indigo-accent focus:outline-none transition-colors resize-none"
                     />
                   </div>
 
                   {/* Task */}
-                  <div className="p-3.5 bg-[#D4FDF7] border-2 border-[#0D0431] rounded-2xl space-y-1.5 shadow-[2px_2px_0_0_#0D0431]">
+                  <div className="p-3.5 bg-surface-2 border border-line rounded-xl space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-heading font-black text-[#0D0431] uppercase">
+                      <label className="text-xs font-mono font-semibold text-emerald-ink uppercase">
                         2. Task (10% Weight ~ 20-30 words)
                       </label>
-                      <span className="text-[10px] font-mono text-[#0D0431]/70 font-bold">
+                      <span className="text-[10px] font-mono text-ink-muted">
                         {guidedStar.task.split(/\s+/).filter(Boolean).length} words
                       </span>
                     </div>
@@ -1730,17 +1736,17 @@ export default function HRPrep() {
                         setGuidedStar({ ...guidedStar, task: e.target.value })
                       }
                       placeholder="What was your specific individual responsibility or technical mandate?..."
-                      className="w-full p-3 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-medium focus:outline-none transition-all resize-none"
+                      className="w-full p-3 bg-surface text-ink placeholder:text-ink-subtle border border-line-strong rounded-lg text-xs focus:border-indigo-accent focus:outline-none transition-colors resize-none"
                     />
                   </div>
 
                   {/* Action */}
-                  <div className="p-3.5 bg-[#FEDF6A]/60 border-2 border-[#0D0431] rounded-2xl space-y-1.5 shadow-[2px_2px_0_0_#0D0431]">
+                  <div className="p-3.5 bg-surface-2 border border-line rounded-xl space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-heading font-black text-[#0D0431] uppercase">
+                      <label className="text-xs font-mono font-semibold text-amber-ink uppercase">
                         3. Action (50% Weight ~ 100-150 words)
                       </label>
-                      <span className="text-[10px] font-mono text-[#0D0431]/70 font-bold">
+                      <span className="text-[10px] font-mono text-ink-muted">
                         {guidedStar.action.split(/\s+/).filter(Boolean).length} words
                       </span>
                     </div>
@@ -1751,17 +1757,17 @@ export default function HRPrep() {
                         setGuidedStar({ ...guidedStar, action: e.target.value })
                       }
                       placeholder="What exact technical decisions, tools, architecture, and trade-offs did YOU execute? (Use 'I', not 'We')..."
-                      className="w-full p-3 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-medium focus:outline-none transition-all resize-none leading-relaxed"
+                      className="w-full p-3 bg-surface text-ink placeholder:text-ink-subtle border border-line-strong rounded-lg text-xs focus:border-indigo-accent focus:outline-none transition-colors resize-none leading-relaxed"
                     />
                   </div>
 
                   {/* Result */}
-                  <div className="p-3.5 bg-[#E4CDFB]/60 border-2 border-[#0D0431] rounded-2xl space-y-1.5 shadow-[2px_2px_0_0_#0D0431]">
+                  <div className="p-3.5 bg-surface-2 border border-line rounded-xl space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-heading font-black text-[#0D0431] uppercase">
+                      <label className="text-xs font-mono font-semibold text-indigo-ink uppercase">
                         4. Result (20% Weight ~ 40-60 words)
                       </label>
-                      <span className="text-[10px] font-mono text-[#0D0431]/70 font-bold">
+                      <span className="text-[10px] font-mono text-ink-muted">
                         {guidedStar.result.split(/\s+/).filter(Boolean).length} words
                       </span>
                     </div>
@@ -1772,7 +1778,7 @@ export default function HRPrep() {
                         setGuidedStar({ ...guidedStar, result: e.target.value })
                       }
                       placeholder="What were the quantifiable metrics (e.g. latency down 45%, revenue, uptime) and learnings?..."
-                      className="w-full p-3 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-medium focus:outline-none transition-all resize-none"
+                      className="w-full p-3 bg-surface text-ink placeholder:text-ink-subtle border border-line-strong rounded-lg text-xs focus:border-indigo-accent focus:outline-none transition-colors resize-none"
                     />
                   </div>
 
@@ -1780,7 +1786,7 @@ export default function HRPrep() {
                     <button
                       type="button"
                       onClick={handleCompileGuidedStar}
-                      className="text-xs font-mono font-bold text-[#896EE2] hover:text-[#0D0431] underline cursor-pointer"
+                      className="text-xs font-mono font-semibold text-indigo-ink hover:text-ink underline cursor-pointer"
                     >
                       Preview Full Compiled Response →
                     </button>
@@ -1802,10 +1808,10 @@ export default function HRPrep() {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <label className="text-xs uppercase font-bold tracking-wider font-sans text-[#0D0431]">
+                      <label className="text-xs uppercase font-semibold tracking-wider font-sans text-ink-muted">
                         Your Answer
                       </label>
-                      <span className="text-[11px] font-mono text-[#0D0431]/60">
+                      <span className="text-[11px] font-mono text-ink-subtle">
                         ({practiceAnswer.split(/\s+/).filter(Boolean).length} words)
                       </span>
                     </div>
@@ -1813,10 +1819,10 @@ export default function HRPrep() {
                     <button
                       type="button"
                       onClick={handleToggleVoice}
-                      className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer ${
+                      className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                         isRecording
-                          ? "bg-[#F85B52] text-white animate-pulse"
-                          : "bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431]"
+                          ? "bg-coral-soft text-coral-ink border-coral-line animate-pulse"
+                          : "bg-surface-2 hover:bg-surface-hover text-ink border-line"
                       }`}
                     >
                       {isRecording ? (
@@ -1826,7 +1832,7 @@ export default function HRPrep() {
                         </>
                       ) : (
                         <>
-                          <Mic className="w-3.5 h-3.5 text-[#0D0431]" />
+                          <Mic className="w-3.5 h-3.5 text-indigo-ink" />
                           <span>Record Voice (Mic)</span>
                         </>
                       )}
@@ -1838,7 +1844,7 @@ export default function HRPrep() {
                     value={practiceAnswer}
                     onChange={(e) => setPracticeAnswer(e.target.value)}
                     placeholder="Speak or type your complete STAR response (Situation, Task, Action, Result)..."
-                    className="w-full p-4 bg-white text-[#0D0431] placeholder-[#0D0431]/40 border-2 border-[#0D0431] rounded-2xl text-xs md:text-sm font-sans font-medium shadow-[3px_3px_0_0_#0D0431] focus:bg-[#FEF9CF] focus:outline-none transition-all resize-none leading-relaxed"
+                    className="w-full p-4 bg-surface-2 text-ink placeholder:text-ink-subtle border border-line rounded-xl text-xs md:text-sm font-sans focus:bg-surface focus:border-indigo-accent focus:outline-none transition-colors resize-none leading-relaxed"
                   />
 
                   <GpButton
@@ -1855,25 +1861,25 @@ export default function HRPrep() {
 
               {/* EVALUATION RESULTS CARD */}
               {evaluationResult && (
-                <div className="space-y-5 pt-4 border-t-2 border-[#0D0431] animate-in fade-in duration-300">
+                <div className="space-y-5 pt-4 border-t border-line animate-in fade-in duration-300">
                   {/* Overall Score Banner */}
-                  <div className="flex items-center justify-between bg-[#FEDF6A] p-4 md:p-5 rounded-2xl border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431]">
+                  <div className="flex items-center justify-between bg-indigo-soft p-4 md:p-5 rounded-xl border border-indigo-line">
                     <div>
-                      <span className="text-[11px] font-heading font-black text-[#0D0431] uppercase tracking-wider block">
+                      <span className="text-[11px] font-mono font-semibold text-indigo-ink uppercase tracking-wider block">
                         Overall Performance Score:
                       </span>
-                      <span className="text-2xl font-heading font-black text-[#0D0431]">
+                      <span className="text-2xl font-mono font-bold text-ink">
                         {evaluationResult.score ?? 0} / 100
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span
-                        className={`text-xs font-mono font-bold px-3 py-1.5 rounded-full border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] ${
+                        className={`text-xs font-mono font-semibold px-3 py-1 rounded-full border ${
                           (evaluationResult.score ?? 0) >= 80
-                            ? "bg-[#D4FDF7] text-[#0D0431]"
+                            ? "bg-emerald-soft text-emerald-ink border-emerald-line"
                             : (evaluationResult.score ?? 0) >= 60
-                            ? "bg-[#FFE995] text-[#0D0431]"
-                            : "bg-[#FFC5B7] text-[#0D0431]"
+                            ? "bg-amber-soft text-amber-ink border-amber-line"
+                            : "bg-coral-soft text-coral-ink border-coral-line"
                         }`}
                       >
                         Verdict: {evaluationResult.overall_verdict || ((evaluationResult.score ?? 0) >= 80 ? "Strong Hire" : "Passable")}
@@ -1885,10 +1891,10 @@ export default function HRPrep() {
                   {evaluationResult.star_compliance && (
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0D0431] block">
+                        <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-muted block">
                           STAR Framework Pillar Compliance:
                         </span>
-                        <span className="text-[11px] font-mono font-bold text-[#896EE2]">
+                        <span className="text-[11px] font-mono font-semibold text-indigo-ink">
                           STAR Score: {evaluationResult.star_compliance?.score ?? 0}%
                         </span>
                       </div>
@@ -1899,10 +1905,10 @@ export default function HRPrep() {
                           return (
                             <div
                               key={k}
-                              className={`p-2.5 rounded-xl border-2 border-[#0D0431] text-center text-xs font-mono font-bold shadow-[2px_2px_0_0_#0D0431] ${
+                              className={`p-2.5 rounded-lg border text-center text-xs font-mono font-semibold ${
                                 detected
-                                  ? "bg-[#D4FDF7] text-[#0D0431]"
-                                  : "bg-[#FFC5B7] text-[#0D0431]"
+                                  ? "bg-emerald-soft text-emerald-ink border-emerald-line"
+                                  : "bg-coral-soft text-coral-ink border-coral-line"
                               }`}
                             >
                               <div className="uppercase">{k}</div>
@@ -1914,7 +1920,7 @@ export default function HRPrep() {
                         })}
                       </div>
                       {evaluationResult.star_compliance.star_feedback && (
-                        <p className="text-xs text-[#0D0431]/80 font-mono bg-[#FEF9CF] p-3 rounded-xl border border-[#0D0431]">
+                        <p className="text-xs text-ink-muted font-mono bg-surface-2 p-3 rounded-lg border border-line">
                           {evaluationResult.star_compliance.star_feedback}
                         </p>
                       )}
@@ -1923,45 +1929,45 @@ export default function HRPrep() {
 
                   {/* Speech & Communication Intelligence Panel */}
                   {evaluationResult.communication && (
-                    <div className="p-4 bg-white border-2 border-[#0D0431] rounded-2xl shadow-[3px_3px_0_0_#0D0431] space-y-3">
-                      <div className="flex items-center justify-between border-b border-[#0D0431]/15 pb-2">
-                        <span className="text-xs font-heading font-black text-[#0D0431] uppercase flex items-center gap-1.5">
-                          <Volume2 className="w-4 h-4 text-[#896EE2]" />
-                          Communication & Delivery Analytics
+                    <div className="p-4 bg-surface-2 border border-line rounded-xl space-y-3">
+                      <div className="flex items-center justify-between border-b border-line pb-2">
+                        <span className="text-xs font-mono font-semibold text-ink uppercase flex items-center gap-1.5">
+                          <Volume2 className="w-4 h-4 text-indigo-ink" />
+                          Communication &amp; Delivery Analytics
                         </span>
-                        <span className="text-xs font-mono font-bold text-[#896EE2]">
+                        <span className="text-xs font-mono font-semibold text-indigo-ink">
                           Comm Score: {evaluationResult.communication?.overall_communication_score ?? 0}%
                         </span>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                         {/* Clarity */}
-                        <div className="p-2.5 bg-[#FEF9CF] rounded-xl border border-[#0D0431] space-y-1">
-                          <span className="font-heading font-bold text-[11px] block">
+                        <div className="p-2.5 bg-surface rounded-lg border border-line space-y-1">
+                          <span className="font-heading font-semibold text-[11px] text-ink block">
                             Clarity ({evaluationResult.communication.clarity?.score ?? 0}/100)
                           </span>
-                          <p className="text-[11px] text-[#0D0431]/80">
+                          <p className="text-[11px] text-ink-muted">
                             {evaluationResult.communication.clarity?.feedback || "Structured progression."}
                           </p>
                         </div>
 
                         {/* Fillers */}
-                        <div className="p-2.5 bg-[#FFE8E5] rounded-xl border border-[#0D0431] space-y-1">
-                          <span className="font-heading font-bold text-[11px] block">
+                        <div className="p-2.5 bg-surface rounded-lg border border-line space-y-1">
+                          <span className="font-heading font-semibold text-[11px] text-ink block">
                             Filler Words: {evaluationResult.communication.filler_words?.total_count ?? 0}
                           </span>
-                          <p className="text-[11px] text-[#0D0431]/80">
+                          <p className="text-[11px] text-ink-muted">
                             Density: {evaluationResult.communication.filler_words?.density_percent ?? 0}% (
                             {evaluationResult.communication.filler_words?.status || "Clean"})
                           </p>
                         </div>
 
                         {/* Pacing */}
-                        <div className="p-2.5 bg-[#D4FDF7] rounded-xl border border-[#0D0431] space-y-1">
-                          <span className="font-heading font-bold text-[11px] block">
+                        <div className="p-2.5 bg-surface rounded-lg border border-line space-y-1">
+                          <span className="font-heading font-semibold text-[11px] text-ink block">
                             Pacing: {evaluationResult.communication.pacing?.wpm ? `${evaluationResult.communication.pacing.wpm} WPM` : "N/A (Text Submission)"}
                           </span>
-                          <p className="text-[11px] text-[#0D0431]/80">
+                          <p className="text-[11px] text-ink-muted">
                             {evaluationResult.communication.pacing?.feedback || "Spoken Audio Required"}
                           </p>
                         </div>
@@ -1970,15 +1976,15 @@ export default function HRPrep() {
                       {/* Weak Hedging detected */}
                       {evaluationResult.communication.weak_phrases_detected &&
                         evaluationResult.communication.weak_phrases_detected.length > 0 && (
-                          <div className="text-xs p-2.5 bg-[#FFC5B7]/50 rounded-xl border border-[#0D0431] space-y-1">
-                            <span className="font-heading font-bold text-[11px] text-[#C7382B] block">
+                          <div className="text-xs p-2.5 bg-coral-soft/40 rounded-lg border border-coral-line space-y-1">
+                            <span className="font-mono font-semibold text-[11px] text-coral-ink block">
                               Hedging Phrases Detected:
                             </span>
                             <div className="flex flex-wrap gap-2">
                               {evaluationResult.communication.weak_phrases_detected.map((item, idx) => (
                                 <span
                                   key={idx}
-                                  className="text-[10px] font-mono bg-white px-2 py-0.5 rounded border border-[#0D0431]"
+                                  className="text-[10px] font-mono bg-surface text-ink px-2 py-0.5 rounded border border-line"
                                 >
                                   "{item.phrase}" → Use <strong>{item.suggestion}</strong>
                                 </span>
@@ -1991,16 +1997,16 @@ export default function HRPrep() {
 
                   {/* Strengths & Improvement Bento */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="p-4 bg-[#D4FDF7] border-2 border-[#0D0431] rounded-2xl shadow-[3px_3px_0_0_#0D0431] space-y-1.5">
-                      <span className="text-xs font-heading font-black text-[#0D0431] flex items-center gap-1.5">
-                        <CheckCircle2 className="w-4 h-4 text-[#0D0431]" />
+                    <div className="p-4 bg-emerald-soft/50 border border-emerald-line rounded-xl space-y-1.5">
+                      <span className="text-xs font-mono font-semibold text-emerald-ink flex items-center gap-1.5">
+                        <CheckCircle2 className="w-4 h-4" />
                         Key Strengths
                       </span>
-                      <ul className="text-xs text-[#0D0431] space-y-1 font-medium">
+                      <ul className="text-xs text-ink space-y-1">
                         {(evaluationResult.strengths || ["Clear individual role identification"]).map(
                           (s, i) => (
                             <li key={i} className="flex items-start gap-1.5">
-                              <span className="text-[#0D0431] font-bold">•</span>
+                              <span className="text-emerald-ink font-bold">•</span>
                               <span>{s}</span>
                             </li>
                           )
@@ -2008,17 +2014,17 @@ export default function HRPrep() {
                       </ul>
                     </div>
 
-                    <div className="p-4 bg-[#FFC5B7] border-2 border-[#0D0431] rounded-2xl shadow-[3px_3px_0_0_#0D0431] space-y-1.5">
-                      <span className="text-xs font-heading font-black text-[#0D0431] flex items-center gap-1.5">
-                        <AlertTriangle className="w-4 h-4 text-[#0D0431]" />
+                    <div className="p-4 bg-coral-soft/50 border border-coral-line rounded-xl space-y-1.5">
+                      <span className="text-xs font-mono font-semibold text-coral-ink flex items-center gap-1.5">
+                        <AlertTriangle className="w-4 h-4" />
                         Areas for Improvement
                       </span>
-                      <ul className="text-xs text-[#0D0431] space-y-1 font-medium">
+                      <ul className="text-xs text-ink space-y-1">
                         {(evaluationResult.areas_for_improvement || [
                           "Incorporate quantifiable metrics into Result phase",
                         ]).map((a, i) => (
                           <li key={i} className="flex items-start gap-1.5">
-                            <span className="text-[#0D0431] font-bold">•</span>
+                            <span className="text-coral-ink font-bold">•</span>
                             <span>{a}</span>
                           </li>
                         ))}
@@ -2027,13 +2033,13 @@ export default function HRPrep() {
                   </div>
 
                   {/* One Strategic Tip */}
-                  <div className="p-4 bg-[#E4CDFB] border-2 border-[#0D0431] rounded-2xl flex items-start gap-3 text-xs text-[#0D0431] shadow-[3px_3px_0_0_#0D0431]">
-                    <Sparkles className="w-5 h-5 text-[#0D0431] shrink-0 mt-0.5" />
+                  <div className="p-4 bg-indigo-soft/50 border border-indigo-line rounded-xl flex items-start gap-3 text-xs text-ink">
+                    <Sparkles className="w-5 h-5 text-indigo-ink shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-heading font-black text-[#0D0431] block text-[11px] uppercase tracking-wider mb-0.5">
+                      <span className="font-mono font-semibold text-indigo-ink block text-[11px] uppercase tracking-wider mb-0.5">
                         Strategic Coaching Tip:
                       </span>
-                      <p className="text-[#0D0431]/90 font-sans font-medium leading-relaxed">
+                      <p className="text-ink font-sans leading-relaxed">
                         {evaluationResult.one_tip ||
                           evaluationResult.key_takeaway ||
                           "Focus heavily on the Action phase detailing your direct technical contribution and trade-offs."}
@@ -2047,16 +2053,16 @@ export default function HRPrep() {
                       <button
                         type="button"
                         onClick={() => setShowModelAnswer(!showModelAnswer)}
-                        className="text-xs font-bold font-sans text-[#896EE2] hover:text-[#0D0431] flex items-center gap-1 cursor-pointer"
+                        className="text-xs font-semibold font-sans text-indigo-ink hover:underline flex items-center gap-1 cursor-pointer"
                       >
                         <span>{showModelAnswer ? "Hide Polished Model Answer" : "Show Polished Model Answer"}</span>
                       </button>
                       {showModelAnswer && (
-                        <div className="mt-2 p-4 bg-white border-2 border-[#0D0431] rounded-2xl space-y-1 shadow-[2px_2px_0_0_#0D0431]">
-                          <span className="text-xs font-heading font-bold text-[#0D0431] block uppercase tracking-wider">
+                        <div className="mt-2 p-4 bg-surface-2 border border-line rounded-xl space-y-1">
+                          <span className="text-xs font-mono font-semibold text-ink block uppercase tracking-wider">
                             Polished STAR Rewrite:
                           </span>
-                          <p className="text-xs text-[#0D0431]/80 leading-relaxed font-sans font-medium whitespace-pre-line">
+                          <p className="text-xs text-ink-muted leading-relaxed font-sans whitespace-pre-line">
                             {evaluationResult.suggested_better_answer}
                           </p>
                         </div>
@@ -2066,14 +2072,14 @@ export default function HRPrep() {
 
                   {/* DYNAMIC FOLLOW-UP QUESTION PRACTICE */}
                   {evaluationResult.follow_up_question && (
-                    <div className="p-4 md:p-5 bg-[#FEF9CF] border-2 border-[#0D0431] rounded-2xl shadow-[4px_4px_0_0_#0D0431] space-y-3">
+                    <div className="p-4 md:p-5 bg-surface-2 border border-line rounded-xl space-y-3">
                       <div className="flex items-center gap-2">
-                        <MessageSquare className="w-4 h-4 text-[#896EE2]" />
-                        <span className="font-heading font-black text-xs uppercase tracking-wider text-[#0D0431]">
+                        <MessageSquare className="w-4 h-4 text-indigo-ink" />
+                        <span className="font-mono font-semibold text-xs uppercase tracking-wider text-indigo-ink">
                           Interviewer Follow-Up Probe:
                         </span>
                       </div>
-                      <h5 className="font-heading font-bold text-sm text-[#0D0431]">
+                      <h5 className="font-heading font-semibold text-sm text-ink">
                         "{evaluationResult.follow_up_question}"
                       </h5>
 
@@ -2084,13 +2090,13 @@ export default function HRPrep() {
                             value={followUpAnswer}
                             onChange={(e) => setFollowUpAnswer(e.target.value)}
                             placeholder="Answer the interviewer's follow-up probe directly with technical specifics and trade-offs..."
-                            className="w-full p-3 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-medium focus:outline-none transition-all resize-none shadow-[2px_2px_0_0_#0D0431]"
+                            className="w-full p-3 bg-surface text-ink placeholder:text-ink-subtle border border-line-strong rounded-lg text-xs focus:border-indigo-accent focus:outline-none transition-colors resize-none"
                           />
                           <button
                             type="button"
                             onClick={handleEvaluateFollowUp}
                             disabled={!followUpAnswer.trim() || followUpEvaluating}
-                            className="px-4 py-2 bg-[#0D0431] hover:bg-[#24195A] text-white rounded-xl text-xs font-bold transition-all disabled:opacity-50 cursor-pointer flex items-center gap-2 shadow-[2px_2px_0_0_#FEDF6A]"
+                            className="px-4 py-2 bg-cta hover:bg-cta-hover text-cta-fg rounded-lg text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer flex items-center gap-2"
                           >
                             {followUpEvaluating ? (
                               <>
@@ -2099,7 +2105,7 @@ export default function HRPrep() {
                               </>
                             ) : (
                               <>
-                                <Sparkles className="w-3.5 h-3.5 text-[#FEDF6A]" />
+                                <Sparkles className="w-3.5 h-3.5" />
                                 <span>Evaluate Follow-Up Response</span>
                               </>
                             )}
@@ -2107,33 +2113,33 @@ export default function HRPrep() {
                         </div>
                       ) : (
                         <div className="space-y-3 pt-2">
-                          <div className="p-3 bg-white border-2 border-[#0D0431] rounded-xl text-xs font-medium space-y-1 shadow-[2px_2px_0_0_#0D0431]">
+                          <div className="p-3 bg-surface border border-line rounded-lg text-xs space-y-1">
                             <div className="flex items-center justify-between">
-                              <span className="font-bold text-[#0D7A68] flex items-center gap-1">
-                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                              <span className="font-semibold text-emerald-ink flex items-center gap-1">
+                                <CheckCircle2 className="w-3.5 h-3.5" />
                                 <span>Follow-Up Response Evaluated</span>
                               </span>
                               {followUpResult && (
-                                <span className="px-2 py-0.5 rounded-md bg-[#D4FDF7] border border-[#0D0431] font-mono font-bold text-[11px]">
+                                <span className="px-2 py-0.5 rounded bg-emerald-soft text-emerald-ink border border-emerald-line font-mono font-semibold text-[11px]">
                                   Score: {followUpResult.score ?? 78}/100
                                 </span>
                               )}
                             </div>
-                            <p className="text-[#0D0431]/80 italic mt-1">"{followUpAnswer}"</p>
+                            <p className="text-ink-muted italic mt-1">"{followUpAnswer}"</p>
                           </div>
 
                           {followUpResult && (
-                            <div className="p-3 bg-[#FAF7EE] border-2 border-[#0D0431] rounded-xl space-y-2 text-xs">
+                            <div className="p-3 bg-surface border border-line rounded-lg space-y-2 text-xs">
                               <div className="flex items-center justify-between">
-                                <span className="font-heading font-black text-[#0D0431] uppercase text-[11px]">
+                                <span className="font-mono font-semibold text-ink uppercase text-[11px]">
                                   Probe Feedback: {followUpResult.overall_verdict || "Effective"}
                                 </span>
                               </div>
 
                               {followUpResult.strengths && followUpResult.strengths.length > 0 && (
                                 <div className="space-y-1">
-                                  <span className="font-bold text-emerald-700 block text-[11px]">Key Strengths:</span>
-                                  <ul className="list-disc list-inside text-[#0D0431]/80 text-[11px] space-y-0.5">
+                                  <span className="font-semibold text-emerald-ink block text-[11px]">Key Strengths:</span>
+                                  <ul className="list-disc list-inside text-ink-muted text-[11px] space-y-0.5">
                                     {followUpResult.strengths.map((s, idx) => (
                                       <li key={idx}>{s}</li>
                                     ))}
@@ -2143,8 +2149,8 @@ export default function HRPrep() {
 
                               {followUpResult.areas_for_improvement && followUpResult.areas_for_improvement.length > 0 && (
                                 <div className="space-y-1">
-                                  <span className="font-bold text-[#C7382B] block text-[11px]">Refinement Opportunity:</span>
-                                  <ul className="list-disc list-inside text-[#0D0431]/80 text-[11px] space-y-0.5">
+                                  <span className="font-semibold text-coral-ink block text-[11px]">Refinement Opportunity:</span>
+                                  <ul className="list-disc list-inside text-ink-muted text-[11px] space-y-0.5">
                                     {followUpResult.areas_for_improvement.map((a, idx) => (
                                       <li key={idx}>{a}</li>
                                     ))}
@@ -2153,7 +2159,7 @@ export default function HRPrep() {
                               )}
 
                               {followUpResult.one_tip && (
-                                <p className="text-[11px] text-[#896EE2] font-mono font-bold pt-1 border-t border-[#0D0431]/10">
+                                <p className="text-[11px] text-indigo-ink font-mono font-medium pt-1 border-t border-line">
                                   💡 {followUpResult.one_tip}
                                 </p>
                               )}
@@ -2166,7 +2172,7 @@ export default function HRPrep() {
                               setFollowUpSubmitted(false);
                               setFollowUpResult(null);
                             }}
-                            className="text-xs font-mono font-bold text-[#896EE2] hover:text-[#0D0431] underline cursor-pointer"
+                            className="text-xs font-mono font-semibold text-indigo-ink hover:underline cursor-pointer"
                           >
                             Revise Follow-Up Answer
                           </button>
@@ -2193,7 +2199,7 @@ export default function HRPrep() {
           >
             <div className="space-y-4">
               <div className="space-y-1">
-                <label className="text-[11px] font-heading font-black text-[#0D0431] uppercase">
+                <label className="text-[11px] font-mono font-semibold text-ink-muted uppercase">
                   Story Title
                 </label>
                 <input
@@ -2201,13 +2207,13 @@ export default function HRPrep() {
                   value={storyForm.title}
                   onChange={(e) => setStoryForm({ ...storyForm, title: e.target.value })}
                   placeholder="e.g. Distributed Redis Caching Architecture"
-                  className="w-full p-2.5 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-bold focus:outline-none"
+                  className="w-full p-2.5 bg-surface-2 text-ink placeholder:text-ink-subtle border border-line rounded-lg text-xs font-medium focus:bg-surface focus:border-indigo-accent focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="text-[11px] font-heading font-black text-[#0D0431] uppercase">
+                  <label className="text-[11px] font-mono font-semibold text-ink-muted uppercase">
                     Project Name
                   </label>
                   <input
@@ -2215,12 +2221,12 @@ export default function HRPrep() {
                     value={storyForm.project}
                     onChange={(e) => setStoryForm({ ...storyForm, project: e.target.value })}
                     placeholder="e.g. E-Commerce Checkout Microservice"
-                    className="w-full p-2.5 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-bold focus:outline-none"
+                    className="w-full p-2.5 bg-surface-2 text-ink placeholder:text-ink-subtle border border-line rounded-lg text-xs font-medium focus:bg-surface focus:border-indigo-accent focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[11px] font-heading font-black text-[#0D0431] uppercase">
+                  <label className="text-[11px] font-mono font-semibold text-ink-muted uppercase">
                     Tech Stack
                   </label>
                   <input
@@ -2228,15 +2234,15 @@ export default function HRPrep() {
                     value={storyForm.techStack}
                     onChange={(e) => setStoryForm({ ...storyForm, techStack: e.target.value })}
                     placeholder="e.g. Go, PostgreSQL, Redis, Kubernetes"
-                    className="w-full p-2.5 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-bold focus:outline-none"
+                    className="w-full p-2.5 bg-surface-2 text-ink placeholder:text-ink-subtle border border-line rounded-lg text-xs font-medium focus:bg-surface focus:border-indigo-accent focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Competency Tag Selector */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-heading font-black text-[#0D0431] uppercase block">
-                  Competencies & Behavioral Tags
+                <label className="text-[11px] font-mono font-semibold text-ink-muted uppercase block">
+                  Competencies &amp; Behavioral Tags
                 </label>
                 <div className="flex flex-wrap gap-1.5">
                   {[
@@ -2261,10 +2267,10 @@ export default function HRPrep() {
                             : [...current, comp];
                           setStoryForm({ ...storyForm, competencies: next });
                         }}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold border-2 border-[#0D0431] transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium border transition-colors cursor-pointer ${
                           isSelected
-                            ? "bg-[#D4FDF7] text-[#0D0431] shadow-[2px_2px_0_0_#0D0431]"
-                            : "bg-white text-[#0D0431]/70 hover:bg-[#FEF9CF]"
+                            ? "bg-emerald-soft text-emerald-ink border-emerald-line font-semibold"
+                            : "bg-surface-2 text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
                         }`}
                       >
                         {isSelected ? `✓ ${comp}` : `+ ${comp}`}
@@ -2275,68 +2281,68 @@ export default function HRPrep() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-heading font-black text-[#0D0431] uppercase">
-                  1. Situation (Context & Problem Stakes)
+                <label className="text-[11px] font-mono font-semibold text-ink-muted uppercase">
+                  1. Situation (Context &amp; Problem Stakes)
                 </label>
                 <textarea
                   rows={2}
                   value={storyForm.situation}
                   onChange={(e) => setStoryForm({ ...storyForm, situation: e.target.value })}
                   placeholder="What was the business context, constraints, and problem bottleneck?..."
-                  className="w-full p-2.5 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-medium focus:outline-none resize-none"
+                  className="w-full p-2.5 bg-surface-2 text-ink placeholder:text-ink-subtle border border-line rounded-lg text-xs focus:bg-surface focus:border-indigo-accent focus:outline-none resize-none"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-heading font-black text-[#0D0431] uppercase">
-                  2. Task (Your Goal & Responsibility)
+                <label className="text-[11px] font-mono font-semibold text-ink-muted uppercase">
+                  2. Task (Your Goal &amp; Responsibility)
                 </label>
                 <textarea
                   rows={2}
                   value={storyForm.task}
                   onChange={(e) => setStoryForm({ ...storyForm, task: e.target.value })}
                   placeholder="What was your specific individual role and key objective?..."
-                  className="w-full p-2.5 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-medium focus:outline-none resize-none"
+                  className="w-full p-2.5 bg-surface-2 text-ink placeholder:text-ink-subtle border border-line rounded-lg text-xs focus:bg-surface focus:border-indigo-accent focus:outline-none resize-none"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-heading font-black text-[#0D0431] uppercase">
-                  3. Action (Technical Decisions & Trade-Offs - Use "I")
+                <label className="text-[11px] font-mono font-semibold text-ink-muted uppercase">
+                  3. Action (Technical Decisions &amp; Trade-Offs - Use "I")
                 </label>
                 <textarea
                   rows={4}
                   value={storyForm.action}
                   onChange={(e) => setStoryForm({ ...storyForm, action: e.target.value })}
                   placeholder="What exact engineering choices, algorithms, tools, and PRs did you implement?..."
-                  className="w-full p-2.5 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-medium focus:outline-none resize-none leading-relaxed"
+                  className="w-full p-2.5 bg-surface-2 text-ink placeholder:text-ink-subtle border border-line rounded-lg text-xs focus:bg-surface focus:border-indigo-accent focus:outline-none resize-none leading-relaxed"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-heading font-black text-[#0D0431] uppercase">
-                  4. Result (Quantified Metrics & Business Impact)
+                <label className="text-[11px] font-mono font-semibold text-ink-muted uppercase">
+                  4. Result (Quantified Metrics &amp; Business Impact)
                 </label>
                 <textarea
                   rows={2}
                   value={storyForm.result}
                   onChange={(e) => setStoryForm({ ...storyForm, result: e.target.value })}
                   placeholder="What were the exact metrics achieved (latency down 50%, 99.99% uptime, $100k saved)?..."
-                  className="w-full p-2.5 bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-medium focus:outline-none resize-none"
+                  className="w-full p-2.5 bg-surface-2 text-ink placeholder:text-ink-subtle border border-line rounded-lg text-xs focus:bg-surface focus:border-indigo-accent focus:outline-none resize-none"
                 />
               </div>
 
-              <div className="pt-3 border-t-2 border-[#0D0431] flex items-center justify-end gap-3">
+              <div className="pt-3 border-t border-line flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setIsStoryModalOpen(false)}
-                  className="px-4 py-2 bg-white hover:bg-[#FEF9CF] text-[#0D0431] rounded-xl text-xs font-bold border-2 border-[#0D0431] cursor-pointer"
+                  className="px-4 py-2 bg-surface-2 hover:bg-surface-hover text-ink rounded-lg text-xs font-medium border border-line cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
                 <GpButton
                   onClick={handleSaveStoryForm}
-                  variant="stacked-yellow"
+                  variant="indigo"
                   size="md"
                 >
                   Save Master Story

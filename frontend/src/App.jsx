@@ -1,21 +1,13 @@
-import React from 'react'
-import Routings from './PageRouting/Routings'
-
-
-
+import React from "react";
+import { ThemeProvider } from "./context/ThemeContext";
+import Routings from "./PageRouting/Routings";
 
 function App() {
   return (
-    <div>
-    
-  
+    <ThemeProvider>
       <Routings />
-     
-      
-
-    </div>
-  )
+    </ThemeProvider>
+  );
 }
 
-
-export default App
+export default App;

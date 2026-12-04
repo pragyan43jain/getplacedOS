@@ -1,37 +1,45 @@
 import React from "react";
 
 /**
- * Modern Clean Status Badge Component
+ * Developer-Native Status Badge Component
  */
 export default function GpBadge({
   children,
   className = "",
-  theme = "light-purple", // "light-purple" | "yellow" | "mint" | "lime" | "blue" | "coral" | "dark"
-  size = "md", // "sm" | "md" | "lg"
+  theme = "light-purple",
+  size = "md",
   dot = false,
   shadow = false,
 }) {
-  const themeStyles = {
-    "light-purple": "bg-[#EFEAFF] text-[#6E44FF] border-[#E2DEEC]",
-    yellow: "bg-[#FEF6D6] text-[#9E6700] border-[#FFE995]",
-    "light-yellow": "bg-[#FEF9CF] text-[#9E6700] border-[#FFE995]",
-    mint: "bg-[#D8FAF4] text-[#0D7A68] border-[#B7F4E8]",
-    lime: "bg-[#EEFAEA] text-[#0D7A68] border-[#DDF7D0]",
-    blue: "bg-[#E3EEFF] text-[#1D58B5] border-[#CDE1FF]",
-    coral: "bg-[#FFE8E5] text-[#C7382B] border-[#FFC5B7]",
-    dark: "bg-[#17103D] text-white border-[#24195A]",
-  }[theme] || "bg-[#EFEAFF] text-[#6E44FF] border-[#E2DEEC]";
+  const themeStyles =
+    {
+      "light-purple": "bg-indigo-soft text-indigo-ink border-indigo-line",
+      purple: "bg-indigo-soft text-indigo-ink border-indigo-line",
+      indigo: "bg-indigo-soft text-indigo-ink border-indigo-line",
+      yellow: "bg-amber-soft text-amber-ink border-amber-line",
+      "light-yellow": "bg-amber-soft text-amber-ink border-amber-line",
+      amber: "bg-amber-soft text-amber-ink border-amber-line",
+      mint: "bg-emerald-soft text-emerald-ink border-emerald-line",
+      emerald: "bg-emerald-soft text-emerald-ink border-emerald-line",
+      lime: "bg-emerald-soft text-emerald-ink border-emerald-line",
+      blue: "bg-blue-soft text-blue-ink border-blue-line",
+      coral: "bg-coral-soft text-coral-ink border-coral-line",
+      gray: "bg-surface-2 text-ink-muted border-line",
+      neutral: "bg-surface-2 text-ink-muted border-line",
+      dark: "bg-surface-2 text-ink border-line-strong",
+    }[theme] || "bg-indigo-soft text-indigo-ink border-indigo-line";
 
-  const sizeStyles = {
-    sm: "px-2.5 py-0.5 text-[11px]",
-    md: "px-3 py-1 text-xs",
-    lg: "px-3.5 py-1.5 text-sm",
-  }[size] || "px-3 py-1 text-xs";
+  const sizeStyles =
+    {
+      sm: "px-2 py-0.5 text-[11px]",
+      md: "px-2.5 py-0.5 text-xs",
+      lg: "px-3 py-1 text-xs",
+    }[size] || "px-2.5 py-0.5 text-xs";
 
   return (
     <div
-      className={`inline-flex items-center gap-1.5 font-sans font-semibold tracking-wide rounded-full border ${themeStyles} ${sizeStyles} ${
-        shadow ? "shadow-sm" : ""
+      className={`inline-flex items-center gap-1.5 font-mono font-medium tracking-tight rounded-full border ${themeStyles} ${sizeStyles} ${
+        shadow ? "shadow-[var(--gp-shadow-sm)]" : ""
       } ${className}`}
     >
       {dot && (

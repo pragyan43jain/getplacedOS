@@ -173,45 +173,48 @@ export default function PlacementArena() {
   return (
     <div ref={containerRef} className="space-y-6 pb-20">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#E2DEEC]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-line">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-heading font-black text-[#17103D] tracking-tight flex items-center gap-2.5">
-            <Swords className="w-6 h-6 text-[#6E44FF]" />
+          <h1 className="text-2xl sm:text-3xl font-heading font-bold text-ink tracking-tight flex items-center gap-2.5">
+            <Swords className="w-6 h-6 text-indigo-ink" />
             <span>Placement Arena</span>
           </h1>
-          <p className="text-xs sm:text-sm text-[#6F6A80] mt-1">
+          <p className="text-xs sm:text-sm text-ink-muted mt-1">
             Compare benchmark scores, compete in weekly coding squads, and track peer standing.
           </p>
         </div>
 
         {/* Tab Switcher */}
-        <div className="inline-flex items-center p-1 bg-white border border-[#E2DEEC] rounded-xl shadow-sm self-start text-xs font-semibold">
+        <div className="inline-flex items-center p-1 bg-surface border border-line rounded-xl shadow-[var(--gp-shadow-sm)] self-start text-xs font-semibold">
           <button
+            type="button"
             onClick={() => setActiveTab("leaderboard")}
             className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
               activeTab === "leaderboard"
-                ? "bg-[#17103D] text-white shadow-sm"
-                : "text-[#6F6A80] hover:text-[#17103D]"
+                ? "bg-cta text-cta-fg shadow-[var(--gp-shadow-sm)]"
+                : "text-ink-muted hover:text-ink hover:bg-surface-2"
             }`}
           >
             Leaderboard
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab("squad")}
             className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
               activeTab === "squad"
-                ? "bg-[#17103D] text-white shadow-sm"
-                : "text-[#6F6A80] hover:text-[#17103D]"
+                ? "bg-cta text-cta-fg shadow-[var(--gp-shadow-sm)]"
+                : "text-ink-muted hover:text-ink hover:bg-surface-2"
             }`}
           >
             My Squad
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab("challenges")}
             className={`px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
               activeTab === "challenges"
-                ? "bg-[#17103D] text-white shadow-sm"
-                : "text-[#6F6A80] hover:text-[#17103D]"
+                ? "bg-cta text-cta-fg shadow-[var(--gp-shadow-sm)]"
+                : "text-ink-muted hover:text-ink hover:bg-surface-2"
             }`}
           >
             Challenges
@@ -221,49 +224,49 @@ export default function PlacementArena() {
 
       {/* Personal Compact Metric Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-        <div className="bg-white border border-[#E2DEEC] rounded-2xl p-4 shadow-[0_2px_8px_rgba(23,16,61,0.02)] space-y-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6F6A80]">
+        <div className="bg-surface border border-line rounded-2xl p-4 shadow-[var(--gp-shadow-sm)] space-y-1">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-subtle">
             Your Rank
           </span>
-          <div className="text-xl sm:text-2xl font-black text-[#17103D] flex items-baseline gap-1">
+          <div className="text-xl sm:text-2xl font-mono font-bold text-ink flex items-baseline gap-1">
             <span>#{currentUserEntry?.rank ? currentUserEntry.rank : "–"}</span>
-            <span className="text-xs font-medium text-[#6F6A80]">/ {leaderboardData?.totalParticipants || topRankers.length || "–"}</span>
+            <span className="text-xs font-medium text-ink-muted">/ {leaderboardData?.totalParticipants || topRankers.length || "–"}</span>
           </div>
         </div>
 
-        <div className="bg-white border border-[#E2DEEC] rounded-2xl p-4 shadow-[0_2px_8px_rgba(23,16,61,0.02)] space-y-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6F6A80]">
+        <div className="bg-surface border border-line rounded-2xl p-4 shadow-[var(--gp-shadow-sm)] space-y-1">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-subtle">
             Readiness Score
           </span>
-          <div className="text-xl sm:text-2xl font-black text-[#6E44FF]">
+          <div className="text-xl sm:text-2xl font-mono font-bold text-indigo-ink">
             {currentUserEntry?.readinessScore !== undefined && currentUserEntry?.readinessScore !== null ? `${currentUserEntry.readinessScore}%` : "–"}
           </div>
         </div>
 
-        <div className="bg-white border border-[#E2DEEC] rounded-2xl p-4 shadow-[0_2px_8px_rgba(23,16,61,0.02)] space-y-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6F6A80]">
+        <div className="bg-surface border border-line rounded-2xl p-4 shadow-[var(--gp-shadow-sm)] space-y-1">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-subtle">
             Problems Solved
           </span>
-          <div className="text-xl sm:text-2xl font-black text-[#17103D]">
+          <div className="text-xl sm:text-2xl font-mono font-bold text-ink">
             {currentUserEntry?.problemsSolved ?? 0}
           </div>
         </div>
 
-        <div className="bg-white border border-[#E2DEEC] rounded-2xl p-4 shadow-[0_2px_8px_rgba(23,16,61,0.02)] space-y-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6F6A80]">
+        <div className="bg-surface border border-line rounded-2xl p-4 shadow-[var(--gp-shadow-sm)] space-y-1">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-subtle">
             Active Streak
           </span>
-          <div className="text-xl sm:text-2xl font-black text-[#9E6700] flex items-center gap-1">
-            <Flame className="w-4 h-4 text-[#FFD84D] fill-[#FFD84D]" />
+          <div className="text-xl sm:text-2xl font-mono font-bold text-amber-ink flex items-center gap-1">
+            <Flame className="w-4 h-4 text-amber-accent fill-amber-accent" />
             <span>{currentUserEntry?.streakDays ?? currentUserEntry?.streak ?? 0}d</span>
           </div>
         </div>
 
-        <div className="col-span-2 sm:col-span-1 bg-white border border-[#E2DEEC] rounded-2xl p-4 shadow-[0_2px_8px_rgba(23,16,61,0.02)] space-y-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6F6A80]">
+        <div className="col-span-2 sm:col-span-1 bg-surface border border-line rounded-2xl p-4 shadow-[var(--gp-shadow-sm)] space-y-1">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-subtle">
             Target Company
           </span>
-          <div className="text-sm font-bold text-[#17103D] truncate">
+          <div className="text-sm font-semibold text-ink truncate">
             {currentUserEntry?.targetCompany || currentUserEntry?.targetJobRole || "Tier 1 Tech"}
           </div>
         </div>
@@ -273,29 +276,29 @@ export default function PlacementArena() {
       {activeTab === "leaderboard" && (
         <div className="space-y-4">
           {/* Filters Bar */}
-          <div className="bg-white border border-[#E2DEEC] rounded-2xl p-3.5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="bg-surface border border-line rounded-2xl p-3.5 shadow-[var(--gp-shadow-sm)] flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="relative w-full sm:w-72">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#6F6A80]" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" />
               <input
                 type="text"
                 value={searchCollege}
                 onChange={(e) => setSearchCollege(e.target.value)}
                 placeholder="Filter by university (e.g. VIT)..."
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-[#F8F8F5] border border-[#E2DEEC] rounded-xl focus:outline-none focus:border-[#6E44FF]"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-surface-2 text-ink placeholder-ink-subtle border border-line rounded-xl focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-colors"
               />
             </div>
 
-            <span className="text-xs text-[#6F6A80] font-medium self-end sm:self-center">
+            <span className="text-xs text-ink-muted font-medium self-end sm:self-center">
               Showing top rankers & your cohort standing
             </span>
           </div>
 
           {/* Clean Leaderboard Table */}
-          <div className="bg-white border border-[#E2DEEC] rounded-2xl overflow-hidden shadow-[0_2px_8px_rgba(23,16,61,0.03)]">
+          <div className="bg-surface border border-line rounded-2xl overflow-hidden shadow-[var(--gp-shadow-sm)]">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F8F8F5] text-[#6F6A80] font-semibold uppercase tracking-wider text-[11px] border-b border-[#E2DEEC]">
+                  <tr className="bg-surface-2 text-ink-muted font-mono font-semibold uppercase tracking-wider text-[11px] border-b border-line">
                     <th className="py-3 px-4 w-16">Rank</th>
                     <th className="py-3 px-4">Candidate</th>
                     <th className="py-3 px-4">College</th>
@@ -305,7 +308,7 @@ export default function PlacementArena() {
                     <th className="py-3 px-4 text-right">Readiness</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2DEEC]">
+                <tbody className="divide-y divide-line">
                   {topRankers.map((ranker, idx) => {
                     const isSelf = ranker.isCurrentUser;
                     const rank = ranker.rank || idx + 1;
@@ -316,21 +319,21 @@ export default function PlacementArena() {
                         key={ranker.userId || idx}
                         className={`transition-colors ${
                           isSelf
-                            ? "bg-[#FEF6D6]/40 font-bold text-[#17103D]"
-                            : "hover:bg-[#F8F8F5]/60 text-[#17103D]"
+                            ? "bg-amber-soft/70 font-semibold text-ink"
+                            : "hover:bg-surface-hover text-ink"
                         }`}
                       >
                         <td className="py-3 px-4 font-mono font-bold">
                           {rank === 1 ? (
-                            <span className="inline-flex items-center gap-1 text-[#9E6700]">
-                              <Crown className="w-4 h-4 fill-[#FFD84D]" /> 1
+                            <span className="inline-flex items-center gap-1 text-amber-ink">
+                              <Crown className="w-4 h-4 text-amber-accent fill-amber-accent" /> 1
                             </span>
                           ) : rank === 2 ? (
-                            <span className="inline-flex items-center gap-1 text-[#6F6A80]">
+                            <span className="inline-flex items-center gap-1 text-ink-muted">
                               <Medal className="w-3.5 h-3.5" /> 2
                             </span>
                           ) : rank === 3 ? (
-                            <span className="inline-flex items-center gap-1 text-[#9E6700]">
+                            <span className="inline-flex items-center gap-1 text-amber-ink">
                               <Medal className="w-3.5 h-3.5" /> 3
                             </span>
                           ) : (
@@ -341,25 +344,25 @@ export default function PlacementArena() {
                           <div className="flex items-center gap-2">
                             <span className="truncate">{ranker.name}</span>
                             {isSelf && (
-                              <span className="text-[10px] px-1.5 py-0.2 rounded bg-[#FFD84D] text-[#17103D] font-bold">
+                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-soft text-amber-ink border border-amber-line font-mono font-bold">
                                 You
                               </span>
                             )}
                           </div>
                         </td>
-                        <td className="py-3 px-4 text-[#6F6A80] truncate max-w-[140px]">
+                        <td className="py-3 px-4 text-ink-muted truncate max-w-[140px]">
                           {ranker.college || "VIT Chennai"}
                         </td>
-                        <td className="py-3 px-4 text-[#6F6A80] truncate max-w-[150px]">
+                        <td className="py-3 px-4 text-ink-muted truncate max-w-[150px]">
                           {ranker.targetCompany || ranker.targetJobRole || "Tier 1 Tech"}
                         </td>
                         <td className="py-3 px-4 text-center font-mono">
                           {ranker.problemsSolved ?? 0}
                         </td>
-                        <td className="py-3 px-4 text-center font-mono text-[#9E6700]">
+                        <td className="py-3 px-4 text-center font-mono text-amber-ink">
                           {rankerStreak ? `${rankerStreak}d` : "–"}
                         </td>
-                        <td className="py-3 px-4 text-right font-mono font-bold text-[#6E44FF]">
+                        <td className="py-3 px-4 text-right font-mono font-bold text-indigo-ink">
                           {ranker.readinessScore ?? 0}%
                         </td>
                       </tr>
@@ -375,26 +378,28 @@ export default function PlacementArena() {
       {/* TAB 2: MY SQUAD */}
       {activeTab === "squad" && (
         !squadData ? (
-          <div className="bg-white border border-[#E2DEEC] rounded-2xl p-8 sm:p-10 shadow-sm text-center max-w-xl mx-auto space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-[#F2F0FA] text-[#6E44FF] flex items-center justify-center mx-auto shadow-sm">
+          <div className="bg-surface border border-line rounded-2xl p-8 sm:p-10 shadow-[var(--gp-shadow-sm)] text-center max-w-xl mx-auto space-y-4">
+            <div className="w-14 h-14 rounded-2xl bg-indigo-soft border border-indigo-line text-indigo-ink flex items-center justify-center mx-auto">
               <Users className="w-7 h-7" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-lg font-bold text-[#17103D]">No Squad Yet</h3>
-              <p className="text-xs text-[#6F6A80] max-w-md mx-auto leading-relaxed">
+              <h3 className="text-lg font-heading font-bold text-ink">No Squad Yet</h3>
+              <p className="text-xs text-ink-muted max-w-md mx-auto leading-relaxed">
                 Join a peer study squad or create your own to share milestones, solve DSA challenges collaboratively, and cheer on each other's placement journey.
               </p>
             </div>
             <div className="flex items-center justify-center gap-3 pt-2">
               <button
+                type="button"
                 onClick={() => setShowCreateSquadModal(true)}
-                className="px-4 py-2 rounded-xl border border-[#E2DEEC] hover:bg-[#F2F0FA] text-xs font-bold text-[#17103D] transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-line bg-surface-2 hover:bg-surface-hover text-xs font-semibold text-ink transition-colors cursor-pointer"
               >
                 Create Squad
               </button>
               <button
+                type="button"
                 onClick={() => setShowJoinSquadModal(true)}
-                className="px-4 py-2 rounded-xl bg-[#17103D] hover:bg-[#24195A] text-xs font-bold text-white transition-colors cursor-pointer shadow-sm"
+                className="px-4 py-2 rounded-xl bg-cta hover:bg-cta-hover text-xs font-semibold text-cta-fg transition-colors cursor-pointer shadow-[var(--gp-shadow-sm)]"
               >
                 Join with Code
               </button>
@@ -404,14 +409,14 @@ export default function PlacementArena() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Squad Details & Members */}
             <div className="lg:col-span-2 space-y-4">
-              <div className="bg-white border border-[#E2DEEC] rounded-2xl p-5 shadow-sm space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E2DEEC]">
+              <div className="bg-surface border border-line rounded-2xl p-5 shadow-[var(--gp-shadow-sm)] space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-line">
                   <div>
-                    <h3 className="text-base font-bold text-[#17103D] flex items-center gap-2">
-                      <Users className="w-4 h-4 text-[#6E44FF]" />
+                    <h3 className="text-base font-heading font-bold text-ink flex items-center gap-2">
+                      <Users className="w-4 h-4 text-indigo-ink" />
                       <span>{squadData.name}</span>
                     </h3>
-                    <p className="text-xs text-[#6F6A80] mt-0.5">
+                    <p className="text-xs text-ink-muted mt-0.5">
                       {squadData.description || "Collaborative peer group practicing DSA daily."}
                     </p>
                   </div>
@@ -419,27 +424,30 @@ export default function PlacementArena() {
                   <div className="flex items-center gap-2 flex-wrap">
                     {squadData.code && (
                       <button
+                        type="button"
                         onClick={() => {
                           navigator.clipboard.writeText(squadData.code);
                           setCopiedCode(true);
                           setTimeout(() => setCopiedCode(false), 2000);
                         }}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FEF6D6] hover:bg-[#FEDF6A] text-xs font-mono font-bold text-[#9E6700] border border-[#FFD84D] transition-colors cursor-pointer shadow-sm"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-soft hover:bg-amber-accent/20 text-xs font-mono font-bold text-amber-ink border border-amber-line transition-colors cursor-pointer"
                         title="Click to copy squad invite code"
                       >
-                        {copiedCode ? <Check className="w-3.5 h-3.5 text-[#0D7A68]" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedCode ? <Check className="w-3.5 h-3.5 text-emerald-ink" /> : <Copy className="w-3.5 h-3.5" />}
                         <span>{copiedCode ? "Copied!" : `Code: ${squadData.code}`}</span>
                       </button>
                     )}
                     <button
+                      type="button"
                       onClick={() => setShowCreateSquadModal(true)}
-                      className="px-3 py-1.5 rounded-xl border border-[#E2DEEC] hover:bg-[#F2F0FA] text-xs font-semibold text-[#17103D] transition-colors cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl border border-line bg-surface-2 hover:bg-surface-hover text-xs font-semibold text-ink transition-colors cursor-pointer"
                     >
                       Create Squad
                     </button>
                     <button
+                      type="button"
                       onClick={() => setShowJoinSquadModal(true)}
-                      className="px-3 py-1.5 rounded-xl bg-[#17103D] hover:bg-[#24195A] text-xs font-semibold text-white transition-colors cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-cta hover:bg-cta-hover text-xs font-semibold text-cta-fg transition-colors cursor-pointer"
                     >
                       Join Code
                     </button>
@@ -448,24 +456,24 @@ export default function PlacementArena() {
 
                 {/* Members Grid */}
                 <div className="space-y-2">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6F6A80]">
+                  <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-subtle">
                     Squad Members ({squadData.members?.length || 0})
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {(squadData.members || []).map((m, i) => (
                       <div
                         key={m.userId || i}
-                        className="p-3 rounded-xl bg-[#F8F8F5] border border-[#E2DEEC] flex items-center justify-between"
+                        className="p-3 rounded-xl bg-surface-2 border border-line flex items-center justify-between"
                       >
                         <div className="flex items-center gap-2.5">
-                          <div className="w-7 h-7 rounded-full bg-white border border-[#E2DEEC] flex items-center justify-center font-bold text-xs text-[#17103D]">
+                          <div className="w-7 h-7 rounded-full bg-surface border border-line flex items-center justify-center font-mono font-bold text-xs text-ink">
                             {(m.name || "U").slice(0, 2).toUpperCase()}
                           </div>
-                          <div className="text-xs font-medium text-[#17103D] truncate">
+                          <div className="text-xs font-medium text-ink truncate">
                             {m.name || "Member"}
                           </div>
                         </div>
-                        <span className="text-xs font-mono font-bold text-[#6E44FF]">
+                        <span className="text-xs font-mono font-bold text-indigo-ink">
                           {m.readinessScore !== undefined && m.readinessScore !== null ? `${m.readinessScore}%` : (m.score || "–")}
                         </span>
                       </div>
@@ -476,42 +484,42 @@ export default function PlacementArena() {
             </div>
 
             {/* Squad Live Discussion */}
-            <div className="bg-white border border-[#E2DEEC] rounded-2xl p-4 shadow-sm flex flex-col h-[400px]">
-              <div className="flex items-center gap-2 pb-2.5 border-b border-[#E2DEEC]">
-                <MessageSquare className="w-4 h-4 text-[#6F6A80]" />
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#17103D]">
+            <div className="bg-surface border border-line rounded-2xl p-4 shadow-[var(--gp-shadow-sm)] flex flex-col h-[400px]">
+              <div className="flex items-center gap-2 pb-2.5 border-b border-line">
+                <MessageSquare className="w-4 h-4 text-ink-muted" />
+                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-ink">
                   Squad Chat
                 </h4>
               </div>
 
               <div className="flex-1 overflow-y-auto py-3 space-y-2 text-xs">
                 {(squadData.messages || []).length === 0 ? (
-                  <div className="p-6 text-center text-xs text-[#6F6A80]">
+                  <div className="p-6 text-center text-xs text-ink-muted">
                     No messages in squad chat yet. Say hello to your squad!
                   </div>
                 ) : (
                   (squadData.messages || []).map((msg, idx) => (
-                    <div key={idx} className="p-2 rounded-xl bg-[#F8F8F5] space-y-0.5">
-                      <span className="font-bold text-[#17103D]">
+                    <div key={idx} className="p-2.5 rounded-xl bg-surface-2 border border-line space-y-0.5">
+                      <span className="font-semibold text-ink">
                         {msg.senderName || msg.user || msg.sender || "Squad Member"}:{" "}
                       </span>
-                      <span className="text-[#6F6A80]">{msg.text}</span>
+                      <span className="text-ink-muted">{msg.text}</span>
                     </div>
                   ))
                 )}
               </div>
 
-              <form onSubmit={handleSendMessage} className="pt-2 border-t border-[#E2DEEC] flex gap-2">
+              <form onSubmit={handleSendMessage} className="pt-2 border-t border-line flex gap-2">
                 <input
                   type="text"
                   value={chatMessage}
                   onChange={(e) => setChatMessage(e.target.value)}
                   placeholder="Message squad..."
-                  className="flex-1 bg-[#F8F8F5] border border-[#E2DEEC] rounded-xl px-3 py-1.5 text-xs text-[#17103D] focus:outline-none focus:border-[#6E44FF]"
+                  className="flex-1 bg-surface-2 border border-line rounded-xl px-3 py-1.5 text-xs text-ink placeholder-ink-subtle focus:outline-none focus:border-indigo-accent"
                 />
                 <button
                   type="submit"
-                  className="p-2 rounded-xl bg-[#17103D] text-white hover:bg-[#24195A] transition-colors cursor-pointer"
+                  className="p-2 rounded-xl bg-cta text-cta-fg hover:bg-cta-hover transition-colors cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
                 </button>
@@ -555,35 +563,36 @@ export default function PlacementArena() {
           ).map((chal) => (
             <div
               key={chal.id}
-              className="bg-white border border-[#E2DEEC] rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4 hover:border-[#C8C3D8] transition-all"
+              className="bg-surface border border-line rounded-2xl p-5 shadow-[var(--gp-shadow-sm)] flex flex-col justify-between space-y-4 hover:border-line-strong transition-all"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <GpBadge theme="mint" size="sm">
                     +{chal.xpReward || chal.xp || 0} XP
                   </GpBadge>
-                  <span className="text-[11px] font-mono text-[#6F6A80] flex items-center gap-1">
+                  <span className="text-[11px] font-mono text-ink-muted flex items-center gap-1">
                     <Clock className="w-3 h-3" />
                     {chal.endsInDays ? `${chal.endsInDays} days left` : chal.deadline || "Active"}
                   </span>
                 </div>
 
-                <h4 className="text-sm font-bold text-[#17103D]">{chal.title}</h4>
-                <p className="text-xs text-[#6F6A80] leading-relaxed">{chal.description || chal.desc}</p>
+                <h4 className="text-sm font-heading font-bold text-ink">{chal.title}</h4>
+                <p className="text-xs text-ink-muted leading-relaxed">{chal.description || chal.desc}</p>
               </div>
 
-              <div className="pt-3 border-t border-[#E2DEEC] flex items-center justify-between">
-                <span className="text-[11px] text-[#6F6A80]">
+              <div className="pt-3 border-t border-line flex items-center justify-between">
+                <span className="text-[11px] text-ink-muted">
                   {(chal.participantsCount ?? chal.participants) || 0} candidates enrolled
                 </span>
 
                 <button
+                  type="button"
                   onClick={() => handleJoinChallenge(chal.id)}
                   disabled={joinedChallenges[chal.id]}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                     joinedChallenges[chal.id]
-                      ? "bg-[#D8FAF4] text-[#0D7A68] border border-[#B7F4E8]"
-                      : "bg-[#17103D] hover:bg-[#24195A] text-white shadow-sm"
+                      ? "bg-emerald-soft text-emerald-ink border border-emerald-line"
+                      : "bg-cta hover:bg-cta-hover text-cta-fg shadow-[var(--gp-shadow-sm)]"
                   }`}
                 >
                   {joinedChallenges[chal.id] ? "Enrolled" : "Enroll Challenge"}
@@ -596,47 +605,51 @@ export default function PlacementArena() {
 
       {/* Modal: Create Squad */}
       {showCreateSquadModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17103D]/40 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-6 border border-[#E2DEEC] max-w-md w-full shadow-xl space-y-4 animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between pb-2 border-b border-[#E2DEEC]">
-              <h3 className="text-sm font-bold text-[#17103D]">Create Peer Squad</h3>
-              <button onClick={() => setShowCreateSquadModal(false)} className="text-[#6F6A80] hover:text-[#17103D]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay backdrop-blur-sm">
+          <div className="bg-surface rounded-2xl p-6 border border-line-strong max-w-md w-full shadow-[var(--gp-shadow-lg)] space-y-4 animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between pb-2.5 border-b border-line">
+              <h3 className="text-sm font-heading font-bold text-ink">Create Peer Squad</h3>
+              <button
+                type="button"
+                onClick={() => setShowCreateSquadModal(false)}
+                className="p-1.5 rounded-lg bg-surface-2 hover:bg-surface-hover text-ink-muted hover:text-ink border border-line transition-colors cursor-pointer"
+              >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <form onSubmit={handleCreateSquad} className="space-y-3 text-xs">
               <div>
-                <label className="block font-semibold text-[#6F6A80] mb-1">Squad Name</label>
+                <label className="block font-semibold text-ink-muted mb-1">Squad Name</label>
                 <input
                   type="text"
                   value={newSquadName}
                   onChange={(e) => setNewSquadName(e.target.value)}
                   placeholder="e.g. SDE Grinders"
                   required
-                  className="w-full bg-[#F8F8F5] border border-[#E2DEEC] rounded-xl px-3 py-2 text-sm text-[#17103D] focus:outline-none focus:border-[#6E44FF]"
+                  className="w-full bg-surface-2 border border-line rounded-xl px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20"
                 />
               </div>
               <div>
-                <label className="block font-semibold text-[#6F6A80] mb-1">Description</label>
+                <label className="block font-semibold text-ink-muted mb-1">Description</label>
                 <input
                   type="text"
                   value={newSquadDesc}
                   onChange={(e) => setNewSquadDesc(e.target.value)}
                   placeholder="Target goals & prep focus"
-                  className="w-full bg-[#F8F8F5] border border-[#E2DEEC] rounded-xl px-3 py-2 text-sm text-[#17103D] focus:outline-none focus:border-[#6E44FF]"
+                  className="w-full bg-surface-2 border border-line rounded-xl px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20"
                 />
               </div>
               <div className="pt-2 flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowCreateSquadModal(false)}
-                  className="px-3 py-1.5 rounded-xl border border-[#E2DEEC] text-xs font-semibold"
+                  className="px-3 py-1.5 rounded-xl border border-line bg-surface-2 hover:bg-surface-hover text-xs font-semibold text-ink transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded-xl bg-[#17103D] text-white text-xs font-bold hover:bg-[#24195A]"
+                  className="px-4 py-1.5 rounded-xl bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Create Squad
                 </button>
@@ -648,37 +661,41 @@ export default function PlacementArena() {
 
       {/* Modal: Join Squad */}
       {showJoinSquadModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17103D]/40 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-6 border border-[#E2DEEC] max-w-md w-full shadow-xl space-y-4 animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between pb-2 border-b border-[#E2DEEC]">
-              <h3 className="text-sm font-bold text-[#17103D]">Join Squad</h3>
-              <button onClick={() => setShowJoinSquadModal(false)} className="text-[#6F6A80] hover:text-[#17103D]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay backdrop-blur-sm">
+          <div className="bg-surface rounded-2xl p-6 border border-line-strong max-w-md w-full shadow-[var(--gp-shadow-lg)] space-y-4 animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between pb-2.5 border-b border-line">
+              <h3 className="text-sm font-heading font-bold text-ink">Join Squad</h3>
+              <button
+                type="button"
+                onClick={() => setShowJoinSquadModal(false)}
+                className="p-1.5 rounded-lg bg-surface-2 hover:bg-surface-hover text-ink-muted hover:text-ink border border-line transition-colors cursor-pointer"
+              >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <form onSubmit={handleJoinSquad} className="space-y-3 text-xs">
               <div>
-                <label className="block font-semibold text-[#6F6A80] mb-1">Squad Code</label>
+                <label className="block font-semibold text-ink-muted mb-1">Squad Code</label>
                 <input
                   type="text"
                   value={joinCode}
                   onChange={(e) => setJoinCode(e.target.value)}
                   placeholder="Enter 6-digit squad code"
                   required
-                  className="w-full bg-[#F8F8F5] border border-[#E2DEEC] rounded-xl px-3 py-2 text-sm font-mono text-[#17103D] focus:outline-none focus:border-[#6E44FF]"
+                  className="w-full bg-surface-2 border border-line rounded-xl px-3 py-2 text-sm font-mono text-ink placeholder-ink-subtle focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20"
                 />
               </div>
               <div className="pt-2 flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowJoinSquadModal(false)}
-                  className="px-3 py-1.5 rounded-xl border border-[#E2DEEC] text-xs font-semibold"
+                  className="px-3 py-1.5 rounded-xl border border-line bg-surface-2 hover:bg-surface-hover text-xs font-semibold text-ink transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded-xl bg-[#17103D] text-white text-xs font-bold hover:bg-[#24195A]"
+                  className="px-4 py-1.5 rounded-xl bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Join Squad
                 </button>

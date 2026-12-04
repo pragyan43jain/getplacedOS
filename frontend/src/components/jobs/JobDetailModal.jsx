@@ -144,72 +144,72 @@ export default function JobDetailModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0D0431]/75 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-overlay backdrop-blur-sm animate-in fade-in duration-150">
       {/* Click outside backdrop */}
       <div className="fixed inset-0" onClick={onClose} />
 
       {/* Main Modal Container */}
       <div
-        className="relative z-10 w-full max-w-4xl max-h-[92vh] bg-white border-2 border-[#0D0431] rounded-3xl shadow-[8px_8px_0_0_#0D0431] flex flex-col overflow-hidden text-[#0D0431] font-sans animate-in zoom-in-95 duration-200"
+        className="relative z-10 w-full max-w-4xl max-h-[92vh] bg-surface border border-line-strong rounded-2xl shadow-[var(--gp-shadow-lg)] flex flex-col overflow-hidden text-ink font-sans animate-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Ribbon / Titlebar */}
-        <div className="p-6 pb-4 border-b-2 border-[#0D0431] bg-[#FEF9CF] flex items-start justify-between gap-4">
+        <div className="p-6 pb-4 border-b border-line bg-surface-2/60 flex items-start justify-between gap-4">
           <div className="flex items-start gap-4 min-w-0">
-            <div className="w-14 h-14 rounded-2xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] flex items-center justify-center font-heading font-black text-xl text-[#0D0431] overflow-hidden shrink-0">
+            <div className="w-14 h-14 rounded-xl bg-surface-2 border border-line flex items-center justify-center font-heading font-bold text-xl text-indigo-ink overflow-hidden shrink-0">
               {!hasImgError && companyLogo ? (
                 <img
                   src={companyLogo}
                   alt={employerName}
-                  className="w-full h-full object-contain p-2 bg-white"
+                  className="w-full h-full object-contain p-2 bg-white/95"
                   onError={() => setHasImgError(true)}
                 />
               ) : (
-                <span className="font-heading font-black text-2xl text-[#0D0431]">{initial}</span>
+                <span className="font-heading font-bold text-2xl text-indigo-ink">{initial}</span>
               )}
             </div>
 
             <div className="space-y-1.5 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-mono font-bold text-[#0D0431]/80 tracking-wider uppercase">
+                <span className="text-xs font-mono font-semibold text-ink-muted tracking-wider uppercase">
                   {employerName}
                 </span>
                 {isDemo ? (
-                  <GpBadge theme="light-purple" size="sm">
+                  <GpBadge theme="indigo" size="sm">
                     Demo Listing
                   </GpBadge>
                 ) : (
-                  <GpBadge theme="mint" size="sm">
+                  <GpBadge theme="emerald" size="sm">
                     <ShieldCheck className="w-3 h-3 mr-0.5" />
                     Verified Official
                   </GpBadge>
                 )}
                 {job.fitStatus && (
-                  <GpBadge theme="yellow" size="sm">
+                  <GpBadge theme="amber" size="sm">
                     {job.fitStatus}
                   </GpBadge>
                 )}
               </div>
 
-              <h1 className="text-xl sm:text-2xl font-heading font-black text-[#0D0431] tracking-tight leading-tight">
+              <h1 className="text-xl sm:text-2xl font-heading font-bold text-ink tracking-tight leading-tight">
                 {title}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-[#0D0431]/70 pt-0.5">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-ink-muted pt-0.5">
                 <span className="flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#0D0431]" />
+                  <MapPin className="w-3.5 h-3.5 text-ink-subtle" />
                   {isRemote ? "Remote / Distributed" : `${city}, India`}
                 </span>
                 <span>•</span>
-                <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#0D0431] text-[11px] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-surface border border-line text-[11px] font-medium text-ink">
                   {workMode}
                 </span>
                 <span>•</span>
-                <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#0D0431] text-[11px] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-surface border border-line text-[11px] font-medium text-ink">
                   {employmentType}
                 </span>
                 <span>•</span>
-                <span className="font-heading font-black text-xs text-[#0D0431] px-2.5 py-0.5 rounded-lg bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
+                <span className="font-mono font-semibold text-xs text-amber-ink px-2.5 py-0.5 rounded-md bg-amber-soft border border-amber-line">
                   {salary}
                 </span>
               </div>
@@ -221,19 +221,19 @@ export default function JobDetailModal({
               type="button"
               onClick={handleShare}
               title="Share job link"
-              className="p-2.5 rounded-xl bg-white hover:bg-[#FEF9CF] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer"
+              className="p-2 rounded-lg bg-surface hover:bg-surface-hover text-ink-muted hover:text-ink border border-line transition-colors cursor-pointer"
             >
-              {copied ? <Check className="w-4 h-4 text-[#896EE2]" /> : <Share2 className="w-4 h-4" />}
+              {copied ? <Check className="w-4 h-4 text-emerald-ink" /> : <Share2 className="w-4 h-4" />}
             </button>
 
             <button
               type="button"
               onClick={() => onToggleSave(job)}
               title={job.isSaved ? "Saved to your list" : "Save job"}
-              className={`p-2.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer ${
+              className={`p-2 rounded-lg border transition-colors cursor-pointer ${
                 job.isSaved
-                  ? "bg-[#FEDF6A] text-[#0D0431]"
-                  : "bg-white hover:bg-[#FEF9CF] text-[#0D0431]"
+                  ? "bg-amber-soft text-amber-ink border-amber-line"
+                  : "bg-surface hover:bg-surface-hover text-ink-muted hover:text-ink border-line"
               }`}
             >
               <Bookmark className={`w-4 h-4 ${job.isSaved ? "fill-current" : ""}`} />
@@ -242,7 +242,7 @@ export default function JobDetailModal({
             <button
               type="button"
               onClick={onClose}
-              className="p-2.5 rounded-xl bg-white hover:bg-[#F85B52] hover:text-white text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer"
+              className="p-2 rounded-lg bg-surface hover:bg-coral-soft hover:text-coral-ink hover:border-coral-line text-ink-muted border border-line transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -250,7 +250,7 @@ export default function JobDetailModal({
         </div>
 
         {/* Tab Navigation */}
-        <div className="px-6 border-b-2 border-[#0D0431] bg-white flex items-center gap-2 overflow-x-auto pt-2">
+        <div className="px-6 border-b border-line bg-surface flex items-center gap-2 overflow-x-auto pt-2">
           {[
             { id: "overview", label: "Job Details & Specs" },
             { id: "match", label: `Fit Analysis (${matchScore != null ? `${matchScore}%` : "Unassessed"})` },
@@ -261,10 +261,10 @@ export default function JobDetailModal({
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`px-4 py-2.5 text-xs font-bold tracking-wide rounded-t-xl transition-all shrink-0 cursor-pointer ${
+              className={`px-4 py-2.5 text-xs font-semibold tracking-wide rounded-t-lg transition-colors shrink-0 cursor-pointer ${
                 activeTab === tab.id
-                  ? "bg-[#FEDF6A] text-[#0D0431] border-2 border-b-0 border-[#0D0431] shadow-none"
-                  : "text-[#0D0431]/70 hover:text-[#0D0431] hover:bg-[#FEF9CF]"
+                  ? "bg-surface-2 text-ink border border-b-0 border-line"
+                  : "text-ink-muted hover:text-ink hover:bg-surface-2/50"
               }`}
             >
               {tab.label}
@@ -273,19 +273,19 @@ export default function JobDetailModal({
         </div>
 
         {/* Modal Scrollable Body */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
+        <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-surface">
           {activeTab === "overview" && (
             <div className="space-y-6">
               {/* Highlight Match Bar */}
-              <div className="p-4 rounded-2xl bg-[#D4FDF7] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="p-4 rounded-xl bg-emerald-soft border border-emerald-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-[#0D0431]" />
-                    <span className="text-xs font-heading font-black text-[#0D0431] uppercase">
+                    <Sparkles className="w-4 h-4 text-emerald-ink" />
+                    <span className="text-xs font-mono font-semibold text-emerald-ink uppercase">
                       GetPlaced Match Score: {matchScore != null ? `${matchScore}%` : "Unassessed"}
                     </span>
                   </div>
-                  <p className="text-xs text-[#0D0431]/80 font-medium">
+                  <p className="text-xs text-ink-muted font-medium">
                     {job.readinessComparison?.summaryNote ||
                       `Calibrated fit for your target role and skill profile.`}
                   </p>
@@ -295,16 +295,16 @@ export default function JobDetailModal({
                   <button
                     type="button"
                     onClick={handleCanIApply}
-                    className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#FEF9CF] border-2 border-[#0D0431] text-[#0D0431] text-xs font-bold shadow-[2px_2px_0_0_#0D0431] transition-all flex items-center gap-1.5 cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+                    className="px-3.5 py-1.5 rounded-lg bg-surface hover:bg-surface-hover border border-line text-ink text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#0D0431]" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-ink" />
                     <span>Can I Apply?</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setActiveTab("match")}
-                    className="px-3.5 py-1.5 rounded-xl bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431] border-2 border-[#0D0431] text-xs font-bold transition-all flex items-center gap-1 shrink-0 shadow-[2px_2px_0_0_#0D0431] cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+                    className="px-3.5 py-1.5 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold transition-colors flex items-center gap-1 shrink-0 cursor-pointer"
                   >
                     <span>View Breakdown</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -314,38 +314,38 @@ export default function JobDetailModal({
 
               {/* Quick Specs Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="p-3.5 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431]">
-                  <div className="text-[10px] font-heading font-bold text-[#0D0431]/70 uppercase">
+                <div className="p-3.5 rounded-xl bg-surface-2 border border-line">
+                  <div className="text-[10px] font-mono font-medium text-ink-subtle uppercase">
                     Experience
                   </div>
-                  <div className="text-xs font-bold text-[#0D0431] mt-1">
+                  <div className="text-xs font-semibold text-ink mt-1">
                     {job.experience || "0-2 years"}
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431]">
-                  <div className="text-[10px] font-heading font-bold text-[#0D0431]/70 uppercase">
+                <div className="p-3.5 rounded-xl bg-surface-2 border border-line">
+                  <div className="text-[10px] font-mono font-medium text-ink-subtle uppercase">
                     Education Cutoff
                   </div>
-                  <div className="text-xs font-bold text-[#0D0431] mt-1">
+                  <div className="text-xs font-semibold text-ink mt-1">
                     CGPA {job.cgpaCutoff || "7.0"}+ / B.Tech
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431]">
-                  <div className="text-[10px] font-heading font-bold text-[#0D0431]/70 uppercase">
+                <div className="p-3.5 rounded-xl bg-surface-2 border border-line">
+                  <div className="text-[10px] font-mono font-medium text-ink-subtle uppercase">
                     Work Location
                   </div>
-                  <div className="text-xs font-bold text-[#0D0431] mt-1 truncate">
+                  <div className="text-xs font-semibold text-ink mt-1 truncate">
                     {isRemote ? "Remote" : `${city}`}
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431]">
-                  <div className="text-[10px] font-heading font-bold text-[#0D0431]/70 uppercase">
+                <div className="p-3.5 rounded-xl bg-surface-2 border border-line">
+                  <div className="text-[10px] font-mono font-medium text-ink-subtle uppercase">
                     Posted Date
                   </div>
-                  <div className="text-xs font-bold text-[#0D0431] mt-1">
+                  <div className="text-xs font-semibold text-ink mt-1">
                     {postedDate}
                   </div>
                 </div>
@@ -353,10 +353,10 @@ export default function JobDetailModal({
 
               {/* About Role */}
               <div className="space-y-2">
-                <h3 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted">
                   About The Role
                 </h3>
-                <p className="text-sm text-[#0D0431]/90 leading-relaxed whitespace-pre-line font-medium">
+                <p className="text-sm text-ink leading-relaxed whitespace-pre-line">
                   {job.description || "Exciting opportunity to build scalable systems with modern technologies."}
                 </p>
               </div>
@@ -364,14 +364,14 @@ export default function JobDetailModal({
               {/* Key Responsibilities */}
               {responsibilities && responsibilities.length > 0 && (
                 <div className="space-y-2">
-                  <h3 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                  <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted">
                     Key Responsibilities
                   </h3>
                   <ul className="space-y-2">
                     {responsibilities.map((resp, rIdx) => (
-                      <li key={rIdx} className="text-xs text-[#0D0431] flex items-start gap-2.5 font-medium">
-                        <span className="w-2 h-2 rounded-full bg-[#896EE2] border border-[#0D0431] mt-1 shrink-0" />
-                        <span className="leading-relaxed">{resp}</span>
+                      <li key={rIdx} className="text-xs text-ink-muted flex items-start gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-accent mt-1.5 shrink-0" />
+                        <span className="leading-relaxed text-ink">{resp}</span>
                       </li>
                     ))}
                   </ul>
@@ -381,13 +381,13 @@ export default function JobDetailModal({
               {/* Requirements & Qualifications */}
               {requirements && requirements.length > 0 && (
                 <div className="space-y-2">
-                  <h3 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                  <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted">
                     Candidate Requirements
                   </h3>
                   <ul className="space-y-2">
                     {requirements.map((req, reqIdx) => (
-                      <li key={reqIdx} className="text-xs text-[#0D0431] flex items-start gap-2.5 font-medium">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0D0431] mt-0.5 shrink-0" />
+                      <li key={reqIdx} className="text-xs text-ink flex items-start gap-2.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-ink mt-0.5 shrink-0" />
                         <span className="leading-relaxed">{req}</span>
                       </li>
                     ))}
@@ -398,7 +398,7 @@ export default function JobDetailModal({
               {/* Required Skills & Tech Stack */}
               {skillsList.length > 0 && (
                 <div className="space-y-3">
-                  <h3 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                  <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted">
                     Required Technologies
                   </h3>
                   <div className="flex flex-wrap gap-2">
@@ -407,16 +407,16 @@ export default function JobDetailModal({
                       return (
                         <span
                           key={sIdx}
-                          className={`text-xs font-mono font-bold px-3 py-1 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center gap-1.5 ${
+                          className={`text-xs font-mono font-medium px-3 py-1 rounded-lg border flex items-center gap-1.5 ${
                             isMatched
-                              ? "bg-[#E4CDFB] text-[#0D0431]"
-                              : "bg-[#FFC5B7] text-[#0D0431]"
+                              ? "bg-indigo-soft text-indigo-ink border-indigo-line"
+                              : "bg-coral-soft text-coral-ink border-coral-line"
                           }`}
                         >
                           {isMatched ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#0D0431]" />
+                            <CheckCircle2 className="w-3.5 h-3.5" />
                           ) : (
-                            <AlertTriangle className="w-3.5 h-3.5 text-[#0D0431]" />
+                            <AlertTriangle className="w-3.5 h-3.5" />
                           )}
                           <span>{skill}</span>
                         </span>
@@ -429,14 +429,14 @@ export default function JobDetailModal({
               {/* Preferred Skills */}
               {preferredSkillsList.length > 0 && (
                 <div className="space-y-2">
-                  <h3 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                  <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted">
                     Preferred / Bonus Skills
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {preferredSkillsList.map((ps, psIdx) => (
                       <span
                         key={psIdx}
-                        className="text-xs font-mono font-bold px-2.5 py-1 rounded-xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-[#0D0431]"
+                        className="text-xs font-mono font-medium px-2.5 py-1 rounded-lg bg-surface-2 border border-line text-ink-muted"
                       >
                         {ps}
                       </span>
@@ -451,42 +451,42 @@ export default function JobDetailModal({
             <div className="space-y-6">
               {/* Score Dual Gauges: Match vs Readiness */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-5 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] space-y-2">
+                <div className="p-5 rounded-xl bg-surface-2 border border-line space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-heading font-bold uppercase text-[#0D0431]">
+                    <span className="text-xs font-mono font-semibold uppercase text-ink-muted">
                       Job Match Score
                     </span>
-                    <span className="text-2xl font-heading font-black text-[#0D0431]">
+                    <span className="text-2xl font-mono font-bold text-indigo-ink">
                       {matchScore != null ? `${matchScore}%` : "Unassessed"}
                     </span>
                   </div>
-                  <div className="w-full h-3 bg-white rounded-full overflow-hidden border-2 border-[#0D0431]">
+                  <div className="w-full h-2 bg-surface rounded-full overflow-hidden border border-line">
                     <div
-                      className="h-full bg-[#896EE2] transition-all duration-500"
+                      className="h-full bg-indigo-accent transition-all duration-500 rounded-full"
                       style={{ width: `${matchScore != null ? matchScore : 0}%` }}
                     />
                   </div>
-                  <p className="text-[11px] text-[#0D0431]/70 font-medium pt-1">
+                  <p className="text-[11px] text-ink-muted pt-1">
                     Evaluates how your current skills, target role, education, and experience align with this position.
                   </p>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#CDE1FF] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] space-y-2">
+                <div className="p-5 rounded-xl bg-surface-2 border border-line space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-heading font-bold uppercase text-[#0D0431]">
+                    <span className="text-xs font-mono font-semibold uppercase text-ink-muted">
                       Your Interview Readiness
                     </span>
-                    <span className="text-2xl font-heading font-black text-[#0D0431]">
+                    <span className="text-2xl font-mono font-bold text-blue-ink">
                       {readinessScore != null ? `${readinessScore}%` : "Unassessed"}
                     </span>
                   </div>
-                  <div className="w-full h-3 bg-white rounded-full overflow-hidden border-2 border-[#0D0431]">
+                  <div className="w-full h-2 bg-surface rounded-full overflow-hidden border border-line">
                     <div
-                      className="h-full bg-[#63A0F8] transition-all duration-500"
+                      className="h-full bg-blue-accent transition-all duration-500 rounded-full"
                       style={{ width: `${readinessScore != null ? readinessScore : 0}%` }}
                     />
                   </div>
-                  <p className="text-[11px] text-[#0D0431]/70 font-medium pt-1">
+                  <p className="text-[11px] text-ink-muted pt-1">
                     Your overall multi-dimensional benchmark across DSA, System Design, Academics, and Projects.
                   </p>
                 </div>
@@ -494,8 +494,8 @@ export default function JobDetailModal({
 
               {/* Match Dimension Breakdown */}
               {job.matchBreakdown && (
-                <div className="p-5 rounded-2xl bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] space-y-4">
-                  <h3 className="text-xs font-heading font-black uppercase text-[#0D0431]">
+                <div className="p-5 rounded-xl bg-surface-2 border border-line space-y-4">
+                  <h3 className="text-xs font-mono font-semibold uppercase text-ink-muted">
                     Match Dimension Breakdown
                   </h3>
                   <div className="space-y-3">
@@ -508,14 +508,14 @@ export default function JobDetailModal({
                     ].map((item, idx) => (
                       <div key={idx} className="space-y-1">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-[#0D0431] font-semibold">{item.label}</span>
-                          <span className="font-heading font-black text-[#0D0431]">
+                          <span className="text-ink font-medium">{item.label}</span>
+                          <span className="font-mono font-semibold text-ink">
                             {item.score != null ? `${item.score}%` : "Unassessed"}
                           </span>
                         </div>
-                        <div className="w-full h-2.5 bg-[#FEF9CF] rounded-full overflow-hidden border-2 border-[#0D0431]">
+                        <div className="w-full h-2 bg-surface rounded-full overflow-hidden border border-line">
                           <div
-                            className="h-full bg-[#896EE2]"
+                            className="h-full bg-indigo-accent rounded-full"
                             style={{ width: `${item.score != null ? item.score : 0}%` }}
                           />
                         </div>
@@ -527,8 +527,8 @@ export default function JobDetailModal({
 
               {/* Matching Skills vs Gaps Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-[#E4CDFB] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] space-y-3">
-                  <div className="flex items-center gap-1.5 text-xs font-heading font-black text-[#0D0431] uppercase">
+                <div className="p-4 rounded-xl bg-emerald-soft/60 border border-emerald-line space-y-3">
+                  <div className="flex items-center gap-1.5 text-xs font-mono font-semibold text-emerald-ink uppercase">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Matching Skills ({job.matchedSkills?.length || 0})</span>
                   </div>
@@ -536,17 +536,17 @@ export default function JobDetailModal({
                     {(job.matchedSkills || []).map((s, idx) => (
                       <span
                         key={idx}
-                        className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-white text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center gap-1"
+                        className="text-xs font-mono font-medium px-2.5 py-1 rounded-lg bg-surface text-ink border border-line flex items-center gap-1"
                       >
-                        <Check className="w-3 h-3 text-[#0D0431]" />
+                        <Check className="w-3 h-3 text-emerald-ink" />
                         <span>{s}</span>
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#FFC5B7] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] space-y-3">
-                  <div className="flex items-center gap-1.5 text-xs font-heading font-black text-[#0D0431] uppercase">
+                <div className="p-4 rounded-xl bg-coral-soft/60 border border-coral-line space-y-3">
+                  <div className="flex items-center gap-1.5 text-xs font-mono font-semibold text-coral-ink uppercase">
                     <AlertTriangle className="w-4 h-4" />
                     <span>Identified Skill Gaps ({job.missingSkills?.length || 0})</span>
                   </div>
@@ -557,10 +557,10 @@ export default function JobDetailModal({
                         type="button"
                         onClick={() => handleLearnSkill(s)}
                         title={`Learn ${s} in Study Library`}
-                        className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-white hover:bg-[#FEF9CF] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all flex items-center gap-1 cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+                        className="text-xs font-mono font-medium px-2.5 py-1 rounded-lg bg-surface hover:bg-surface-hover text-ink border border-line transition-colors flex items-center gap-1 cursor-pointer"
                       >
                         <span>{s}</span>
-                        <BookOpen className="w-3 h-3 text-[#0D0431]" />
+                        <BookOpen className="w-3 h-3 text-indigo-ink" />
                       </button>
                     ))}
                   </div>
@@ -569,15 +569,15 @@ export default function JobDetailModal({
 
               {/* "Why This Job?" Section */}
               {job.whyThisJob && job.whyThisJob.length > 0 && (
-                <div className="p-5 rounded-2xl bg-[#D4FDF7] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-heading font-black text-[#0D0431] uppercase">
-                    <Sparkles className="w-4 h-4 text-[#896EE2]" />
+                <div className="p-5 rounded-xl bg-indigo-soft/60 border border-indigo-line space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-mono font-semibold text-indigo-ink uppercase">
+                    <Sparkles className="w-4 h-4" />
                     <span>Why GetPlaced Recommends This Position?</span>
                   </div>
                   <ul className="space-y-2">
                     {job.whyThisJob.map((reason, rIdx) => (
-                      <li key={rIdx} className="text-xs text-[#0D0431] font-medium flex items-start gap-2.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0D0431] mt-0.5 shrink-0" />
+                      <li key={rIdx} className="text-xs text-ink font-medium flex items-start gap-2.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-indigo-ink mt-0.5 shrink-0" />
                         <span className="leading-relaxed">{reason}</span>
                       </li>
                     ))}
@@ -589,19 +589,19 @@ export default function JobDetailModal({
 
           {activeTab === "preparation" && (
             <div className="space-y-6">
-              <div className="p-5 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="p-5 rounded-xl bg-surface-2 border border-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="space-y-0.5">
-                  <h4 className="text-sm font-heading font-black text-[#0D0431]">
+                  <h4 className="text-sm font-heading font-semibold text-ink">
                     4-Week Placement Prep Schedule
                   </h4>
-                  <p className="text-xs text-[#0D0431]/80 font-medium">
+                  <p className="text-xs text-ink-muted">
                     A customized study plan targeting this job's exact requirements and your skill gaps.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handlePrepareJob}
-                  className="px-4 py-2 rounded-xl bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431] border-2 border-[#0D0431] text-xs font-bold shadow-[2px_2px_0_0_#0D0431] transition-all shrink-0 cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+                  className="px-4 py-2 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold transition-colors shrink-0 cursor-pointer"
                 >
                   Open Full Roadmap
                 </button>
@@ -611,20 +611,20 @@ export default function JobDetailModal({
                 {(job.preparationPlan || []).map((week, wIdx) => (
                   <div
                     key={wIdx}
-                    className="p-4 rounded-2xl bg-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] space-y-2"
+                    className="p-4 rounded-xl bg-surface-2 border border-line space-y-2"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-bold text-[#896EE2]">
+                      <span className="text-xs font-mono font-semibold text-indigo-ink">
                         {week.phase}
                       </span>
-                      <span className="text-xs font-heading font-black text-[#0D0431]">
+                      <span className="text-xs font-heading font-semibold text-ink">
                         {week.focus}
                       </span>
                     </div>
                     <ul className="space-y-1.5 pt-1">
                       {week.tasks.map((task, tIdx) => (
-                        <li key={tIdx} className="text-xs text-[#0D0431]/80 font-medium flex items-start gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#0D0431] mt-1.5 shrink-0" />
+                        <li key={tIdx} className="text-xs text-ink-muted flex items-start gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-ink-subtle mt-1.5 shrink-0" />
                           <span>{task}</span>
                         </li>
                       ))}
@@ -638,31 +638,35 @@ export default function JobDetailModal({
                 <button
                   type="button"
                   onClick={handleTailorResume}
-                  className="p-4 rounded-2xl bg-[#E4CDFB] hover:bg-[#d6baf5] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-left transition-all group flex items-center justify-between cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+                  className="p-4 rounded-xl bg-surface-2 hover:bg-surface-hover border border-line hover:border-indigo-line text-left transition-colors group flex items-center justify-between cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <FileText className="w-4 h-4 text-[#0D0431]" />
+                    <div className="w-8 h-8 rounded-lg bg-indigo-soft border border-indigo-line flex items-center justify-center text-indigo-ink">
+                      <FileText className="w-4 h-4" />
+                    </div>
                     <div>
-                      <div className="text-xs font-heading font-black text-[#0D0431]">Tailor Resume ATS</div>
-                      <div className="text-[10px] text-[#0D0431]/70 font-semibold">Align with job keywords</div>
+                      <div className="text-xs font-heading font-semibold text-ink">Tailor Resume ATS</div>
+                      <div className="text-[11px] text-ink-muted">Align with job keywords</div>
                     </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#0D0431] group-hover:translate-x-0.5 transition-transform" />
+                  <ChevronRight className="w-4 h-4 text-ink-muted group-hover:text-ink group-hover:translate-x-0.5 transition-all" />
                 </button>
 
                 <button
                   type="button"
                   onClick={handlePracticeDsa}
-                  className="p-4 rounded-2xl bg-[#D4FDF7] hover:bg-[#c2fbf3] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-left transition-all group flex items-center justify-between cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+                  className="p-4 rounded-xl bg-surface-2 hover:bg-surface-hover border border-line hover:border-emerald-line text-left transition-colors group flex items-center justify-between cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <Code2 className="w-4 h-4 text-[#0D0431]" />
+                    <div className="w-8 h-8 rounded-lg bg-emerald-soft border border-emerald-line flex items-center justify-center text-emerald-ink">
+                      <Code2 className="w-4 h-4" />
+                    </div>
                     <div>
-                      <div className="text-xs font-heading font-black text-[#0D0431]">Practice Relevant DSA</div>
-                      <div className="text-[10px] text-[#0D0431]/70 font-semibold">Algorithms & Coding Arena</div>
+                      <div className="text-xs font-heading font-semibold text-ink">Practice Relevant DSA</div>
+                      <div className="text-[11px] text-ink-muted">Algorithms &amp; Coding Arena</div>
                     </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#0D0431] group-hover:translate-x-0.5 transition-transform" />
+                  <ChevronRight className="w-4 h-4 text-ink-muted group-hover:text-ink group-hover:translate-x-0.5 transition-all" />
                 </button>
               </div>
             </div>
@@ -670,42 +674,42 @@ export default function JobDetailModal({
 
           {activeTab === "company" && (
             <div className="space-y-6">
-              <div className="p-5 rounded-2xl bg-[#CDE1FF] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] space-y-4">
+              <div className="p-5 rounded-xl bg-surface-2 border border-line space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-base font-heading font-black text-[#0D0431]">{employerName}</h3>
-                    <p className="text-xs font-bold text-[#0D0431]/70">{job.companyDetails?.industry || "Enterprise Tech"}</p>
+                    <h3 className="text-base font-heading font-semibold text-ink">{employerName}</h3>
+                    <p className="text-xs font-medium text-ink-muted">{job.companyDetails?.industry || "Enterprise Tech"}</p>
                   </div>
                   <button
                     type="button"
                     onClick={handleCompanyIntel}
-                    className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#FEF9CF] text-[#0D0431] border-2 border-[#0D0431] text-xs font-bold shadow-[2px_2px_0_0_#0D0431] transition-all flex items-center gap-1.5 cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+                    className="px-3.5 py-1.5 rounded-lg bg-surface hover:bg-surface-hover text-ink border border-line text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
-                    <Building2 className="w-3.5 h-3.5 text-[#0D0431]" />
+                    <Building2 className="w-3.5 h-3.5 text-indigo-ink" />
                     <span>Company Dossier</span>
                   </button>
                 </div>
 
-                <p className="text-xs text-[#0D0431]/90 font-medium leading-relaxed">
+                <p className="text-xs text-ink-muted leading-relaxed">
                   {job.companyDetails?.about || `${employerName} is a global leader in software technology, hiring top engineering talent.`}
                 </p>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-                  <div className="p-3 rounded-xl bg-white border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-                    <div className="text-[10px] font-heading font-bold text-[#0D0431]/70 uppercase">Headquarters</div>
-                    <div className="text-xs font-bold text-[#0D0431] mt-0.5">
+                  <div className="p-3 rounded-lg bg-surface border border-line">
+                    <div className="text-[10px] font-mono font-medium text-ink-subtle uppercase">Headquarters</div>
+                    <div className="text-xs font-semibold text-ink mt-0.5">
                       {job.companyDetails?.headquarters || "Global HQ"}
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-white border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-                    <div className="text-[10px] font-heading font-bold text-[#0D0431]/70 uppercase">Company Size</div>
-                    <div className="text-xs font-bold text-[#0D0431] mt-0.5">
+                  <div className="p-3 rounded-lg bg-surface border border-line">
+                    <div className="text-[10px] font-mono font-medium text-ink-subtle uppercase">Company Size</div>
+                    <div className="text-xs font-semibold text-ink mt-0.5">
                       {job.companyDetails?.size || "10,000+ Employees"}
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-white border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-                    <div className="text-[10px] font-heading font-bold text-[#0D0431]/70 uppercase">Open Roles Tracked</div>
-                    <div className="text-xs font-heading font-black text-[#0D0431] mt-0.5">
+                  <div className="p-3 rounded-lg bg-surface border border-line">
+                    <div className="text-[10px] font-mono font-medium text-ink-subtle uppercase">Open Roles Tracked</div>
+                    <div className="text-xs font-mono font-semibold text-ink mt-0.5">
                       {job.companyDetails?.openPositionsCount || 10} Positions
                     </div>
                   </div>
@@ -713,12 +717,12 @@ export default function JobDetailModal({
               </div>
 
               {/* Source Transparency Note */}
-              <div className="p-4 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-xs text-[#0D0431] space-y-1">
-                <div className="font-heading font-bold text-[#0D0431] flex items-center gap-1.5 text-xs">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#0D0431]" />
-                  Listing Source & Verification Transparency
+              <div className="p-4 rounded-xl bg-surface-2 border border-line text-xs text-ink space-y-1">
+                <div className="font-heading font-semibold text-ink flex items-center gap-1.5 text-xs">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-ink" />
+                  Listing Source &amp; Verification Transparency
                 </div>
-                <p className="text-[11px] font-medium text-[#0D0431]/80 leading-relaxed">
+                <p className="text-[11px] text-ink-muted leading-relaxed">
                   {isDemo
                     ? "This opening is part of the GetPlaced verified demo dataset calibrated for engineering career benchmarking and preparation."
                     : `Verified directly from ${employerName} careers pipeline and last benchmarked on ${postedDate}.`}
@@ -729,15 +733,15 @@ export default function JobDetailModal({
         </div>
 
         {/* Modal Sticky Bottom Action Footer */}
-        <div className="p-4 sm:p-6 border-t-2 border-[#0D0431] bg-[#FEF9CF] flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="p-4 sm:p-6 border-t border-line bg-surface-2/60 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               type="button"
               onClick={() => onToggleSave(job)}
-              className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-xl border-2 border-[#0D0431] text-xs font-bold transition-all shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center gap-2 cursor-pointer active:translate-x-0.5 active:translate-y-0.5 ${
+              className={`flex-1 sm:flex-initial px-4 py-2 rounded-lg border text-xs font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer ${
                 job.isSaved
-                  ? "bg-[#FEDF6A] text-[#0D0431]"
-                  : "bg-white hover:bg-[#FEF9CF] text-[#0D0431]"
+                  ? "bg-amber-soft text-amber-ink border-amber-line"
+                  : "bg-surface hover:bg-surface-hover text-ink border-line"
               }`}
             >
               <Bookmark className={`w-4 h-4 ${job.isSaved ? "fill-current" : ""}`} />
@@ -747,18 +751,18 @@ export default function JobDetailModal({
             <button
               type="button"
               onClick={handleTailorResume}
-              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white hover:bg-[#FEF9CF] text-[#0D0431] border-2 border-[#0D0431] text-xs font-bold transition-all shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center gap-2 cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+              className="flex-1 sm:flex-initial px-4 py-2 rounded-lg bg-surface hover:bg-surface-hover text-ink border border-line text-xs font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
-              <FileText className="w-4 h-4 text-[#0D0431]" />
+              <FileText className="w-4 h-4 text-indigo-ink" />
               <span>Tailor Resume</span>
             </button>
 
             <button
               type="button"
               onClick={handleCanIApply}
-              className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white hover:bg-[#FEF9CF] text-[#0D0431] border-2 border-[#0D0431] text-xs font-bold transition-all shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center gap-2 cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+              className="flex-1 sm:flex-initial px-4 py-2 rounded-lg bg-surface hover:bg-surface-hover text-ink border border-line text-xs font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
-              <ShieldCheck className="w-4 h-4 text-[#0D0431]" />
+              <ShieldCheck className="w-4 h-4 text-emerald-ink" />
               <span>Can I Apply?</span>
             </button>
           </div>
@@ -768,7 +772,7 @@ export default function JobDetailModal({
               href={applyUrl || "#"}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431] border-2 border-[#0D0431] text-xs font-heading font-black uppercase tracking-wider shadow-[4px_4px_0_0_#0D0431] transition-all flex items-center justify-center gap-2 cursor-pointer active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_0_#0D0431]"
+              className="w-full sm:w-auto px-5 py-2 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold shadow-[var(--gp-shadow-sm)] transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Apply on Original Site</span>
               <ExternalLink className="w-3.5 h-3.5" />

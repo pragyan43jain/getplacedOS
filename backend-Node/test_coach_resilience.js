@@ -38,7 +38,7 @@ try {
       responseBudgetMs: 500,
     });
 
-    assert.equal(requests.length, 4);
+    assert.equal(requests.length, 5);
     for (const request of requests) {
       assert.equal(request.config.httpOptions.retryOptions.attempts, 1);
       assert.equal(request.config.httpOptions.timeout, 10_000);
@@ -93,8 +93,8 @@ try {
       responseBudgetMs: 500,
     });
 
-    assert.deepEqual(models, ["gemini-3.7-flash", "gemini-3.5-flash"]);
-    assert.equal(result.modelUsed, "gemini-3.5-flash");
+    assert.deepEqual(models, ["gemini-3.5-flash", "gemini-3.6-flash"]);
+    assert.equal(result.modelUsed, "gemini-3.6-flash");
     assert.equal(result.replyText, "Fallback model response");
   });
 } finally {

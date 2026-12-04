@@ -1,7 +1,7 @@
 import React from "react";
 
 /**
- * Pill shaped segmented toggle switch matching GetPlaced
+ * Developer-Native Segmented Switch
  */
 export default function GpToggle({
   options = [],
@@ -11,12 +11,12 @@ export default function GpToggle({
 }) {
   return (
     <div
-      className={`inline-flex items-center p-1.5 bg-white border-2 border-[#0D0431] rounded-full shadow-[3px_3px_0_0_#0D0431] select-none ${className}`}
+      className={`inline-flex items-center p-1 bg-surface-2 border border-line rounded-xl select-none ${className}`}
     >
       {options.map((opt) => {
-        const isSelected = value === opt.value || value === opt.id || value === opt;
         const optValue = opt.value ?? opt.id ?? opt;
         const optLabel = opt.label ?? opt.name ?? opt;
+        const isSelected = value === optValue;
         const badge = opt.badge;
 
         return (
@@ -24,19 +24,19 @@ export default function GpToggle({
             key={optValue}
             type="button"
             onClick={() => onChange(optValue)}
-            className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold font-sans transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium font-sans transition-all cursor-pointer ${
               isSelected
-                ? "bg-[#0D0431] text-white shadow-sm"
-                : "text-[#0D0431]/80 hover:text-[#0D0431] hover:bg-[#FEF9CF]"
+                ? "bg-surface text-ink border border-line-strong shadow-[var(--gp-shadow-sm)]"
+                : "text-ink-muted hover:text-ink border border-transparent"
             }`}
           >
             <span>{optLabel}</span>
             {badge && (
               <span
-                className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
+                className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${
                   isSelected
-                    ? "bg-[#FEDF6A] text-[#0D0431]"
-                    : "bg-[#FEDF6A]/60 text-[#0D0431]"
+                    ? "bg-indigo-soft text-indigo-ink border border-indigo-line"
+                    : "bg-surface text-ink-subtle border border-line"
                 }`}
               >
                 {badge}

@@ -1,8 +1,8 @@
 import React, { useEffect } from "react";
-import { FiX } from "react-icons/fi";
+import { X } from "lucide-react";
 
 /**
- * GetPlaced Retro Bento Modal with 6px drop shadow & crisp borders
+ * Developer-Native Modal Dialog
  */
 export default function GpModal({
   isOpen,
@@ -11,7 +11,6 @@ export default function GpModal({
   subtitle,
   children,
   maxWidth = "max-w-2xl",
-  theme = "white",
 }) {
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -30,32 +29,35 @@ export default function GpModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D0431]/75 backdrop-blur-sm animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay backdrop-blur-sm animate-in fade-in duration-150"
+      onClick={onClose}
+    >
       <div
-        className={`relative w-full ${maxWidth} bg-white text-[#0D0431] border-2 border-[#0D0431] rounded-3xl shadow-[8px_8px_0_0_#0D0431] overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200`}
+        onClick={(e) => e.stopPropagation()}
+        className={`relative w-full ${maxWidth} bg-surface text-ink border border-line-strong rounded-2xl shadow-[var(--gp-shadow-lg)] overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-150`}
       >
-        {/* Modal Header */}
-        <div className="px-6 py-4 bg-[#FEF9CF] border-b-2 border-[#0D0431] flex items-center justify-between shrink-0">
+        <div className="px-6 py-4 bg-surface-2/60 border-b border-line flex items-center justify-between shrink-0">
           <div>
             {title && (
-              <h3 className="font-heading font-bold text-lg text-[#0D0431]">
+              <h3 className="font-heading font-semibold text-base text-ink">
                 {title}
               </h3>
             )}
             {subtitle && (
-              <p className="text-xs text-[#0D0431]/70 font-medium">{subtitle}</p>
+              <p className="text-xs text-ink-muted mt-0.5">{subtitle}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full border-2 border-[#0D0431] bg-white hover:bg-[#F85B52] hover:text-white transition-all shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+            aria-label="Close modal"
+            className="p-1.5 rounded-lg border border-line bg-surface hover:bg-surface-hover text-ink-muted hover:text-ink transition-colors cursor-pointer"
           >
-            <FiX className="w-4 h-4" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Modal Body */}
         <div className="p-6 overflow-y-auto flex-1">{children}</div>
       </div>
     </div>

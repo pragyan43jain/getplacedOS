@@ -1,24 +1,16 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import axios from "axios";
 import {
   FileText,
   UploadCloud,
   Sparkles,
   Zap,
-  CheckCircle2,
   AlertTriangle,
   History,
   Edit3,
   RefreshCw,
   Award,
-  Layers,
-  ChevronRight,
-  ShieldCheck,
-  Check,
-  ExternalLink,
-  Bot,
-  SlidersHorizontal,
 } from "lucide-react";
 import { PY_API_URL, NODE_API_URL } from "@/config/api";
 import GpBadge from "@/components/gp/GpBadge";
@@ -101,7 +93,9 @@ export default function AnalyzeResume() {
       try {
         localStorage.setItem(userKey, JSON.stringify(updated));
         localStorage.setItem("getplaced_resume_versions_anon", JSON.stringify(updated));
-      } catch (e) {}
+      } catch {
+        // ignore storage errors
+      }
       return updated;
     });
   };
@@ -114,7 +108,9 @@ export default function AnalyzeResume() {
         if (rawUser) {
           resolvedUserId = JSON.parse(rawUser)?._id;
         }
-      } catch (e) {}
+      } catch {
+        // ignore storage errors
+      }
 
       try {
         const [profileRes, coachRes] = await Promise.allSettled([
@@ -326,29 +322,29 @@ export default function AnalyzeResume() {
   };
 
   return (
-    <div ref={containerRef} className="space-y-6 pb-20">
+    <div ref={containerRef} className="space-y-6 pb-20 text-ink">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#E2DEEC]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-heading font-black text-[#17103D] tracking-tight flex items-center gap-2.5">
-            <FileText className="w-6 h-6 text-[#6E44FF]" />
+          <h1 className="text-2xl sm:text-3xl font-heading font-bold text-ink tracking-tight flex items-center gap-2.5 flex-wrap">
+            <FileText className="w-6 h-6 text-indigo-ink" />
             <span>AI Resume ATS Optimizer</span>
             {isProfileLinked && (
-              <GpBadge theme="mint" size="sm">
+              <GpBadge theme="emerald" size="sm" dot>
                 Profile Linked
               </GpBadge>
             )}
           </h1>
-          <p className="text-xs sm:text-sm text-[#6F6A80] mt-1">
+          <p className="text-xs sm:text-sm text-ink-muted mt-1">
             Audit your resume against applicant tracking systems, identify missing keywords, and apply 1-click XYZ impact rewrites.
           </p>
         </div>
 
         {evaluation && (
           <div className="flex items-center gap-2 self-start sm:self-center">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-[#E2DEEC] shadow-sm">
-              <span className="text-xs text-[#6F6A80]">Current ATS:</span>
-              <span className="text-sm font-black text-[#17103D]">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface border border-line shadow-[var(--gp-shadow-sm)]">
+              <span className="text-xs text-ink-muted">Current ATS:</span>
+              <span className="text-sm font-mono font-bold text-ink">
                 {evaluation.ats_score} / 100
               </span>
             </div>
@@ -357,32 +353,34 @@ export default function AnalyzeResume() {
       </div>
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-[#FFE8E5] border border-[#FFC5B7] text-[#C7382B] text-xs font-semibold flex items-center gap-2">
+        <div className="p-3.5 rounded-xl bg-coral-soft border border-coral-line text-coral-ink text-xs font-medium flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Guided 3-Step Upload & Configuration Workflow */}
-      <div className="bg-white border border-[#E2DEEC] rounded-2xl p-5 shadow-[0_2px_8px_rgba(23,16,61,0.02)] space-y-4">
-        <div className="flex items-center justify-between pb-2 border-b border-[#E2DEEC]">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#17103D]">
+      <div className="bg-surface border border-line rounded-2xl p-5 shadow-[var(--gp-shadow-sm)] space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-line">
+          <span className="text-xs font-mono font-semibold uppercase tracking-wider text-ink">
             Resume Analysis Setup
           </span>
 
-          <div className="inline-flex items-center p-0.5 bg-[#F8F8F5] border border-[#E2DEEC] rounded-xl text-[11px] font-semibold">
+          <div className="inline-flex items-center p-0.5 bg-surface-2 border border-line rounded-lg text-[11px] font-medium">
             <button
+              type="button"
               onClick={() => setInputMode("pdf")}
-              className={`px-3 py-1 rounded-lg transition-colors cursor-pointer ${
-                inputMode === "pdf" ? "bg-white text-[#17103D] shadow-sm font-bold" : "text-[#6F6A80]"
+              className={`px-3 py-1 rounded-md transition-colors cursor-pointer ${
+                inputMode === "pdf" ? "bg-surface text-ink shadow-[var(--gp-shadow-sm)] font-semibold" : "text-ink-muted hover:text-ink"
               }`}
             >
               Upload PDF
             </button>
             <button
+              type="button"
               onClick={() => setInputMode("text")}
-              className={`px-3 py-1 rounded-lg transition-colors cursor-pointer ${
-                inputMode === "text" ? "bg-white text-[#17103D] shadow-sm font-bold" : "text-[#6F6A80]"
+              className={`px-3 py-1 rounded-md transition-colors cursor-pointer ${
+                inputMode === "text" ? "bg-surface text-ink shadow-[var(--gp-shadow-sm)] font-semibold" : "text-ink-muted hover:text-ink"
               }`}
             >
               Paste Text
@@ -394,12 +392,12 @@ export default function AnalyzeResume() {
           {/* Step 1: File / Text */}
           <div className="md:col-span-2 space-y-2">
             {inputMode === "pdf" ? (
-              <label className="flex flex-col items-center justify-center border-2 border-dashed border-[#E2DEEC] hover:border-[#6E44FF] rounded-2xl p-6 bg-[#F8F8F5]/50 hover:bg-[#F2F0FA]/40 transition-all cursor-pointer text-center group">
-                <UploadCloud className="w-8 h-8 text-[#6F6A80] group-hover:text-[#6E44FF] transition-colors mb-2" />
-                <span className="text-xs font-bold text-[#17103D]">
+              <label className="flex flex-col items-center justify-center border-2 border-dashed border-line-strong hover:border-indigo-accent rounded-xl p-6 bg-surface-2/60 hover:bg-indigo-soft/40 transition-all cursor-pointer text-center group">
+                <UploadCloud className="w-8 h-8 text-ink-muted group-hover:text-indigo-ink transition-colors mb-2" />
+                <span className="text-xs font-semibold text-ink">
                   {file ? file.name : "Choose PDF resume or drag & drop"}
                 </span>
-                <span className="text-[11px] text-[#6F6A80] mt-0.5">
+                <span className="text-[11px] text-ink-muted mt-0.5">
                   Standard 1-2 page PDF format supported
                 </span>
                 <input
@@ -415,7 +413,7 @@ export default function AnalyzeResume() {
                 onChange={(e) => setRawText(e.target.value)}
                 placeholder="Paste your plaintext resume here..."
                 rows={4}
-                className="w-full bg-[#F8F8F5] border border-[#E2DEEC] rounded-xl p-3 text-xs text-[#17103D] focus:outline-none focus:border-[#6E44FF]"
+                className="w-full bg-surface-2 border border-line rounded-xl p-3 text-xs text-ink placeholder:text-ink-subtle focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-all"
               />
             )}
           </div>
@@ -423,7 +421,7 @@ export default function AnalyzeResume() {
           {/* Step 2: Role & JD */}
           <div className="space-y-3 flex flex-col justify-between">
             <div>
-              <label className="block text-xs font-semibold text-[#6F6A80] mb-1">
+              <label className="block text-xs font-medium text-ink-muted mb-1">
                 Target Role
               </label>
               <input
@@ -431,7 +429,7 @@ export default function AnalyzeResume() {
                 value={targetRole}
                 onChange={(e) => setTargetRole(e.target.value)}
                 placeholder="e.g. SDE, Frontend, Data Scientist"
-                className="w-full bg-[#F8F8F5] border border-[#E2DEEC] rounded-xl px-3 py-1.5 text-xs text-[#17103D] focus:outline-none focus:border-[#6E44FF]"
+                className="w-full bg-surface-2 border border-line rounded-lg px-3 py-1.5 text-xs text-ink placeholder:text-ink-subtle focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-all"
               />
             </div>
 
@@ -439,7 +437,7 @@ export default function AnalyzeResume() {
               <button
                 type="button"
                 onClick={() => setShowJdInput(!showJdInput)}
-                className="text-[11px] text-[#6E44FF] hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+                className="text-[11px] text-indigo-ink hover:underline font-medium flex items-center gap-1 cursor-pointer"
               >
                 <span>{showJdInput ? "- Hide Job Description" : "+ Add Job Description"}</span>
               </button>
@@ -449,16 +447,17 @@ export default function AnalyzeResume() {
                   onChange={(e) => setJobDescription(e.target.value)}
                   placeholder="Paste target job spec..."
                   rows={2}
-                  className="w-full mt-1 bg-[#F8F8F5] border border-[#E2DEEC] rounded-xl p-2 text-xs text-[#17103D] focus:outline-none focus:border-[#6E44FF]"
+                  className="w-full mt-1 bg-surface-2 border border-line rounded-lg p-2 text-xs text-ink placeholder:text-ink-subtle focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-all"
                 />
               )}
             </div>
 
             {/* Step 3: Action Button */}
             <button
+              type="button"
               onClick={handleAnalyze}
               disabled={loading}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#17103D] hover:bg-[#24195A] text-white text-xs font-bold transition-all shadow-sm cursor-pointer disabled:opacity-50"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold transition-all shadow-[var(--gp-shadow-sm)] cursor-pointer disabled:opacity-50"
             >
               {loading ? (
                 <>
@@ -467,7 +466,7 @@ export default function AnalyzeResume() {
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-3.5 h-3.5 text-[#FFD84D]" />
+                  <Sparkles className="w-3.5 h-3.5" />
                   <span>Run ATS Audit</span>
                 </>
               )}
@@ -480,27 +479,29 @@ export default function AnalyzeResume() {
       {evaluation && (
         <div className="space-y-4">
           {/* Sub-Tab Navigation */}
-          <div className="inline-flex items-center p-1 bg-white border border-[#E2DEEC] rounded-xl shadow-sm text-xs font-semibold">
+          <div className="inline-flex flex-wrap items-center p-1 bg-surface border border-line rounded-xl shadow-[var(--gp-shadow-sm)] text-xs font-medium gap-1">
             <button
+              type="button"
               onClick={() => setActiveTab("actions")}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
                 activeTab === "actions"
-                  ? "bg-[#17103D] text-white shadow-sm"
-                  : "text-[#6F6A80] hover:text-[#17103D]"
+                  ? "bg-cta text-cta-fg shadow-[var(--gp-shadow-sm)] font-semibold"
+                  : "text-ink-muted hover:text-ink hover:bg-surface-2"
               }`}
             >
-              <Zap className="w-3.5 h-3.5 text-[#FFD84D]" />
+              <Zap className="w-3.5 h-3.5" />
               <span>
                 Action Center{actions && actions.length > 0 ? ` (${actions.filter((a) => a.status === "pending" || a.status === "OPEN").length})` : ""}
               </span>
             </button>
 
             <button
+              type="button"
               onClick={() => setActiveTab("overview")}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
                 activeTab === "overview"
-                  ? "bg-[#17103D] text-white shadow-sm"
-                  : "text-[#6F6A80] hover:text-[#17103D]"
+                  ? "bg-cta text-cta-fg shadow-[var(--gp-shadow-sm)] font-semibold"
+                  : "text-ink-muted hover:text-ink hover:bg-surface-2"
               }`}
             >
               <Award className="w-3.5 h-3.5" />
@@ -508,11 +509,12 @@ export default function AnalyzeResume() {
             </button>
 
             <button
+              type="button"
               onClick={() => setActiveTab("builder")}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
                 activeTab === "builder"
-                  ? "bg-[#17103D] text-white shadow-sm"
-                  : "text-[#6F6A80] hover:text-[#17103D]"
+                  ? "bg-cta text-cta-fg shadow-[var(--gp-shadow-sm)] font-semibold"
+                  : "text-ink-muted hover:text-ink hover:bg-surface-2"
               }`}
             >
               <Edit3 className="w-3.5 h-3.5" />
@@ -520,11 +522,12 @@ export default function AnalyzeResume() {
             </button>
 
             <button
+              type="button"
               onClick={() => setActiveTab("history")}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg transition-all cursor-pointer ${
                 activeTab === "history"
-                  ? "bg-[#17103D] text-white shadow-sm"
-                  : "text-[#6F6A80] hover:text-[#17103D]"
+                  ? "bg-cta text-cta-fg shadow-[var(--gp-shadow-sm)] font-semibold"
+                  : "text-ink-muted hover:text-ink hover:bg-surface-2"
               }`}
             >
               <History className="w-3.5 h-3.5" />

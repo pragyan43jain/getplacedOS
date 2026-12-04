@@ -49,7 +49,7 @@ const ICON_MAP = {
 
 const TIER_THEMES = {
   Bronze: "coral",
-  Silver: "light-yellow",
+  Silver: "neutral",
   Gold: "yellow",
   Platinum: "mint",
   Diamond: "light-purple",
@@ -136,238 +136,244 @@ export default function Milestones() {
   const totalXp = milestonesData?.totalXp || 0;
 
   return (
-    <main className="overflow-x-hidden w-full max-w-full min-h-screen bg-[#FEF9CF] u-background-grid-yellow text-[#0D0431] font-sans selection:bg-[#FEDF6A] selection:text-[#0D0431]">
-      <div ref={containerRef} className="p-4 sm:p-6 md:p-10 max-w-7xl mx-auto space-y-8">
-        
-        {/* ── Editorial Header ── */}
-        <header className="gsap-fade-item flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b-2 border-[#0D0431]">
-          <div className="space-y-3 max-w-3xl">
-            <GpBadge theme="yellow">
-              <Award className="w-3.5 h-3.5 mr-1" />
-              Verified Competency Badges
-            </GpBadge>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-black tracking-tight text-[#0D0431] leading-tight">
-              Readiness Milestones & Skill Accreditations
-            </h1>
-            <p className="text-sm md:text-base text-[#0D0431]/80 max-w-3xl leading-relaxed">
-              Objective proof-of-work achievements spanning Algorithmic Mastery, System Architecture, Resume Benchmarks, and Practice Consistency.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="px-4 py-2.5 rounded-2xl bg-[#FEDF6A] border-2 border-[#0D0431] text-xs flex items-center gap-2 shadow-[3px_3px_0_0_#0D0431]">
-              <Sparkles className="w-4 h-4 text-[#0D0431]" />
-              <span className="text-[#0D0431] font-heading font-black">Accumulated XP:</span>
-              <span className="text-[#0D0431] font-heading font-black text-sm">{totalXp} XP</span>
-            </div>
-          </div>
-        </header>
-
-        {/* ── Sub-nav Quick Links ── */}
-        <nav className="gsap-fade-item flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
-          {[
-            { to: "/app/milestones", label: "Milestones & Badges", icon: Award, active: true },
-            { to: "/app/progress", label: "Progress Velocity", icon: TrendingUp, active: false },
-            { to: "/app/roadmap", label: "Placement Roadmap", icon: Target, active: false },
-            { to: "/app/academics", label: "Academics Transcript", icon: GraduationCap, active: false },
-            { to: "/app/coding", label: "Coding Arena", icon: Code2, active: false },
-          ].map(({ to, label, icon: Icon, active }) => (
-            <Link
-              key={to}
-              to={to}
-              className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold font-sans transition-all flex items-center gap-2 border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] ${
-                active
-                  ? "bg-[#0D0431] text-white"
-                  : "bg-white text-[#0D0431] hover:bg-[#FEDF6A] hover:-translate-y-0.5"
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{label}</span>
-            </Link>
-          ))}
-        </nav>
-
-        {/* ── Candidate Tier Progression Track ── */}
-        <GpCard
-          theme="white"
-          shadow="default"
-          className="gsap-fade-item p-6 md:p-8 space-y-6"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-[#0D0431]">
-            <div>
-              <span className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]/75 block mb-1">
-                Candidate Certification Standing
-              </span>
-              <div className="text-2xl sm:text-3xl font-heading font-black text-[#0D0431] flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center text-[#0D0431]">
-                  <Crown className="w-6 h-6" />
-                </div>
-                <span>{currentTier} Candidate Standing</span>
-              </div>
-            </div>
-
-            <div className="text-left sm:text-right">
-              <span className="text-xs text-[#0D0431]/75 font-mono font-bold">Milestone Completion Ratio</span>
-              <div className="text-2xl font-heading font-black text-[#0D0431] mt-0.5">
-                {milestonesData?.unlockedCount || 0} / {milestonesData?.totalMilestonesCount || 0}{" "}
-                Badges ({milestonesData?.completionRatePct || 0}%)
-              </div>
-            </div>
-          </div>
-
-          {/* Tier Step Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2">
-            {["Bronze", "Silver", "Gold", "Platinum", "Diamond"].map((tier, idx) => {
-              const tiers = ["Bronze", "Silver", "Gold", "Platinum", "Diamond"];
-              const currentIdx = tiers.indexOf(currentTier);
-              const isPassed = idx <= currentIdx;
-              const isCurrent = tier === currentTier;
-
-              return (
-                <div
-                  key={tier}
-                  className={`p-4 rounded-2xl border-2 border-[#0D0431] text-center transition-all flex flex-col justify-between ${
-                    isCurrent
-                      ? "bg-[#FEDF6A] text-[#0D0431] font-heading font-black shadow-[4px_4px_0_0_#0D0431] scale-[1.03]"
-                      : isPassed
-                      ? "bg-[#E4FFDA] text-[#0D0431] font-heading font-bold shadow-[2px_2px_0_0_#0D0431]"
-                      : "bg-[#FEF9CF]/40 border-[#0D0431]/40 text-[#0D0431]/50 opacity-70"
-                  }`}
-                >
-                  <div className="text-sm font-heading font-black tracking-tight">{tier}</div>
-                  <div className="text-[11px] font-mono font-bold mt-1 text-[#0D0431]/80">
-                    {idx === 0
-                      ? "0 - 39%"
-                      : idx === 1
-                      ? "40 - 59%"
-                      : idx === 2
-                      ? "60 - 74%"
-                      : idx === 3
-                      ? "75 - 89%"
-                      : "90%+"}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </GpCard>
-
-        {/* ── Filter Navigation Bar ── */}
-        <div className="gsap-fade-item flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-          {[
-            { key: "all", label: "All Accreditations" },
-            { key: "unlocked", label: "Unlocked" },
-            { key: "inProgress", label: "In Progress" },
-            { key: "tier", label: "Tier Milestones" },
-            { key: "dsa", label: "DSA Competency" },
-            { key: "resume", label: "ATS Resume" },
-            { key: "academics", label: "Academics" },
-            { key: "streak", label: "Consistency" },
-          ].map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => setActiveCategory(tab.key)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer ${
-                activeCategory === tab.key
-                  ? "bg-[#0D0431] text-white"
-                  : "bg-white text-[#0D0431] hover:bg-[#FEDF6A] hover:-translate-y-0.5"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+    <div ref={containerRef} className="space-y-6 pb-20 text-ink font-sans">
+      {/* ── Editorial Header ── */}
+      <header className="gsap-fade-item flex flex-col md:flex-row md:items-end justify-between gap-6 pb-5 border-b border-line">
+        <div className="space-y-2.5 max-w-3xl">
+          <GpBadge theme="yellow">
+            <Award className="w-3.5 h-3.5 mr-1" />
+            Verified Competency Badges
+          </GpBadge>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold tracking-tight text-ink leading-tight">
+            Readiness Milestones & Skill Accreditations
+          </h1>
+          <p className="text-xs sm:text-sm text-ink-muted max-w-3xl leading-relaxed">
+            Objective proof-of-work achievements spanning Algorithmic Mastery, System Architecture, Resume Benchmarks, and Practice Consistency.
+          </p>
         </div>
 
-        {/* ── Badges Gallery Grid ── */}
-        <section className="gsap-fade-item grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredMilestones.map((item) => {
-            const IconComp = ICON_MAP[item.icon] || Award;
-            const tierTheme = TIER_THEMES[item.tier] || "yellow";
-            const isClaimed = item.isClaimed || recentlyClaimed[item.id];
+        <div className="flex items-center gap-3 shrink-0">
+          <div className="px-4 py-2.5 rounded-xl bg-amber-soft border border-amber-line text-xs flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-amber-ink" />
+            <span className="text-ink-muted font-heading font-semibold">Accumulated XP:</span>
+            <span className="text-amber-ink font-mono font-bold text-sm">{totalXp} XP</span>
+          </div>
+        </div>
+      </header>
+
+      {/* ── Sub-nav Quick Links ── */}
+      <nav className="gsap-fade-item flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+        {[
+          { to: "/app/milestones", label: "Milestones & Badges", icon: Award, active: true },
+          { to: "/app/progress", label: "Progress Velocity", icon: TrendingUp, active: false },
+          { to: "/app/roadmap", label: "Placement Roadmap", icon: Target, active: false },
+          { to: "/app/academics", label: "Academics Transcript", icon: GraduationCap, active: false },
+          { to: "/app/coding", label: "Coding Arena", icon: Code2, active: false },
+        ].map((navItem) => {
+          const IconComp = navItem.icon;
+          return (
+            <Link
+              key={navItem.to}
+              to={navItem.to}
+              className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold font-sans transition-all flex items-center gap-2 border ${
+                navItem.active
+                  ? "bg-cta text-cta-fg border-transparent shadow-[var(--gp-shadow-sm)]"
+                  : "bg-surface text-ink-muted border-line hover:bg-surface-hover hover:text-ink hover:border-line-strong"
+              }`}
+            >
+              <IconComp className="w-3.5 h-3.5" />
+              <span>{navItem.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+
+      {/* ── Candidate Tier Progression Track ── */}
+      <GpCard
+        theme="white"
+        shadow="default"
+        className="gsap-fade-item p-5 sm:p-6 space-y-5"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line">
+          <div>
+            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted block mb-1">
+              Candidate Certification Standing
+            </span>
+            <div className="text-xl sm:text-2xl font-heading font-bold text-ink flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-soft border border-amber-line flex items-center justify-center text-amber-ink">
+                <Crown className="w-5 h-5" />
+              </div>
+              <span>{currentTier} Candidate Standing</span>
+            </div>
+          </div>
+
+          <div className="text-left sm:text-right">
+            <span className="text-xs text-ink-muted font-mono font-semibold">Milestone Completion Ratio</span>
+            <div className="text-xl sm:text-2xl font-mono font-bold text-ink mt-0.5">
+              {milestonesData?.unlockedCount || 0} / {milestonesData?.totalMilestonesCount || 0}{" "}
+              Badges ({milestonesData?.completionRatePct || 0}%)
+            </div>
+          </div>
+        </div>
+
+        {/* Tier Step Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-1">
+          {["Bronze", "Silver", "Gold", "Platinum", "Diamond"].map((tier, idx) => {
+            const tiers = ["Bronze", "Silver", "Gold", "Platinum", "Diamond"];
+            const currentIdx = tiers.indexOf(currentTier);
+            const isPassed = idx <= currentIdx;
+            const isCurrent = tier === currentTier;
 
             return (
-              <GpCard
-                key={item.id}
-                theme={item.isUnlocked ? "white" : "light-yellow"}
-                shadow="default"
-                hoverEffect={item.isUnlocked}
-                className={`p-6 flex flex-col justify-between ${
-                  item.isUnlocked ? "" : "opacity-80"
+              <div
+                key={tier}
+                className={`p-4 rounded-xl border text-center transition-all flex flex-col justify-between ${
+                  isCurrent
+                    ? "bg-amber-soft border-amber-line text-amber-ink font-heading font-bold shadow-[var(--gp-shadow-sm)]"
+                    : isPassed
+                    ? "bg-emerald-soft border-emerald-line text-emerald-ink font-heading font-semibold"
+                    : "bg-surface-2 border-line text-ink-subtle"
                 }`}
               >
-                <div>
-                  <div className="flex items-start justify-between gap-3 mb-4">
-                    <div className="w-12 h-12 rounded-2xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center text-[#0D0431] shrink-0">
-                      <IconComp className="w-6 h-6" />
-                    </div>
-
-                    <GpBadge theme={tierTheme} size="sm">
-                      {item.tier}
-                    </GpBadge>
-                  </div>
-
-                  <h3 className="text-base font-heading font-black text-[#0D0431] mb-1.5 flex items-center gap-2 tracking-tight">
-                    {item.title}
-                    {item.isUnlocked ? (
-                      <CheckCircle2 className="w-4 h-4 text-[#0D0431] shrink-0" />
-                    ) : (
-                      <Lock className="w-3.5 h-3.5 text-[#0D0431]/60 shrink-0" />
-                    )}
-                  </h3>
-
-                  <p className="text-xs text-[#0D0431]/80 leading-relaxed mb-6 font-sans">
-                    {item.description}
-                  </p>
+                <div className="text-sm font-heading font-bold tracking-tight">{tier}</div>
+                <div className="text-[11px] font-mono font-medium mt-1 opacity-85">
+                  {idx === 0
+                    ? "0 - 39%"
+                    : idx === 1
+                    ? "40 - 59%"
+                    : idx === 2
+                    ? "60 - 74%"
+                    : idx === 3
+                    ? "75 - 89%"
+                    : "90%+"}
                 </div>
-
-                {/* Progress or Claim Action Footer */}
-                <div className="pt-4 border-t-2 border-[#0D0431]/15">
-                  {item.isUnlocked ? (
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="text-sm font-heading font-black text-[#0D0431]">
-                        +{item.xp} XP
-                      </div>
-
-                      {isClaimed ? (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0D0431] bg-[#E4FFDA] px-3.5 py-1.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-                          <Check className="w-3.5 h-3.5" /> Reward Claimed
-                        </span>
-                      ) : (
-                        <GpButton
-                          variant="stacked-yellow"
-                          size="sm"
-                          icon={false}
-                          disabled={claimingId === item.id}
-                          onClick={(e) => handleClaimReward(e, item.id)}
-                        >
-                          <span className="flex items-center gap-1 font-bold text-xs text-[#0D0431]">
-                            <Gift className="w-3.5 h-3.5" />
-                            {claimingId === item.id ? "Claiming..." : "Claim Reward"}
-                          </span>
-                        </GpButton>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between text-xs text-[#0D0431] font-mono font-bold">
-                        <span>Readiness Goal</span>
-                        <span className="font-heading font-black">{item.progressPct}%</span>
-                      </div>
-                      <div className="w-full bg-white rounded-full h-3 overflow-hidden border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431]">
-                        <div
-                          className="bg-[#FEDF6A] h-full rounded-full transition-all duration-500"
-                          style={{ width: `${item.progressPct}%` }}
-                        />
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </GpCard>
+              </div>
             );
           })}
-        </section>
+        </div>
+      </GpCard>
+
+      {/* ── Filter Navigation Bar ── */}
+      <div className="gsap-fade-item flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+        {[
+          { key: "all", label: "All Accreditations" },
+          { key: "unlocked", label: "Unlocked" },
+          { key: "inProgress", label: "In Progress" },
+          { key: "tier", label: "Tier Milestones" },
+          { key: "dsa", label: "DSA Competency" },
+          { key: "resume", label: "ATS Resume" },
+          { key: "academics", label: "Academics" },
+          { key: "streak", label: "Consistency" },
+        ].map((tab) => (
+          <button
+            key={tab.key}
+            type="button"
+            onClick={() => setActiveCategory(tab.key)}
+            className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border cursor-pointer ${
+              activeCategory === tab.key
+                ? "bg-cta text-cta-fg border-transparent shadow-[var(--gp-shadow-sm)]"
+                : "bg-surface text-ink-muted border-line hover:bg-surface-hover hover:text-ink hover:border-line-strong"
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
-    </main>
+
+      {/* ── Badges Gallery Grid ── */}
+      <section className="gsap-fade-item grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {filteredMilestones.map((item) => {
+          const IconComp = ICON_MAP[item.icon] || Award;
+          const tierTheme = TIER_THEMES[item.tier] || "yellow";
+          const isClaimed = item.isClaimed || recentlyClaimed[item.id];
+
+          return (
+            <GpCard
+              key={item.id}
+              theme={item.isUnlocked ? "white" : "elevated"}
+              shadow="default"
+              hoverEffect={item.isUnlocked}
+              className={`p-5 sm:p-6 flex flex-col justify-between ${
+                item.isUnlocked ? "" : "opacity-85"
+              }`}
+            >
+              <div>
+                <div className="flex items-start justify-between gap-3 mb-4">
+                  <div
+                    className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${
+                      item.isUnlocked
+                        ? "bg-indigo-soft border-indigo-line text-indigo-ink"
+                        : "bg-surface border-line text-ink-muted"
+                    }`}
+                  >
+                    <IconComp className="w-5 h-5" />
+                  </div>
+
+                  <GpBadge theme={tierTheme} size="sm">
+                    {item.tier}
+                  </GpBadge>
+                </div>
+
+                <h3 className="text-base font-heading font-bold text-ink mb-1.5 flex items-center gap-2 tracking-tight">
+                  <span>{item.title}</span>
+                  {item.isUnlocked ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-ink shrink-0" />
+                  ) : (
+                    <Lock className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
+                  )}
+                </h3>
+
+                <p className="text-xs text-ink-muted leading-relaxed mb-6 font-sans">
+                  {item.description}
+                </p>
+              </div>
+
+              {/* Progress or Claim Action Footer */}
+              <div className="pt-4 border-t border-line">
+                {item.isUnlocked ? (
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="text-sm font-mono font-bold text-indigo-ink">
+                      +{item.xp} XP
+                    </div>
+
+                    {isClaimed ? (
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-ink bg-emerald-soft px-3 py-1.5 rounded-lg border border-emerald-line">
+                        <Check className="w-3.5 h-3.5" /> Reward Claimed
+                      </span>
+                    ) : (
+                      <GpButton
+                        variant="stacked"
+                        size="sm"
+                        icon={false}
+                        disabled={claimingId === item.id}
+                        onClick={(e) => handleClaimReward(e, item.id)}
+                      >
+                        <span className="flex items-center gap-1 font-semibold text-xs">
+                          <Gift className="w-3.5 h-3.5" />
+                          {claimingId === item.id ? "Claiming..." : "Claim Reward"}
+                        </span>
+                      </GpButton>
+                    )}
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs text-ink-muted font-mono font-semibold">
+                      <span>Readiness Goal</span>
+                      <span className="font-bold text-ink">{item.progressPct}%</span>
+                    </div>
+                    <div className="w-full bg-surface rounded-full h-2 overflow-hidden border border-line">
+                      <div
+                        className="bg-amber-accent h-full rounded-full transition-all duration-500"
+                        style={{ width: `${item.progressPct}%` }}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            </GpCard>
+          );
+        })}
+      </section>
+    </div>
   );
 }

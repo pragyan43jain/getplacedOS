@@ -175,7 +175,7 @@ export default function CareerCoach() {
         particleCount: 70,
         spread: 60,
         origin: { y: 0.8 },
-        colors: ["#896EE2", "#FEDF6A", "#D4FDF7", "#F85B52"],
+        colors: ["#6366F1", "#10B981", "#F59E0B", "#60A5FA", "#FAFAFA"],
       });
     } catch (e) {
       // non-fatal
@@ -659,24 +659,33 @@ export default function CareerCoach() {
     : Math.min(100, Math.max(15, rawProgress));
 
   const QUICK_MODULES = [
-    { label: "DSA Sheets", path: "/app/sheets", icon: Zap, bg: "bg-[#FEDF6A]" },
-    { label: "Sandbox IDE", path: "/app/coding", icon: Terminal, bg: "bg-[#E4CDFB]" },
-    { label: "ATS Resume", path: "/app/resume", icon: FileText, bg: "bg-[#D4FDF7]" },
-    { label: "Mock Interview", path: "/app/interview", icon: Sparkles, bg: "bg-[#FFC5B7]" },
-    { label: "Sprint Roadmap", path: "/app/roadmap", icon: Compass, bg: "bg-[#FEF9CF]" },
-    { label: "Live Jobs", path: "/app/job", icon: Briefcase, bg: "bg-white" },
+    { label: "DSA Sheets", path: "/app/sheets", icon: Zap, chipClass: "bg-amber-soft text-amber-ink border-amber-line hover:bg-amber-accent/20" },
+    { label: "Sandbox IDE", path: "/app/coding", icon: Terminal, chipClass: "bg-indigo-soft text-indigo-ink border-indigo-line hover:bg-indigo-accent/20" },
+    { label: "ATS Resume", path: "/app/resume", icon: FileText, chipClass: "bg-emerald-soft text-emerald-ink border-emerald-line hover:bg-emerald-accent/20" },
+    { label: "Mock Interview", path: "/app/interview", icon: Sparkles, chipClass: "bg-coral-soft text-coral-ink border-coral-line hover:bg-coral-accent/20" },
+    { label: "Sprint Roadmap", path: "/app/roadmap", icon: Compass, chipClass: "bg-blue-soft text-blue-ink border-blue-line hover:bg-blue-accent/20" },
+    { label: "Live Jobs", path: "/app/job", icon: Briefcase, chipClass: "bg-surface-2 text-ink border-line hover:bg-surface-hover hover:border-line-strong" },
   ];
 
   return (
-    <div className="w-full min-h-screen bg-[#FEF9CF] u-background-grid-yellow text-[#0D0431] font-sans selection:bg-[#FEDF6A] selection:text-[#0D0431] flex flex-col justify-between">
-      
+    <div
+      className={`w-full text-ink font-sans selection:bg-indigo-soft selection:text-ink flex flex-col justify-between ${
+        isOnboardingMode
+          ? "min-h-screen bg-canvas gp-dot-bg"
+          : "bg-canvas rounded-2xl border border-line shadow-[var(--gp-shadow-sm)]"
+      }`}
+    >
       {/* 1. TOP EDITORIAL NAVIGATION BAR */}
-      <header className="border-b-2 border-[#0D0431] bg-white/95 backdrop-blur sticky top-0 z-30 flex flex-col shadow-sm">
+      <header
+        className={`border-b border-line bg-glass backdrop-blur-md sticky top-0 z-30 flex flex-col ${
+          isOnboardingMode ? "" : "rounded-t-2xl"
+        }`}
+      >
         {/* Onboarding Top Progress Bar Strip (Shown only in Onboarding mode) */}
         {isOnboardingMode && (
-          <div className="w-full h-2 bg-[#FEF9CF] overflow-hidden relative border-b border-[#0D0431]">
+          <div className="w-full h-1.5 bg-surface-2 overflow-hidden relative border-b border-line">
             <div
-              className="h-full bg-[#896EE2] transition-all duration-500 ease-out border-r-2 border-[#0D0431]"
+              className="h-full bg-indigo-accent transition-all duration-500 ease-out"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -684,8 +693,8 @@ export default function CareerCoach() {
 
         <div className="px-4 sm:px-8 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link to={isOnboardingMode ? "/onboarding" : "/app"} className="font-heading font-black text-base md:text-lg tracking-tight text-[#0D0431] no-underline">
-              get<span className="text-[#896EE2]">Placed</span>
+            <Link to={isOnboardingMode ? "/onboarding" : "/app"} className="font-heading font-bold text-base md:text-lg tracking-tight text-ink no-underline">
+              get<span className="text-indigo-ink">Placed</span>
             </Link>
 
             {isOnboardingMode ? (
@@ -694,11 +703,10 @@ export default function CareerCoach() {
               </GpBadge>
             ) : (
               <div className="hidden sm:flex items-center gap-2">
-                <GpBadge theme="mint" size="sm">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block mr-1 animate-pulse" />
+                <GpBadge theme="mint" size="sm" dot>
                   Autonomous Coach
                 </GpBadge>
-                <span className="text-xs font-mono font-bold text-[#0D0431]/70">
+                <span className="text-xs font-mono font-medium text-ink-muted">
                   Target: {extractedProfile?.targetCompany ? `${extractedProfile.targetCompany} · ${extractedProfile?.targetJobRole || "SDE"}` : "Unset"}
                 </span>
               </div>
@@ -712,7 +720,7 @@ export default function CareerCoach() {
                 type="button"
                 onClick={() => handleSkip("step")}
                 title="Skip Current Calibration Step"
-                className="p-2 sm:px-3 sm:py-1.5 rounded-xl text-xs font-bold text-[#0D0431] border-2 border-[#0D0431] bg-white hover:bg-[#FEDF6A] transition-all shadow-[2px_2px_0_0_#0D0431] flex items-center gap-1.5 font-mono cursor-pointer"
+                className="p-2 sm:px-3 sm:py-1.5 rounded-lg text-xs font-medium text-ink border border-line bg-surface-2 hover:bg-surface-hover hover:border-line-strong transition-all flex items-center gap-1.5 font-mono cursor-pointer"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Skip Step</span>
@@ -723,7 +731,7 @@ export default function CareerCoach() {
               type="button"
               onClick={handleClearChat}
               title="Reset Conversation"
-              className="p-2 sm:px-3 sm:py-1.5 rounded-xl text-xs font-bold text-[#0D0431] border-2 border-[#0D0431] bg-white hover:bg-[#FFC5B7] transition-all shadow-[2px_2px_0_0_#0D0431] flex items-center gap-1.5 font-mono cursor-pointer"
+              className="p-2 sm:px-3 sm:py-1.5 rounded-lg text-xs font-medium text-ink-muted hover:text-coral-ink border border-line bg-surface-2 hover:bg-coral-soft hover:border-coral-line transition-all flex items-center gap-1.5 font-mono cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Reset</span>
@@ -732,16 +740,16 @@ export default function CareerCoach() {
             <button
               type="button"
               onClick={() => setMobileActiveTab((prev) => (prev === "chat" ? "telemetry" : "chat"))}
-              className="lg:hidden px-3 py-1.5 rounded-xl text-xs font-bold text-[#0D0431] border-2 border-[#0D0431] bg-[#FEDF6A] transition-all shadow-[2px_2px_0_0_#0D0431] cursor-pointer font-mono flex items-center gap-1"
+              className="lg:hidden px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-ink border border-indigo-line bg-indigo-soft transition-all cursor-pointer font-mono flex items-center gap-1"
             >
-              <Activity className="w-3.5 h-3.5 text-[#0D0431]" />
+              <Activity className="w-3.5 h-3.5" />
               <span>{mobileActiveTab === "chat" ? (isOnboardingMode ? "Profile" : "Radar") : "Chat"}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setShowEditModal(true)}
-              className="p-2 sm:px-3 sm:py-1.5 rounded-xl text-xs font-bold text-[#0D0431] border-2 border-[#0D0431] bg-white hover:bg-[#E4CDFB] transition-all shadow-[2px_2px_0_0_#0D0431] flex items-center gap-1.5 font-mono cursor-pointer"
+              className="p-2 sm:px-3 sm:py-1.5 rounded-lg text-xs font-medium text-ink border border-line bg-surface-2 hover:bg-surface-hover hover:border-line-strong transition-all flex items-center gap-1.5 font-mono cursor-pointer"
             >
               <Edit3 className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Edit Target</span>
@@ -769,7 +777,7 @@ export default function CareerCoach() {
 
         {/* Stepper Breadcrumbs Bar (Shown in Onboarding mode) */}
         {isOnboardingMode && (
-          <div className="hidden sm:flex items-center justify-between px-8 py-2 bg-[#FAF7EE] border-t border-[#0D0431]/20 font-mono text-[11px] font-bold text-[#0D0431]/80 overflow-x-auto">
+          <div className="hidden sm:flex items-center justify-between px-8 py-2 bg-surface-2/80 border-t border-line font-mono text-[11px] font-medium text-ink-muted overflow-x-auto">
             <div className="flex items-center gap-3">
               {STEPS_MAP.map((st, idx) => {
                 const isActive = onboardingStep === st.step;
@@ -779,21 +787,21 @@ export default function CareerCoach() {
                     <span
                       className={`px-2 py-0.5 rounded-md border flex items-center gap-1 ${
                         isActive
-                          ? "bg-[#FEDF6A] border-[#0D0431] text-[#0D0431] font-black shadow-[1px_1px_0_0_#0D0431]"
+                          ? "bg-indigo-soft border-indigo-line text-indigo-ink font-semibold"
                           : isPassed
-                          ? "bg-[#D4FDF7] border-[#0D0431]/40 text-[#0D0431]"
-                          : "bg-white/60 border-zinc-300 text-zinc-400"
+                          ? "bg-emerald-soft border-emerald-line text-emerald-ink"
+                          : "bg-surface border-line text-ink-subtle"
                       }`}
                     >
-                      {isPassed && <Check className="w-2.5 h-2.5 text-emerald-600" />}
+                      {isPassed && <Check className="w-2.5 h-2.5 text-emerald-ink" />}
                       <span>{st.step}. {st.shortLabel}</span>
                     </span>
-                    {idx < STEPS_MAP.length - 1 && <ChevronRight className="w-3 h-3 text-zinc-400" />}
+                    {idx < STEPS_MAP.length - 1 && <ChevronRight className="w-3 h-3 text-ink-subtle" />}
                   </div>
                 );
               })}
             </div>
-            <span className="text-[10px] text-[#0D0431]/60">
+            <span className="text-[10px] text-ink-subtle">
               Calibration {progressPercent}% Complete
             </span>
           </div>
@@ -801,15 +809,15 @@ export default function CareerCoach() {
 
         {/* Quick Modules Toolbar (Shown in Day-to-Day Coach mode) */}
         {!isOnboardingMode && (
-          <div className="hidden md:flex items-center gap-2 px-8 py-2 bg-[#FAF7EE] border-t border-[#0D0431]/20 font-mono text-xs font-bold text-[#0D0431] overflow-x-auto">
-            <span className="text-[11px] text-[#0D0431]/60 uppercase tracking-wider mr-1">Workspace Hub:</span>
+          <div className="hidden md:flex items-center gap-2 px-8 py-2 bg-surface-2/80 border-t border-line font-mono text-xs font-medium text-ink overflow-x-auto">
+            <span className="text-[11px] text-ink-subtle uppercase tracking-wider mr-1">Workspace Hub:</span>
             {QUICK_MODULES.map((m) => {
               const IconComponent = m.icon;
               return (
                 <Link
                   key={m.label}
                   to={m.path}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border-2 border-[#0D0431] text-[11px] text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] hover:scale-[1.02] active:scale-[0.98] transition-all no-underline ${m.bg}`}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border text-[11px] font-semibold transition-all no-underline ${m.chipClass}`}
                 >
                   <IconComponent className="w-3 h-3" />
                   <span>{m.label}</span>
@@ -823,52 +831,52 @@ export default function CareerCoach() {
       {/* 2. MAIN CONVERSATIONAL WORKSPACE */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 lg:p-8 flex flex-col items-stretch gap-4">
         {/* Mobile View Switcher (Visible on < lg screens) */}
-        <div className="lg:hidden flex items-center p-1.5 rounded-2xl bg-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] font-mono text-xs">
+        <div className="lg:hidden flex items-center p-1 rounded-xl bg-surface border border-line shadow-[var(--gp-shadow-sm)] font-mono text-xs">
           <button
             type="button"
             onClick={() => setMobileActiveTab("chat")}
-            className={`flex-1 py-2 rounded-xl text-center font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+            className={`flex-1 py-2 rounded-lg text-center font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               mobileActiveTab === "chat"
-                ? "bg-[#FEDF6A] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]"
-                : "text-[#0D0431]/70 hover:text-[#0D0431]"
+                ? "bg-cta text-cta-fg shadow-[var(--gp-shadow-sm)]"
+                : "text-ink-muted hover:text-ink"
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#0D0431]" />
+            <Sparkles className="w-3.5 h-3.5" />
             <span>Coach</span>
           </button>
           <button
             type="button"
             onClick={() => setMobileActiveTab("telemetry")}
-            className={`flex-1 py-2 rounded-xl text-center font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+            className={`flex-1 py-2 rounded-lg text-center font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
               mobileActiveTab === "telemetry"
-                ? "bg-[#FEDF6A] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]"
-                : "text-[#0D0431]/70 hover:text-[#0D0431]"
+                ? "bg-cta text-cta-fg shadow-[var(--gp-shadow-sm)]"
+                : "text-ink-muted hover:text-ink"
             }`}
           >
-            <Activity className="w-3.5 h-3.5 text-[#0D0431]" />
+            <Activity className="w-3.5 h-3.5" />
             <span>{isOnboardingMode ? `Profile (${profileCompletion}%)` : `Radar (${readinessSnapshot?.overallScore || 74})`}</span>
           </button>
         </div>
 
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left / Center: Full Interactive Chat Feed (8 cols on lg) */}
-          <div className={`${mobileActiveTab === "chat" ? "flex" : "hidden lg:flex"} lg:col-span-8 flex-col h-[calc(100vh-170px)] min-h-[520px] bg-white border-2 border-[#0D0431] rounded-3xl overflow-hidden shadow-[8px_8px_0_0_#0D0431]`}>
+          <div className={`${mobileActiveTab === "chat" ? "flex" : "hidden lg:flex"} lg:col-span-8 flex-col h-[calc(100vh-170px)] min-h-[520px] bg-surface border border-line rounded-2xl overflow-hidden shadow-[var(--gp-shadow-md)]`}>
             
             {/* Subtle status header */}
-            <div className="px-5 py-3 border-b-2 border-[#0D0431] bg-[#FEF9CF] flex items-center justify-between text-xs">
+            <div className="px-5 py-3 border-b border-line bg-surface-2/80 flex items-center justify-between text-xs">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 border border-[#0D0431] animate-pulse" />
-                <span className="text-[#0D0431] font-heading font-black flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#896EE2]" />
+                <span className="w-2 h-2 rounded-full bg-emerald-accent animate-pulse" />
+                <span className="text-ink font-heading font-semibold flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-indigo-ink" />
                   <span>{isOnboardingMode ? "Placement Calibration Assistant" : "AI Career Coach • Daily Mentorship"}</span>
                 </span>
               </div>
-              <div className="flex items-center gap-3 font-mono text-[11px] text-[#0D0431] font-bold">
+              <div className="flex items-center gap-3 font-mono text-[11px] text-ink-muted font-medium">
                 {isOnboardingMode ? (
                   <>
                     <span>Step {onboardingStep} of 6</span>
                     <span>·</span>
-                    <span className="px-2 py-0.5 rounded-full bg-[#E4CDFB] border border-[#0D0431]">
+                    <span className="px-2 py-0.5 rounded-full bg-indigo-soft text-indigo-ink border border-indigo-line">
                       {progressPercent}% calibrated
                     </span>
                   </>
@@ -876,7 +884,7 @@ export default function CareerCoach() {
                   <>
                     <span>Active SDE Track</span>
                     <span>·</span>
-                    <span className="px-2 py-0.5 rounded-full bg-[#D4FDF7] border border-[#0D0431]">
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-soft text-emerald-ink border border-emerald-line">
                       Readiness: {readinessSnapshot?.overallScore || 74}/100
                     </span>
                   </>
@@ -885,7 +893,7 @@ export default function CareerCoach() {
             </div>
 
             {/* Messages Scroll Area */}
-            <div ref={chatScrollRef} className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6 font-sans bg-[#FAF7EE]/40">
+            <div ref={chatScrollRef} className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5 font-sans bg-canvas/60">
               {messages.map((msg, idx) => {
                 const isCoach = msg.sender === "coach";
                 const toolCalls = msg.metadata?.toolCalls || [];
@@ -898,16 +906,16 @@ export default function CareerCoach() {
                     className={`flex gap-3.5 ${isCoach ? "items-start" : "items-end justify-end"}`}
                   >
                     {isCoach && (
-                      <div className="w-9 h-9 rounded-2xl bg-[#E4CDFB] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-[#0D0431] flex items-center justify-center shrink-0 text-xs font-mono font-black mt-0.5">
-                        <Sparkles className="w-4 h-4 text-[#0D0431]" />
+                      <div className="w-8 h-8 rounded-xl bg-indigo-soft border border-indigo-line text-indigo-ink flex items-center justify-center shrink-0 mt-0.5">
+                        <Sparkles className="w-4 h-4" />
                       </div>
                     )}
 
                     <div
-                      className={`max-w-[88%] rounded-3xl p-5 border-2 border-[#0D0431] ${
+                      className={`max-w-[88%] rounded-2xl p-4 sm:p-5 border ${
                         isCoach
-                          ? "bg-white text-[#0D0431] shadow-[4px_4px_0_0_#0D0431]"
-                          : "bg-[#FEDF6A] text-[#0D0431] font-medium shadow-[4px_4px_0_0_#0D0431]"
+                          ? "bg-surface border-line text-ink shadow-[var(--gp-shadow-sm)]"
+                          : "bg-indigo-accent border-indigo-accent text-white font-medium shadow-[var(--gp-shadow-sm)]"
                       }`}
                     >
                       {isCoach && toolCalls.length > 0 && (
@@ -919,26 +927,26 @@ export default function CareerCoach() {
                           <MarkdownRenderer content={msg.text} />
 
                           {actionCards && actionCards.length > 0 && (
-                            <div className="mt-4 space-y-2 pt-3 border-t-2 border-[#0D0431]/20">
+                            <div className="mt-4 space-y-2 pt-3 border-t border-line">
                               {actionCards.map((card, cIdx) => (
                                 <ActionCard key={cIdx} url={card.url} customTitle={card.label} />
                               ))}
                             </div>
                           )}
 
-                          <div className="mt-3.5 pt-2 border-t-2 border-[#0D0431]/10 flex items-center justify-between text-[11px] text-[#0D0431]/60 font-mono font-bold">
+                          <div className="mt-3.5 pt-2 border-t border-line flex items-center justify-between text-[11px] text-ink-subtle font-mono">
                             <span>
                               {new Date(msg.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                             </span>
                             <button
                               type="button"
                               onClick={() => handleSpeakText(msg.text, idx)}
-                              className="flex items-center gap-1.5 text-[#0D0431] hover:text-[#896EE2] transition-colors cursor-pointer px-2 py-0.5 rounded-lg hover:bg-[#FEF9CF] border border-transparent hover:border-[#0D0431]"
+                              className="flex items-center gap-1.5 text-ink-muted hover:text-indigo-ink transition-colors cursor-pointer px-2 py-0.5 rounded-lg hover:bg-surface-2 border border-transparent hover:border-line"
                             >
                               {speakingMsgIdx === idx ? (
                                 <>
-                                  <VolumeX className="w-3.5 h-3.5 text-[#896EE2]" />
-                                  <span className="text-[#896EE2] font-mono">Playing</span>
+                                  <VolumeX className="w-3.5 h-3.5 text-indigo-ink" />
+                                  <span className="text-indigo-ink font-mono">Playing</span>
                                 </>
                               ) : (
                                 <>
@@ -950,7 +958,7 @@ export default function CareerCoach() {
                           </div>
                         </div>
                       ) : (
-                        <p className="whitespace-pre-line text-sm sm:text-[15px] text-[#0D0431] font-bold leading-relaxed">{msg.text}</p>
+                        <p className="whitespace-pre-line text-sm sm:text-[15px] text-white font-medium leading-relaxed">{msg.text}</p>
                       )}
                     </div>
                   </div>
@@ -959,11 +967,11 @@ export default function CareerCoach() {
 
               {sending && (
                 <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-2xl bg-[#E4CDFB] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-[#0D0431] flex items-center justify-center shrink-0 text-xs font-mono font-black mt-0.5">
-                    <Sparkles className="w-4 h-4 text-[#0D0431]" />
+                  <div className="w-8 h-8 rounded-xl bg-indigo-soft border border-indigo-line text-indigo-ink flex items-center justify-center shrink-0 mt-0.5">
+                    <Sparkles className="w-4 h-4" />
                   </div>
-                  <div className="bg-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] rounded-2xl px-4 py-3 text-xs sm:text-sm text-[#0D0431] flex items-center gap-2.5 font-mono font-bold">
-                    <Loader2 className="w-4 h-4 animate-spin text-[#896EE2]" />
+                  <div className="bg-surface border border-line shadow-[var(--gp-shadow-sm)] rounded-2xl px-4 py-3 text-xs sm:text-sm text-ink flex items-center gap-2.5 font-mono font-medium">
+                    <Loader2 className="w-4 h-4 animate-spin text-indigo-ink" />
                     <span>Analyzing context and preparing advice...</span>
                   </div>
                 </div>
@@ -972,13 +980,13 @@ export default function CareerCoach() {
 
             {/* Quick-Select Suggestion Chips */}
             {chips && chips.length > 0 && (
-              <div className="px-5 py-3 bg-[#FEF9CF] border-t-2 border-[#0D0431] flex flex-wrap items-center gap-2">
+              <div className="px-5 py-3 bg-surface-2/80 border-t border-line flex flex-wrap items-center gap-2">
                 {chips.map((chip, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => handleSendMessage(chip)}
-                    className="text-xs sm:text-sm px-4 py-2 rounded-xl bg-white hover:bg-[#FEDF6A] text-[#0D0431] border-2 border-[#0D0431] font-bold font-mono shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer flex items-center gap-1.5"
+                    className="text-xs sm:text-sm px-3.5 py-1.5 rounded-xl bg-surface hover:bg-indigo-soft text-ink hover:text-indigo-ink border border-line hover:border-indigo-line font-medium font-mono transition-all cursor-pointer flex items-center gap-1.5"
                   >
                     <span>{chip}</span>
                   </button>
@@ -989,7 +997,7 @@ export default function CareerCoach() {
             {messageError && (
               <div
                 role="alert"
-                className="mx-3.5 mt-3 flex items-center justify-between gap-3 rounded-2xl border-2 border-[#0D0431] bg-[#FFC5B7] px-4 py-3 text-xs font-bold text-[#0D0431] shadow-[2px_2px_0_0_#0D0431]"
+                className="mx-3.5 mt-3 flex items-center justify-between gap-3 rounded-xl border border-coral-line bg-coral-soft px-4 py-3 text-xs font-medium text-coral-ink"
               >
                 <span className="flex items-center gap-2">
                   <AlertCircle className="h-4 w-4 shrink-0" />
@@ -999,7 +1007,7 @@ export default function CareerCoach() {
                   type="button"
                   onClick={() => setMessageError("")}
                   aria-label="Dismiss message error"
-                  className="rounded-lg border border-[#0D0431] bg-white p-1 hover:bg-[#FEDF6A]"
+                  className="rounded-lg border border-coral-line bg-surface p-1 text-coral-ink hover:bg-surface-hover cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -1014,16 +1022,16 @@ export default function CareerCoach() {
                   handleSendMessage();
                 }
               }}
-              className="p-3.5 bg-white border-t-2 border-[#0D0431] flex items-center gap-2.5"
+              className="p-3.5 bg-surface border-t border-line flex items-center gap-2.5"
             >
               <button
                 type="button"
                 onClick={toggleSpeechRecognition}
                 title={isListening ? "Listening..." : "Dictate via Microphone"}
-                className={`p-3 sm:p-3.5 rounded-2xl border-2 border-[#0D0431] transition-all cursor-pointer shadow-[2px_2px_0_0_#0D0431] ${
+                className={`p-3 sm:p-3.5 rounded-xl border transition-all cursor-pointer ${
                   isListening
-                    ? "bg-[#FFC5B7] text-[#0D0431] animate-pulse"
-                    : "bg-[#FEF9CF] text-[#0D0431] hover:bg-[#FEDF6A]"
+                    ? "bg-coral-soft text-coral-ink border-coral-line animate-pulse"
+                    : "bg-surface-2 text-ink-muted hover:text-ink border-line hover:bg-surface-hover"
                 }`}
               >
                 {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -1047,13 +1055,13 @@ export default function CareerCoach() {
                   }
                 }}
                 disabled={sending}
-                className="flex-1 bg-[#FEF9CF] text-sm sm:text-base text-[#0D0431] placeholder-[#0D0431]/50 px-4 py-2.5 sm:py-3 rounded-2xl border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] focus:outline-none focus:bg-white transition-all font-sans font-medium resize-none min-h-[46px] max-h-32 leading-relaxed"
+                className="flex-1 bg-surface-2 text-sm sm:text-base text-ink placeholder-ink-subtle px-4 py-2.5 sm:py-3 rounded-xl border border-line focus:outline-none focus:bg-surface focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-all font-sans resize-none min-h-[46px] max-h-32 leading-relaxed"
               />
 
               <button
                 type="submit"
                 disabled={sending || !inputMessage.trim()}
-                className="px-5 py-2.5 sm:py-3 rounded-2xl bg-[#FEDF6A] hover:bg-[#FFE995] disabled:opacity-50 disabled:cursor-not-allowed text-[#0D0431] text-xs sm:text-sm font-bold font-mono border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
+                className="px-5 py-2.5 sm:py-3 rounded-xl bg-cta hover:bg-cta-hover disabled:opacity-50 disabled:cursor-not-allowed text-cta-fg text-xs sm:text-sm font-semibold font-mono shadow-[var(--gp-shadow-sm)] transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
               >
                 <span>Send</span>
                 <Send className="w-3.5 h-3.5" />
@@ -1067,46 +1075,46 @@ export default function CareerCoach() {
               mobileActiveTab === "telemetry" ? "block" : "hidden lg:block"
             } lg:col-span-4 space-y-4`}
           >
-            <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 space-y-5 shadow-[6px_6px_0_0_#0D0431]">
+            <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6 space-y-5 shadow-[var(--gp-shadow-sm)]">
               
               {/* Ledger Header */}
-              <div className="flex items-center justify-between border-b-2 border-[#0D0431] pb-3">
+              <div className="flex items-center justify-between border-b border-line pb-3">
                 <div className="flex items-center gap-2">
-                  <Activity className="w-4 h-4 text-[#896EE2]" />
-                  <h2 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                  <Activity className="w-4 h-4 text-indigo-ink" />
+                  <h2 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink">
                     {isOnboardingMode ? "Calibration Ledger" : "Placement Telemetry"}
                   </h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowEditModal(true)}
-                  className="text-[11px] text-[#0D0431] font-mono font-bold underline hover:text-[#896EE2] cursor-pointer"
+                  className="text-[11px] text-indigo-ink font-mono font-semibold hover:underline cursor-pointer"
                 >
                   Edit Target
                 </button>
               </div>
 
               {/* Target Ambition Badge */}
-              <div className="p-4 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] space-y-2">
-                <div className="flex items-center justify-between text-[11px] font-mono font-bold">
-                  <span className="text-[#0D0431]/70 uppercase tracking-wider">Target Goal</span>
-                  <span className="text-[#0D0431] bg-[#FEDF6A] px-2 py-0.5 rounded-md border border-[#0D0431]">
+              <div className="p-4 rounded-xl bg-surface-2 border border-line space-y-2">
+                <div className="flex items-center justify-between text-[11px] font-mono font-semibold">
+                  <span className="text-ink-subtle uppercase tracking-wider">Target Goal</span>
+                  <span className="text-amber-ink bg-amber-soft px-2 py-0.5 rounded-md border border-amber-line">
                     {extractedProfile?.targetCompany
                       ? `${readinessSnapshot?.targetBenchmark || 80}/100 Bar`
                       : "Pending"}
                   </span>
                 </div>
-                <div className="text-sm font-bold text-[#0D0431] flex items-center gap-2.5 font-heading">
+                <div className="text-sm font-semibold text-ink flex items-center gap-2.5 font-heading">
                   {extractedProfile?.targetCompany ? (
                     <CompanyLogo company={extractedProfile.targetCompany} size="sm" />
                   ) : (
-                    <Target className="w-4 h-4 text-[#0D0431] shrink-0" />
+                    <Target className="w-4 h-4 text-indigo-ink shrink-0" />
                   )}
                   <span className="truncate">
                     {extractedProfile?.targetCompany ? (
                       `${extractedProfile.targetCompany} · ${extractedProfile?.targetJobRole || "Software Engineer"}`
                     ) : (
-                      <span className="text-[#0D0431]/60 font-sans font-normal italic">
+                      <span className="text-ink-subtle font-sans font-normal italic">
                         {isOnboardingMode ? "Not set yet (Calibrating in chat...)" : "Not set"}
                       </span>
                     )}
@@ -1117,39 +1125,39 @@ export default function CareerCoach() {
               {/* Readiness Score Breakdown (if available) */}
               {readinessSnapshot && (
                 <div className="space-y-3 pt-1">
-                  <div className="flex items-center justify-between font-mono text-xs font-bold">
-                    <span className="text-[#0D0431]">Placement Readiness</span>
-                    <span className="text-sm font-black text-[#0D0431]">
+                  <div className="flex items-center justify-between font-mono text-xs font-semibold">
+                    <span className="text-ink-muted">Placement Readiness</span>
+                    <span className="text-sm font-bold text-ink">
                       {readinessSnapshot.overallScore} / 100
                     </span>
                   </div>
-                  <div className="w-full h-3 rounded-full bg-[#FEF9CF] overflow-hidden border-2 border-[#0D0431]">
+                  <div className="w-full h-2 rounded-full bg-surface-2 overflow-hidden border border-line">
                     <div
-                      className="h-full bg-[#896EE2] rounded-full transition-all duration-700 border-r-2 border-[#0D0431]"
+                      className="h-full bg-indigo-accent rounded-full transition-all duration-700"
                       style={{ width: `${Math.min(100, Math.max(5, readinessSnapshot.overallScore || 0))}%` }}
                     />
                   </div>
-                  <div className="flex items-center justify-between text-[10px] font-mono font-bold text-[#0D0431]/70">
+                  <div className="flex items-center justify-between text-[10px] font-mono font-medium text-ink-muted">
                     <span>Status: {readinessSnapshot.statusLabel || "Active"}</span>
                     <span>Gap: {Math.max(0, (readinessSnapshot.targetBenchmark || 80) - (readinessSnapshot.overallScore || 0))} pts</span>
                   </div>
 
                   {/* Readiness Dimension Pills */}
                   {readinessSnapshot.breakdown && (
-                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#0D0431]/20 text-[11px] font-mono font-bold text-[#0D0431]">
-                      <div className="p-2 rounded-xl bg-[#FAF7EE] border border-[#0D0431] flex items-center justify-between">
+                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-line text-[11px] font-mono font-medium text-ink">
+                      <div className="p-2 rounded-lg bg-surface-2 border border-line flex items-center justify-between">
                         <span>💻 DSA</span>
                         <span>{readinessSnapshot.breakdown.dsa ?? 65}%</span>
                       </div>
-                      <div className="p-2 rounded-xl bg-[#FAF7EE] border border-[#0D0431] flex items-center justify-between">
+                      <div className="p-2 rounded-lg bg-surface-2 border border-line flex items-center justify-between">
                         <span>🛠️ Projects</span>
                         <span>{readinessSnapshot.breakdown.projects ?? 70}%</span>
                       </div>
-                      <div className="p-2 rounded-xl bg-[#FAF7EE] border border-[#0D0431] flex items-center justify-between">
+                      <div className="p-2 rounded-lg bg-surface-2 border border-line flex items-center justify-between">
                         <span>📄 Resume</span>
                         <span>{readinessSnapshot.breakdown.resume ?? 75}%</span>
                       </div>
-                      <div className="p-2 rounded-xl bg-[#FAF7EE] border border-[#0D0431] flex items-center justify-between">
+                      <div className="p-2 rounded-lg bg-surface-2 border border-line flex items-center justify-between">
                         <span>📘 Academics</span>
                         <span>{readinessSnapshot.breakdown.academics ?? 80}%</span>
                       </div>
@@ -1160,18 +1168,18 @@ export default function CareerCoach() {
 
               {/* Day-to-Day Quick Sprint Actions (Shown only in Day-to-Day Coach mode) */}
               {!isOnboardingMode && (
-                <div className="pt-3 border-t-2 border-[#0D0431] space-y-2">
-                  <span className="text-[10px] font-mono uppercase font-bold tracking-wider text-[#0D0431]/70 block">
+                <div className="pt-3 border-t border-line space-y-2">
+                  <span className="text-[10px] font-mono uppercase font-semibold tracking-wider text-ink-subtle block">
                     Daily Drill Commands
                   </span>
-                  <div className="grid grid-cols-1 gap-1.5 font-mono text-[11px] font-bold">
+                  <div className="grid grid-cols-1 gap-1.5 font-mono text-[11px] font-semibold">
                     <button
                       type="button"
                       onClick={() => handleSendMessage("What 3 high-impact DSA problems should I solve today for my target company?")}
-                      className="p-2.5 rounded-xl bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-left flex items-center justify-between cursor-pointer transition-all"
+                      className="p-2.5 rounded-xl bg-amber-soft hover:bg-amber-accent/20 text-amber-ink border border-amber-line text-left flex items-center justify-between cursor-pointer transition-all"
                     >
                       <span className="flex items-center gap-1.5">
-                        <Zap className="w-3.5 h-3.5 text-[#0D0431]" />
+                        <Zap className="w-3.5 h-3.5" />
                         <span>Today's 3 DSA Problems</span>
                       </span>
                       <ArrowRight className="w-3 h-3" />
@@ -1180,10 +1188,10 @@ export default function CareerCoach() {
                     <button
                       type="button"
                       onClick={() => handleSendMessage("Audit my ATS resume keywords and tell me top 3 action fixes")}
-                      className="p-2.5 rounded-xl bg-[#D4FDF7] hover:bg-[#BDF6ED] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-left flex items-center justify-between cursor-pointer transition-all"
+                      className="p-2.5 rounded-xl bg-emerald-soft hover:bg-emerald-accent/20 text-emerald-ink border border-emerald-line text-left flex items-center justify-between cursor-pointer transition-all"
                     >
                       <span className="flex items-center gap-1.5">
-                        <FileText className="w-3.5 h-3.5 text-[#0D0431]" />
+                        <FileText className="w-3.5 h-3.5" />
                         <span>Audit ATS Resume Gaps</span>
                       </span>
                       <ArrowRight className="w-3 h-3" />
@@ -1192,10 +1200,10 @@ export default function CareerCoach() {
                     <button
                       type="button"
                       onClick={() => handleSendMessage("Give me a behavioral interview question tailored to my target company using STAR")}
-                      className="p-2.5 rounded-xl bg-[#E4CDFB] hover:bg-[#D5B9F7] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-left flex items-center justify-between cursor-pointer transition-all"
+                      className="p-2.5 rounded-xl bg-indigo-soft hover:bg-indigo-accent/20 text-indigo-ink border border-indigo-line text-left flex items-center justify-between cursor-pointer transition-all"
                     >
                       <span className="flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-[#0D0431]" />
+                        <Sparkles className="w-3.5 h-3.5" />
                         <span>Behavioral Mock Question</span>
                       </span>
                       <ArrowRight className="w-3 h-3" />
@@ -1205,36 +1213,36 @@ export default function CareerCoach() {
               )}
 
               {/* Evidence Connections */}
-              <div className="pt-3 border-t-2 border-[#0D0431] space-y-3">
-                <span className="text-[10px] font-mono uppercase font-bold tracking-wider text-[#0D0431]/70 block">
+              <div className="pt-3 border-t border-line space-y-2.5">
+                <span className="text-[10px] font-mono uppercase font-semibold tracking-wider text-ink-subtle block">
                   Connected Proof of Work
                 </span>
 
                 {/* VTOP Academics */}
-                <div className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF7EE] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-xs">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-[#FEDF6A] border border-[#0D0431] flex items-center justify-center">
-                      <GraduationCap className="w-3.5 h-3.5 text-[#0D0431] shrink-0" />
+                <div className="flex items-center justify-between p-3 rounded-xl bg-surface-2 border border-line text-xs">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-7 h-7 rounded-lg bg-amber-soft border border-amber-line text-amber-ink flex items-center justify-center shrink-0">
+                      <GraduationCap className="w-3.5 h-3.5 shrink-0" />
                     </div>
                     <div className="min-w-0">
-                      <span className="text-[#0D0431] font-bold block truncate">VTOP Academics</span>
+                      <span className="text-ink font-semibold block truncate">VTOP Academics</span>
                       {isVtopConnected && (
-                        <span className="text-[10px] text-[#0D0431]/70 font-mono font-bold block truncate">
+                        <span className="text-[10px] text-ink-muted font-mono block truncate">
                           {connectedProfiles?.vtop?.cgpa || extractedProfile?.cgpa} CGPA · {connectedProfiles?.vtop?.regNo || extractedProfile?.vtopRegNo || "Verified"}
                         </span>
                       )}
                     </div>
                   </div>
                   {isVtopConnected ? (
-                    <span className="font-mono text-[11px] font-bold text-[#0D0431] bg-[#D4FDF7] px-2 py-0.5 rounded-full border border-[#0D0431] flex items-center gap-1 shrink-0">
-                      <ShieldCheck className="w-3 h-3 text-[#0D0431]" />
+                    <span className="font-mono text-[11px] font-semibold text-emerald-ink bg-emerald-soft px-2 py-0.5 rounded-full border border-emerald-line flex items-center gap-1 shrink-0">
+                      <ShieldCheck className="w-3 h-3" />
                       Verified
                     </span>
                   ) : (
                     <button
                       type="button"
                       onClick={handleOpenVtopModal}
-                      className="text-[11px] font-mono font-bold px-3 py-1 rounded-xl bg-white hover:bg-[#FEDF6A] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all shrink-0 cursor-pointer"
+                      className="text-[11px] font-mono font-semibold px-3 py-1 rounded-lg bg-surface hover:bg-surface-hover text-ink border border-line hover:border-line-strong transition-all shrink-0 cursor-pointer"
                     >
                       Connect
                     </button>
@@ -1242,23 +1250,23 @@ export default function CareerCoach() {
                 </div>
 
                 {/* GitHub */}
-                <div className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF7EE] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-xs">
+                <div className="flex items-center justify-between p-3 rounded-xl bg-surface-2 border border-line text-xs">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-[#E4CDFB] border border-[#0D0431] flex items-center justify-center">
-                      <Github className="w-3.5 h-3.5 text-[#0D0431]" />
+                    <div className="w-7 h-7 rounded-lg bg-indigo-soft border border-indigo-line text-indigo-ink flex items-center justify-center">
+                      <Github className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[#0D0431] font-bold">GitHub</span>
+                    <span className="text-ink font-semibold">GitHub</span>
                   </div>
                   {isGhConnected ? (
-                    <span className="font-mono text-[11px] font-bold text-[#0D0431] bg-[#D4FDF7] px-2 py-0.5 rounded-full border border-[#0D0431] flex items-center gap-1">
-                      <Check className="w-3 h-3 text-[#0D0431]" />
+                    <span className="font-mono text-[11px] font-semibold text-emerald-ink bg-emerald-soft px-2 py-0.5 rounded-full border border-emerald-line flex items-center gap-1">
+                      <Check className="w-3 h-3" />
                       @{connectedProfiles?.github?.username}
                     </span>
                   ) : (
                     <button
                       type="button"
                       onClick={() => setShowGhModal(true)}
-                      className="text-[11px] font-mono font-bold px-3 py-1 rounded-xl bg-white hover:bg-[#FEDF6A] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer"
+                      className="text-[11px] font-mono font-semibold px-3 py-1 rounded-lg bg-surface hover:bg-surface-hover text-ink border border-line hover:border-line-strong transition-all cursor-pointer"
                     >
                       Connect
                     </button>
@@ -1266,23 +1274,23 @@ export default function CareerCoach() {
                 </div>
 
                 {/* LeetCode */}
-                <div className="flex items-center justify-between p-3 rounded-2xl bg-[#FAF7EE] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-xs">
+                <div className="flex items-center justify-between p-3 rounded-xl bg-surface-2 border border-line text-xs">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-[#FEDF6A] border border-[#0D0431] flex items-center justify-center">
-                      <Code2 className="w-3.5 h-3.5 text-[#0D0431]" />
+                    <div className="w-7 h-7 rounded-lg bg-amber-soft border border-amber-line text-amber-ink flex items-center justify-center">
+                      <Code2 className="w-3.5 h-3.5" />
                     </div>
-                    <span className="text-[#0D0431] font-bold">LeetCode</span>
+                    <span className="text-ink font-semibold">LeetCode</span>
                   </div>
                   {isLcConnected ? (
-                    <span className="font-mono text-[11px] font-bold text-[#0D0431] bg-[#D4FDF7] px-2 py-0.5 rounded-full border border-[#0D0431] flex items-center gap-1">
-                      <Check className="w-3 h-3 text-[#0D0431]" />
+                    <span className="font-mono text-[11px] font-semibold text-emerald-ink bg-emerald-soft px-2 py-0.5 rounded-full border border-emerald-line flex items-center gap-1">
+                      <Check className="w-3 h-3" />
                       @{connectedProfiles?.leetcode?.username}
                     </span>
                   ) : (
                     <button
                       type="button"
                       onClick={() => setShowLcModal(true)}
-                      className="text-[11px] font-mono font-bold px-3 py-1 rounded-xl bg-white hover:bg-[#FEDF6A] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer"
+                      className="text-[11px] font-mono font-semibold px-3 py-1 rounded-lg bg-surface hover:bg-surface-hover text-ink border border-line hover:border-line-strong transition-all cursor-pointer"
                     >
                       Connect
                     </button>
@@ -1290,20 +1298,20 @@ export default function CareerCoach() {
                 </div>
 
                 {/* AI Resume ATS */}
-                <div className="p-3.5 rounded-2xl bg-[#FAF7EE] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-xs space-y-2">
+                <div className="p-3.5 rounded-xl bg-surface-2 border border-line text-xs space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5 min-w-0 pr-1">
-                      <div className="w-7 h-7 rounded-lg bg-[#FFC5B7] border border-[#0D0431] flex items-center justify-center">
-                        <FileText className="w-3.5 h-3.5 text-[#0D0431] shrink-0" />
+                      <div className="w-7 h-7 rounded-lg bg-coral-soft border border-coral-line text-coral-ink flex items-center justify-center shrink-0">
+                        <FileText className="w-3.5 h-3.5 shrink-0" />
                       </div>
                       <div className="min-w-0">
-                        <span className="text-[#0D0431] block truncate font-bold">Resume ATS</span>
+                        <span className="text-ink block truncate font-semibold">Resume ATS</span>
                         {connectedProfiles?.resume?.score || extractedProfile?.resumeScore ? (
-                          <span className="text-[10px] text-[#0D0431]/70 font-mono font-bold block truncate">
+                          <span className="text-[10px] text-ink-muted font-mono block truncate">
                             ATS Score: {connectedProfiles?.resume?.score || extractedProfile?.resumeScore}/100
                           </span>
                         ) : (
-                          <span className="text-[10px] text-[#0D0431]/60 font-mono font-medium block truncate">
+                          <span className="text-[10px] text-ink-subtle font-mono block truncate">
                             Not uploaded yet
                           </span>
                         )}
@@ -1312,7 +1320,7 @@ export default function CareerCoach() {
                     <button
                       type="button"
                       onClick={() => setShowResumeModal(true)}
-                      className="text-[11px] font-mono font-bold px-3 py-1 rounded-xl bg-white hover:bg-[#FEDF6A] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all shrink-0 cursor-pointer flex items-center gap-1"
+                      className="text-[11px] font-mono font-semibold px-3 py-1 rounded-lg bg-surface hover:bg-surface-hover text-ink border border-line hover:border-line-strong transition-all shrink-0 cursor-pointer flex items-center gap-1"
                     >
                       <Upload className="w-3 h-3" />
                       <span>{connectedProfiles?.resume?.score || extractedProfile?.resumeScore ? "Re-upload" : "Upload"}</span>
@@ -1320,15 +1328,15 @@ export default function CareerCoach() {
                   </div>
 
                   {(connectedProfiles?.resume?.score || extractedProfile?.resumeScore) && (
-                    <div className="pt-2 border-t border-[#0D0431]/20 flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold text-[#0D0431] flex items-center gap-1">
-                        <ShieldCheck className="w-3 h-3 text-[#0D0431]" />
+                    <div className="pt-2 border-t border-line flex items-center justify-between">
+                      <span className="text-[10px] font-mono font-semibold text-emerald-ink flex items-center gap-1">
+                        <ShieldCheck className="w-3 h-3" />
                         Evaluated
                       </span>
                       <button
                         type="button"
                         onClick={() => navigate("/app/resume")}
-                        className="text-[10px] font-mono font-bold text-[#0D0431] hover:underline flex items-center gap-1 transition-colors cursor-pointer"
+                        className="text-[10px] font-mono font-semibold text-indigo-ink hover:underline flex items-center gap-1 transition-colors cursor-pointer"
                       >
                         <span>Resume Details</span>
                         <ExternalLink className="w-2.5 h-2.5" />
@@ -1339,7 +1347,7 @@ export default function CareerCoach() {
               </div>
 
               {/* Bottom Actions */}
-              <div className="pt-3 border-t-2 border-[#0D0431] space-y-2.5">
+              <div className="pt-3 border-t border-line space-y-2.5">
                 {isOnboardingMode ? (
                   <>
                     <GpButton
@@ -1356,7 +1364,7 @@ export default function CareerCoach() {
                       <button
                         type="button"
                         onClick={() => handleSkip("step")}
-                        className="flex-1 py-2 px-2.5 rounded-xl bg-white hover:bg-[#FEDF6A] text-xs font-mono font-bold text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer text-center"
+                        className="flex-1 py-2 px-2.5 rounded-lg bg-surface-2 hover:bg-surface-hover text-xs font-mono font-medium text-ink border border-line hover:border-line-strong transition-all cursor-pointer text-center"
                       >
                         Skip Step ⏭
                       </button>
@@ -1364,7 +1372,7 @@ export default function CareerCoach() {
                       <button
                         type="button"
                         onClick={() => handleSkip("all")}
-                        className="flex-1 py-2 px-2.5 rounded-xl bg-[#FAF7EE] hover:bg-[#FFC5B7] text-xs font-mono font-bold text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer text-center"
+                        className="flex-1 py-2 px-2.5 rounded-lg bg-surface-2 hover:bg-coral-soft text-xs font-mono font-medium text-ink-muted hover:text-coral-ink border border-line hover:border-coral-line transition-all cursor-pointer text-center"
                       >
                         Skip All
                       </button>
@@ -1404,33 +1412,33 @@ export default function CareerCoach() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowVtopModal(false);
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D0431]/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay backdrop-blur-sm"
         >
-          <div className="w-full max-w-sm bg-[#FEF9CF] border-2 border-[#0D0431] rounded-3xl p-6 space-y-4 shadow-[8px_8px_0_0_#0D0431] max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b-2 border-[#0D0431] pb-3">
+          <div className="w-full max-w-sm bg-surface border border-line-strong rounded-2xl p-6 space-y-4 shadow-[var(--gp-shadow-lg)] max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-line pb-3">
               <div className="flex items-center gap-2">
-                <GraduationCap className="w-4 h-4 text-[#0D0431]" />
-                <h3 className="text-base font-heading font-black text-[#0D0431]">Connect VTOP</h3>
+                <GraduationCap className="w-4 h-4 text-indigo-ink" />
+                <h3 className="text-base font-heading font-bold text-ink">Connect VTOP</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowVtopModal(false)}
-                className="w-7 h-7 rounded-lg border-2 border-[#0D0431] bg-white hover:bg-[#FEDF6A] flex items-center justify-center text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                className="w-7 h-7 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover flex items-center justify-center text-ink-muted hover:text-ink transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {vtopError && (
-              <div className="p-3 rounded-xl bg-[#FFC5B7] border-2 border-[#0D0431] text-xs font-bold text-[#0D0431] flex items-center gap-2 font-mono">
-                <AlertCircle className="w-4 h-4 shrink-0 text-[#0D0431]" />
+              <div className="p-3 rounded-xl bg-coral-soft border border-coral-line text-xs font-medium text-coral-ink flex items-center gap-2 font-mono">
+                <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{vtopError}</span>
               </div>
             )}
 
             <form onSubmit={handleConnectVtopDirect} className="space-y-3.5">
               <div>
-                <label className="text-xs text-[#0D0431] font-mono font-bold mb-1 block uppercase">
+                <label className="text-xs text-ink-muted font-mono font-semibold mb-1 block uppercase">
                   Registration Number
                 </label>
                 <input
@@ -1438,13 +1446,13 @@ export default function CareerCoach() {
                   placeholder="Enter Registration Number"
                   value={vtopUsername}
                   onChange={(e) => setVtopUsername(e.target.value.toUpperCase())}
-                  className="w-full bg-white text-xs font-bold text-[#0D0431] px-3.5 py-2.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] focus:outline-none focus:bg-[#FEF9CF] font-mono uppercase"
+                  className="w-full bg-surface-2 text-xs font-medium text-ink placeholder-ink-subtle px-3.5 py-2.5 rounded-xl border border-line focus:outline-none focus:bg-surface focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 font-mono uppercase"
                   required
                 />
               </div>
 
               <div>
-                <label className="text-xs text-[#0D0431] font-mono font-bold mb-1 block uppercase">
+                <label className="text-xs text-ink-muted font-mono font-semibold mb-1 block uppercase">
                   VTOP Password
                 </label>
                 <input
@@ -1452,19 +1460,19 @@ export default function CareerCoach() {
                   placeholder="Enter VTOP password"
                   value={vtopPassword}
                   onChange={(e) => setVtopPassword(e.target.value)}
-                  className="w-full bg-white text-xs font-bold text-[#0D0431] px-3.5 py-2.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] focus:outline-none focus:bg-[#FEF9CF] font-mono"
+                  className="w-full bg-surface-2 text-xs font-medium text-ink placeholder-ink-subtle px-3.5 py-2.5 rounded-xl border border-line focus:outline-none focus:bg-surface focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 font-mono"
                 />
               </div>
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs text-[#0D0431] font-mono font-bold uppercase">
+                  <label className="text-xs text-ink-muted font-mono font-semibold uppercase">
                     Captcha
                   </label>
                   <button
                     type="button"
                     onClick={() => fetchLiveVtopCaptcha()}
-                    className="text-[10px] text-[#0D0431] hover:underline font-mono font-bold flex items-center gap-1 cursor-pointer"
+                    className="text-[10px] text-indigo-ink hover:underline font-mono font-semibold flex items-center gap-1 cursor-pointer"
                   >
                     <RefreshCw className={`w-3 h-3 ${vtopLoadingCaptcha ? "animate-spin" : ""}`} />
                     <span>Refresh</span>
@@ -1472,11 +1480,11 @@ export default function CareerCoach() {
                 </div>
 
                 {vtopCaptchaImage && (
-                  <div className="mb-2 p-2 bg-white rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center">
+                  <div className="mb-2 p-2 bg-surface-2 rounded-xl border border-line flex items-center justify-center">
                     <img
                       src={normalizeCaptchaImageSrc(vtopCaptchaImage)}
                       alt="VTOP Captcha"
-                      className="h-10 rounded object-contain"
+                      className="h-10 rounded object-contain bg-zinc-50 p-1"
                     />
                   </div>
                 )}
@@ -1486,7 +1494,7 @@ export default function CareerCoach() {
                   placeholder="Enter captcha text"
                   value={vtopCaptchaText}
                   onChange={(e) => setVtopCaptchaText(e.target.value)}
-                  className="w-full bg-white text-xs font-bold text-[#0D0431] px-3.5 py-2.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] focus:outline-none focus:bg-[#FEF9CF] font-mono uppercase"
+                  className="w-full bg-surface-2 text-xs font-medium text-ink placeholder-ink-subtle px-3.5 py-2.5 rounded-xl border border-line focus:outline-none focus:bg-surface focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 font-mono uppercase"
                 />
               </div>
 
@@ -1494,7 +1502,7 @@ export default function CareerCoach() {
                 <button
                   type="button"
                   onClick={() => setShowVtopModal(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-white hover:bg-zinc-100 text-xs font-mono font-bold text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-surface-2 hover:bg-surface-hover text-xs font-mono font-medium text-ink border border-line transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1519,33 +1527,33 @@ export default function CareerCoach() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowGhModal(false);
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D0431]/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay backdrop-blur-sm"
         >
-          <div className="w-full max-w-sm bg-[#FEF9CF] border-2 border-[#0D0431] rounded-3xl p-6 space-y-4 shadow-[8px_8px_0_0_#0D0431] max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b-2 border-[#0D0431] pb-3">
+          <div className="w-full max-w-sm bg-surface border border-line-strong rounded-2xl p-6 space-y-4 shadow-[var(--gp-shadow-lg)] max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-line pb-3">
               <div className="flex items-center gap-2">
-                <Github className="w-4 h-4 text-[#0D0431]" />
-                <h3 className="text-base font-heading font-black text-[#0D0431]">Connect GitHub</h3>
+                <Github className="w-4 h-4 text-indigo-ink" />
+                <h3 className="text-base font-heading font-bold text-ink">Connect GitHub</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowGhModal(false)}
-                className="w-7 h-7 rounded-lg border-2 border-[#0D0431] bg-white hover:bg-[#FEDF6A] flex items-center justify-center text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                className="w-7 h-7 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover flex items-center justify-center text-ink-muted hover:text-ink transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {ghError && (
-              <div className="p-3 rounded-xl bg-[#FFC5B7] border-2 border-[#0D0431] text-xs font-bold text-[#0D0431] flex items-center gap-2 font-mono">
-                <AlertCircle className="w-4 h-4 shrink-0 text-[#0D0431]" />
+              <div className="p-3 rounded-xl bg-coral-soft border border-coral-line text-xs font-medium text-coral-ink flex items-center gap-2 font-mono">
+                <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{ghError}</span>
               </div>
             )}
 
             <form onSubmit={handleConnectGitHubDirect} className="space-y-3.5">
               <div>
-                <label className="text-xs text-[#0D0431] font-mono font-bold mb-1 block uppercase">
+                <label className="text-xs text-ink-muted font-mono font-semibold mb-1 block uppercase">
                   GitHub Username or URL
                 </label>
                 <input
@@ -1553,7 +1561,7 @@ export default function CareerCoach() {
                   placeholder="e.g. torvalds or https://github.com/torvalds"
                   value={ghInput}
                   onChange={(e) => setGhInput(e.target.value)}
-                  className="w-full bg-white text-xs font-bold text-[#0D0431] px-3.5 py-2.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] focus:outline-none focus:bg-[#FEF9CF] font-mono"
+                  className="w-full bg-surface-2 text-xs font-medium text-ink placeholder-ink-subtle px-3.5 py-2.5 rounded-xl border border-line focus:outline-none focus:bg-surface focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 font-mono"
                   required
                 />
               </div>
@@ -1562,7 +1570,7 @@ export default function CareerCoach() {
                 <button
                   type="button"
                   onClick={() => setShowGhModal(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-white hover:bg-zinc-100 text-xs font-mono font-bold text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-surface-2 hover:bg-surface-hover text-xs font-mono font-medium text-ink border border-line transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1587,33 +1595,33 @@ export default function CareerCoach() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowLcModal(false);
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D0431]/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay backdrop-blur-sm"
         >
-          <div className="w-full max-w-sm bg-[#FEF9CF] border-2 border-[#0D0431] rounded-3xl p-6 space-y-4 shadow-[8px_8px_0_0_#0D0431] max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b-2 border-[#0D0431] pb-3">
+          <div className="w-full max-w-sm bg-surface border border-line-strong rounded-2xl p-6 space-y-4 shadow-[var(--gp-shadow-lg)] max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-line pb-3">
               <div className="flex items-center gap-2">
-                <Code2 className="w-4 h-4 text-[#0D0431]" />
-                <h3 className="text-base font-heading font-black text-[#0D0431]">Connect LeetCode</h3>
+                <Code2 className="w-4 h-4 text-amber-ink" />
+                <h3 className="text-base font-heading font-bold text-ink">Connect LeetCode</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowLcModal(false)}
-                className="w-7 h-7 rounded-lg border-2 border-[#0D0431] bg-white hover:bg-[#FEDF6A] flex items-center justify-center text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                className="w-7 h-7 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover flex items-center justify-center text-ink-muted hover:text-ink transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {lcError && (
-              <div className="p-3 rounded-xl bg-[#FFC5B7] border-2 border-[#0D0431] text-xs font-bold text-[#0D0431] flex items-center gap-2 font-mono">
-                <AlertCircle className="w-4 h-4 shrink-0 text-[#0D0431]" />
+              <div className="p-3 rounded-xl bg-coral-soft border border-coral-line text-xs font-medium text-coral-ink flex items-center gap-2 font-mono">
+                <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{lcError}</span>
               </div>
             )}
 
             <form onSubmit={handleConnectLeetCodeDirect} className="space-y-3.5">
               <div>
-                <label className="text-xs text-[#0D0431] font-mono font-bold mb-1 block uppercase">
+                <label className="text-xs text-ink-muted font-mono font-semibold mb-1 block uppercase">
                   LeetCode Username or URL
                 </label>
                 <input
@@ -1621,7 +1629,7 @@ export default function CareerCoach() {
                   placeholder="e.g. neetcode or https://leetcode.com/neetcode"
                   value={lcInput}
                   onChange={(e) => setLcInput(e.target.value)}
-                  className="w-full bg-white text-xs font-bold text-[#0D0431] px-3.5 py-2.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] focus:outline-none focus:bg-[#FEF9CF] font-mono"
+                  className="w-full bg-surface-2 text-xs font-medium text-ink placeholder-ink-subtle px-3.5 py-2.5 rounded-xl border border-line focus:outline-none focus:bg-surface focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 font-mono"
                   required
                 />
               </div>
@@ -1630,14 +1638,14 @@ export default function CareerCoach() {
                 <button
                   type="button"
                   onClick={() => setShowLcModal(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-white hover:bg-zinc-100 text-xs font-mono font-bold text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-surface-2 hover:bg-surface-hover text-xs font-mono font-medium text-ink border border-line transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <GpButton
                   type="submit"
                   disabled={lcLoading || !lcInput.trim()}
-                  variant="stacked-yellow"
+                  variant="stacked"
                   size="sm"
                   className="flex-1 py-2.5"
                 >
@@ -1655,37 +1663,37 @@ export default function CareerCoach() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowResumeModal(false);
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D0431]/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay backdrop-blur-sm"
         >
-          <div className="w-full max-w-md bg-[#FEF9CF] border-2 border-[#0D0431] rounded-3xl p-6 space-y-4 shadow-[8px_8px_0_0_#0D0431] max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b-2 border-[#0D0431] pb-3">
+          <div className="w-full max-w-md bg-surface border border-line-strong rounded-2xl p-6 space-y-4 shadow-[var(--gp-shadow-lg)] max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-line pb-3">
               <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#896EE2]" />
-                <h3 className="text-base font-heading font-black text-[#0D0431]">Upload Resume</h3>
+                <FileText className="w-4 h-4 text-indigo-ink" />
+                <h3 className="text-base font-heading font-bold text-ink">Upload Resume</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowResumeModal(false)}
-                className="w-7 h-7 rounded-lg border-2 border-[#0D0431] bg-white hover:bg-[#FEDF6A] flex items-center justify-center text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                className="w-7 h-7 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover flex items-center justify-center text-ink-muted hover:text-ink transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {resumeError && (
-              <div className="p-3 rounded-xl bg-[#FFC5B7] border-2 border-[#0D0431] text-xs font-bold text-[#0D0431] flex items-center gap-2 font-mono">
-                <AlertCircle className="w-4 h-4 shrink-0 text-[#0D0431]" />
+              <div className="p-3 rounded-xl bg-coral-soft border border-coral-line text-xs font-medium text-coral-ink flex items-center gap-2 font-mono">
+                <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{resumeError}</span>
               </div>
             )}
 
             <div className="space-y-4">
-              <label className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-[#0D0431] hover:bg-[#FEDF6A]/40 rounded-2xl cursor-pointer bg-white transition-colors shadow-[3px_3px_0_0_#0D0431]">
-                <Upload className="w-8 h-8 text-[#0D0431] mb-2" />
-                <span className="text-xs text-[#0D0431] font-bold font-mono">
+              <label className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-line-strong hover:border-indigo-accent hover:bg-indigo-soft/40 rounded-xl cursor-pointer bg-surface-2 transition-colors">
+                <Upload className="w-8 h-8 text-indigo-ink mb-2" />
+                <span className="text-xs text-ink font-semibold font-mono">
                   {resumeFile ? resumeFile.name : "Select PDF Document (Max 10MB)"}
                 </span>
-                <span className="text-[10px] text-[#0D0431]/70 font-mono mt-1">
+                <span className="text-[10px] text-ink-muted font-mono mt-1">
                   Evaluated for ATS keyword match and structure
                 </span>
                 <input
@@ -1700,7 +1708,7 @@ export default function CareerCoach() {
                 <button
                   type="button"
                   onClick={() => setShowResumeModal(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-white hover:bg-zinc-100 text-xs font-mono font-bold text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-surface-2 hover:bg-surface-hover text-xs font-mono font-medium text-ink border border-line transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1725,18 +1733,18 @@ export default function CareerCoach() {
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowEditModal(false);
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D0431]/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay backdrop-blur-sm"
         >
-          <div className="w-full max-w-md bg-[#FEF9CF] border-2 border-[#0D0431] rounded-3xl p-6 space-y-4 shadow-[8px_8px_0_0_#0D0431] max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b-2 border-[#0D0431] pb-3">
+          <div className="w-full max-w-md bg-surface border border-line-strong rounded-2xl p-6 space-y-4 shadow-[var(--gp-shadow-lg)] max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-line pb-3">
               <div className="flex items-center gap-2">
-                <Edit3 className="w-4 h-4 text-[#0D0431]" />
-                <h3 className="text-base font-heading font-black text-[#0D0431]">Edit Target & Profile</h3>
+                <Edit3 className="w-4 h-4 text-indigo-ink" />
+                <h3 className="text-base font-heading font-bold text-ink">Edit Target & Profile</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowEditModal(false)}
-                className="w-7 h-7 rounded-lg border-2 border-[#0D0431] bg-white hover:bg-[#FEDF6A] flex items-center justify-center text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                className="w-7 h-7 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover flex items-center justify-center text-ink-muted hover:text-ink transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -1744,7 +1752,7 @@ export default function CareerCoach() {
 
             <form onSubmit={handleSaveProfileEdits} className="space-y-3.5">
               <div>
-                <label className="text-[11px] font-mono font-bold text-[#0D0431] block mb-1 uppercase">
+                <label className="text-[11px] font-mono font-semibold text-ink-muted block mb-1 uppercase">
                   Target Company (Curated Premier Tech Whitelist)
                 </label>
                 <div className="flex items-center gap-2">
@@ -1760,10 +1768,10 @@ export default function CareerCoach() {
                         targetJobRole: validRoles.includes(editForm.targetJobRole) ? editForm.targetJobRole : validRoles[0],
                       });
                     }}
-                    className="flex-1 bg-white text-xs font-bold text-[#0D0431] px-3.5 py-2.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] focus:outline-none focus:bg-[#FEF9CF] font-mono cursor-pointer"
+                    className="flex-1 bg-surface-2 text-xs font-medium text-ink px-3.5 py-2.5 rounded-xl border border-line focus:outline-none focus:bg-surface focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 font-mono cursor-pointer"
                   >
                     {CURATED_COMPANIES.map((c) => (
-                      <option key={c.id} value={c.name}>
+                      <option key={c.id} value={c.name} className="bg-surface text-ink">
                         {c.name} ({c.tier.split("/")[0].trim()})
                       </option>
                     ))}
@@ -1772,16 +1780,16 @@ export default function CareerCoach() {
               </div>
 
               <div>
-                <label className="text-[11px] font-mono font-bold text-[#0D0431] block mb-1 uppercase">
+                <label className="text-[11px] font-mono font-semibold text-ink-muted block mb-1 uppercase">
                   Target Role ({getRolesForCompany(editForm.targetCompany || "Google").length} Calibrated Roles)
                 </label>
                 <select
                   value={normalizeRoleName(editForm.targetJobRole || "", editForm.targetCompany || "Google")}
                   onChange={(e) => setEditForm({ ...editForm, targetJobRole: e.target.value })}
-                  className="w-full bg-white text-xs font-bold text-[#0D0431] px-3.5 py-2.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] focus:outline-none focus:bg-[#FEF9CF] font-mono cursor-pointer"
+                  className="w-full bg-surface-2 text-xs font-medium text-ink px-3.5 py-2.5 rounded-xl border border-line focus:outline-none focus:bg-surface focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 font-mono cursor-pointer"
                 >
                   {getRolesForCompany(editForm.targetCompany || "Google").map((role) => (
-                    <option key={role} value={role}>
+                    <option key={role} value={role} className="bg-surface text-ink">
                       {role}
                     </option>
                   ))}
@@ -1790,24 +1798,24 @@ export default function CareerCoach() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[11px] font-mono font-bold text-[#0D0431] block mb-1 uppercase">CGPA</label>
+                  <label className="text-[11px] font-mono font-semibold text-ink-muted block mb-1 uppercase">CGPA</label>
                   <input
                     type="number"
                     step="0.01"
                     value={editForm.cgpa}
                     onChange={(e) => setEditForm({ ...editForm, cgpa: e.target.value })}
                     placeholder="e.g. 8.85"
-                    className="w-full bg-white text-xs font-bold text-[#0D0431] px-3.5 py-2.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] focus:outline-none focus:bg-[#FEF9CF] font-mono"
+                    className="w-full bg-surface-2 text-xs font-medium text-ink placeholder-ink-subtle px-3.5 py-2.5 rounded-xl border border-line focus:outline-none focus:bg-surface focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 font-mono"
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] font-mono font-bold text-[#0D0431] block mb-1 uppercase">Graduation Year</label>
+                  <label className="text-[11px] font-mono font-semibold text-ink-muted block mb-1 uppercase">Graduation Year</label>
                   <input
                     type="number"
                     value={editForm.graduationYear}
                     onChange={(e) => setEditForm({ ...editForm, graduationYear: e.target.value })}
                     placeholder="e.g. 2026"
-                    className="w-full bg-white text-xs font-bold text-[#0D0431] px-3.5 py-2.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] focus:outline-none focus:bg-[#FEF9CF] font-mono"
+                    className="w-full bg-surface-2 text-xs font-medium text-ink placeholder-ink-subtle px-3.5 py-2.5 rounded-xl border border-line focus:outline-none focus:bg-surface focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 font-mono"
                   />
                 </div>
               </div>
@@ -1816,7 +1824,7 @@ export default function CareerCoach() {
                 <button
                   type="button"
                   onClick={() => setShowEditModal(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-white hover:bg-zinc-100 text-xs font-mono font-bold text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-surface-2 hover:bg-surface-hover text-xs font-mono font-medium text-ink border border-line transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>

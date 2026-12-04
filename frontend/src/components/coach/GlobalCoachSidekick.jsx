@@ -407,7 +407,11 @@ export default function GlobalCoachSidekick() {
       ]);
     } finally {
       setSending(false);
-      setTimeout(() => scrollToBottom(), 50);
+      setTimeout(() => {
+        if (chatScrollRef.current) {
+          chatScrollRef.current.scrollTop = chatScrollRef.current.scrollHeight;
+        }
+      }, 50);
     }
   };
 
@@ -458,15 +462,15 @@ export default function GlobalCoachSidekick() {
               aria-hidden="true"
             >
               {/* Soft Ambient Diffused Pulsing Glow */}
-              <div className="absolute -inset-2.5 rounded-full bg-gradient-to-r from-[#6E44FF]/70 via-[#FFD84D]/50 to-[#00D2FF]/70 blur-xl animate-coach-glow-pulse" />
+              <div className="absolute -inset-2 rounded-full bg-gradient-to-r from-indigo-accent/45 via-blue-accent/35 to-emerald-accent/45 blur-lg animate-coach-glow-pulse" />
 
               {/* Rotating Gradient Blur Aura */}
-              <div className="absolute -inset-1 rounded-full blur-md flex items-center justify-center overflow-hidden opacity-90">
+              <div className="absolute -inset-1 rounded-full blur-sm flex items-center justify-center overflow-hidden opacity-80">
                 <div
                   className="w-[360px] h-[360px] shrink-0 animate-coach-glow-spin"
                   style={{
                     background:
-                      "conic-gradient(from 0deg, #6E44FF 0%, #FFD84D 25%, #00D2FF 50%, #EC4899 75%, #6E44FF 100%)",
+                      "conic-gradient(from 0deg, #6366F1 0%, #3B82F6 33%, #10B981 66%, #6366F1 100%)",
                   }}
                 />
               </div>
@@ -477,7 +481,7 @@ export default function GlobalCoachSidekick() {
                   className="w-[360px] h-[360px] shrink-0 animate-coach-glow-spin"
                   style={{
                     background:
-                      "conic-gradient(from 0deg, #6E44FF 0%, #FFD84D 25%, #00D2FF 50%, #EC4899 75%, #6E44FF 100%)",
+                      "conic-gradient(from 0deg, #6366F1 0%, #3B82F6 33%, #10B981 66%, #6366F1 100%)",
                   }}
                 />
               </div>
@@ -488,25 +492,25 @@ export default function GlobalCoachSidekick() {
               id="global-ai-coach-trigger"
               type="button"
               onClick={() => setIsOpen(true)}
-              className="relative z-10 flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#17103D] hover:bg-[#24195A] active:scale-95 text-white font-medium text-xs sm:text-sm shadow-[0_12px_32px_rgba(23,16,61,0.28),0_2px_8px_rgba(23,16,61,0.12)] hover:shadow-[0_16px_40px_rgba(23,16,61,0.36)] transition-all duration-200 cursor-pointer border border-[#2E245E] hover:border-[#6E44FF]/40 backdrop-blur-md"
+              className="relative z-10 flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface hover:bg-surface-hover active:scale-95 text-ink font-medium text-xs sm:text-sm shadow-[var(--gp-shadow-lg)] transition-all duration-150 cursor-pointer border border-line-strong hover:border-indigo-line backdrop-blur-xl"
               title="Open getPlaced Coach (⌘J)"
             >
               {/* Glowing Accent Badge */}
-              <div className="w-5 h-5 rounded-full bg-[#FFD84D]/20 border border-[#FFD84D]/30 flex items-center justify-center">
+              <div className="w-5 h-5 rounded-full bg-indigo-soft border border-indigo-line flex items-center justify-center">
                 <Sparkles
-                  className={`w-3 h-3 text-[#FFD84D] group-hover:rotate-12 transition-transform duration-300 ${
+                  className={`w-3 h-3 text-indigo-ink group-hover:rotate-12 transition-transform duration-300 ${
                     showGlow ? "animate-pulse" : ""
                   }`}
                 />
               </div>
 
               {/* Floater Label */}
-              <span className="font-heading font-bold tracking-tight text-white">
+              <span className="font-heading font-semibold tracking-tight text-ink">
                 getPlaced Coach
               </span>
 
               {/* Keyboard Shortcut Pill */}
-              <span className="hidden sm:inline-flex items-center text-[10px] font-mono font-semibold text-[#FFD84D] bg-white/10 px-2 py-0.5 rounded-md border border-white/15">
+              <span className="hidden sm:inline-flex items-center text-[10px] font-mono font-medium text-ink-muted bg-surface-2 px-1.5 py-0.5 rounded border border-line">
                 ⌘J
               </span>
             </button>
@@ -519,7 +523,7 @@ export default function GlobalCoachSidekick() {
         <div
           ref={backdropRef}
           onClick={handleClose}
-          className="fixed inset-0 z-40 bg-[#17103D]/60 backdrop-blur-md cursor-pointer transition-opacity"
+          className="fixed inset-0 z-40 bg-overlay backdrop-blur-sm cursor-pointer transition-opacity"
           title="Click backdrop to dismiss"
         />
       )}
@@ -528,25 +532,25 @@ export default function GlobalCoachSidekick() {
       {isOpen && (
         <div
           ref={popupRef}
-          className={`fixed z-50 transition-[width,height] duration-300 ease-out flex flex-col bg-white border border-[#E2DEEC] shadow-[0_24px_64px_rgba(23,16,61,0.24),0_6px_20px_rgba(23,16,61,0.1)] rounded-3xl overflow-hidden ${
+          className={`fixed z-50 transition-[width,height] duration-300 ease-out flex flex-col bg-surface border border-line-strong shadow-[var(--gp-shadow-lg)] rounded-2xl overflow-hidden ${
             isExpanded
-              ? "bottom-0 left-0 right-0 sm:bottom-6 sm:left-1/2 sm:-translate-x-1/2 sm:w-[980px] md:w-[1140px] lg:w-[1240px] max-w-[96vw] h-[92vh] sm:h-[88vh] max-h-[92vh] sm:max-h-[88vh] rounded-b-none sm:rounded-3xl"
-              : "bottom-0 left-0 right-0 sm:bottom-6 sm:left-1/2 sm:-translate-x-1/2 sm:w-[760px] md:w-[840px] lg:w-[920px] max-w-[94vw] h-[88vh] sm:h-[680px] max-h-[88vh] sm:max-h-[88vh] rounded-b-none sm:rounded-3xl"
+              ? "bottom-0 left-0 right-0 sm:bottom-6 sm:left-1/2 sm:-translate-x-1/2 sm:w-[980px] md:w-[1140px] lg:w-[1240px] max-w-[96vw] h-[92vh] sm:h-[88vh] max-h-[92vh] sm:max-h-[88vh] rounded-b-none sm:rounded-2xl"
+              : "bottom-0 left-0 right-0 sm:bottom-6 sm:left-1/2 sm:-translate-x-1/2 sm:w-[760px] md:w-[840px] lg:w-[920px] max-w-[94vw] h-[88vh] sm:h-[680px] max-h-[88vh] sm:max-h-[88vh] rounded-b-none sm:rounded-2xl"
           }`}
         >
           {/* Header */}
           <div
             ref={headerRef}
-            className="px-5 py-3.5 bg-[#17103D] border-b border-[#2A2058] flex items-center justify-between shrink-0 text-white"
+            className="px-5 py-3.5 bg-surface-2/80 border-b border-line flex items-center justify-between shrink-0 text-ink"
           >
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/15 text-[#FFD84D] flex items-center justify-center shadow-xs">
+              <div className="w-8 h-8 rounded-lg bg-indigo-soft border border-indigo-line text-indigo-ink flex items-center justify-center">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="font-heading font-bold text-sm text-white">getPlaced Coach</h3>
+                <h3 className="font-heading font-semibold text-sm text-ink">getPlaced Coach</h3>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <span className="text-[10px] font-mono text-[#FFD84D] bg-white/10 px-2 py-0.5 rounded-md border border-white/15 font-medium">
+                  <span className="text-[10px] font-mono text-indigo-ink bg-indigo-soft px-2 py-0.5 rounded border border-indigo-line font-medium">
                     Surface: {currentSurfaceName}
                   </span>
                 </div>
@@ -558,7 +562,7 @@ export default function GlobalCoachSidekick() {
                 type="button"
                 onClick={handleClearChat}
                 title="Reset Chat Session"
-                className="p-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-2 rounded-lg text-ink-muted hover:text-ink hover:bg-surface-hover transition-colors cursor-pointer"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -566,7 +570,7 @@ export default function GlobalCoachSidekick() {
                 type="button"
                 onClick={() => setIsExpanded(!isExpanded)}
                 title={isExpanded ? "Collapse View" : "Expand Full View"}
-                className="p-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer hidden sm:inline-flex"
+                className="p-2 rounded-lg text-ink-muted hover:text-ink hover:bg-surface-hover transition-colors cursor-pointer hidden sm:inline-flex"
               >
                 {isExpanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
               </button>
@@ -574,7 +578,7 @@ export default function GlobalCoachSidekick() {
                 type="button"
                 onClick={handleClose}
                 title="Close (Esc)"
-                className="p-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-2 rounded-lg text-ink-muted hover:text-ink hover:bg-surface-hover transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -584,25 +588,25 @@ export default function GlobalCoachSidekick() {
           {/* Messages Scroll Area */}
           <div
             ref={chatScrollRef}
-            className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 font-sans text-xs sm:text-sm bg-[#F8F8F5]"
+            className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 font-sans text-xs sm:text-sm bg-canvas"
           >
             {loadingHistory && (
-              <div className="flex items-center justify-center py-12 text-[#6F6A80] gap-2.5 font-medium text-xs">
-                <Loader2 className="w-4 h-4 animate-spin text-[#6E44FF]" />
+              <div className="flex items-center justify-center py-12 text-ink-muted gap-2.5 font-medium text-xs">
+                <Loader2 className="w-4 h-4 animate-spin text-indigo-ink" />
                 <span>Loading career coach intelligence...</span>
               </div>
             )}
 
             {!loadingHistory && messages.length === 0 && (
               <div className="text-center py-10 px-4 max-w-md mx-auto space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#EFEAFF] border border-[#E2DEEC] text-[#6E44FF] flex items-center justify-center mx-auto shadow-xs">
-                  <Bot className="w-6 h-6" />
+                <div className="w-11 h-11 rounded-xl bg-indigo-soft border border-indigo-line text-indigo-ink flex items-center justify-center mx-auto">
+                  <Bot className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="font-heading font-bold text-sm text-[#17103D]">
+                  <h4 className="font-heading font-semibold text-sm text-ink">
                     Placement Advisory & Intelligence Coach
                   </h4>
-                  <p className="text-xs text-[#6F6A80] leading-relaxed font-sans font-medium">
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     Ask me to audit your resume for ATS gaps, check company cutoff eligibility, explain DSA patterns, or simulate technical interviews.
                   </p>
                 </div>
@@ -630,16 +634,16 @@ export default function GlobalCoachSidekick() {
                   className={`flex gap-3 ${isCoach ? "items-start" : "items-end justify-end"}`}
                 >
                   {isCoach && (
-                    <div className="w-7 h-7 rounded-xl bg-[#17103D] text-[#FFD84D] flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                    <div className="w-7 h-7 rounded-lg bg-indigo-soft border border-indigo-line text-indigo-ink flex items-center justify-center shrink-0 mt-0.5">
                       <Sparkles className="w-3.5 h-3.5" />
                     </div>
                   )}
 
                   <div
-                    className={`max-w-[94%] sm:max-w-[88%] rounded-2xl px-4 py-3.5 ${
+                    className={`max-w-[94%] sm:max-w-[88%] rounded-xl px-4 py-3 ${
                       isCoach
-                        ? "bg-white border border-[#E2DEEC] text-[#17103D] shadow-[0_2px_8px_rgba(23,16,61,0.03)]"
-                        : "bg-[#17103D] text-white font-medium rounded-tr-sm shadow-[0_2px_8px_rgba(23,16,61,0.08)]"
+                        ? "bg-surface border border-line text-ink"
+                        : "bg-indigo-accent text-white font-medium rounded-tr-sm"
                     }`}
                   >
                     {isCoach && toolCalls.length > 0 && (
@@ -651,7 +655,7 @@ export default function GlobalCoachSidekick() {
                         <MarkdownRenderer content={textContent} onNavigate={handleClose} />
 
                         {actionCards && actionCards.length > 0 && (
-                          <div className="mt-3 space-y-2 pt-2.5 border-t border-[#E2DEEC]">
+                          <div className="mt-3 space-y-2 pt-2.5 border-t border-line">
                             {actionCards.map((card, cIdx) => (
                               <ActionCard
                                 key={cIdx}
@@ -665,7 +669,7 @@ export default function GlobalCoachSidekick() {
                           </div>
                         )}
 
-                        <div className="mt-3 pt-2 border-t border-[#E2DEEC] flex items-center justify-between text-[10px] text-[#6F6A80]">
+                        <div className="mt-3 pt-2 border-t border-line flex items-center justify-between text-[10px] text-ink-subtle">
                           <span className="font-mono">
                             {new Date(msg.timestamp || Date.now()).toLocaleTimeString([], {
                               hour: "2-digit",
@@ -675,12 +679,12 @@ export default function GlobalCoachSidekick() {
                           <button
                             type="button"
                             onClick={() => handleSpeakText(textContent, idx)}
-                            className="flex items-center gap-1.5 text-[#6E44FF] hover:text-[#5B33E8] font-mono font-semibold transition-colors cursor-pointer"
+                            className="flex items-center gap-1.5 text-indigo-ink hover:opacity-80 font-mono font-medium transition-opacity cursor-pointer"
                           >
                             {speakingMsgIdx === idx ? (
                               <>
-                                <VolumeX className="w-3 h-3 text-[#0D7A68] animate-pulse" />
-                                <span className="text-[#0D7A68]">Speaking...</span>
+                                <VolumeX className="w-3 h-3 text-emerald-ink animate-pulse" />
+                                <span className="text-emerald-ink">Speaking...</span>
                               </>
                             ) : (
                               <>
@@ -703,11 +707,11 @@ export default function GlobalCoachSidekick() {
 
             {sending && (
               <div className="flex items-start gap-3">
-                <div className="w-7 h-7 rounded-xl bg-[#17103D] text-[#FFD84D] flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                <div className="w-7 h-7 rounded-lg bg-indigo-soft border border-indigo-line text-indigo-ink flex items-center justify-center shrink-0 mt-0.5">
                   <Sparkles className="w-3.5 h-3.5" />
                 </div>
-                <div className="bg-white border border-[#E2DEEC] rounded-2xl px-4 py-3 text-xs text-[#17103D] flex items-center gap-2.5 font-medium shadow-xs">
-                  <Loader2 className="w-4 h-4 animate-spin text-[#6E44FF]" />
+                <div className="bg-surface border border-line rounded-xl px-4 py-3 text-xs text-ink flex items-center gap-2.5 font-medium">
+                  <Loader2 className="w-4 h-4 animate-spin text-indigo-ink" />
                   <span>Synthesizing intelligence & analyzing context...</span>
                 </div>
               </div>
@@ -716,14 +720,14 @@ export default function GlobalCoachSidekick() {
 
           {/* Quick-Select Context Suggestion Chips */}
           {chips && chips.length > 0 && (
-            <div className="px-4 py-2.5 bg-[#F2F0FA] border-t border-[#E2DEEC] flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden shrink-0">
+            <div className="px-4 py-2.5 bg-surface-2/70 border-t border-line flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden shrink-0">
               {chips.map((chip, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => handleSendMessage(chip)}
                   disabled={sending}
-                  className="shrink-0 text-xs px-3 py-1.5 rounded-full bg-white hover:bg-[#EFEAFF] text-[#17103D] hover:text-[#6E44FF] border border-[#E2DEEC] hover:border-[#6E44FF]/40 transition-all font-sans font-semibold cursor-pointer text-left shadow-xs active:scale-95 disabled:opacity-50"
+                  className="shrink-0 text-xs px-3 py-1 rounded-full bg-surface hover:bg-indigo-soft text-ink-muted hover:text-indigo-ink border border-line hover:border-indigo-line transition-all font-medium cursor-pointer text-left active:scale-95 disabled:opacity-50"
                 >
                   {chip}
                 </button>
@@ -738,17 +742,17 @@ export default function GlobalCoachSidekick() {
               e.preventDefault();
               handleSendMessage();
             }}
-            className="p-3.5 sm:p-4 border-t border-[#E2DEEC] bg-white flex items-center gap-2.5 shrink-0"
+            className="p-3.5 sm:p-4 border-t border-line bg-surface flex items-center gap-2.5 shrink-0"
           >
             {/* Microphone Dictate Button */}
             <button
               type="button"
               onClick={toggleSpeechRecognition}
               title={isListening ? "Listening..." : "Dictate via Voice"}
-              className={`p-2.5 rounded-xl border transition-all cursor-pointer ${
+              className={`p-2.5 rounded-lg border transition-all cursor-pointer ${
                 isListening
-                  ? "bg-[#FFE8E5] border-[#C7382B]/40 text-[#C7382B] animate-pulse"
-                  : "bg-[#F8F8F5] hover:bg-[#EFEAFF] text-[#6F6A80] hover:text-[#6E44FF] border-[#E2DEEC]"
+                  ? "bg-coral-soft border-coral-line text-coral-ink animate-pulse"
+                  : "bg-surface-2 hover:bg-surface-hover text-ink-muted hover:text-ink border-line"
               }`}
             >
               {isListening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
@@ -769,14 +773,14 @@ export default function GlobalCoachSidekick() {
               }}
               placeholder="Ask coach anything about requirements, roadmap, gaps, cutoffs..."
               disabled={sending}
-              className="flex-1 bg-[#F8F8F5] focus:bg-white border border-[#E2DEEC] focus:border-[#6E44FF] focus:ring-2 focus:ring-[#6E44FF]/15 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#17103D] placeholder-[#77718A] font-sans transition-all resize-none min-h-[38px] max-h-28 leading-relaxed"
+              className="flex-1 bg-surface-2 focus:bg-surface border border-line focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 rounded-lg px-3.5 py-2 text-xs sm:text-sm text-ink placeholder-ink-subtle font-sans transition-all resize-none min-h-[38px] max-h-28 leading-relaxed focus:outline-none"
             />
 
             {/* Send Button */}
             <button
               type="submit"
               disabled={!inputMessage.trim() || sending}
-              className="p-2.5 rounded-xl bg-[#17103D] hover:bg-[#24195A] active:scale-95 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold transition-all shadow-xs cursor-pointer"
+              className="p-2.5 rounded-lg bg-cta hover:bg-cta-hover active:scale-95 disabled:opacity-40 disabled:pointer-events-none text-cta-fg font-semibold transition-all cursor-pointer"
             >
               <Send className="w-4 h-4" />
             </button>

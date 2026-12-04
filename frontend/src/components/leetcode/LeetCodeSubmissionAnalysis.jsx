@@ -8,28 +8,17 @@ import {
   Calendar,
   Zap,
   TrendingUp,
-  Award,
-  Layers,
   Code2,
   RefreshCw,
   ExternalLink,
   ChevronDown,
   ChevronUp,
   AlertCircle,
-  HelpCircle,
   Sparkles,
   BarChart3,
-  Check,
-  Crown,
-  Star,
-  Target,
   Trophy,
-  Filter,
 } from "lucide-react";
 import { leetcodeService } from "@/services/leetcodeService";
-import GpBadge from "@/components/gp/GpBadge";
-import GpButton, { GpArrow } from "@/components/gp/GpButton";
-import GpCard from "@/components/gp/GpCard";
 
 export default function LeetCodeSubmissionAnalysis({
   initialData = null,
@@ -166,10 +155,10 @@ export default function LeetCodeSubmissionAnalysis({
   if (loading) {
     return (
       <div className="space-y-6">
-        <div className="h-8 w-64 bg-[#FEF9CF] rounded-xl animate-pulse border-2 border-[#0D0431]" />
+        <div className="h-8 w-64 bg-surface-2 rounded-lg animate-pulse border border-line" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-28 bg-[#FAF7EE] rounded-2xl animate-pulse border-2 border-[#0D0431]" />
+            <div key={i} className="h-28 bg-surface-2 rounded-xl animate-pulse border border-line" />
           ))}
         </div>
       </div>
@@ -181,19 +170,19 @@ export default function LeetCodeSubmissionAnalysis({
 
   if (!isConnected || !analysis) {
     return (
-      <div className="bg-[#FEF9CF] border-2 border-[#0D0431] rounded-3xl p-8 text-center space-y-4 shadow-[6px_6px_0_0_#0D0431]">
-        <div className="w-14 h-14 rounded-2xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-[#0D0431] mx-auto flex items-center justify-center">
+      <div className="bg-surface border border-line rounded-2xl p-8 text-center space-y-4 shadow-[var(--gp-shadow-sm)]">
+        <div className="w-14 h-14 rounded-xl bg-amber-soft border border-amber-line text-amber-ink mx-auto flex items-center justify-center">
           <Code2 className="w-7 h-7" />
         </div>
         <div className="space-y-1">
-          <h3 className="text-xl font-heading font-black text-[#0D0431]">No Connected LeetCode Profile</h3>
-          <p className="text-xs text-[#0D0431]/80 max-w-md mx-auto leading-relaxed font-medium">
+          <h3 className="text-xl font-heading font-semibold text-ink">No Connected LeetCode Profile</h3>
+          <p className="text-xs text-ink-muted max-w-md mx-auto leading-relaxed">
             Connect your LeetCode account in your Profile to unlock submission activity analytics,
             difficulty accuracy rates, consistency tracking, and pass/fail diagnostics.
           </p>
         </div>
         {error && (
-          <div className="text-xs text-[#0D0431] font-mono font-bold bg-[#FFC5B7] border-2 border-[#0D0431] p-3 rounded-xl max-w-md mx-auto">
+          <div className="text-xs text-coral-ink font-mono font-medium bg-coral-soft border border-coral-line p-3 rounded-xl max-w-md mx-auto">
             {error}
           </div>
         )}
@@ -207,7 +196,6 @@ export default function LeetCodeSubmissionAnalysis({
     difficultyBreakdown,
     consistency,
     recentSubmissionsAnalysis,
-    languageDistribution,
     insights,
   } = analysis;
 
@@ -223,44 +211,44 @@ export default function LeetCodeSubmissionAnalysis({
     : filteredRecentList.slice(0, 8);
 
   return (
-    <div className={`space-y-6 text-[#0D0431] ${className}`}>
+    <div className={`space-y-6 text-ink ${className}`}>
       {/* Header Banner */}
       {showHeader && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#FEF9CF] border-2 border-[#0D0431] p-5 sm:p-6 rounded-3xl shadow-[6px_6px_0_0_#0D0431]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface border border-line p-5 sm:p-6 rounded-2xl shadow-[var(--gp-shadow-sm)]">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#E4CDFB] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center text-[#0D0431] shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-indigo-soft border border-indigo-line flex items-center justify-center text-indigo-ink shrink-0">
               <Activity className="w-6 h-6" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
-                <h3 className="font-heading font-black text-lg sm:text-xl text-[#0D0431]">
-                  LeetCode Submission & Consistency Analysis
+                <h3 className="font-heading font-semibold text-lg sm:text-xl text-ink">
+                  LeetCode Submission &amp; Consistency Analysis
                 </h3>
               </div>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-[#0D0431]/80 mt-1 font-mono font-bold">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted mt-1 font-mono">
                 <a
                   href={profile?.profileUrl || `https://leetcode.com/u/${profile?.username}/`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#0D0431] hover:underline inline-flex items-center gap-1"
+                  className="text-indigo-ink hover:underline inline-flex items-center gap-1 font-medium"
                 >
                   <span>@{profile?.username}</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
                 {profile?.ranking && profile.ranking < 5000000 ? (
-                  <span className="flex items-center gap-1">
-                    <Trophy className="w-3.5 h-3.5 text-[#0D0431]" />
+                  <span className="flex items-center gap-1 text-ink">
+                    <Trophy className="w-3.5 h-3.5 text-amber-ink" />
                     Rank #{profile.ranking.toLocaleString()}
                   </span>
                 ) : (
-                  <span className="flex items-center gap-1 opacity-60">
+                  <span className="flex items-center gap-1 text-ink-subtle">
                     <Trophy className="w-3.5 h-3.5" />
                     Unranked
                   </span>
                 )}
                 {consistency?.streak > 0 && (
-                  <span className="flex items-center gap-1 bg-[#FEDF6A] px-2 py-0.5 rounded-md border border-[#0D0431]">
-                    <Flame className="w-3.5 h-3.5 text-[#0D0431]" />
+                  <span className="flex items-center gap-1 bg-amber-soft text-amber-ink px-2 py-0.5 rounded-md border border-amber-line font-medium">
+                    <Flame className="w-3.5 h-3.5" />
                     {consistency.streak}-Day Streak
                   </span>
                 )}
@@ -273,7 +261,7 @@ export default function LeetCodeSubmissionAnalysis({
               type="button"
               onClick={handleSyncLatest}
               disabled={refreshing}
-              className="btn_secondary_wrap px-4 py-2 text-xs font-bold font-mono cursor-pointer flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-lg bg-surface-2 hover:bg-surface-hover text-ink border border-line hover:border-line-strong text-xs font-mono font-medium cursor-pointer flex items-center gap-1.5 transition-colors disabled:opacity-50"
               title="Refresh submission statistics from LeetCode"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`} />
@@ -285,8 +273,8 @@ export default function LeetCodeSubmissionAnalysis({
 
       {/* Error Message */}
       {error && (
-        <div className="flex items-center gap-2 bg-[#FFC5B7] border-2 border-[#0D0431] text-[#0D0431] px-4 py-3 rounded-2xl text-xs font-bold font-mono shadow-[3px_3px_0_0_#0D0431]">
-          <AlertCircle className="w-4 h-4 text-[#0D0431] shrink-0" />
+        <div className="flex items-center gap-2 bg-coral-soft border border-coral-line text-coral-ink px-4 py-3 rounded-xl text-xs font-mono font-medium">
+          <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
@@ -294,24 +282,24 @@ export default function LeetCodeSubmissionAnalysis({
       {/* 1. KPI OVERVIEW: Accuracy, Volume & Efficiency */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Total Submissions Card */}
-        <div className="bg-[#FAF7EE] border-2 border-[#0D0431] rounded-2xl p-5 space-y-2.5 shadow-[4px_4px_0_0_#0D0431]">
+        <div className="bg-surface border border-line rounded-xl p-5 space-y-2.5 shadow-[var(--gp-shadow-sm)]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0D0431]/70">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-subtle">
               Total Submissions
             </span>
-            <div className="w-7 h-7 rounded-lg bg-[#E4CDFB] border border-[#0D0431] flex items-center justify-center text-[#0D0431]">
+            <div className="w-7 h-7 rounded-lg bg-indigo-soft border border-indigo-line flex items-center justify-center text-indigo-ink">
               <Activity className="w-3.5 h-3.5" />
             </div>
           </div>
-          <div className="text-3xl font-heading font-black text-[#0D0431]">
+          <div className="text-3xl font-heading font-bold font-mono text-ink">
             {overview?.totalSubmissions?.toLocaleString() || 0}
           </div>
-          <div className="flex items-center justify-between text-[11px] font-mono font-bold">
-            <span className="text-emerald-700 flex items-center gap-1">
+          <div className="flex items-center justify-between text-[11px] font-mono font-medium">
+            <span className="text-emerald-ink flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
               {overview?.acceptedSubmissions?.toLocaleString() || 0} Accepted
             </span>
-            <span className="text-[#F85B52] flex items-center gap-1">
+            <span className="text-coral-ink flex items-center gap-1">
               <XCircle className="w-3.5 h-3.5" />
               {overview?.rejectedSubmissions?.toLocaleString() || 0} Rejected
             </span>
@@ -319,24 +307,24 @@ export default function LeetCodeSubmissionAnalysis({
         </div>
 
         {/* Overall Acceptance Rate Card */}
-        <div className="bg-[#FAF7EE] border-2 border-[#0D0431] rounded-2xl p-5 space-y-2.5 shadow-[4px_4px_0_0_#0D0431]">
+        <div className="bg-surface border border-line rounded-xl p-5 space-y-2.5 shadow-[var(--gp-shadow-sm)]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0D0431]/70">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-subtle">
               Acceptance Rate
             </span>
-            <div className="w-7 h-7 rounded-lg bg-[#D4FDF7] border border-[#0D0431] flex items-center justify-center text-[#0D0431]">
+            <div className="w-7 h-7 rounded-lg bg-emerald-soft border border-emerald-line flex items-center justify-center text-emerald-ink">
               <TrendingUp className="w-3.5 h-3.5" />
             </div>
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-heading font-black text-[#0D0431]">
+            <span className="text-3xl font-heading font-bold font-mono text-ink">
               {overview?.overallAcceptanceRate ?? 0}%
             </span>
-            <span className="text-xs font-mono font-bold text-[#0D0431]/70">accuracy</span>
+            <span className="text-xs font-mono text-ink-muted">accuracy</span>
           </div>
-          <div className="w-full bg-white rounded-full h-2 overflow-hidden border border-[#0D0431]">
+          <div className="w-full bg-surface-2 rounded-full h-2 overflow-hidden border border-line">
             <div
-              className="bg-[#896EE2] h-full rounded-full transition-all duration-500"
+              className="bg-indigo-accent h-full rounded-full transition-all duration-500"
               style={{
                 width: `${Math.min(100, Math.max(0, overview?.overallAcceptanceRate || 0))}%`,
               }}
@@ -345,24 +333,24 @@ export default function LeetCodeSubmissionAnalysis({
         </div>
 
         {/* Efficiency Ratio Card */}
-        <div className="bg-[#FAF7EE] border-2 border-[#0D0431] rounded-2xl p-5 space-y-2.5 shadow-[4px_4px_0_0_#0D0431]">
+        <div className="bg-surface border border-line rounded-xl p-5 space-y-2.5 shadow-[var(--gp-shadow-sm)]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0D0431]/70">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-subtle">
               Efficiency
             </span>
-            <div className="w-7 h-7 rounded-lg bg-[#FEDF6A] border border-[#0D0431] flex items-center justify-center text-[#0D0431]">
+            <div className="w-7 h-7 rounded-lg bg-amber-soft border border-amber-line flex items-center justify-center text-amber-ink">
               <Zap className="w-3.5 h-3.5" />
             </div>
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-heading font-black text-[#0D0431]">
+            <span className="text-3xl font-heading font-bold font-mono text-ink">
               {overview?.efficiencyRatio !== null ? `${overview.efficiencyRatio}x` : "N/A"}
             </span>
-            <span className="text-[10px] px-2 py-0.5 rounded-full font-mono font-bold bg-[#FEF9CF] border border-[#0D0431]">
+            <span className="text-[10px] px-2 py-0.5 rounded-full font-mono font-medium bg-surface-2 border border-line text-ink-muted">
               {overview?.efficiencyLabel || "Standard"}
             </span>
           </div>
-          <p className="text-[10px] text-[#0D0431]/70 font-mono font-bold truncate">
+          <p className="text-[10px] text-ink-muted font-mono truncate">
             {overview?.efficiencyRatio !== null
               ? `Avg ${overview.efficiencyRatio} subs / problem`
               : "No solved problems recorded"}
@@ -370,27 +358,27 @@ export default function LeetCodeSubmissionAnalysis({
         </div>
 
         {/* Practice Momentum & Consistency Card */}
-        <div className="bg-[#FAF7EE] border-2 border-[#0D0431] rounded-2xl p-5 space-y-2.5 shadow-[4px_4px_0_0_#0D0431]">
+        <div className="bg-surface border border-line rounded-xl p-5 space-y-2.5 shadow-[var(--gp-shadow-sm)]">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0D0431]/70">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-subtle">
               Active Practice
             </span>
-            <div className="w-7 h-7 rounded-lg bg-[#FFC5B7] border border-[#0D0431] flex items-center justify-center text-[#0D0431]">
+            <div className="w-7 h-7 rounded-lg bg-coral-soft border border-coral-line flex items-center justify-center text-coral-ink">
               <Flame className="w-3.5 h-3.5" />
             </div>
           </div>
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-heading font-black text-[#0D0431]">
+            <span className="text-3xl font-heading font-bold font-mono text-ink">
               {consistency?.activeDays || 0}
             </span>
-            <span className="text-xs font-mono font-bold text-[#0D0431]/70">active days</span>
+            <span className="text-xs font-mono text-ink-muted">active days</span>
           </div>
-          <div className="flex items-center justify-between text-[11px] font-mono font-bold">
-            <span className="text-[#0D0431] flex items-center gap-1">
-              <Flame className="w-3 h-3 text-[#0D0431]" />
+          <div className="flex items-center justify-between text-[11px] font-mono">
+            <span className="text-ink flex items-center gap-1 font-medium">
+              <Flame className="w-3 h-3 text-amber-ink" />
               {consistency?.streak || 0}-day streak
             </span>
-            <span className="text-[10px] text-[#0D0431]/70 uppercase">
+            <span className="text-[10px] text-ink-subtle uppercase">
               Current Streak
             </span>
           </div>
@@ -401,8 +389,8 @@ export default function LeetCodeSubmissionAnalysis({
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-[#0D0431]" />
-            <h4 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+            <BarChart3 className="w-4 h-4 text-indigo-ink" />
+            <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink">
               Per-Difficulty Submission Accuracy
             </h4>
           </div>
@@ -410,28 +398,28 @@ export default function LeetCodeSubmissionAnalysis({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Easy Card */}
-          <div className="bg-[#D4FDF7] border-2 border-[#0D0431] rounded-2xl p-5 space-y-3 shadow-[4px_4px_0_0_#0D0431]">
+          <div className="bg-emerald-soft border border-emerald-line rounded-xl p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431] flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 border border-[#0D0431]" />
+              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-ink flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-accent" />
                 Easy Problems
               </span>
-              <span className="text-xs font-mono font-black text-[#0D0431]">
+              <span className="text-xs font-mono font-bold text-ink">
                 {difficultyBreakdown?.easy?.solved || 0} Solved
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 bg-white border-2 border-[#0D0431] p-2.5 rounded-xl text-xs font-mono font-bold shadow-[1px_1px_0_0_#0D0431]">
+            <div className="grid grid-cols-2 gap-2 bg-surface border border-line p-2.5 rounded-lg text-xs font-mono">
               <div>
-                <div className="text-[10px] text-[#0D0431]/70 uppercase">Submissions</div>
-                <div className="text-[#0D0431] mt-0.5">
+                <div className="text-[10px] text-ink-subtle uppercase">Submissions</div>
+                <div className="text-ink font-semibold mt-0.5">
                   {difficultyBreakdown?.easy?.acceptedSubmissions || 0} /{" "}
                   {difficultyBreakdown?.easy?.totalSubmissions || 0}
                 </div>
               </div>
               <div>
-                <div className="text-[10px] text-[#0D0431]/70 uppercase">Accuracy</div>
-                <div className="text-emerald-700 font-black mt-0.5">
+                <div className="text-[10px] text-ink-subtle uppercase">Accuracy</div>
+                <div className="text-emerald-ink font-bold mt-0.5">
                   {difficultyBreakdown?.easy?.acceptanceRate !== null
                     ? `${difficultyBreakdown.easy.acceptanceRate}%`
                     : "N/A"}
@@ -440,9 +428,9 @@ export default function LeetCodeSubmissionAnalysis({
             </div>
 
             <div className="space-y-1">
-              <div className="w-full bg-white rounded-full h-2 overflow-hidden border border-[#0D0431]">
+              <div className="w-full bg-surface rounded-full h-2 overflow-hidden border border-line">
                 <div
-                  className="bg-emerald-500 h-full rounded-full transition-all duration-500"
+                  className="bg-emerald-accent h-full rounded-full transition-all duration-500"
                   style={{
                     width: `${Math.min(100, difficultyBreakdown?.easy?.acceptanceRate || 0)}%`,
                   }}
@@ -452,28 +440,28 @@ export default function LeetCodeSubmissionAnalysis({
           </div>
 
           {/* Medium Card */}
-          <div className="bg-[#FEDF6A] border-2 border-[#0D0431] rounded-2xl p-5 space-y-3 shadow-[4px_4px_0_0_#0D0431]">
+          <div className="bg-amber-soft border border-amber-line rounded-xl p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431] flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-600 border border-[#0D0431]" />
+              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-amber-ink flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-amber-accent" />
                 Medium Problems
               </span>
-              <span className="text-xs font-mono font-black text-[#0D0431]">
+              <span className="text-xs font-mono font-bold text-ink">
                 {difficultyBreakdown?.medium?.solved || 0} Solved
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 bg-white border-2 border-[#0D0431] p-2.5 rounded-xl text-xs font-mono font-bold shadow-[1px_1px_0_0_#0D0431]">
+            <div className="grid grid-cols-2 gap-2 bg-surface border border-line p-2.5 rounded-lg text-xs font-mono">
               <div>
-                <div className="text-[10px] text-[#0D0431]/70 uppercase">Submissions</div>
-                <div className="text-[#0D0431] mt-0.5">
+                <div className="text-[10px] text-ink-subtle uppercase">Submissions</div>
+                <div className="text-ink font-semibold mt-0.5">
                   {difficultyBreakdown?.medium?.acceptedSubmissions || 0} /{" "}
                   {difficultyBreakdown?.medium?.totalSubmissions || 0}
                 </div>
               </div>
               <div>
-                <div className="text-[10px] text-[#0D0431]/70 uppercase">Accuracy</div>
-                <div className="text-amber-800 font-black mt-0.5">
+                <div className="text-[10px] text-ink-subtle uppercase">Accuracy</div>
+                <div className="text-amber-ink font-bold mt-0.5">
                   {difficultyBreakdown?.medium?.acceptanceRate !== null
                     ? `${difficultyBreakdown.medium.acceptanceRate}%`
                     : "N/A"}
@@ -482,9 +470,9 @@ export default function LeetCodeSubmissionAnalysis({
             </div>
 
             <div className="space-y-1">
-              <div className="w-full bg-white rounded-full h-2 overflow-hidden border border-[#0D0431]">
+              <div className="w-full bg-surface rounded-full h-2 overflow-hidden border border-line">
                 <div
-                  className="bg-amber-500 h-full rounded-full transition-all duration-500"
+                  className="bg-amber-accent h-full rounded-full transition-all duration-500"
                   style={{
                     width: `${Math.min(100, difficultyBreakdown?.medium?.acceptanceRate || 0)}%`,
                   }}
@@ -494,28 +482,28 @@ export default function LeetCodeSubmissionAnalysis({
           </div>
 
           {/* Hard Card */}
-          <div className="bg-[#FFC5B7] border-2 border-[#0D0431] rounded-2xl p-5 space-y-3 shadow-[4px_4px_0_0_#0D0431]">
+          <div className="bg-coral-soft border border-coral-line rounded-xl p-5 space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431] flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-600 border border-[#0D0431]" />
+              <span className="text-xs font-mono font-semibold uppercase tracking-wider text-coral-ink flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-coral-accent" />
                 Hard Problems
               </span>
-              <span className="text-xs font-mono font-black text-[#0D0431]">
+              <span className="text-xs font-mono font-bold text-ink">
                 {difficultyBreakdown?.hard?.solved || 0} Solved
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 bg-white border-2 border-[#0D0431] p-2.5 rounded-xl text-xs font-mono font-bold shadow-[1px_1px_0_0_#0D0431]">
+            <div className="grid grid-cols-2 gap-2 bg-surface border border-line p-2.5 rounded-lg text-xs font-mono">
               <div>
-                <div className="text-[10px] text-[#0D0431]/70 uppercase">Submissions</div>
-                <div className="text-[#0D0431] mt-0.5">
+                <div className="text-[10px] text-ink-subtle uppercase">Submissions</div>
+                <div className="text-ink font-semibold mt-0.5">
                   {difficultyBreakdown?.hard?.acceptedSubmissions || 0} /{" "}
                   {difficultyBreakdown?.hard?.totalSubmissions || 0}
                 </div>
               </div>
               <div>
-                <div className="text-[10px] text-[#0D0431]/70 uppercase">Accuracy</div>
-                <div className="text-[#F85B52] font-black mt-0.5">
+                <div className="text-[10px] text-ink-subtle uppercase">Accuracy</div>
+                <div className="text-coral-ink font-bold mt-0.5">
                   {difficultyBreakdown?.hard?.acceptanceRate !== null
                     ? `${difficultyBreakdown.hard.acceptanceRate}%`
                     : "N/A"}
@@ -524,9 +512,9 @@ export default function LeetCodeSubmissionAnalysis({
             </div>
 
             <div className="space-y-1">
-              <div className="w-full bg-white rounded-full h-2 overflow-hidden border border-[#0D0431]">
+              <div className="w-full bg-surface rounded-full h-2 overflow-hidden border border-line">
                 <div
-                  className="bg-rose-500 h-full rounded-full transition-all duration-500"
+                  className="bg-coral-accent h-full rounded-full transition-all duration-500"
                   style={{
                     width: `${Math.min(100, difficultyBreakdown?.hard?.acceptanceRate || 0)}%`,
                   }}
@@ -538,55 +526,55 @@ export default function LeetCodeSubmissionAnalysis({
       </div>
 
       {/* 3. CONSISTENCY, STREAKS & ACTIVITY TIMELINE */}
-      <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 sm:p-8 space-y-5 shadow-[6px_6px_0_0_#0D0431]">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#0D0431] pb-4">
+      <div className="bg-surface border border-line rounded-2xl p-6 sm:p-7 space-y-5 shadow-[var(--gp-shadow-sm)]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
           <div className="flex items-center gap-2">
-            <Flame className="w-4 h-4 text-[#0D0431]" />
-            <h4 className="text-sm font-heading font-black uppercase tracking-wider text-[#0D0431]">
-              Practice Consistency & Habit Tracking
+            <Flame className="w-4 h-4 text-amber-ink" />
+            <h4 className="text-sm font-heading font-semibold uppercase tracking-wider text-ink">
+              Practice Consistency &amp; Habit Tracking
             </h4>
           </div>
-          <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#0D0431]/80">
-            <Calendar className="w-3.5 h-3.5 text-[#0D0431]" />
+          <div className="flex items-center gap-2 font-mono text-xs text-ink-muted">
+            <Calendar className="w-3.5 h-3.5 text-indigo-ink" />
             <span>30-Day Activity Window</span>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* Practice Cadence & Habit Metrics */}
-          <div className="space-y-3 bg-[#FEF9CF] border-2 border-[#0D0431] p-5 rounded-2xl shadow-[3px_3px_0_0_#0D0431] flex flex-col justify-between">
+          <div className="space-y-3 bg-surface-2 border border-line p-5 rounded-xl flex flex-col justify-between">
             <div className="space-y-1">
-              <div className="text-xs font-heading font-black text-[#0D0431] flex items-center gap-2">
-                <Flame className="w-4 h-4 text-[#0D0431]" />
+              <div className="text-xs font-heading font-semibold text-ink flex items-center gap-2">
+                <Flame className="w-4 h-4 text-amber-ink" />
                 <span>Habit Metrics</span>
               </div>
-              <p className="text-[11px] text-[#0D0431]/80 font-sans font-medium">
+              <p className="text-[11px] text-ink-muted font-sans">
                 Tracking daily practice continuity and problem-solving rhythm.
               </p>
             </div>
 
-            <div className="pt-2 border-t-2 border-[#0D0431]/20 space-y-2 text-xs font-mono font-bold">
-              <div className="flex justify-between text-[#0D0431]">
+            <div className="pt-3 border-t border-line space-y-2 text-xs font-mono">
+              <div className="flex justify-between items-center text-ink-muted">
                 <span>Active Coding Days:</span>
-                <span className="bg-white px-2 py-0.5 rounded-md border border-[#0D0431]">
+                <span className="bg-surface text-ink px-2 py-0.5 rounded-md border border-line font-semibold">
                   {consistency?.activeDays || 0} days
                 </span>
               </div>
-              <div className="flex justify-between text-[#0D0431]">
+              <div className="flex justify-between items-center text-ink-muted">
                 <span>Current Streak:</span>
-                <span className="bg-[#FEDF6A] px-2 py-0.5 rounded-md border border-[#0D0431]">
+                <span className="bg-amber-soft text-amber-ink px-2 py-0.5 rounded-md border border-amber-line font-semibold">
                   {consistency?.streak || 0} days
                 </span>
               </div>
-              <div className="flex justify-between text-[#0D0431]">
+              <div className="flex justify-between items-center text-ink-muted">
                 <span>Problems Solved:</span>
-                <span className="bg-white px-2 py-0.5 rounded-md border border-[#0D0431]">
+                <span className="bg-surface text-ink px-2 py-0.5 rounded-md border border-line font-semibold">
                   {overview?.totalSolved || 0}
                 </span>
               </div>
-              <div className="flex justify-between text-[#0D0431]">
+              <div className="flex justify-between items-center text-ink-muted">
                 <span>Overall Accuracy:</span>
-                <span className="bg-[#D4FDF7] px-2 py-0.5 rounded-md border border-[#0D0431]">
+                <span className="bg-emerald-soft text-emerald-ink px-2 py-0.5 rounded-md border border-emerald-line font-semibold">
                   {overview?.overallAcceptanceRate || 0}%
                 </span>
               </div>
@@ -594,10 +582,10 @@ export default function LeetCodeSubmissionAnalysis({
           </div>
 
           {/* 30-Day Activity Heatmap */}
-          <div className="lg:col-span-2 space-y-3 bg-[#FAF7EE] border-2 border-[#0D0431] p-5 rounded-2xl shadow-[3px_3px_0_0_#0D0431]">
+          <div className="lg:col-span-2 space-y-3 bg-surface-2 border border-line p-5 rounded-xl">
             <div className="flex items-center justify-between">
-              <div className="text-xs font-heading font-black text-[#0D0431] flex items-center gap-1.5 font-mono">
-                <Calendar className="w-3.5 h-3.5 text-[#0D0431]" />
+              <div className="text-xs font-semibold text-ink flex items-center gap-1.5 font-mono">
+                <Calendar className="w-3.5 h-3.5 text-indigo-ink" />
                 <span>Last 30 Days Activity Log</span>
               </div>
             </div>
@@ -608,14 +596,14 @@ export default function LeetCodeSubmissionAnalysis({
                 <div
                   key={idx}
                   title={`${day.formatted}: ${day.count} submission${day.count === 1 ? "" : "s"}`}
-                  className={`h-7 rounded-lg border border-[#0D0431] transition-all flex items-center justify-center text-[10px] font-mono font-bold cursor-pointer ${
+                  className={`h-7 rounded-md border transition-all flex items-center justify-center text-[10px] font-mono font-semibold cursor-pointer ${
                     day.count >= 5
-                      ? "bg-[#896EE2] text-white shadow-[1px_1px_0_0_#0D0431]"
+                      ? "bg-indigo-accent text-white border-indigo-accent"
                       : day.count >= 2
-                      ? "bg-[#FEDF6A] text-[#0D0431]"
+                      ? "bg-amber-soft text-amber-ink border-amber-line"
                       : day.count === 1
-                      ? "bg-[#D4FDF7] text-[#0D0431]"
-                      : "bg-white text-[#0D0431]/30 hover:bg-[#FEF9CF]"
+                      ? "bg-emerald-soft text-emerald-ink border-emerald-line"
+                      : "bg-surface text-ink-subtle border-line hover:bg-surface-hover"
                   }`}
                 >
                   {day.count > 0 ? day.count : ""}
@@ -623,14 +611,14 @@ export default function LeetCodeSubmissionAnalysis({
               ))}
             </div>
 
-            <div className="flex items-center justify-between text-[10px] text-[#0D0431]/70 font-mono font-bold pt-2">
+            <div className="flex items-center justify-between text-[10px] text-ink-subtle font-mono pt-2">
               <span>30 days ago</span>
               <div className="flex items-center gap-1.5">
                 <span>Less</span>
-                <span className="w-3 h-3 rounded bg-white border border-[#0D0431]" />
-                <span className="w-3 h-3 rounded bg-[#D4FDF7] border border-[#0D0431]" />
-                <span className="w-3 h-3 rounded bg-[#FEDF6A] border border-[#0D0431]" />
-                <span className="w-3 h-3 rounded bg-[#896EE2] border border-[#0D0431]" />
+                <span className="w-3 h-3 rounded bg-surface border border-line" />
+                <span className="w-3 h-3 rounded bg-emerald-soft border border-emerald-line" />
+                <span className="w-3 h-3 rounded bg-amber-soft border border-amber-line" />
+                <span className="w-3 h-3 rounded bg-indigo-accent border border-indigo-accent" />
                 <span>More</span>
               </div>
               <span>Today</span>
@@ -640,18 +628,18 @@ export default function LeetCodeSubmissionAnalysis({
       </div>
 
       {/* 4. RECENT SUBMISSIONS */}
-      <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 sm:p-8 space-y-4 shadow-[6px_6px_0_0_#0D0431]">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-[#0D0431] pb-4">
+      <div className="bg-surface border border-line rounded-2xl p-6 sm:p-7 space-y-4 shadow-[var(--gp-shadow-sm)]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#0D0431]" />
-            <h4 className="text-sm font-heading font-black uppercase tracking-wider text-[#0D0431]">
+            <Clock className="w-4 h-4 text-indigo-ink" />
+            <h4 className="text-sm font-heading font-semibold uppercase tracking-wider text-ink">
               Recent Submissions Quality
             </h4>
           </div>
 
-          <div className="flex items-center gap-2 font-mono text-xs font-bold">
-            <span className="text-[#0D0431]/70">Pass Rate:</span>
-            <span className="px-3 py-0.5 rounded-full bg-[#D4FDF7] border border-[#0D0431] text-[#0D0431]">
+          <div className="flex items-center gap-2 font-mono text-xs">
+            <span className="text-ink-muted">Pass Rate:</span>
+            <span className="px-3 py-0.5 rounded-full bg-emerald-soft border border-emerald-line text-emerald-ink font-semibold">
               {recentSubmissionsAnalysis?.acceptedCount || 0} /{" "}
               {recentSubmissionsAnalysis?.totalRecent || 0} (
               {recentSubmissionsAnalysis?.passRate || 0}%)
@@ -661,12 +649,12 @@ export default function LeetCodeSubmissionAnalysis({
 
         {/* Filter Tabs */}
         <div className="flex items-center justify-between gap-2 pt-1">
-          <div className="inline-flex items-center bg-[#FEF9CF] border-2 border-[#0D0431] p-1 rounded-2xl text-xs font-mono font-bold shadow-[2px_2px_0_0_#0D0431]">
+          <div className="inline-flex items-center bg-surface-2 border border-line p-1 rounded-lg text-xs font-mono">
             <button
               type="button"
               onClick={() => setStatusFilter("all")}
-              className={`px-3 py-1 rounded-xl transition-all cursor-pointer ${
-                statusFilter === "all" ? "bg-white text-[#0D0431] shadow-[1px_1px_0_0_#0D0431]" : "text-[#0D0431]/70"
+              className={`px-3 py-1 rounded-md transition-all cursor-pointer font-medium ${
+                statusFilter === "all" ? "bg-surface text-ink shadow-[var(--gp-shadow-sm)]" : "text-ink-muted hover:text-ink"
               }`}
             >
               All ({recentSubmissionsAnalysis?.recentList?.length || 0})
@@ -674,8 +662,8 @@ export default function LeetCodeSubmissionAnalysis({
             <button
               type="button"
               onClick={() => setStatusFilter("accepted")}
-              className={`px-3 py-1 rounded-xl transition-all cursor-pointer ${
-                statusFilter === "accepted" ? "bg-white text-[#0D0431] shadow-[1px_1px_0_0_#0D0431]" : "text-[#0D0431]/70"
+              className={`px-3 py-1 rounded-md transition-all cursor-pointer font-medium ${
+                statusFilter === "accepted" ? "bg-surface text-emerald-ink shadow-[var(--gp-shadow-sm)]" : "text-ink-muted hover:text-ink"
               }`}
             >
               Accepted ({recentSubmissionsAnalysis?.acceptedCount || 0})
@@ -683,15 +671,15 @@ export default function LeetCodeSubmissionAnalysis({
             <button
               type="button"
               onClick={() => setStatusFilter("failed")}
-              className={`px-3 py-1 rounded-xl transition-all cursor-pointer ${
-                statusFilter === "failed" ? "bg-white text-[#0D0431] shadow-[1px_1px_0_0_#0D0431]" : "text-[#0D0431]/70"
+              className={`px-3 py-1 rounded-md transition-all cursor-pointer font-medium ${
+                statusFilter === "failed" ? "bg-surface text-coral-ink shadow-[var(--gp-shadow-sm)]" : "text-ink-muted hover:text-ink"
               }`}
             >
               Failed ({recentSubmissionsAnalysis?.rejectedCount || 0})
             </button>
           </div>
 
-          <span className="text-[11px] text-[#0D0431]/70 font-mono font-bold hidden sm:inline">
+          <span className="text-[11px] text-ink-subtle font-mono hidden sm:inline">
             Showing {displayedRecentList.length} of {filteredRecentList.length}
           </span>
         </div>
@@ -704,13 +692,13 @@ export default function LeetCodeSubmissionAnalysis({
               return (
                 <div
                   key={idx}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between text-xs py-3 px-4 rounded-2xl bg-[#FAF7EE] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] gap-2"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between text-xs py-3 px-4 rounded-xl bg-surface-2/60 hover:bg-surface-hover border border-line transition-colors gap-2"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     {isAccepted ? (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-ink shrink-0" />
                     ) : (
-                      <XCircle className="w-4 h-4 text-[#F85B52] shrink-0" />
+                      <XCircle className="w-4 h-4 text-coral-ink shrink-0" />
                     )}
 
                     <div className="min-w-0">
@@ -719,18 +707,18 @@ export default function LeetCodeSubmissionAnalysis({
                           href={`https://leetcode.com/problems/${sub.titleSlug}/`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#0D0431] font-heading font-bold truncate inline-flex items-center gap-1 hover:underline"
+                          className="text-ink font-heading font-semibold truncate inline-flex items-center gap-1 hover:text-indigo-ink hover:underline"
                         >
                           <span>{sub.title}</span>
-                          <ExternalLink className="w-3 h-3 text-[#0D0431]/60" />
+                          <ExternalLink className="w-3 h-3 text-ink-subtle" />
                         </a>
                       ) : (
-                        <span className="text-[#0D0431] font-heading font-bold truncate">{sub.title}</span>
+                        <span className="text-ink font-heading font-semibold truncate">{sub.title}</span>
                       )}
 
-                      <div className="text-[10px] text-[#0D0431]/70 font-mono font-bold flex items-center gap-2 mt-0.5">
+                      <div className="text-[10px] text-ink-muted font-mono flex items-center gap-2 mt-0.5">
                         {sub.lang && (
-                          <span className="px-1.5 py-0.2 rounded bg-white border border-[#0D0431]">
+                          <span className="px-1.5 py-0.2 rounded bg-surface border border-line">
                             {sub.lang}
                           </span>
                         )}
@@ -741,10 +729,10 @@ export default function LeetCodeSubmissionAnalysis({
 
                   <div className="self-end sm:self-auto shrink-0">
                     <span
-                      className={`text-[10px] px-2.5 py-1 rounded-full font-mono font-black border ${
+                      className={`text-[10px] px-2.5 py-1 rounded-full font-mono font-semibold border ${
                         isAccepted
-                          ? "bg-[#D4FDF7] text-[#0D0431] border-[#0D0431]"
-                          : "bg-[#FFC5B7] text-[#0D0431] border-[#0D0431]"
+                          ? "bg-emerald-soft text-emerald-ink border-emerald-line"
+                          : "bg-coral-soft text-coral-ink border-coral-line"
                       }`}
                     >
                       {sub.statusDisplay}
@@ -759,7 +747,7 @@ export default function LeetCodeSubmissionAnalysis({
                 <button
                   type="button"
                   onClick={() => setShowAllRecent((prev) => !prev)}
-                  className="text-xs text-[#0D0431] font-mono font-bold underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-indigo-ink font-mono font-medium hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   {showAllRecent ? (
                     <>
@@ -777,7 +765,7 @@ export default function LeetCodeSubmissionAnalysis({
             )}
           </div>
         ) : (
-          <div className="text-xs text-[#0D0431]/70 font-mono py-6 text-center bg-[#FAF7EE] rounded-2xl border border-[#0D0431]">
+          <div className="text-xs text-ink-muted font-mono py-6 text-center bg-surface-2 rounded-xl border border-line">
             No submissions matching filter criteria.
           </div>
         )}
@@ -785,20 +773,20 @@ export default function LeetCodeSubmissionAnalysis({
 
       {/* 5. ACTIONABLE PLACEMENT INSIGHTS */}
       {insights && insights.length > 0 && (
-        <div className="bg-[#FEF9CF] border-2 border-[#0D0431] rounded-3xl p-6 sm:p-8 space-y-4 shadow-[6px_6px_0_0_#0D0431]">
-          <div className="flex items-center gap-2 border-b-2 border-[#0D0431] pb-3">
-            <Sparkles className="w-4 h-4 text-[#896EE2]" />
-            <h4 className="text-sm font-heading font-black uppercase tracking-wider text-[#0D0431]">
-              Submission Insights & Tactical Recommendations
+        <div className="bg-surface border border-indigo-line rounded-2xl p-6 sm:p-7 space-y-4 shadow-[var(--gp-shadow-sm)]">
+          <div className="flex items-center gap-2 border-b border-line pb-3">
+            <Sparkles className="w-4 h-4 text-indigo-ink" />
+            <h4 className="text-sm font-heading font-semibold uppercase tracking-wider text-ink">
+              Submission Insights &amp; Tactical Recommendations
             </h4>
           </div>
           <div className="space-y-2.5">
             {insights.map((insight, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-3 text-xs text-[#0D0431] font-mono font-bold bg-white border-2 border-[#0D0431] p-3.5 rounded-2xl shadow-[2px_2px_0_0_#0D0431]"
+                className="flex items-start gap-3 text-xs text-ink font-mono bg-surface-2 border border-line p-3.5 rounded-xl"
               >
-                <span className="text-[#896EE2] font-black shrink-0 text-sm">✦</span>
+                <span className="text-indigo-ink font-bold shrink-0 text-sm">✦</span>
                 <span className="leading-relaxed">{insight}</span>
               </div>
             ))}

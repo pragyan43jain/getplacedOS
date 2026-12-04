@@ -1,123 +1,171 @@
 import React, { useState } from "react";
-import { FiMenu, FiX } from "react-icons/fi";
-import { useNavigate, Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
+import { Link } from "react-router-dom";
 import { getCtaHref } from "@/utils/authUtils";
+import { GENERALIZED_NAV_GROUPS } from "@/config/navigationConfig";
+import HeaderNavMenu from "@/components/navigation/HeaderNavMenu";
+import ThemeToggle from "@/components/common/ThemeToggle";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const navigate = useNavigate();
+  const [mobileGroupId, setMobileGroupId] = useState(null);
 
-  const navLinks = [
-    { label: "Features", path: "/#features", isAnchor: true },
-    { label: "DSA Sheets", cta: "sheets", path: "/app/sheets" },
-    { label: "ATS Resume", cta: "resume", path: "/app/resume" },
-    { label: "Mock Interviews", cta: "interview", path: "/app/interview" },
-    { label: "FAQs", path: "/#faqs", isAnchor: true },
-  ];
+  const resolvePublicHref = (item) => getCtaHref(item.cta || "general", "login", item.url);
 
   return (
     <header className="fixed top-3 left-0 right-0 z-50 px-4 sm:px-6 max-w-6xl mx-auto">
-      <nav className="bg-white/90 backdrop-blur-md text-[#17103D] border border-[#E2DEEC] rounded-2xl px-5 py-2.5 flex items-center justify-between shadow-[0_4px_20px_rgba(23,16,61,0.05)] transition-all">
+      <nav className="bg-glass backdrop-blur-xl text-ink border border-line rounded-xl px-4 py-2 flex items-center justify-between gap-3 shadow-[var(--gp-shadow-md)] transition-colors">
         {/* Brand Logo */}
         <Link
           to="/"
-          className="flex items-center gap-2 group select-none no-underline"
+          className="flex items-center gap-2.5 group select-none no-underline shrink-0"
         >
-          <div className="w-8 h-8 rounded-xl bg-[#17103D] text-[#FFD84D] flex items-center justify-center font-heading font-black text-sm shadow-sm group-hover:bg-[#24195A] transition-colors">
+          <div className="w-7 h-7 rounded-lg bg-cta text-cta-fg flex items-center justify-center font-mono font-bold text-xs tracking-tighter group-hover:opacity-90 transition-opacity">
             GP
           </div>
-          <span className="text-lg font-heading font-black tracking-tight text-[#17103D]">
-            Get<span className="text-[#6E44FF]">Placed</span>
+          <span className="text-base font-heading font-bold tracking-tight text-ink">
+            get<span className="text-indigo-ink">Placed</span>
           </span>
         </Link>
 
-        {/* Desktop Links */}
-        <div className="hidden lg:flex items-center space-x-6 text-xs font-semibold text-[#6F6A80]">
-          {navLinks.map((link) => (
-            link.isAnchor ? (
-              <a
-                key={link.label}
-                href={link.path}
-                className="text-[#6F6A80] hover:text-[#17103D] transition-colors"
-              >
-                {link.label}
-              </a>
-            ) : (
-              <Link
-                key={link.label}
-                to={getCtaHref(link.cta, "login", link.path)}
-                className="text-[#6F6A80] hover:text-[#17103D] transition-colors"
-              >
-                {link.label}
-              </Link>
-            )
-          ))}
+        {/* Desktop Generalized Dropdown Links + Anchors (Uniformly Distributed) */}
+        <div className="hidden lg:flex flex-1 items-center justify-evenly px-4 text-xs font-medium text-ink-muted">
+          <a
+            href="/#features"
+            className="px-2.5 py-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-surface-2/70 transition-colors whitespace-nowrap"
+          >
+            Features
+          </a>
+
+          <HeaderNavMenu
+            includeOverview={false}
+            resolveHref={resolvePublicHref}
+            className="flex-1 justify-evenly"
+          />
+
+          <a
+            href="/#faqs"
+            className="px-2.5 py-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-surface-2/70 transition-colors whitespace-nowrap"
+          >
+            FAQs
+          </a>
         </div>
 
-        {/* Action Buttons */}
-        <div className="hidden md:flex items-center space-x-3">
+        {/* Action Buttons + Theme Toggle */}
+        <div className="hidden md:flex items-center gap-2 shrink-0">
+          <ThemeToggle />
           <Link
             to="/login"
-            className="text-xs font-bold text-[#17103D] hover:text-[#6E44FF] px-3 py-1.5 transition-colors"
+            className="text-xs font-medium text-ink-muted hover:text-ink px-3 py-1.5 rounded-lg hover:bg-surface-2 transition-colors whitespace-nowrap"
           >
             Log in
           </Link>
           <Link
             to={getCtaHref("general", "register")}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#17103D] hover:bg-[#24195A] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold transition-all shadow-[var(--gp-shadow-sm)] cursor-pointer whitespace-nowrap"
           >
             <span>Start Free</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* Mobile Toggle */}
-        <button
-          className="lg:hidden text-[#17103D] p-1.5 rounded-lg border border-[#E2DEEC] bg-[#F8F8F5] focus:outline-none cursor-pointer"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle Navigation"
-        >
-          {isOpen ? <FiX className="w-5 h-5" /> : <FiMenu className="w-5 h-5" />}
-        </button>
+        {/* Mobile Controls */}
+        <div className="flex lg:hidden items-center gap-2">
+          <div className="md:hidden">
+            <ThemeToggle />
+          </div>
+          <button
+            type="button"
+            className="text-ink p-1.5 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover focus:outline-none cursor-pointer"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle Navigation"
+          >
+            {isOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </div>
       </nav>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer with Generalized Collapsible Dropdowns */}
       {isOpen && (
-        <div className="mt-2 bg-white text-[#17103D] border border-[#E2DEEC] rounded-2xl p-5 shadow-xl flex flex-col space-y-3 lg:hidden animate-in fade-in slide-in-from-top-2 duration-150">
-          {navLinks.map((link) => (
-            link.isAnchor ? (
-              <a
-                key={link.label}
-                href={link.path}
-                onClick={() => setIsOpen(false)}
-                className="font-semibold text-xs py-1.5 text-[#17103D] hover:text-[#6E44FF]"
-              >
-                {link.label}
-              </a>
-            ) : (
-              <Link
-                key={link.label}
-                to={getCtaHref(link.cta, "login", link.path)}
-                onClick={() => setIsOpen(false)}
-                className="font-semibold text-xs py-1.5 text-[#17103D] hover:text-[#6E44FF]"
-              >
-                {link.label}
-              </Link>
-            )
-          ))}
-          <div className="pt-3 border-t border-[#E2DEEC] flex flex-col space-y-2">
+        <div className="mt-2 bg-surface text-ink border border-line-strong rounded-xl p-4 shadow-[var(--gp-shadow-lg)] flex flex-col space-y-1.5 lg:hidden max-h-[80vh] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150">
+          <a
+            href="/#features"
+            onClick={() => setIsOpen(false)}
+            className="font-medium text-xs px-2.5 py-2 rounded-lg text-ink-muted hover:text-ink hover:bg-surface-2 transition-colors"
+          >
+            Features
+          </a>
+
+          {GENERALIZED_NAV_GROUPS.map((group) => {
+            const GroupIcon = group.icon;
+            const expanded = mobileGroupId === group.id;
+            return (
+              <div key={group.id} className="space-y-1">
+                <button
+                  type="button"
+                  onClick={() => setMobileGroupId(expanded ? null : group.id)}
+                  className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-semibold text-ink hover:bg-surface-2 transition-colors cursor-pointer"
+                >
+                  <span className="flex items-center gap-2">
+                    <GroupIcon className="w-3.5 h-3.5 text-indigo-ink" />
+                    <span>{group.label}</span>
+                  </span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-ink-subtle transition-transform ${
+                      expanded ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {expanded && (
+                  <div className="ml-3 pl-2.5 border-l border-line space-y-0.5 py-0.5">
+                    {group.items.map((item) => {
+                      const ItemIcon = item.icon;
+                      return (
+                        <Link
+                          key={item.url}
+                          to={resolvePublicHref(item)}
+                          onClick={() => setIsOpen(false)}
+                          className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg text-xs text-ink-muted hover:text-ink hover:bg-surface-2 transition-colors"
+                        >
+                          <span className="flex items-center gap-2">
+                            <ItemIcon className="w-3.5 h-3.5 text-ink-subtle" />
+                            <span>{item.title}</span>
+                          </span>
+                          {item.badge && (
+                            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-indigo-soft text-indigo-ink">
+                              {item.badge}
+                            </span>
+                          )}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          <a
+            href="/#faqs"
+            onClick={() => setIsOpen(false)}
+            className="font-medium text-xs px-2.5 py-2 rounded-lg text-ink-muted hover:text-ink hover:bg-surface-2 transition-colors"
+          >
+            FAQs
+          </a>
+
+          <div className="pt-3 border-t border-line flex flex-col space-y-2">
             <Link
               to="/login"
               onClick={() => setIsOpen(false)}
-              className="w-full text-center py-2 text-xs font-bold text-[#17103D]"
+              className="w-full text-center py-2 text-xs font-medium text-ink border border-line rounded-lg bg-surface-2 hover:bg-surface-hover transition-colors"
             >
               Sign In
             </Link>
             <Link
               to={getCtaHref("general", "register")}
               onClick={() => setIsOpen(false)}
-              className="w-full text-center py-2 text-xs font-bold bg-[#17103D] text-white rounded-xl shadow-sm"
+              className="w-full text-center py-2 text-xs font-semibold bg-cta hover:bg-cta-hover text-cta-fg rounded-lg transition-colors"
             >
               Start Free
             </Link>

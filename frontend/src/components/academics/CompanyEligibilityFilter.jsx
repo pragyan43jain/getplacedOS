@@ -23,12 +23,12 @@ import { COMPANY_BENCHMARK_PROFILES } from "@/services/canIApplyService";
 
 const STATUS_CONFIG = {
   Eligible: {
-    theme: "lime",
+    theme: "emerald",
     icon: CheckCircle2,
     badgeText: "Eligible",
   },
   Borderline: {
-    theme: "yellow",
+    theme: "amber",
     icon: AlertCircle,
     badgeText: "Borderline Gap",
   },
@@ -194,14 +194,14 @@ export default function CompanyEligibilityFilter({
 
   return (
     <GpCard
-      theme="white"
+      theme="surface"
       shadow="default"
       className="p-6 md:p-8 space-y-6"
     >
       {/* ── Header & Stats ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-[#0D0431]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-[#CDE1FF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] flex items-center justify-center text-[#0D0431] shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-blue-soft border border-blue-line flex items-center justify-center text-blue-ink shrink-0">
             <Building2 className="w-5 h-5" />
           </div>
           <div>
@@ -210,10 +210,10 @@ export default function CompanyEligibilityFilter({
                 Drive Screening Matrix
               </GpBadge>
             </div>
-            <h3 className="text-xl sm:text-2xl font-heading font-black text-[#0D0431] tracking-tight mt-0.5">
+            <h3 className="text-lg sm:text-xl font-heading font-bold text-ink tracking-tight mt-1">
               Company Academic Eligibility Screening
             </h3>
-            <p className="text-xs text-[#0D0431]/75 font-sans mt-0.5">
+            <p className="text-xs text-ink-muted font-sans mt-0.5">
               Live matching against academic cutoff criteria for 35+ top recruiters
             </p>
           </div>
@@ -221,8 +221,8 @@ export default function CompanyEligibilityFilter({
 
         {companiesData && (
           <div className="self-start sm:self-auto">
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E4FFDA] border-2 border-[#0D0431] text-xs font-mono font-black text-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-              <ShieldCheck className="w-4 h-4 text-[#0D0431]" />
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-soft border border-emerald-line text-xs font-mono font-semibold text-emerald-ink">
+              <ShieldCheck className="w-4 h-4" />
               {companiesData.eligibleCount} / {companiesData.totalEvaluated} Cleared ({companiesData.eligibilityRatePct}%)
             </span>
           </div>
@@ -233,13 +233,13 @@ export default function CompanyEligibilityFilter({
       <div className="flex flex-col sm:flex-row gap-3">
         {/* Search */}
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-[#0D0431]/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             placeholder="Filter company name or tier (Google, Microsoft, FinTech, TCS)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-white border-2 border-[#0D0431] rounded-xl pl-10 pr-4 py-2.5 text-xs font-bold text-[#0D0431] placeholder-[#0D0431]/40 shadow-[3px_3px_0_0_#0D0431] focus:outline-none focus:bg-[#FEF9CF] focus:shadow-[4px_4px_0_0_#0D0431] transition-all"
+            className="w-full bg-surface-2 border border-line rounded-lg pl-10 pr-4 py-2 text-xs font-medium text-ink placeholder:text-ink-subtle focus:outline-none focus:bg-surface focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-colors"
           />
         </div>
 
@@ -250,10 +250,10 @@ export default function CompanyEligibilityFilter({
               key={tier}
               type="button"
               onClick={() => setFilterTier(tier)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer ${
+              className={`px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors border cursor-pointer ${
                 filterTier === tier
-                  ? "bg-[#0D0431] text-white"
-                  : "bg-white text-[#0D0431] hover:bg-[#FEDF6A] hover:-translate-y-0.5"
+                  ? "bg-cta text-cta-fg border-transparent font-semibold"
+                  : "bg-surface-2 text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
               }`}
             >
               {tier}
@@ -264,17 +264,17 @@ export default function CompanyEligibilityFilter({
 
       {/* ── Company Cards Grid ── */}
       {loading ? (
-        <div className="flex flex-col items-center justify-center p-12 bg-white border-2 border-[#0D0431] rounded-2xl shadow-[3px_3px_0_0_#0D0431] space-y-3">
-          <div className="w-8 h-8 border-4 border-[#0D0431] border-t-[#896EE2] rounded-full animate-spin" />
-          <p className="text-xs font-bold text-[#0D0431]">
+        <div className="flex flex-col items-center justify-center p-12 bg-surface-2 border border-line rounded-xl space-y-3">
+          <div className="w-8 h-8 border-2 border-line border-t-indigo-accent rounded-full animate-spin" />
+          <p className="text-xs font-medium text-ink-muted">
             Evaluating academic criteria against company benchmarks...
           </p>
         </div>
       ) : filteredCompanies.length === 0 ? (
-        <div className="flex flex-col items-center justify-center p-12 bg-[#F8F8F5] border-2 border-dashed border-[#0D0431]/20 rounded-2xl text-center space-y-2">
-          <AlertCircle className="w-8 h-8 text-[#0D0431]/40" />
-          <h4 className="text-sm font-heading font-black text-[#0D0431]">No Companies Found</h4>
-          <p className="text-xs text-[#0D0431]/60 font-sans max-w-sm">
+        <div className="flex flex-col items-center justify-center p-12 bg-surface-2 border border-dashed border-line-strong rounded-xl text-center space-y-2">
+          <AlertCircle className="w-8 h-8 text-ink-subtle" />
+          <h4 className="text-sm font-heading font-semibold text-ink">No Companies Found</h4>
+          <p className="text-xs text-ink-muted font-sans max-w-sm">
             No company criteria match your search &quot;{searchQuery}&quot; in the &quot;{filterTier}&quot; tier. Try adjusting your search query or selecting &quot;All&quot;.
           </p>
         </div>
@@ -287,16 +287,16 @@ export default function CompanyEligibilityFilter({
             return (
               <div
                 key={item.company}
-                className="group bg-white border-2 border-[#0D0431] rounded-2xl p-5 shadow-[3px_3px_0_0_#0D0431] hover:shadow-[5px_5px_0_0_#0D0431] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all flex flex-col justify-between"
+                className="group bg-surface border border-line hover:border-line-strong rounded-xl p-5 shadow-[var(--gp-shadow-sm)] hover:bg-surface-2/40 transition-all flex flex-col justify-between"
               >
                 <div>
                   {/* Top: Name & Status */}
                   <div className="flex items-start justify-between gap-2 mb-3">
                     <div>
-                      <h4 className="text-base font-heading font-black text-[#0D0431] tracking-tight group-hover:text-[#896EE2] transition-colors">
+                      <h4 className="text-base font-heading font-semibold text-ink tracking-tight group-hover:text-indigo-ink transition-colors">
                         {item.company}
                       </h4>
-                      <span className="text-xs text-[#0D0431]/75 font-mono font-bold">
+                      <span className="text-xs text-ink-muted font-mono">
                         {item.tier} · {item.avgPackageLpa} LPA CTC
                       </span>
                     </div>
@@ -308,29 +308,29 @@ export default function CompanyEligibilityFilter({
                   </div>
 
                   {/* Criteria Grid */}
-                  <div className="grid grid-cols-2 gap-2 mt-3 pt-3 border-t-2 border-[#0D0431]/10 text-xs font-mono font-bold">
-                    <div className="p-2.5 rounded-xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-                      <span className="text-[10px] text-[#0D0431]/70 uppercase block mb-0.5 font-sans">
+                  <div className="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-line text-xs font-mono">
+                    <div className="p-2.5 rounded-lg bg-surface-2 border border-line">
+                      <span className="text-[10px] text-ink-subtle uppercase block mb-0.5 font-sans">
                         Min CGPA
                       </span>
                       <span
-                        className={`font-black ${
-                          item.passFlags.cgpa ? "text-[#0D0431]" : "text-[#F85B52]"
+                        className={`font-semibold ${
+                          item.passFlags.cgpa ? "text-ink" : "text-coral-ink"
                         }`}
                       >
                         {item.criteria.minCgpa} (You: {item.userValues.cgpa})
                       </span>
                     </div>
 
-                    <div className="p-2.5 rounded-xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-                      <span className="text-[10px] text-[#0D0431]/70 uppercase block mb-0.5 font-sans">
+                    <div className="p-2.5 rounded-lg bg-surface-2 border border-line">
+                      <span className="text-[10px] text-ink-subtle uppercase block mb-0.5 font-sans">
                         10th / 12th Cutoff
                       </span>
                       <span
-                        className={`font-black ${
+                        className={`font-semibold ${
                           item.passFlags.tenth && item.passFlags.twelfth
-                            ? "text-[#0D0431]"
-                            : "text-[#F85B52]"
+                            ? "text-ink"
+                            : "text-coral-ink"
                         }`}
                       >
                         {item.criteria.minTenthPct}% / {item.criteria.minTwelfthPct}%
@@ -340,26 +340,26 @@ export default function CompanyEligibilityFilter({
 
                   {/* Gaps or Notes */}
                   {item.gaps.length > 0 ? (
-                    <div className="mt-3 p-3 rounded-xl bg-[#FFC5B7] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-xs text-[#0D0431]">
-                      <span className="font-heading font-black block mb-1">
+                    <div className="mt-3 p-3 rounded-lg bg-coral-soft border border-coral-line text-xs text-coral-ink">
+                      <span className="font-heading font-semibold block mb-1">
                         Criteria Deficit:
                       </span>
-                      <ul className="list-disc list-inside space-y-1 text-[11px] font-bold">
+                      <ul className="list-disc list-inside space-y-1 text-[11px] font-medium">
                         {item.gaps.map((g, idx) => (
                           <li key={idx}>{g}</li>
                         ))}
                       </ul>
                     </div>
                   ) : (
-                    <div className="mt-3 p-2.5 rounded-xl bg-[#E4FFDA] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-xs text-[#0D0431] font-bold flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-[#0D0431] shrink-0" />
+                    <div className="mt-3 p-2.5 rounded-lg bg-emerald-soft border border-emerald-line text-xs text-emerald-ink font-medium flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 shrink-0" />
                       <span>Meets all academic criteria</span>
                     </div>
                   )}
                 </div>
 
                 {/* Footer Note */}
-                <p className="text-[11px] text-[#0D0431]/70 font-medium mt-4 pt-3 border-t-2 border-[#0D0431]/10 line-clamp-2 leading-relaxed font-sans">
+                <p className="text-[11px] text-ink-muted mt-4 pt-3 border-t border-line line-clamp-2 leading-relaxed font-sans">
                   {item.notes}
                 </p>
               </div>

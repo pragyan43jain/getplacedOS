@@ -37,6 +37,7 @@ import {
   Activity,
 } from "lucide-react";
 import { leetcodeService } from "@/services/leetcodeService";
+import { useTheme } from "@/context/themeContext";
 import MarkdownRenderer from "@/components/coach/MarkdownRenderer";
 import GpCard from "@/components/gp/GpCard";
 import GpBadge from "@/components/gp/GpBadge";
@@ -54,6 +55,7 @@ const AI_THINKING_STATEMENTS = [
 export default function CodingWorkspace() {
   const { slug } = useParams();
   const navigate = useNavigate();
+  const { isDark } = useTheme();
 
   // Problem State
   const [problem, setProblem] = useState(null);
@@ -459,52 +461,52 @@ export default function CodingWorkspace() {
 
   if (loading) {
     return (
-      <div className="h-full w-full bg-[#FEF9CF] u-background-grid-yellow flex flex-col items-center justify-center space-y-4">
-        <div className="w-10 h-10 border-4 border-[#0D0431] border-t-transparent rounded-full animate-spin" />
-        <p className="text-xs font-mono font-bold text-[#0D0431]">Loading workspace...</p>
+      <div className="h-full w-full bg-canvas gp-dot-bg flex flex-col items-center justify-center space-y-4">
+        <div className="w-9 h-9 border-2 border-indigo-accent border-t-transparent rounded-full animate-spin" />
+        <p className="text-xs font-mono font-medium text-ink-muted">Loading workspace...</p>
       </div>
     );
   }
 
   if (error || !problem) {
     return (
-      <div className="h-full w-full bg-[#FEF9CF] u-background-grid-yellow flex flex-col items-center justify-center p-6 text-center space-y-4">
-        <div className="w-16 h-16 rounded-2xl bg-[#FFC5B7] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] flex items-center justify-center text-[#0D0431]">
-          <AlertTriangle className="w-8 h-8" />
+      <div className="h-full w-full bg-canvas gp-dot-bg flex flex-col items-center justify-center p-6 text-center space-y-4">
+        <div className="w-14 h-14 rounded-2xl bg-coral-soft border border-coral-line flex items-center justify-center text-coral-ink">
+          <AlertTriangle className="w-7 h-7" />
         </div>
-        <h2 className="text-2xl font-heading font-black text-[#0D0431]">Problem Not Found</h2>
-        <p className="text-xs sm:text-sm text-[#0D0431]/80 max-w-md font-medium">{error || "Could not locate problem."}</p>
+        <h2 className="text-2xl font-heading font-bold text-ink">Problem Not Found</h2>
+        <p className="text-xs sm:text-sm text-ink-muted max-w-md">{error || "Could not locate problem."}</p>
         <GpButton
           to="/app/coding"
-          variant="stacked-yellow"
+          variant="stacked"
           icon={false}
         >
-          <span className="font-bold text-[#0D0431]">Return to Problem Set</span>
+          <span className="font-semibold">Return to Problem Set</span>
         </GpButton>
       </div>
     );
   }
 
   return (
-    <div className="h-full w-full max-h-full max-w-full flex flex-col overflow-hidden bg-[#FEF9CF] text-[#0D0431] font-sans selection:bg-[#FEDF6A] selection:text-[#0D0431]">
+    <div className="h-full w-full max-h-full max-w-full flex flex-col overflow-hidden bg-canvas text-ink font-sans selection:bg-indigo-soft selection:text-ink">
       
       {/* ── Top Workspace Header ── */}
-      <header className="h-14 bg-[#FEF9CF] border-b-2 border-[#0D0431] px-4 flex items-center justify-between shrink-0 shadow-[0_2px_0_0_#0D0431] z-20 min-w-0">
+      <header className="h-14 bg-surface border-b border-line px-4 flex items-center justify-between shrink-0 z-20 min-w-0">
         {/* Left: Navigation & Problem Title */}
         <div className="flex items-center gap-3 min-w-0">
           <Link
             to="/app/coding"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-[#FEDF6A] text-xs font-bold text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all shrink-0"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-2 hover:bg-surface-hover text-xs font-medium text-ink border border-line hover:border-line-strong transition-colors shrink-0"
           >
             <ChevronLeft className="w-4 h-4" />
             <span className="hidden sm:inline font-sans">Problem Set</span>
           </Link>
 
-          <div className="h-5 w-[2px] bg-[#0D0431]/20 hidden sm:block shrink-0" />
+          <div className="h-5 w-px bg-line hidden sm:block shrink-0" />
 
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="font-mono text-xs font-bold text-[#0D0431]/70 shrink-0">{problem.question_id}.</span>
-            <h1 className="text-sm md:text-base font-heading font-black text-[#0D0431] truncate max-w-[180px] sm:max-w-xs md:max-w-md">
+            <span className="font-mono text-xs font-medium text-ink-muted shrink-0">{problem.question_id}.</span>
+            <h1 className="text-sm md:text-base font-heading font-bold text-ink truncate max-w-[180px] sm:max-w-xs md:max-w-md">
               {problem.title}
             </h1>
             <GpBadge
@@ -519,7 +521,7 @@ export default function CodingWorkspace() {
                 size="sm"
                 className="hidden sm:inline-flex"
               >
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#346538]" /> Solved
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-ink" /> Solved
               </GpBadge>
             )}
           </div>
@@ -528,15 +530,15 @@ export default function CodingWorkspace() {
         {/* Right: Timer, Random Problem, & Controls */}
         <div className="flex items-center gap-2.5 shrink-0">
           {/* Timer Widget */}
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border-2 border-[#0D0431] text-xs font-mono font-bold text-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-            <Clock className="w-3.5 h-3.5 text-[#0D0431]/70" />
+          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-2 border border-line text-xs font-mono font-medium text-ink">
+            <Clock className="w-3.5 h-3.5 text-ink-muted" />
             <span>{formatTimer(timerSeconds)}</span>
             <button
               onClick={() => setIsTimerRunning(!isTimerRunning)}
-              className="text-[#0D0431] hover:text-[#896EE2] ml-0.5 cursor-pointer"
+              className="text-ink-muted hover:text-indigo-ink ml-0.5 cursor-pointer transition-colors"
               title={isTimerRunning ? "Pause Timer" : "Start Timer"}
             >
-              {isTimerRunning ? <PauseCircle className="w-4 h-4" /> : <PlayCircle className="w-4 h-4 text-[#346538]" />}
+              {isTimerRunning ? <PauseCircle className="w-4 h-4" /> : <PlayCircle className="w-4 h-4 text-emerald-ink" />}
             </button>
           </div>
 
@@ -550,7 +552,7 @@ export default function CodingWorkspace() {
                 console.error(e);
               }
             }}
-            className="p-2 rounded-xl bg-white hover:bg-[#FEDF6A] border-2 border-[#0D0431] text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer"
+            className="p-2 rounded-lg bg-surface-2 hover:bg-surface-hover border border-line hover:border-line-strong text-ink-muted hover:text-ink transition-colors cursor-pointer"
             title="Next Random Problem"
           >
             <Shuffle className="w-4 h-4" />
@@ -559,13 +561,13 @@ export default function CodingWorkspace() {
       </header>
 
       {/* ── Main Workspace Split Grid ── */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden min-h-0 min-w-0 w-full bg-[#FEF9CF]/30">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden min-h-0 min-w-0 w-full bg-canvas">
         
         {/* ── LEFT COLUMN: Problem Details, Editorial, AI Mentor, Submissions (5 cols) ── */}
-        <div className="lg:col-span-5 border-r-2 border-[#0D0431] flex flex-col bg-white overflow-hidden min-w-0 min-h-0 shadow-sm">
+        <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-line flex flex-col bg-surface overflow-hidden min-w-0 min-h-0">
           
-          {/* Tab Navigation Header with GetPlaced Pill segmented styles */}
-          <div className="flex items-center border-b-2 border-[#0D0431] bg-[#FEF9CF] px-3 py-2 gap-1.5 shrink-0 overflow-x-auto no-scrollbar">
+          {/* Tab Navigation Header */}
+          <div className="flex items-center border-b border-line bg-surface-2/60 px-3 py-2 gap-1.5 shrink-0 overflow-x-auto no-scrollbar">
             {[
               { id: "description", label: "Description", icon: FileText },
               { id: "editorial", label: "Editorial", icon: Lightbulb, onSelect: handleLoadEditorial },
@@ -581,13 +583,13 @@ export default function CodingWorkspace() {
                     setLeftTab(tab.id);
                     if (tab.onSelect) tab.onSelect();
                   }}
-                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold font-sans transition-all border-2 border-[#0D0431] shrink-0 cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-sans transition-all border shrink-0 cursor-pointer ${
                     isSelected
-                      ? "bg-[#0D0431] text-white shadow-[2px_2px_0_0_#FEDF6A]"
-                      : "bg-white text-[#0D0431] hover:bg-[#FEDF6A] shadow-[2px_2px_0_0_#0D0431]"
+                      ? "bg-surface text-ink border-line-strong shadow-[var(--gp-shadow-sm)] font-semibold"
+                      : "bg-transparent text-ink-muted hover:text-ink hover:bg-surface-hover border-transparent font-medium"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className={`w-3.5 h-3.5 ${isSelected ? "text-indigo-ink" : ""}`} />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -595,13 +597,13 @@ export default function CodingWorkspace() {
           </div>
 
           {/* Left Panel Content Body */}
-          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 text-sm text-[#0D0431] leading-relaxed scrollbar-thin">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 text-sm text-ink leading-relaxed scrollbar-thin">
             
             {/* TAB 1: Description */}
             {leftTab === "description" && (
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-xl sm:text-2xl font-heading font-black text-[#0D0431]">
+                  <h2 className="text-xl sm:text-2xl font-heading font-bold text-ink">
                     {problem.question_id}. {problem.title}
                   </h2>
                   <div className="flex items-center gap-2 mt-2.5">
@@ -613,15 +615,15 @@ export default function CodingWorkspace() {
                     </GpBadge>
                     {isSolved && (
                       <GpBadge theme="mint" size="sm">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#346538]" /> Solved
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-ink" /> Solved
                       </GpBadge>
                     )}
                   </div>
                 </div>
 
                 {/* Problem Description Body */}
-                <div className="prose max-w-none text-[#0D0431] space-y-4 text-xs sm:text-sm font-normal leading-relaxed">
-                  <div className="whitespace-pre-wrap leading-relaxed text-[#0D0431]/90 font-sans">
+                <div className="prose max-w-none text-ink space-y-4 text-xs sm:text-sm font-normal leading-relaxed">
+                  <div className="whitespace-pre-wrap leading-relaxed text-ink/90 font-sans">
                     {problem.problem_description}
                   </div>
                 </div>
@@ -629,25 +631,25 @@ export default function CodingWorkspace() {
                 {/* Sample Test Cases (Examples) */}
                 {problem.sample_test_cases && problem.sample_test_cases.length > 0 && (
                   <div className="space-y-3 pt-2">
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#0D0431]/70">
+                    <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted">
                       Sample Test Cases
                     </h3>
                     <div className="space-y-3">
                       {problem.sample_test_cases.slice(0, 3).map((tc, idx) => (
                         <div
                           key={idx}
-                          className="p-3.5 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] space-y-2 font-mono text-xs"
+                          className="p-3.5 rounded-xl bg-surface-2 border border-line space-y-2 font-mono text-xs"
                         >
-                          <div className="text-[11px] font-sans font-bold text-[#0D0431] flex items-center justify-between">
+                          <div className="text-[11px] font-sans font-semibold text-ink flex items-center justify-between">
                             <span>Example {idx + 1}</span>
                           </div>
                           <div>
-                            <span className="text-[#0D0431]/60 font-bold">Input: </span>
-                            <span className="text-[#0D0431] font-bold">{tc.input}</span>
+                            <span className="text-ink-muted font-medium">Input: </span>
+                            <span className="text-ink">{tc.input}</span>
                           </div>
                           <div>
-                            <span className="text-[#0D0431]/60 font-bold">Output: </span>
-                            <span className="text-[#346538] font-bold">{tc.output}</span>
+                            <span className="text-ink-muted font-medium">Output: </span>
+                            <span className="text-emerald-ink font-semibold">{tc.output}</span>
                           </div>
                         </div>
                       ))}
@@ -657,8 +659,8 @@ export default function CodingWorkspace() {
 
                 {/* Topic Tags */}
                 {problem.tags && problem.tags.length > 0 && (
-                  <div className="pt-4 border-t-2 border-[#0D0431]/20 space-y-2">
-                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#0D0431]/70 flex items-center gap-1.5">
+                  <div className="pt-4 border-t border-line space-y-2">
+                    <div className="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
                       <Layers className="w-3.5 h-3.5" />
                       <span>Topic Tags</span>
                     </div>
@@ -682,29 +684,29 @@ export default function CodingWorkspace() {
             {leftTab === "editorial" && (
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-lg font-heading font-black text-[#0D0431] flex items-center gap-2">
-                    <Lightbulb className="w-5 h-5 text-[#896EE2]" />
+                  <h2 className="text-lg font-heading font-bold text-ink flex items-center gap-2">
+                    <Lightbulb className="w-5 h-5 text-indigo-ink" />
                     <span>Editorial & Solution</span>
                   </h2>
-                  <p className="text-xs text-[#0D0431]/70 mt-1 font-medium">
+                  <p className="text-xs text-ink-muted mt-1">
                     Algorithmic approach breakdown and reference Python implementation.
                   </p>
                 </div>
 
                 {loadingSolution ? (
                   <div className="p-8 text-center space-y-3">
-                    <div className="w-6 h-6 border-3 border-[#0D0431] border-t-transparent rounded-full animate-spin mx-auto" />
-                    <p className="text-xs font-mono font-bold text-[#0D0431]">Loading reference solution...</p>
+                    <div className="w-6 h-6 border-2 border-indigo-accent border-t-transparent rounded-full animate-spin mx-auto" />
+                    <p className="text-xs font-mono font-medium text-ink-muted">Loading reference solution...</p>
                   </div>
                 ) : solutionData ? (
                   <div className="space-y-6">
                     {/* Explanation */}
                     {solutionData.explanation && (
-                      <div className="space-y-2 p-4 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431]">
-                        <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#0D0431] mb-2">
+                      <div className="space-y-2 p-4 rounded-xl bg-surface-2 border border-line">
+                        <div className="text-xs font-mono font-semibold uppercase tracking-wider text-indigo-ink mb-2">
                           Algorithmic Approach
                         </div>
-                        <div className="text-xs text-[#0D0431] leading-relaxed">
+                        <div className="text-xs text-ink leading-relaxed">
                           <MarkdownRenderer content={cleanExplanationText(solutionData.explanation)} />
                         </div>
                       </div>
@@ -712,7 +714,7 @@ export default function CodingWorkspace() {
 
                     {/* Completion Code */}
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between text-xs font-mono font-bold text-[#0D0431]">
+                      <div className="flex items-center justify-between text-xs font-mono font-semibold text-ink">
                         <span className="uppercase tracking-wider">Reference Solution (Python 3)</span>
                         <button
                           onClick={() => {
@@ -720,14 +722,14 @@ export default function CodingWorkspace() {
                             setCopiedCode(true);
                             setTimeout(() => setCopiedCode(false), 2000);
                           }}
-                          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-2 hover:bg-surface-hover text-ink border border-line hover:border-line-strong transition-colors cursor-pointer"
                         >
-                          {copiedCode ? <Check className="w-3.5 h-3.5 text-[#346538]" /> : <Copy className="w-3.5 h-3.5" />}
+                          {copiedCode ? <Check className="w-3.5 h-3.5 text-emerald-ink" /> : <Copy className="w-3.5 h-3.5 text-ink-muted" />}
                           <span>{copiedCode ? "Copied" : "Copy Code"}</span>
                         </button>
                       </div>
 
-                      <pre className="p-4 rounded-2xl bg-[#0D0431] border-2 border-[#0D0431] font-mono text-xs text-[#9BFFED] overflow-x-auto shadow-[4px_4px_0_0_#0D0431]">
+                      <pre className="p-4 rounded-xl bg-canvas border border-line font-mono text-xs text-ink overflow-x-auto">
                         {solutionData.completion}
                       </pre>
                     </div>
@@ -735,11 +737,11 @@ export default function CodingWorkspace() {
                 ) : (
                   <GpButton
                     onClick={handleLoadEditorial}
-                    variant="stacked-yellow"
+                    variant="indigo"
                     fullWidth
                     icon={false}
                   >
-                    <span className="font-bold text-[#0D0431]">Reveal Editorial Solution</span>
+                    <span className="font-semibold">Reveal Editorial Solution</span>
                   </GpButton>
                 )}
               </div>
@@ -750,10 +752,10 @@ export default function CodingWorkspace() {
               <div className="space-y-5">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Brain className="w-5 h-5 text-[#896EE2]" />
-                    <h2 className="text-lg font-heading font-black text-[#0D0431]">Algorithmic Mentor</h2>
+                    <Brain className="w-5 h-5 text-indigo-ink" />
+                    <h2 className="text-lg font-heading font-bold text-ink">Algorithmic Mentor</h2>
                   </div>
-                  <p className="text-xs text-[#0D0431]/70 mt-1 font-medium">
+                  <p className="text-xs text-ink-muted mt-1">
                     Targeted hints, complexity analysis, and logic verification without revealing the full answer.
                   </p>
                 </div>
@@ -763,54 +765,54 @@ export default function CodingWorkspace() {
                   <button
                     onClick={() => handleAskAI("hint")}
                     disabled={aiLoading}
-                    className="p-3 rounded-2xl bg-[#FEF9CF] hover:bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-left transition-all cursor-pointer disabled:opacity-50"
+                    className="p-3 rounded-xl bg-surface-2 hover:bg-surface-hover border border-line hover:border-line-strong text-left transition-all cursor-pointer disabled:opacity-50"
                   >
-                    <div className="flex items-center gap-1.5 text-[#0D0431] font-bold text-xs mb-0.5">
-                      <Lightbulb className="w-3.5 h-3.5 text-[#896EE2]" />
+                    <div className="flex items-center gap-1.5 text-ink font-semibold text-xs mb-0.5">
+                      <Lightbulb className="w-3.5 h-3.5 text-amber-ink" />
                       <span>Hint</span>
                     </div>
-                    <div className="text-[10px] text-[#0D0431]/70 font-semibold">Identify key pattern</div>
+                    <div className="text-[11px] text-ink-muted">Identify key pattern</div>
                   </button>
 
                   <button
                     onClick={() => handleAskAI("explain")}
                     disabled={aiLoading}
-                    className="p-3 rounded-2xl bg-[#FEF9CF] hover:bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-left transition-all cursor-pointer disabled:opacity-50"
+                    className="p-3 rounded-xl bg-surface-2 hover:bg-surface-hover border border-line hover:border-line-strong text-left transition-all cursor-pointer disabled:opacity-50"
                   >
-                    <div className="flex items-center gap-1.5 text-[#0D0431] font-bold text-xs mb-0.5">
-                      <BookOpen className="w-3.5 h-3.5 text-[#896EE2]" />
+                    <div className="flex items-center gap-1.5 text-ink font-semibold text-xs mb-0.5">
+                      <BookOpen className="w-3.5 h-3.5 text-indigo-ink" />
                       <span>Approach</span>
                     </div>
-                    <div className="text-[10px] text-[#0D0431]/70 font-semibold">Optimal structure</div>
+                    <div className="text-[11px] text-ink-muted">Optimal structure</div>
                   </button>
 
                   <button
                     onClick={() => handleAskAI("debug")}
                     disabled={aiLoading}
-                    className="p-3 rounded-2xl bg-[#FEF9CF] hover:bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-left transition-all cursor-pointer disabled:opacity-50"
+                    className="p-3 rounded-xl bg-surface-2 hover:bg-surface-hover border border-line hover:border-line-strong text-left transition-all cursor-pointer disabled:opacity-50"
                   >
-                    <div className="flex items-center gap-1.5 text-[#0D0431] font-bold text-xs mb-0.5">
-                      <Bug className="w-3.5 h-3.5 text-[#F85B52]" />
+                    <div className="flex items-center gap-1.5 text-ink font-semibold text-xs mb-0.5">
+                      <Bug className="w-3.5 h-3.5 text-coral-ink" />
                       <span>Debug</span>
                     </div>
-                    <div className="text-[10px] text-[#0D0431]/70 font-semibold">Isolate logic bugs</div>
+                    <div className="text-[11px] text-ink-muted">Isolate logic bugs</div>
                   </button>
 
                   <button
                     onClick={() => handleAskAI("optimize")}
                     disabled={aiLoading}
-                    className="p-3 rounded-2xl bg-[#FEF9CF] hover:bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-left transition-all cursor-pointer disabled:opacity-50"
+                    className="p-3 rounded-xl bg-surface-2 hover:bg-surface-hover border border-line hover:border-line-strong text-left transition-all cursor-pointer disabled:opacity-50"
                   >
-                    <div className="flex items-center gap-1.5 text-[#0D0431] font-bold text-xs mb-0.5">
-                      <Zap className="w-3.5 h-3.5 text-[#346538]" />
+                    <div className="flex items-center gap-1.5 text-ink font-semibold text-xs mb-0.5">
+                      <Zap className="w-3.5 h-3.5 text-emerald-ink" />
                       <span>Optimize</span>
                     </div>
-                    <div className="text-[10px] text-[#0D0431]/70 font-semibold">Time & space bounds</div>
+                    <div className="text-[11px] text-ink-muted">Time & space bounds</div>
                   </button>
                 </div>
 
                 {/* Custom AI Chat Input */}
-                <div className="flex items-center gap-2 bg-white border-2 border-[#0D0431] rounded-2xl p-1.5 shadow-[3px_3px_0_0_#0D0431]">
+                <div className="flex items-center gap-2 bg-surface-2 border border-line focus-within:border-indigo-accent rounded-xl p-1.5 transition-colors">
                   <input
                     type="text"
                     placeholder="Ask a question about your code logic..."
@@ -821,12 +823,12 @@ export default function CodingWorkspace() {
                         handleAskAI("custom", aiPrompt);
                       }
                     }}
-                    className="flex-1 bg-transparent px-3 py-1.5 text-xs text-[#0D0431] placeholder-[#0D0431]/40 font-sans font-medium focus:outline-none"
+                    className="flex-1 bg-transparent px-3 py-1.5 text-xs text-ink placeholder:text-ink-subtle font-sans focus:outline-none"
                   />
                   <button
                     onClick={() => aiPrompt.trim() && handleAskAI("custom", aiPrompt)}
                     disabled={aiLoading || !aiPrompt.trim()}
-                    className="p-2 rounded-xl bg-[#0D0431] hover:bg-[#896EE2] text-white disabled:opacity-40 transition-all cursor-pointer"
+                    className="p-2 rounded-lg bg-indigo-accent hover:bg-indigo-hover text-white disabled:opacity-40 transition-colors cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
                   </button>
@@ -836,39 +838,39 @@ export default function CodingWorkspace() {
                   {aiHistory.map((item) => (
                     <div
                       key={item.id}
-                      className="p-4 rounded-2xl bg-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] space-y-2.5"
+                      className="p-4 rounded-xl bg-surface-2 border border-line space-y-2.5"
                     >
-                      <div className="flex items-center justify-between text-xs font-bold text-[#0D0431] pb-1.5 border-b border-[#0D0431]/15">
-                        <span className="capitalize font-heading font-black flex items-center gap-2">
+                      <div className="flex items-center justify-between text-xs font-semibold text-ink pb-2 border-b border-line">
+                        <span className="capitalize font-heading font-semibold flex items-center gap-2">
                           <span>{item.type} Guidance</span>
                           {item.isStreaming && (
-                            <span className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-[#0D0431] bg-[#FEDF6A] px-2 py-0.5 rounded-full border border-[#0D0431] shadow-[1px_1px_0_0_#0D0431]">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#0D0431] animate-ping" />
+                            <span className="flex items-center gap-1.5 text-[10px] font-mono font-medium text-indigo-ink bg-indigo-soft px-2 py-0.5 rounded-full border border-indigo-line">
+                              <span className="w-1.5 h-1.5 rounded-full bg-indigo-accent animate-ping" />
                               Streaming...
                             </span>
                           )}
                         </span>
-                        <span className="text-[10px] text-[#0D0431]/60 font-mono">Feedback</span>
+                        <span className="text-[10px] text-ink-subtle font-mono">Feedback</span>
                       </div>
 
                       {item.isStreaming && !item.response ? (
                         <div className="py-2.5 flex items-center gap-3">
-                          <div className="w-4 h-4 border-2 border-[#0D0431] border-t-transparent rounded-full animate-spin shrink-0" />
+                          <div className="w-4 h-4 border-2 border-indigo-accent border-t-transparent rounded-full animate-spin shrink-0" />
                           <div className="space-y-0.5 min-w-0">
-                            <div className="text-xs font-heading font-black text-[#0D0431] flex items-center gap-1.5">
-                              <Sparkles className="w-3.5 h-3.5 text-[#0D0431]" />
+                            <div className="text-xs font-heading font-semibold text-ink flex items-center gap-1.5">
+                              <Sparkles className="w-3.5 h-3.5 text-indigo-ink" />
                               <span>DSA Mentor Thinking...</span>
                             </div>
-                            <p className="text-[11px] font-mono text-[#0D0431]/75 truncate transition-all duration-300">
+                            <p className="text-[11px] font-mono text-ink-muted truncate transition-all duration-300">
                               {AI_THINKING_STATEMENTS[thinkingIndex]}
                             </p>
                           </div>
                         </div>
                       ) : (
-                        <div className="text-xs text-[#0D0431] leading-relaxed font-sans">
+                        <div className="text-xs text-ink leading-relaxed font-sans">
                           <MarkdownRenderer content={item.response} />
                           {item.isStreaming && (
-                            <span className="inline-block w-1.5 h-3.5 bg-[#0D0431] animate-pulse align-middle ml-1 rounded-sm" />
+                            <span className="inline-block w-1.5 h-3.5 bg-indigo-accent animate-pulse align-middle ml-1 rounded-sm" />
                           )}
                         </div>
                       )}
@@ -881,13 +883,13 @@ export default function CodingWorkspace() {
             {/* TAB 4: Submissions History */}
             {leftTab === "submissions" && (
               <div className="space-y-4">
-                <h2 className="text-lg font-heading font-black text-[#0D0431] flex items-center gap-2">
-                  <History className="w-5 h-5 text-[#896EE2]" />
+                <h2 className="text-lg font-heading font-bold text-ink flex items-center gap-2">
+                  <History className="w-5 h-5 text-indigo-ink" />
                   <span>Your Submissions</span>
                 </h2>
 
                 {submissionsHistory.length === 0 ? (
-                  <div className="p-8 text-center text-xs text-[#0D0431]/60 space-y-1 font-medium">
+                  <div className="p-8 text-center text-xs text-ink-muted space-y-1 bg-surface-2 border border-line rounded-xl">
                     <p>No submissions recorded for this problem yet.</p>
                     <p>Click "Submit" to evaluate against the full test suite.</p>
                   </div>
@@ -896,32 +898,32 @@ export default function CodingWorkspace() {
                     {submissionsHistory.map((sub) => (
                       <div
                         key={sub.id}
-                        className="p-3.5 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] flex items-center justify-between"
+                        className="p-3.5 rounded-xl bg-surface-2 border border-line flex items-center justify-between"
                       >
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
                             <span
-                              className={`font-bold text-xs ${
+                              className={`font-semibold text-xs ${
                                 sub.status === "Accepted"
-                                  ? "text-[#346538] bg-[#D4FDF7] px-2 py-0.5 rounded-md border border-[#0D0431]"
-                                  : "text-[#9F2F2D] bg-[#FFC5B7] px-2 py-0.5 rounded-md border border-[#0D0431]"
+                                  ? "text-emerald-ink bg-emerald-soft px-2 py-0.5 rounded-md border border-emerald-line"
+                                  : "text-coral-ink bg-coral-soft px-2 py-0.5 rounded-md border border-coral-line"
                               }`}
                             >
                               {sub.status}
                             </span>
-                            <span className="text-[10px] text-[#0D0431]/60 font-mono font-bold">
+                            <span className="text-[10px] text-ink-subtle font-mono">
                               {new Date(sub.timestamp).toLocaleDateString()} {new Date(sub.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                             </span>
                           </div>
                           {sub.error && (
-                            <p className="text-[11px] text-[#F85B52] font-mono line-clamp-1 max-w-xs">{sub.error}</p>
+                            <p className="text-[11px] text-coral-ink font-mono line-clamp-1 max-w-xs">{sub.error}</p>
                           )}
                         </div>
 
-                        <div className="text-right font-mono text-xs font-bold text-[#0D0431]">
+                        <div className="text-right font-mono text-xs font-semibold text-ink">
                           <div>{sub.runtime_ms} ms</div>
                           {sub.beats_runtime_pct && (
-                            <div className="text-[10px] text-[#346538]">Beats {sub.beats_runtime_pct}%</div>
+                            <div className="text-[10px] text-emerald-ink">Beats {sub.beats_runtime_pct}%</div>
                           )}
                         </div>
                       </div>
@@ -933,13 +935,13 @@ export default function CodingWorkspace() {
           </div>
         </div>
 
-        {/* ── RIGHT COLUMN: Monaco Code Editor & Retro Console (7 cols) ── */}
-        <div className="lg:col-span-7 flex flex-col bg-[#FEF9CF]/20 overflow-hidden min-w-0 min-h-0">
+        {/* ── RIGHT COLUMN: Monaco Code Editor & Console (7 cols) ── */}
+        <div className="lg:col-span-7 flex flex-col bg-canvas overflow-hidden min-w-0 min-h-0">
           
           {/* Editor Header Bar */}
-          <div className="h-11 border-b-2 border-[#0D0431] bg-[#FEF9CF] px-4 flex items-center justify-between shrink-0 shadow-sm">
+          <div className="h-11 border-b border-line bg-surface px-4 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
-              <Code2 className="w-4 h-4 text-[#0D0431]" />
+              <Code2 className="w-4 h-4 text-indigo-ink" />
               <GpBadge theme="yellow" size="sm">
                 Python 3
               </GpBadge>
@@ -949,7 +951,7 @@ export default function CodingWorkspace() {
               {/* Reset to starter code */}
               <button
                 onClick={handleResetCode}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-[#FFC5B7] text-xs font-bold text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-2 hover:bg-coral-soft hover:text-coral-ink hover:border-coral-line text-xs font-medium text-ink-muted border border-line transition-colors cursor-pointer"
                 title="Reset Code Template"
               >
                 <RotateCcw className="w-3 h-3" />
@@ -957,10 +959,10 @@ export default function CodingWorkspace() {
               </button>
 
               {/* Font size adjustment */}
-              <div className="flex items-center gap-1 bg-white border-2 border-[#0D0431] rounded-lg px-2 py-0.5 text-xs text-[#0D0431] font-mono font-bold shadow-[2px_2px_0_0_#0D0431]">
+              <div className="flex items-center gap-1 bg-surface-2 border border-line rounded-lg px-2 py-0.5 text-xs text-ink font-mono">
                 <button
                   onClick={() => setFontSize((f) => Math.max(12, f - 1))}
-                  className="hover:text-[#896EE2] px-1 cursor-pointer"
+                  className="text-ink-muted hover:text-ink px-1 cursor-pointer transition-colors"
                   title="Decrease Font Size"
                 >
                   A-
@@ -968,7 +970,7 @@ export default function CodingWorkspace() {
                 <span className="text-[10px]">{fontSize}px</span>
                 <button
                   onClick={() => setFontSize((f) => Math.min(20, f + 1))}
-                  className="hover:text-[#896EE2] px-1 cursor-pointer"
+                  className="text-ink-muted hover:text-ink px-1 cursor-pointer transition-colors"
                   title="Increase Font Size"
                 >
                   A+
@@ -977,12 +979,12 @@ export default function CodingWorkspace() {
             </div>
           </div>
 
-          {/* Monaco Editor Container with 2px #0D0431 border & retro shadow */}
-          <div className="flex-1 relative overflow-hidden m-2 rounded-2xl border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] bg-[#1e1e1e] min-h-[160px] min-w-0">
+          {/* Monaco Editor Container */}
+          <div className="flex-1 relative overflow-hidden m-2 rounded-xl border border-line shadow-[var(--gp-shadow-sm)] bg-surface min-h-[160px] min-w-0">
             <Editor
               height="100%"
               language="python"
-              theme="vs-dark"
+              theme={isDark ? "vs-dark" : "light"}
               value={code}
               onChange={(value) => setCode(value || "")}
               options={{
@@ -1003,18 +1005,18 @@ export default function CodingWorkspace() {
           </div>
 
           {/* ═══════════════════════════════════════════════════════════════════ */}
-          {/* ── CLEAN RETRO TESTCASES / RESULTS / SUBMISSION CONSOLE ── */}
+          {/* ── TESTCASES / RESULTS / SUBMISSION CONSOLE ── */}
           {/* ═══════════════════════════════════════════════════════════════════ */}
           {consoleState !== "collapsed" && (
             <div
-              className={`border-t-2 border-[#0D0431] bg-[#FEF9CF] flex flex-col shrink-0 transition-all duration-150 overflow-hidden ${
+              className={`border-t border-line bg-surface flex flex-col shrink-0 transition-all duration-150 overflow-hidden ${
                 consoleState === "expanded"
                   ? "max-h-[70vh] sm:max-h-[65%]"
                   : "max-h-[50vh] sm:max-h-[45%]"
               }`}
             >
               {/* Console Navigation Header */}
-              <div className="h-10 border-b-2 border-[#0D0431] bg-[#FEF9CF] px-3 flex items-center justify-between shrink-0">
+              <div className="h-10 border-b border-line bg-surface-2/60 px-3 flex items-center justify-between shrink-0">
                 
                 {/* Left: Tab Switchers */}
                 <div className="flex items-center gap-1.5">
@@ -1028,23 +1030,23 @@ export default function CodingWorkspace() {
                       <button
                         key={tab.id}
                         onClick={() => setBottomTab(tab.id)}
-                        className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold font-sans transition-all border-2 border-[#0D0431] cursor-pointer ${
+                        className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-sans transition-all border cursor-pointer ${
                           isSelected
-                            ? "bg-[#0D0431] text-white shadow-[2px_2px_0_0_#FEDF6A]"
-                            : "bg-white text-[#0D0431] hover:bg-[#FEDF6A] shadow-[1px_1px_0_0_#0D0431]"
+                            ? "bg-surface text-ink border-line-strong shadow-[var(--gp-shadow-sm)] font-semibold"
+                            : "bg-transparent text-ink-muted hover:text-ink hover:bg-surface-hover border-transparent font-medium"
                         }`}
                       >
                         <span>{tab.label}</span>
                         {tab.count !== undefined && (
-                          <span className={`text-[10px] px-1.5 py-0.2 rounded font-mono font-bold ${isSelected ? "bg-[#FEDF6A] text-[#0D0431]" : "bg-[#FEF9CF] text-[#0D0431] border border-[#0D0431]/40"}`}>
+                          <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isSelected ? "bg-indigo-soft text-indigo-ink border border-indigo-line" : "bg-surface text-ink-muted border border-line"}`}>
                             {tab.count}
                           </span>
                         )}
                         {tab.status === "passed" && (
-                          <span className="w-2 h-2 rounded-full bg-[#346538]" />
+                          <span className="w-2 h-2 rounded-full bg-emerald-accent" />
                         )}
                         {tab.status === "failed" && (
-                          <span className="w-2 h-2 rounded-full bg-[#F85B52]" />
+                          <span className="w-2 h-2 rounded-full bg-coral-accent" />
                         )}
                       </button>
                     );
@@ -1057,7 +1059,7 @@ export default function CodingWorkspace() {
                     onClick={() =>
                       setConsoleState((prev) => (prev === "expanded" ? "default" : "expanded"))
                     }
-                    className="p-1 rounded-lg border-2 border-[#0D0431] bg-white hover:bg-[#FEDF6A] text-[#0D0431] shadow-[1px_1px_0_0_#0D0431] transition-all cursor-pointer"
+                    className="p-1 rounded-lg border border-line bg-surface hover:bg-surface-hover text-ink-muted hover:text-ink transition-colors cursor-pointer"
                     title={consoleState === "expanded" ? "Restore Height" : "Maximize Console"}
                   >
                     {consoleState === "expanded" ? (
@@ -1068,7 +1070,7 @@ export default function CodingWorkspace() {
                   </button>
                   <button
                     onClick={() => setConsoleState("collapsed")}
-                    className="p-1 rounded-lg border-2 border-[#0D0431] bg-white hover:bg-[#FEDF6A] text-[#0D0431] shadow-[1px_1px_0_0_#0D0431] transition-all cursor-pointer"
+                    className="p-1 rounded-lg border border-line bg-surface hover:bg-surface-hover text-ink-muted hover:text-ink transition-colors cursor-pointer"
                     title="Collapse Console"
                   >
                     <ChevronDown className="w-3.5 h-3.5" />
@@ -1076,8 +1078,8 @@ export default function CodingWorkspace() {
                 </div>
               </div>
 
-              {/* Console Body: Warm #FEF9CF retro theme with #0D0431 text */}
-              <div className="flex-1 overflow-y-auto p-3.5 sm:p-4 text-xs font-mono text-[#0D0431] scrollbar-thin bg-[#FEF9CF]">
+              {/* Console Body */}
+              <div className="flex-1 overflow-y-auto p-3.5 sm:p-4 text-xs font-mono text-ink scrollbar-thin bg-surface">
                 
                 {/* ══════════════════════════════════════════════════ */}
                 {/* TAB 1: TEST CASES (INTERACTIVE & CUSTOMIZABLE) */}
@@ -1092,10 +1094,10 @@ export default function CodingWorkspace() {
                           <button
                             key={idx}
                             onClick={() => setActiveTestCaseIndex(idx)}
-                            className={`px-3 py-1 rounded-full text-xs font-mono font-bold transition-all border-2 cursor-pointer flex items-center gap-1.5 ${
+                            className={`px-3 py-1 rounded-full text-xs font-mono transition-colors border cursor-pointer flex items-center gap-1.5 ${
                               activeTestCaseIndex === idx
-                                ? "bg-[#0D0431] text-white border-[#0D0431] shadow-[2px_2px_0_0_#FEDF6A]"
-                                : "bg-white text-[#0D0431] border-[#0D0431] hover:bg-[#FEDF6A] shadow-[1px_1px_0_0_#0D0431]"
+                                ? "bg-indigo-soft text-indigo-ink border-indigo-line font-semibold"
+                                : "bg-surface-2 text-ink-muted border-line hover:bg-surface-hover hover:text-ink font-medium"
                             }`}
                           >
                             <span>Case {idx + 1}</span>
@@ -1107,7 +1109,7 @@ export default function CodingWorkspace() {
                         {customTestCases.length < 6 && (
                           <button
                             onClick={handleAddCustomTestCase}
-                            className="flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-white hover:bg-[#FEDF6A] text-[#0D0431] border-2 border-dashed border-[#0D0431] shadow-[1px_1px_0_0_#0D0431] transition-all cursor-pointer"
+                            className="flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-surface-2 hover:bg-surface-hover text-ink-muted hover:text-ink border border-dashed border-line-strong transition-colors cursor-pointer"
                             title="Add Custom Test Case"
                           >
                             <Plus className="w-3 h-3" />
@@ -1121,7 +1123,7 @@ export default function CodingWorkspace() {
                         {customTestCases[activeTestCaseIndex]?.isCustom && (
                           <button
                             onClick={() => handleDeleteTestCase(activeTestCaseIndex)}
-                            className="flex items-center gap-1 text-[11px] font-sans font-bold text-[#9F2F2D] hover:text-[#7F2321] px-2 py-0.5 rounded-lg bg-[#FFC5B7] border border-[#0D0431] transition-colors cursor-pointer"
+                            className="flex items-center gap-1 text-[11px] font-sans font-medium text-coral-ink hover:opacity-80 px-2 py-0.5 rounded-lg bg-coral-soft border border-coral-line transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-3 h-3" />
                             <span>Remove</span>
@@ -1129,7 +1131,7 @@ export default function CodingWorkspace() {
                         )}
                         <button
                           onClick={handleResetTestCases}
-                          className="text-[11px] font-sans font-bold text-[#0D0431]/70 hover:text-[#0D0431] transition-colors cursor-pointer underline"
+                          className="text-[11px] font-sans font-medium text-ink-muted hover:text-ink transition-colors cursor-pointer underline"
                         >
                           Reset Cases
                         </button>
@@ -1138,19 +1140,19 @@ export default function CodingWorkspace() {
 
                     {/* Active Test Case Input & Expected Output Card */}
                     {customTestCases[activeTestCaseIndex] && (
-                      <div className="space-y-3 bg-white p-4 rounded-2xl border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431]">
+                      <div className="space-y-3 bg-surface-2 p-4 rounded-xl border border-line">
                         <div>
-                          <div className="flex items-center justify-between text-[11px] text-[#0D0431]/80 font-sans font-bold mb-1.5">
-                            <span>Input: <span className="text-[#0D0431]/60 font-normal">(editable Python arguments)</span></span>
+                          <div className="flex items-center justify-between text-[11px] text-ink-muted font-sans font-medium mb-1.5">
+                            <span>Input: <span className="text-ink-subtle font-normal">(editable Python arguments)</span></span>
                             <button
                               onClick={() => {
                                 navigator.clipboard.writeText(customTestCases[activeTestCaseIndex].input);
                                 setCopiedInput(true);
                                 setTimeout(() => setCopiedInput(false), 2000);
                               }}
-                              className="text-[10px] text-[#0D0431]/70 hover:text-[#0D0431] flex items-center gap-1 cursor-pointer font-sans font-bold"
+                              className="text-[10px] text-ink-muted hover:text-ink flex items-center gap-1 cursor-pointer font-sans font-medium"
                             >
-                              {copiedInput ? <Check className="w-3 h-3 text-[#346538]" /> : <Copy className="w-3 h-3" />}
+                              {copiedInput ? <Check className="w-3 h-3 text-emerald-ink" /> : <Copy className="w-3 h-3" />}
                               <span>{copiedInput ? "Copied" : "Copy"}</span>
                             </button>
                           </div>
@@ -1161,14 +1163,14 @@ export default function CodingWorkspace() {
                               handleUpdateTestCaseInput(activeTestCaseIndex, e.target.value)
                             }
                             placeholder="e.g. nums = [2, 7, 11, 15], target = 9"
-                            className="w-full p-2.5 rounded-xl bg-[#FEF9CF]/60 text-[#0D0431] border-2 border-[#0D0431] font-mono text-xs font-bold focus:outline-none focus:bg-white resize-y scrollbar-thin shadow-[2px_2px_0_0_#0D0431]"
+                            className="w-full p-2.5 rounded-lg bg-surface text-ink border border-line font-mono text-xs focus:outline-none focus:border-indigo-accent resize-y scrollbar-thin"
                           />
                         </div>
 
                         {customTestCases[activeTestCaseIndex].output && (
                           <div>
-                            <div className="text-[11px] text-[#0D0431]/80 font-sans font-bold mb-1.5">Expected Output:</div>
-                            <div className="p-2.5 rounded-xl bg-[#FEF9CF]/60 text-[#346538] border-2 border-[#0D0431] font-bold font-mono text-xs shadow-[2px_2px_0_0_#0D0431]">
+                            <div className="text-[11px] text-ink-muted font-sans font-medium mb-1.5">Expected Output:</div>
+                            <div className="p-2.5 rounded-lg bg-surface text-emerald-ink border border-line font-semibold font-mono text-xs">
                               {customTestCases[activeTestCaseIndex].output}
                             </div>
                           </div>
@@ -1176,9 +1178,9 @@ export default function CodingWorkspace() {
                       </div>
                     )}
 
-                    <div className="text-[11px] text-[#0D0431]/70 font-mono flex items-center gap-1.5 pt-0.5">
-                      <Terminal className="w-3.5 h-3.5 text-[#0D0431]" />
-                      <span>Press <kbd className="px-1.5 py-0.5 rounded bg-white border border-[#0D0431] text-[#0D0431] font-bold shadow-[1px_1px_0_0_#0D0431]">⌘</kbd> + <kbd className="px-1.5 py-0.5 rounded bg-white border border-[#0D0431] text-[#0D0431] font-bold shadow-[1px_1px_0_0_#0D0431]">Enter</kbd> to run test cases.</span>
+                    <div className="text-[11px] text-ink-subtle font-mono flex items-center gap-1.5 pt-0.5">
+                      <Terminal className="w-3.5 h-3.5 text-ink-muted" />
+                      <span>Press <kbd className="px-1.5 py-0.5 rounded bg-surface-2 border border-line text-ink font-medium">⌘</kbd> + <kbd className="px-1.5 py-0.5 rounded bg-surface-2 border border-line text-ink font-medium">Enter</kbd> to run test cases.</span>
                     </div>
                   </div>
                 )}
@@ -1189,14 +1191,14 @@ export default function CodingWorkspace() {
                 {bottomTab === "testresult" && (
                   <div>
                     {isRunning ? (
-                      <div className="p-6 text-center space-y-2 bg-white rounded-2xl border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431]">
-                        <div className="w-6 h-6 border-3 border-[#0D0431] border-t-transparent rounded-full animate-spin mx-auto" />
-                        <div className="text-[#0D0431] font-mono font-bold">Running test cases in sandbox...</div>
+                      <div className="p-6 text-center space-y-2 bg-surface-2 rounded-xl border border-line">
+                        <div className="w-6 h-6 border-2 border-indigo-accent border-t-transparent rounded-full animate-spin mx-auto" />
+                        <div className="text-ink-muted font-mono font-medium">Running test cases in sandbox...</div>
                       </div>
                     ) : !runResult ? (
-                      <div className="p-6 text-center text-[#0D0431]/60 font-mono space-y-1 bg-white rounded-2xl border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431]">
-                        <Terminal className="w-6 h-6 mx-auto text-[#0D0431]/50" />
-                        <p className="font-bold text-[#0D0431]">No execution results yet.</p>
+                      <div className="p-6 text-center text-ink-muted font-mono space-y-1 bg-surface-2 rounded-xl border border-line">
+                        <Terminal className="w-6 h-6 mx-auto text-ink-subtle" />
+                        <p className="font-semibold text-ink">No execution results yet.</p>
                         <p className="text-[11px]">Click "Run Code" or press ⌘+Enter to evaluate against sample cases.</p>
                       </div>
                     ) : (
@@ -1204,35 +1206,35 @@ export default function CodingWorkspace() {
                         
                         {/* Summary Banner */}
                         <div
-                          className={`p-3.5 rounded-2xl border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] flex items-center justify-between ${
+                          className={`p-3.5 rounded-xl border flex items-center justify-between ${
                             runResult.all_passed
-                              ? "bg-[#D4FDF7] text-[#346538]"
-                              : "bg-[#FFC5B7] text-[#9F2F2D]"
+                              ? "bg-emerald-soft text-emerald-ink border-emerald-line"
+                              : "bg-coral-soft text-coral-ink border-coral-line"
                           }`}
                         >
-                          <div className="flex items-center gap-2 font-bold font-sans">
-                            {runResult.all_passed ? <CheckCircle2 className="w-5 h-5 text-[#346538]" /> : <XCircle className="w-5 h-5 text-[#9F2F2D]" />}
-                            <span className="text-sm font-black">{runResult.all_passed ? "All Tests Passed" : runResult.status || "Wrong Answer"}</span>
+                          <div className="flex items-center gap-2 font-semibold font-sans">
+                            {runResult.all_passed ? <CheckCircle2 className="w-5 h-5" /> : <XCircle className="w-5 h-5" />}
+                            <span className="text-sm font-bold">{runResult.all_passed ? "All Tests Passed" : runResult.status || "Wrong Answer"}</span>
                           </div>
-                          <div className="text-xs font-mono font-bold">
+                          <div className="text-xs font-mono font-semibold">
                             Passed {runResult.passed_count}/{runResult.total_count} ({runResult.total_time_ms} ms)
                           </div>
                         </div>
 
                         {/* Error info if any */}
                         {runResult.error && (
-                          <div className="p-3.5 rounded-2xl bg-[#FFC5B7] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-[#9F2F2D] text-xs whitespace-pre-wrap font-mono space-y-2">
-                            <div className="flex items-center justify-between font-sans font-bold text-[#0D0431]">
+                          <div className="p-3.5 rounded-xl bg-coral-soft border border-coral-line text-coral-ink text-xs whitespace-pre-wrap font-mono space-y-2">
+                            <div className="flex items-center justify-between font-sans font-semibold text-ink">
                               <span>Runtime / Syntax Error:</span>
                               <button
                                 onClick={() => handleAskAI("debug", runResult.error)}
-                                className="flex items-center gap-1 text-[11px] bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431] border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431] px-2 py-0.5 rounded-lg font-bold cursor-pointer"
+                                className="flex items-center gap-1 text-[11px] bg-surface hover:bg-surface-hover text-ink border border-line px-2.5 py-1 rounded-lg font-medium cursor-pointer transition-colors"
                               >
-                                <Bug className="w-3 h-3" />
+                                <Bug className="w-3 h-3 text-coral-ink" />
                                 <span>Debug with Mentor</span>
                               </button>
                             </div>
-                            <div className="text-[11px] leading-relaxed font-bold">{runResult.error}</div>
+                            <div className="text-[11px] leading-relaxed">{runResult.error}</div>
                           </div>
                         )}
 
@@ -1245,17 +1247,17 @@ export default function CodingWorkspace() {
                                 <button
                                   key={i}
                                   onClick={() => setActiveResultCaseIndex(i)}
-                                  className={`px-3 py-1 rounded-full text-xs font-mono font-bold transition-all border-2 border-[#0D0431] cursor-pointer flex items-center gap-1.5 ${
+                                  className={`px-3 py-1 rounded-full text-xs font-mono transition-colors border cursor-pointer flex items-center gap-1.5 ${
                                     activeResultCaseIndex === i
-                                      ? "bg-[#0D0431] text-white shadow-[2px_2px_0_0_#FEDF6A]"
-                                      : "bg-white text-[#0D0431] hover:bg-[#FEDF6A] shadow-[1px_1px_0_0_#0D0431]"
+                                      ? "bg-indigo-soft text-indigo-ink border-indigo-line font-semibold"
+                                      : "bg-surface-2 text-ink-muted border-line hover:bg-surface-hover hover:text-ink font-medium"
                                   }`}
                                 >
                                   <span>Case {res.case_index || i + 1}</span>
                                   {res.passed ? (
-                                    <Check className="w-3 h-3 text-[#346538]" />
+                                    <Check className="w-3 h-3 text-emerald-ink" />
                                   ) : (
-                                    <XCircle className="w-3 h-3 text-[#9F2F2D]" />
+                                    <XCircle className="w-3 h-3 text-coral-ink" />
                                   )}
                                 </button>
                               ))}
@@ -1263,16 +1265,16 @@ export default function CodingWorkspace() {
 
                             {/* Active result case details card */}
                             {runResult.results[activeResultCaseIndex] && (
-                              <div className="p-4 rounded-2xl bg-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] space-y-2.5">
-                                <div className="flex items-center justify-between text-xs font-bold pb-1 border-b border-[#0D0431]/20">
-                                  <span className="font-heading font-black text-[#0D0431]">
+                              <div className="p-4 rounded-xl bg-surface-2 border border-line space-y-2.5">
+                                <div className="flex items-center justify-between text-xs font-semibold pb-1.5 border-b border-line">
+                                  <span className="font-heading font-semibold text-ink">
                                     Case {runResult.results[activeResultCaseIndex].case_index} Details
                                   </span>
                                   <span
-                                    className={`px-2 py-0.5 rounded-md text-[10px] font-bold border border-[#0D0431] ${
+                                    className={`px-2 py-0.5 rounded-md text-[10px] font-medium border ${
                                       runResult.results[activeResultCaseIndex].passed
-                                        ? "bg-[#D4FDF7] text-[#346538]"
-                                        : "bg-[#FFC5B7] text-[#9F2F2D]"
+                                        ? "bg-emerald-soft text-emerald-ink border-emerald-line"
+                                        : "bg-coral-soft text-coral-ink border-coral-line"
                                     }`}
                                   >
                                     {runResult.results[activeResultCaseIndex].passed ? "Passed" : "Wrong Answer"}
@@ -1281,31 +1283,31 @@ export default function CodingWorkspace() {
 
                                 <div className="space-y-1.5 text-xs">
                                   <div>
-                                    <div className="text-[11px] font-sans font-bold text-[#0D0431]/70 mb-0.5">Input:</div>
-                                    <div className="p-2 rounded-xl bg-[#FEF9CF]/60 text-[#0D0431] border-2 border-[#0D0431] font-bold shadow-[2px_2px_0_0_#0D0431]">
+                                    <div className="text-[11px] font-sans font-medium text-ink-muted mb-0.5">Input:</div>
+                                    <div className="p-2 rounded-lg bg-surface text-ink border border-line">
                                       {runResult.results[activeResultCaseIndex].input}
                                     </div>
                                   </div>
                                   <div>
-                                    <div className="text-[11px] font-sans font-bold text-[#0D0431]/70 mb-0.5">Your Output:</div>
-                                    <div className={`p-2 rounded-xl border-2 border-[#0D0431] font-bold shadow-[2px_2px_0_0_#0D0431] ${
+                                    <div className="text-[11px] font-sans font-medium text-ink-muted mb-0.5">Your Output:</div>
+                                    <div className={`p-2 rounded-lg border font-semibold ${
                                       runResult.results[activeResultCaseIndex].passed
-                                        ? "bg-[#D4FDF7] text-[#346538]"
-                                        : "bg-[#FFC5B7] text-[#9F2F2D]"
+                                        ? "bg-emerald-soft text-emerald-ink border-emerald-line"
+                                        : "bg-coral-soft text-coral-ink border-coral-line"
                                     }`}>
                                       {runResult.results[activeResultCaseIndex].actual ?? "None / Error"}
                                     </div>
                                   </div>
                                   <div>
-                                    <div className="text-[11px] font-sans font-bold text-[#0D0431]/70 mb-0.5">Expected:</div>
-                                    <div className="p-2 rounded-xl bg-[#FEF9CF]/60 text-[#346538] border-2 border-[#0D0431] font-bold shadow-[2px_2px_0_0_#0D0431]">
+                                    <div className="text-[11px] font-sans font-medium text-ink-muted mb-0.5">Expected:</div>
+                                    <div className="p-2 rounded-lg bg-surface text-emerald-ink border border-line font-semibold">
                                       {runResult.results[activeResultCaseIndex].expected}
                                     </div>
                                   </div>
                                   {runResult.results[activeResultCaseIndex].stdout && (
                                     <div>
-                                      <div className="text-[11px] font-sans font-bold text-[#0D0431]/70 mb-0.5">Stdout:</div>
-                                      <div className="p-2 rounded-xl bg-white text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
+                                      <div className="text-[11px] font-sans font-medium text-ink-muted mb-0.5">Stdout:</div>
+                                      <div className="p-2 rounded-lg bg-surface text-ink border border-line">
                                         {runResult.results[activeResultCaseIndex].stdout}
                                       </div>
                                     </div>
@@ -1326,14 +1328,14 @@ export default function CodingWorkspace() {
                 {bottomTab === "submission" && (
                   <div>
                     {isSubmitting ? (
-                      <div className="p-6 text-center space-y-2 bg-white rounded-2xl border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431]">
-                        <div className="w-6 h-6 border-3 border-[#0D0431] border-t-transparent rounded-full animate-spin mx-auto" />
-                        <div className="text-[#0D0431] font-mono font-bold">Running full test suite...</div>
+                      <div className="p-6 text-center space-y-2 bg-surface-2 rounded-xl border border-line">
+                        <div className="w-6 h-6 border-2 border-indigo-accent border-t-transparent rounded-full animate-spin mx-auto" />
+                        <div className="text-ink-muted font-mono font-medium">Running full test suite...</div>
                       </div>
                     ) : !submissionResult ? (
-                      <div className="p-6 text-center text-[#0D0431]/60 font-mono space-y-1 bg-white rounded-2xl border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431]">
-                        <Send className="w-6 h-6 mx-auto text-[#0D0431]/50" />
-                        <p className="font-bold text-[#0D0431]">Ready to submit your solution.</p>
+                      <div className="p-6 text-center text-ink-muted font-mono space-y-1 bg-surface-2 rounded-xl border border-line">
+                        <Send className="w-6 h-6 mx-auto text-ink-subtle" />
+                        <p className="font-semibold text-ink">Ready to submit your solution.</p>
                         <p className="text-[11px]">Click "Submit" or press ⌘+Shift+Enter to evaluate against all hidden test cases.</p>
                       </div>
                     ) : (
@@ -1341,23 +1343,23 @@ export default function CodingWorkspace() {
                         
                         {/* Accepted / Rejected Banner */}
                         <div
-                          className={`p-4 rounded-2xl border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] flex flex-col md:flex-row items-start md:items-center justify-between gap-3 ${
+                          className={`p-4 rounded-xl border flex flex-col md:flex-row items-start md:items-center justify-between gap-3 ${
                             submissionResult.status === "Accepted"
-                              ? "bg-[#D4FDF7] text-[#346538]"
-                              : "bg-[#FFC5B7] text-[#9F2F2D]"
+                              ? "bg-emerald-soft text-emerald-ink border-emerald-line"
+                              : "bg-coral-soft text-coral-ink border-coral-line"
                           }`}
                         >
                           <div className="flex items-center gap-3">
                             {submissionResult.status === "Accepted" ? (
-                              <CheckCircle2 className="w-6 h-6 text-[#346538] shrink-0" />
+                              <CheckCircle2 className="w-6 h-6 shrink-0" />
                             ) : (
-                              <XCircle className="w-6 h-6 text-[#9F2F2D] shrink-0" />
+                              <XCircle className="w-6 h-6 shrink-0" />
                             )}
                             <div>
-                              <h3 className="text-base font-heading font-black">
+                              <h3 className="text-base font-heading font-bold">
                                 {submissionResult.status}
                               </h3>
-                              <p className="text-xs text-[#0D0431]/80 font-normal font-sans">
+                              <p className="text-xs text-ink-muted font-normal font-sans">
                                 {submissionResult.status === "Accepted"
                                   ? `Passed ${submissionResult.passed_count || "all"} test cases successfully.`
                                   : "Some test cases failed."}
@@ -1366,15 +1368,15 @@ export default function CodingWorkspace() {
                           </div>
 
                           {submissionResult.status === "Accepted" && (
-                            <div className="flex items-center gap-3 text-xs font-mono font-bold text-[#0D0431]">
-                              <div className="p-2.5 rounded-xl bg-white border-2 border-[#0D0431] text-center shadow-[2px_2px_0_0_#0D0431]">
-                                <div className="text-[#346538] font-bold">{submissionResult.runtime_ms ?? "–"} ms</div>
-                                <div className="text-[10px] text-[#0D0431]/70 font-sans">Beats {submissionResult.beats_runtime_pct ?? "–"}%</div>
+                            <div className="flex items-center gap-3 text-xs font-mono font-semibold text-ink">
+                              <div className="p-2.5 rounded-xl bg-surface border border-line text-center">
+                                <div className="text-emerald-ink font-bold">{submissionResult.runtime_ms ?? "–"} ms</div>
+                                <div className="text-[10px] text-ink-subtle font-sans">Beats {submissionResult.beats_runtime_pct ?? "–"}%</div>
                               </div>
 
-                              <div className="p-2.5 rounded-xl bg-white border-2 border-[#0D0431] text-center shadow-[2px_2px_0_0_#0D0431]">
-                                <div className="text-[#0D0431] font-bold">{submissionResult.memory_mb ? `${submissionResult.memory_mb} MB` : "–"}</div>
-                                <div className="text-[10px] text-[#0D0431]/70 font-sans">Beats {submissionResult.beats_memory_pct ?? "–"}%</div>
+                              <div className="p-2.5 rounded-xl bg-surface border border-line text-center">
+                                <div className="text-ink font-bold">{submissionResult.memory_mb ? `${submissionResult.memory_mb} MB` : "–"}</div>
+                                <div className="text-[10px] text-ink-subtle font-sans">Beats {submissionResult.beats_memory_pct ?? "–"}%</div>
                               </div>
                             </div>
                           )}
@@ -1382,18 +1384,18 @@ export default function CodingWorkspace() {
 
                         {/* Error info if rejected */}
                         {submissionResult.error && (
-                          <div className="p-4 rounded-2xl bg-[#FFC5B7] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-[#9F2F2D] text-xs whitespace-pre-wrap font-mono space-y-2">
-                            <div className="flex items-center justify-between font-bold font-sans text-[#0D0431]">
+                          <div className="p-4 rounded-xl bg-coral-soft border border-coral-line text-coral-ink text-xs whitespace-pre-wrap font-mono space-y-2">
+                            <div className="flex items-center justify-between font-semibold font-sans text-ink">
                               <span>Failure Diagnostics:</span>
                               <button
                                 onClick={() => handleAskAI("debug", submissionResult.error)}
-                                className="flex items-center gap-1 text-[11px] bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431] border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431] px-2 py-0.5 rounded-lg cursor-pointer"
+                                className="flex items-center gap-1 text-[11px] bg-surface hover:bg-surface-hover text-ink border border-line px-2.5 py-1 rounded-lg cursor-pointer transition-colors"
                               >
-                                <Bug className="w-3 h-3" />
+                                <Bug className="w-3 h-3 text-coral-ink" />
                                 <span>Debug with Mentor</span>
                               </button>
                             </div>
-                            <div className="font-bold">{submissionResult.error}</div>
+                            <div>{submissionResult.error}</div>
                           </div>
                         )}
                       </div>
@@ -1405,7 +1407,7 @@ export default function CodingWorkspace() {
           )}
 
           {/* ── Bottom Action Footer Bar ── */}
-          <div className="h-14 border-t-2 border-[#0D0431] bg-[#FEF9CF] px-4 flex items-center justify-between shrink-0 sticky bottom-0 z-30 shadow-[0_-2px_0_0_#0D0431]">
+          <div className="h-14 border-t border-line bg-surface px-4 flex items-center justify-between shrink-0 sticky bottom-0 z-30">
             <div>
               {consoleState === "collapsed" && (
                 <GpButton
@@ -1414,7 +1416,7 @@ export default function CodingWorkspace() {
                   icon={false}
                   onClick={() => setConsoleState("default")}
                 >
-                  <span className="flex items-center gap-1.5 font-bold">
+                  <span className="flex items-center gap-1.5 font-medium">
                     <Terminal className="w-3.5 h-3.5" /> Open Console
                   </span>
                 </GpButton>
@@ -1423,9 +1425,9 @@ export default function CodingWorkspace() {
 
             <div className="flex items-center gap-3">
               {/* Keyboard Shortcuts Hint */}
-              <span className="text-[11px] text-[#0D0431]/70 hidden md:inline-flex items-center gap-1 font-mono font-bold mr-1">
-                <kbd className="px-1.5 py-0.5 rounded bg-white border border-[#0D0431] text-[#0D0431]">⌘↵</kbd> Run
-                <kbd className="px-1.5 py-0.5 rounded bg-white border border-[#0D0431] text-[#0D0431] ml-1">⌘⇧↵</kbd> Submit
+              <span className="text-[11px] text-ink-subtle hidden md:inline-flex items-center gap-1 font-mono mr-1">
+                <kbd className="px-1.5 py-0.5 rounded bg-surface-2 border border-line text-ink">⌘↵</kbd> Run
+                <kbd className="px-1.5 py-0.5 rounded bg-surface-2 border border-line text-ink ml-1">⌘⇧↵</kbd> Submit
               </span>
 
               {/* Run Code Button */}
@@ -1436,22 +1438,22 @@ export default function CodingWorkspace() {
                 onClick={handleRunCode}
                 disabled={isRunning || isSubmitting}
               >
-                <span className="flex items-center gap-1.5 font-bold">
-                  <Play className="w-4 h-4 text-[#FEDF6A]" />
+                <span className="flex items-center gap-1.5 font-medium">
+                  <Play className="w-3.5 h-3.5 text-emerald-ink" />
                   <span>{isRunning ? "Running..." : "Run Code"}</span>
                 </span>
               </GpButton>
 
               {/* Submit Button */}
               <GpButton
-                variant="stacked-yellow"
+                variant="indigo"
                 size="md"
                 icon={false}
                 onClick={handleSubmitCode}
                 disabled={isRunning || isSubmitting}
               >
-                <span className="flex items-center gap-1.5 font-bold text-[#0D0431]">
-                  <Send className="w-4 h-4" />
+                <span className="flex items-center gap-1.5 font-semibold">
+                  <Send className="w-3.5 h-3.5" />
                   <span>{isSubmitting ? "Submitting..." : "Submit"}</span>
                 </span>
               </GpButton>

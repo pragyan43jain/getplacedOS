@@ -33,22 +33,18 @@ import GpBadge from "@/components/gp/GpBadge";
 import GpButton from "@/components/gp/GpButton";
 import GpToggle from "@/components/gp/GpToggle";
 import CompanyLogo from "@/components/common/CompanyLogo";
-import {
-  CURATED_COMPANIES,
-  normalizeCompanyName,
-  isSupportedCompany,
-} from "@/data/curatedCompanies";
+import { CURATED_COMPANIES } from "@/data/curatedCompanies";
 
 function FrequencyBadge({ value }) {
   const map = {
-    "Very High": { bg: "bg-[#FFC5B7]", text: "text-[#0D0431]", border: "border-[#0D0431]" },
-    "High":      { bg: "bg-[#FEDF6A]", text: "text-[#0D0431]", border: "border-[#0D0431]" },
-    "Medium":    { bg: "bg-[#D4FDF7]", text: "text-[#0D0431]", border: "border-[#0D0431]" },
+    "Very High": { bg: "bg-coral-soft", text: "text-coral-ink", border: "border-coral-line" },
+    High: { bg: "bg-amber-soft", text: "text-amber-ink", border: "border-amber-line" },
+    Medium: { bg: "bg-emerald-soft", text: "text-emerald-ink", border: "border-emerald-line" },
   };
-  const s = map[value] || { bg: "bg-[#FEF9CF]", text: "text-[#0D0431]", border: "border-[#0D0431]" };
+  const s = map[value] || { bg: "bg-surface-2", text: "text-ink-muted", border: "border-line" };
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider border-2 shadow-[2px_2px_0_0_#0D0431] ${s.bg} ${s.text} ${s.border}`}
+      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider border ${s.bg} ${s.text} ${s.border}`}
     >
       {value}
     </span>
@@ -62,7 +58,7 @@ export default function CompanyIntelligence() {
 
   const [searchQuery, setSearchQuery] = useState(initialCompany);
   const [companyIntel, setCompanyIntel] = useState(null);
-  const [featuredCompanies, setFeaturedCompanies] = useState([]);
+  const [_featuredCompanies, setFeaturedCompanies] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState("all");
@@ -136,21 +132,20 @@ export default function CompanyIntelligence() {
   return (
     <main
       ref={containerRef}
-      className="min-h-screen bg-[#FEF9CF] u-background-grid-yellow text-[#0D0431] overflow-x-hidden w-full font-sans selection:bg-[#FEDF6A] selection:text-[#0D0431]"
+      className="min-h-screen bg-canvas text-ink overflow-x-hidden w-full font-sans"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
-        
         {/* ── Top Header Bar ── */}
-        <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b-2 border-[#0D0431]">
+        <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-line">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] flex items-center justify-center text-[#0D0431] shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-indigo-soft border border-indigo-line flex items-center justify-center text-indigo-ink shrink-0">
               <Building2 className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0D0431]/70">
+              <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-muted">
                 Company Intelligence
               </div>
-              <h2 className="text-base font-heading font-black text-[#0D0431]">
+              <h2 className="text-base font-heading font-bold text-ink">
                 Engineering Hiring Dossiers
               </h2>
             </div>
@@ -163,17 +158,17 @@ export default function CompanyIntelligence() {
               icon={false}
               onClick={() => navigate(`/app/interview?company=${encodeURIComponent(companyIntel?.name || searchQuery || "Google")}`)}
             >
-              <span className="flex items-center gap-1.5 font-bold">
+              <span className="flex items-center gap-1.5 font-semibold">
                 <Brain className="w-4 h-4" /> Mock Interview
               </span>
             </GpButton>
             <GpButton
-              variant="stacked-yellow"
+              variant="indigo"
               size="sm"
               icon={false}
               onClick={() => navigate("/app/coding")}
             >
-              <span className="flex items-center gap-1.5 font-bold text-[#0D0431]">
+              <span className="flex items-center gap-1.5 font-semibold">
                 <Code2 className="w-4 h-4" /> Coding Arena
               </span>
             </GpButton>
@@ -183,75 +178,78 @@ export default function CompanyIntelligence() {
         {/* ── Sub-nav Quick Links ── */}
         <nav className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
           {[
-            { to: "/app/interview",    label: "AI Mock Interview",   icon: Brain,      active: false },
-            { to: "/app/hr-prep",      label: "HR & Leadership Prep", icon: Award,     active: false },
-            { to: "/app/company-intel",label: "Company Intelligence", icon: Building2, active: true  },
-            { to: "/app/can-i-apply",  label: "Can I Apply?",         icon: Sparkles,   active: false },
-            { to: "/app/jobs",         label: "Job Recommendations",  icon: Briefcase,  active: false },
-          ].map(({ to, label, icon: Icon, active }) => (
-            <Link
-              key={to}
-              to={to}
-              className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold font-sans transition-all flex items-center gap-2 border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] ${
-                active
-                  ? "bg-[#0D0431] text-white"
-                  : "bg-white text-[#0D0431] hover:bg-[#FEDF6A] hover:-translate-y-0.5"
-              }`}
-            >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{label}</span>
-            </Link>
-          ))}
+            { to: "/app/interview", label: "AI Mock Interview", icon: Brain, active: false },
+            { to: "/app/hr-prep", label: "HR & Leadership Prep", icon: Award, active: false },
+            { to: "/app/company-intel", label: "Company Intelligence", icon: Building2, active: true },
+            { to: "/app/can-i-apply", label: "Can I Apply?", icon: Sparkles, active: false },
+            { to: "/app/jobs", label: "Job Recommendations", icon: Briefcase, active: false },
+          ].map((navItem) => {
+            const NavIcon = navItem.icon;
+            return (
+              <Link
+                key={navItem.to}
+                to={navItem.to}
+                className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium font-sans transition-colors flex items-center gap-2 border ${
+                  navItem.active
+                    ? "bg-cta text-cta-fg border-transparent font-semibold"
+                    : "bg-surface text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
+                }`}
+              >
+                <NavIcon className="w-3.5 h-3.5" />
+                <span>{navItem.label}</span>
+              </Link>
+            );
+          })}
         </nav>
 
         {/* ── Hero Search Section ── */}
         <section className="space-y-6">
           <div className="max-w-3xl space-y-3">
-            <GpBadge theme="light-purple">
+            <GpBadge theme="indigo" size="sm">
               Verified Hiring Intelligence
             </GpBadge>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-black text-[#0D0431] tracking-tight leading-[1.1]">
-              Technical Hiring Intelligence & Evaluation Standards
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-ink tracking-tight leading-[1.1]">
+              Technical Hiring Intelligence &amp; Evaluation Standards
             </h1>
-            <p className="text-sm sm:text-base text-[#0D0431]/80 font-sans leading-relaxed">
+            <p className="text-sm sm:text-base text-ink-muted font-sans leading-relaxed">
               Engineering dossiers covering algorithmic pattern frequency, system design expectations, culture evaluation, and production tech stacks.
             </p>
           </div>
 
           {/* Search Card */}
           <GpCard
-            theme="white"
+            theme="surface"
             shadow="lg"
             className="p-4 sm:p-5"
           >
             <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0D0431]/60 pointer-events-none" />
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-subtle pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search company — Google, Stripe, Uber, Microsoft, Notion, Amazon..."
-                  className="w-full bg-white text-[#0D0431] placeholder-[#0D0431]/40 border-2 border-[#0D0431] rounded-xl pl-10 pr-4 py-2.5 text-sm font-sans font-medium shadow-[3px_3px_0_0_#0D0431] focus:outline-none focus:bg-[#FEF9CF] focus:shadow-[4px_4px_0_0_#0D0431] transition-all"
+                  className="w-full bg-surface-2 text-ink placeholder:text-ink-subtle border border-line rounded-lg pl-10 pr-4 py-2 text-sm font-sans font-medium focus:outline-none focus:bg-surface focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-colors"
                 />
               </div>
               <GpButton
                 type="submit"
-                variant="stacked-yellow"
+                variant="stacked"
                 size="md"
                 disabled={loading}
                 icon={false}
                 className="w-full sm:w-auto shrink-0"
               >
-                <span className="flex items-center justify-center gap-2 font-bold text-[#0D0431]">
+                <span className="flex items-center justify-center gap-2 font-semibold">
                   {loading ? "Loading..." : "View Dossier"} <ArrowRight className="w-4 h-4" />
                 </span>
               </GpButton>
             </form>
 
-            <div className="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t-2 border-[#0D0431]/20">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0D0431]/70 mr-1 flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-[#896EE2]" /> 20 Calibrated Companies:
+            <div className="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-line">
+              <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-muted mr-1 flex items-center gap-1">
+                <Sparkles className="w-3.5 h-3.5 text-indigo-ink" /> 20 Calibrated Companies:
               </span>
               {CURATED_COMPANIES.map((comp) => {
                 const isSelected =
@@ -262,10 +260,10 @@ export default function CompanyIntelligence() {
                     key={comp.id}
                     type="button"
                     onClick={() => fetchCompanyIntelligence(comp.name)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold font-sans transition-all border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium font-sans transition-colors border cursor-pointer ${
                       isSelected
-                        ? "bg-[#0D0431] text-white"
-                        : "bg-white text-[#0D0431] hover:bg-[#FEDF6A] hover:-translate-y-0.5"
+                        ? "bg-cta text-cta-fg border-transparent font-semibold"
+                        : "bg-surface-2 text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
                     }`}
                   >
                     <CompanyLogo company={comp.name} size="xs" bordered={false} className="bg-transparent" />
@@ -280,20 +278,20 @@ export default function CompanyIntelligence() {
         {/* ── Error Banner State ── */}
         {error && !loading && (
           <GpCard
-            theme="white"
+            theme="coral"
             shadow="lg"
-            className="p-6 sm:p-8 space-y-4 border-2 border-[#0D0431] bg-[#FFC5B7]"
+            className="p-6 sm:p-8 space-y-4"
           >
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-white border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center text-[#F85B52] shrink-0">
-                  <AlertTriangle className="w-5 h-5 text-[#F85B52]" />
+                <div className="w-10 h-10 rounded-xl bg-surface border border-coral-line flex items-center justify-center text-coral-ink shrink-0">
+                  <AlertTriangle className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
-                  <h3 className="font-heading font-black text-base text-[#0D0431]">
+                  <h3 className="font-heading font-semibold text-base text-ink">
                     Company Intelligence Restricted to Curated Whitelist
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#0D0431]/80 font-medium leading-relaxed">
+                  <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                     {error}
                   </p>
                 </div>
@@ -301,21 +299,21 @@ export default function CompanyIntelligence() {
 
               <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
                 <GpButton
-                  variant="stacked-yellow"
+                  variant="stacked"
                   size="sm"
                   icon={false}
                   onClick={() => fetchCompanyIntelligence("Google")}
                   className="w-full sm:w-auto"
                 >
-                  <span className="flex items-center justify-center gap-1.5 font-bold text-[#0D0431]">
+                  <span className="flex items-center justify-center gap-1.5 font-semibold">
                     <RotateCcw className="w-3.5 h-3.5" /> Reset to Google
                   </span>
                 </GpButton>
               </div>
             </div>
 
-            <div className="pt-3 border-t-2 border-[#0D0431]/20 space-y-2">
-              <span className="font-mono font-bold text-xs text-[#0D0431]/80 block">
+            <div className="pt-3 border-t border-coral-line space-y-2">
+              <span className="font-mono font-semibold text-xs text-ink-muted block">
                 Select one of the 20 supported premier technology companies:
               </span>
               <div className="flex flex-wrap items-center gap-2">
@@ -324,7 +322,7 @@ export default function CompanyIntelligence() {
                     key={comp.id}
                     type="button"
                     onClick={() => fetchCompanyIntelligence(comp.name)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[#FEDF6A] text-[#0D0431] text-xs font-bold border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431] transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface hover:bg-surface-hover text-ink text-xs font-medium border border-line transition-colors cursor-pointer"
                   >
                     <CompanyLogo company={comp.name} size="xs" bordered={false} className="bg-transparent" />
                     <span>{comp.name}</span>
@@ -338,15 +336,14 @@ export default function CompanyIntelligence() {
         {/* ── Dossier Content ── */}
         {companyIntel && !loading && (
           <section ref={contentRef} className="space-y-6">
-
-            {/* Company Banner Bento Card with Pastel Accents */}
+            {/* Company Banner Bento Card */}
             <GpCard
-              theme="white"
+              theme="surface"
               shadow="lg"
               className="bento-item p-6 sm:p-8 space-y-6 overflow-hidden"
             >
               {/* Identity Row */}
-              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b-2 border-[#0D0431]">
+              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b border-line">
                 <div className="flex items-start sm:items-center gap-4 sm:gap-5">
                   <CompanyLogo
                     company={companyIntel.name}
@@ -354,27 +351,27 @@ export default function CompanyIntelligence() {
                     className="w-16 h-16 text-2xl"
                   />
                   <div className="space-y-2">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <h2 className="text-2xl sm:text-3xl font-heading font-black text-[#0D0431]">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h2 className="text-2xl sm:text-3xl font-heading font-bold text-ink">
                         {companyIntel.name}
                       </h2>
-                      <GpBadge theme="light-purple">
+                      <GpBadge theme="indigo">
                         {companyIntel.tier || "Tier-1 Tech"}
                       </GpBadge>
                       {(companyIntel.avg_package_lpa || companyIntel.avgPackageLpa) && (
-                        <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-[#FEDF6A] border-2 border-[#0D0431] text-xs font-mono font-bold text-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-soft border border-amber-line text-xs font-mono font-semibold text-amber-ink">
                           <DollarSign className="w-3.5 h-3.5" />
                           <span>Avg CTC: ₹{companyIntel.avg_package_lpa || companyIntel.avgPackageLpa} LPA</span>
                         </span>
                       )}
                       {(companyIntel.min_cgpa || companyIntel.minCgpa) && (
-                        <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-[#D4FDF7] border-2 border-[#0D0431] text-xs font-mono font-bold text-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-soft border border-emerald-line text-xs font-mono font-semibold text-emerald-ink">
                           <GraduationCap className="w-3.5 h-3.5" />
                           <span>Min CGPA: {companyIntel.min_cgpa || companyIntel.minCgpa}</span>
                         </span>
                       )}
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-semibold text-[#0D0431]/70">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-ink-muted">
                       <span>{companyIntel.industry}</span>
                       <span>•</span>
                       <span>HQ: {companyIntel.headquarters || "Global"}</span>
@@ -383,21 +380,21 @@ export default function CompanyIntelligence() {
                       {companyIntel.ctc_range && (
                         <>
                           <span>•</span>
-                          <span className="text-[#0D0431] font-bold">CTC Range: {companyIntel.ctc_range}</span>
+                          <span className="text-ink font-semibold">CTC Range: {companyIntel.ctc_range}</span>
                         </>
                       )}
                     </div>
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                   <GpButton
-                    variant="stacked-yellow"
+                    variant="indigo"
                     size="sm"
                     icon={false}
                     onClick={() => navigate(`/app/interview?company=${encodeURIComponent(companyIntel.name || searchQuery)}`)}
                   >
-                    <span className="flex items-center gap-1.5 font-bold text-[#0D0431]">
+                    <span className="flex items-center gap-1.5 font-semibold">
                       <Brain className="w-4 h-4" /> Start Mock Session
                     </span>
                   </GpButton>
@@ -407,7 +404,7 @@ export default function CompanyIntelligence() {
                     icon={false}
                     onClick={() => navigate(`/app/hr-prep?company=${encodeURIComponent(companyIntel.name || searchQuery)}`)}
                   >
-                    <span className="flex items-center gap-1.5 font-bold">
+                    <span className="flex items-center gap-1.5 font-semibold">
                       <Award className="w-4 h-4" /> HR Prep
                     </span>
                   </GpButton>
@@ -420,7 +417,7 @@ export default function CompanyIntelligence() {
                   {
                     tab: "all",
                     icon: Globe,
-                    headerBg: "bg-[#FEDF6A]",
+                    headerStyle: "bg-amber-soft text-amber-ink border-amber-line",
                     label: "Scale & Market",
                     meta: companyIntel.founded || "Global",
                     title: companyIntel.industry || "Cloud & Web Scale",
@@ -430,7 +427,7 @@ export default function CompanyIntelligence() {
                   {
                     tab: "stack",
                     icon: Cpu,
-                    headerBg: "bg-[#D4FDF7]",
+                    headerStyle: "bg-emerald-soft text-emerald-ink border-emerald-line",
                     label: "Tech Architecture",
                     meta: "Production",
                     title: companyIntel.tech_stack?.languages?.slice(0, 3).join(", ") || "Go, Java, C++",
@@ -440,7 +437,7 @@ export default function CompanyIntelligence() {
                   {
                     tab: "culture",
                     icon: Award,
-                    headerBg: "bg-[#E4CDFB]",
+                    headerStyle: "bg-indigo-soft text-indigo-ink border-indigo-line",
                     label: "Culture & Values",
                     meta: "Hiring Bar",
                     title: "Leadership Principles",
@@ -450,58 +447,61 @@ export default function CompanyIntelligence() {
                   {
                     tab: "rounds",
                     icon: Clock,
-                    headerBg: "bg-[#CDE1FF]",
+                    headerStyle: "bg-blue-soft text-blue-ink border-blue-line",
                     label: "Hiring Process",
                     meta: `${companyIntel.interview_rounds?.length || 4} Rounds`,
                     title: "OA → Tech → System → HR",
                     body: "Optimal Big-O problem solving, clean modular design, and behavioural alignment.",
                     cta: "Interview Rounds",
                   },
-                ].map(({ tab, icon: Icon, headerBg, label, meta, title, body, cta }) => (
-                  <div
-                    key={tab}
-                    onClick={() => setActiveTab(tab)}
-                    className="p-4 rounded-2xl bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#0D0431] transition-all cursor-pointer flex flex-col justify-between space-y-3"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider border-2 border-[#0D0431] ${headerBg}`}
-                        >
-                          <Icon className="w-3 h-3" />
-                          <span>{label}</span>
-                        </span>
-                        <span className="text-[11px] font-mono font-bold text-[#0D0431]/60">
-                          {meta}
-                        </span>
+                ].map((tile) => {
+                  const TileIcon = tile.icon;
+                  return (
+                    <div
+                      key={tile.tab}
+                      onClick={() => setActiveTab(tile.tab)}
+                      className="p-4 rounded-xl bg-surface-2 border border-line hover:border-line-strong hover:bg-surface-hover transition-colors cursor-pointer flex flex-col justify-between space-y-3"
+                    >
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider border ${tile.headerStyle}`}
+                          >
+                            <TileIcon className="w-3 h-3" />
+                            <span>{tile.label}</span>
+                          </span>
+                          <span className="text-[11px] font-mono text-ink-subtle">
+                            {tile.meta}
+                          </span>
+                        </div>
+                        <h3 className="font-heading font-semibold text-sm text-ink line-clamp-1">
+                          {tile.title}
+                        </h3>
+                        <p className="text-xs text-ink-muted font-sans leading-relaxed line-clamp-2">
+                          {tile.body}
+                        </p>
                       </div>
-                      <h3 className="font-heading font-black text-sm text-[#0D0431] line-clamp-1">
-                        {title}
-                      </h3>
-                      <p className="text-xs text-[#0D0431]/75 font-sans leading-relaxed line-clamp-2">
-                        {body}
-                      </p>
-                    </div>
 
-                    <div className="pt-2 border-t-2 border-[#0D0431]/10 flex items-center justify-between text-xs font-bold text-[#0D0431]">
-                      <span>{cta}</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
+                      <div className="pt-2 border-t border-line flex items-center justify-between text-xs font-medium text-indigo-ink">
+                        <span>{tile.cta}</span>
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
               {/* Culture Thesis / Hiring Bar Callout */}
               {companyIntel.culture_summary && (
-                <div className="p-4 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-[#FEDF6A] border-2 border-[#0D0431] flex items-center justify-center text-[#0D0431] shrink-0 mt-0.5">
-                    <Zap className="w-4 h-4 text-[#0D0431]" />
+                <div className="p-4 rounded-xl bg-indigo-soft/50 border border-indigo-line flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-surface border border-indigo-line flex items-center justify-center text-indigo-ink shrink-0 mt-0.5">
+                    <Zap className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0D0431] block mb-1">
-                      Engineering & Hiring Principles
+                    <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-ink block mb-1">
+                      Engineering &amp; Hiring Principles
                     </span>
-                    <p className="text-xs sm:text-sm text-[#0D0431]/80 leading-relaxed font-sans">
+                    <p className="text-xs sm:text-sm text-ink leading-relaxed font-sans">
                       {companyIntel.culture_summary}
                     </p>
                   </div>
@@ -509,22 +509,23 @@ export default function CompanyIntelligence() {
               )}
 
               {/* Tab Navigation Filter Strip */}
-              <div className="flex items-center gap-2 pt-4 border-t-2 border-[#0D0431] overflow-x-auto no-scrollbar">
-                {tabs.map(({ id, label, icon: Icon }) => {
-                  const isSelected = activeTab === id;
+              <div className="flex items-center gap-2 pt-4 border-t border-line overflow-x-auto no-scrollbar">
+                {tabs.map((tab) => {
+                  const TabIcon = tab.icon;
+                  const isSelected = activeTab === tab.id;
                   return (
                     <button
-                      key={id}
+                      key={tab.id}
                       type="button"
-                      onClick={() => setActiveTab(id)}
-                      className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold font-sans transition-all border-2 border-[#0D0431] shrink-0 cursor-pointer ${
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium font-sans transition-colors border shrink-0 cursor-pointer ${
                         isSelected
-                          ? "bg-[#0D0431] text-white shadow-[3px_3px_0_0_#FEDF6A]"
-                          : "bg-white text-[#0D0431] hover:bg-[#FEF9CF] shadow-[2px_2px_0_0_#0D0431]"
+                          ? "bg-cta text-cta-fg border-transparent font-semibold"
+                          : "bg-surface-2 text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
                       }`}
                     >
-                      <Icon className="w-3.5 h-3.5" />
-                      <span>{label}</span>
+                      <TabIcon className="w-3.5 h-3.5" />
+                      <span>{tab.label}</span>
                     </button>
                   );
                 })}
@@ -533,24 +534,23 @@ export default function CompanyIntelligence() {
 
             {/* ── Bento Grid Detail Sections ── */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-
               {/* 1. INTERVIEW ROUNDS */}
               {(activeTab === "all" || activeTab === "rounds") && companyIntel.interview_rounds && (
                 <GpCard
-                  theme="white"
-                  shadow="lg"
+                  theme="surface"
+                  shadow="default"
                   className="bento-item md:col-span-12 lg:col-span-8 p-6 sm:p-8 space-y-6"
                 >
-                  <div className="flex items-center justify-between pb-4 border-b-2 border-[#0D0431]">
+                  <div className="flex items-center justify-between pb-4 border-b border-line">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#CDE1FF] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center text-[#0D0431]">
+                      <div className="w-10 h-10 rounded-xl bg-blue-soft border border-blue-line flex items-center justify-center text-blue-ink">
                         <Clock className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="font-heading font-black text-base text-[#0D0431]">
+                        <h3 className="font-heading font-semibold text-base text-ink">
                           Interview Round Structure
                         </h3>
-                        <p className="text-xs text-[#0D0431]/70 font-semibold">
+                        <p className="text-xs text-ink-muted">
                           Format, focus areas, and passing criteria
                         </p>
                       </div>
@@ -564,38 +564,38 @@ export default function CompanyIntelligence() {
                     {companyIntel.interview_rounds.map((round, idx) => (
                       <div
                         key={idx}
-                        className="p-4 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] space-y-3"
+                        className="p-4 rounded-xl bg-surface-2 border border-line space-y-3"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-white px-2.5 py-1 rounded-full border-2 border-[#0D0431]">
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-wider bg-surface text-ink px-2.5 py-0.5 rounded-full border border-line">
                             Stage {round.round || idx + 1}
                           </span>
-                          <span className="text-xs font-mono font-bold text-[#0D0431]/70 flex items-center gap-1">
+                          <span className="text-xs font-mono text-ink-muted flex items-center gap-1">
                             <Clock className="w-3 h-3" /> {round.duration || "45–60 min"}
                           </span>
                         </div>
-                        <h4 className="font-heading font-black text-sm text-[#0D0431]">
+                        <h4 className="font-heading font-semibold text-sm text-ink">
                           {round.title}
                         </h4>
                         <div className="space-y-2 text-xs">
                           <div>
-                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0D0431]/60 block">
+                            <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-ink-subtle block">
                               Format
                             </span>
-                            <span className="font-semibold text-[#0D0431]">{round.format}</span>
+                            <span className="font-medium text-ink">{round.format}</span>
                           </div>
                           <div>
-                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0D0431]/60 block">
+                            <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-ink-subtle block">
                               Focus Areas
                             </span>
-                            <span className="text-[#0D0431]/80 leading-relaxed">{round.focus}</span>
+                            <span className="text-ink-muted leading-relaxed">{round.focus}</span>
                           </div>
                           {round.passing_criteria && (
-                            <div className="pt-2 border-t-2 border-[#0D0431]/15">
-                              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0D0431] block mb-1">
+                            <div className="pt-2 border-t border-line">
+                              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-ink block mb-1">
                                 Passing Bar
                               </span>
-                              <p className="text-[11px] font-semibold text-[#0D0431] leading-relaxed bg-[#D4FDF7] p-2 rounded-xl border-2 border-[#0D0431]">
+                              <p className="text-[11px] font-medium text-ink leading-relaxed bg-emerald-soft/60 p-2.5 rounded-lg border border-emerald-line">
                                 {round.passing_criteria}
                               </p>
                             </div>
@@ -605,14 +605,14 @@ export default function CompanyIntelligence() {
                     ))}
                   </div>
 
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t-2 border-[#0D0431]">
-                    <span className="text-xs font-mono font-bold text-[#0D0431]/70">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-line">
+                    <span className="text-xs font-mono text-ink-muted">
                       Target Bar: Optimal Big-O • Clean Modular Architecture
                     </span>
                     <button
                       type="button"
                       onClick={() => navigate(`/app/interview?company=${encodeURIComponent(companyIntel.name || searchQuery)}`)}
-                      className="text-xs font-bold text-[#0D0431] hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-semibold text-indigo-ink hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <span>Practice Interview Simulation</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -623,32 +623,32 @@ export default function CompanyIntelligence() {
 
               {(activeTab === "rounds" && (!companyIntel.interview_rounds || companyIntel.interview_rounds.length === 0)) && (
                 <GpCard
-                  theme="white"
-                  shadow="lg"
-                  className="bento-item md:col-span-12 p-8 text-center space-y-2 border-2 border-[#0D0431]"
+                  theme="surface"
+                  shadow="default"
+                  className="bento-item md:col-span-12 p-8 text-center space-y-2"
                 >
-                  <Clock className="w-8 h-8 text-[#0D0431]/40 mx-auto" />
-                  <h4 className="font-heading font-black text-sm text-[#0D0431]">No specific interview rounds documented yet</h4>
-                  <p className="text-xs text-[#0D0431]/70 max-w-sm mx-auto">Interview stages for {companyIntel.name} will appear as verified data is calibrated.</p>
+                  <Clock className="w-8 h-8 text-ink-subtle mx-auto" />
+                  <h4 className="font-heading font-semibold text-sm text-ink">No specific interview rounds documented yet</h4>
+                  <p className="text-xs text-ink-muted max-w-sm mx-auto">Interview stages for {companyIntel.name} will appear as verified data is calibrated.</p>
                 </GpCard>
               )}
 
               {/* 2. BEHAVIORAL EVALUATION */}
               {(activeTab === "all" || activeTab === "culture") && companyIntel.behavioral_questions && companyIntel.behavioral_questions.length > 0 && (
                 <GpCard
-                  theme="white"
-                  shadow="lg"
+                  theme="surface"
+                  shadow="default"
                   className="bento-item md:col-span-12 lg:col-span-4 p-6 sm:p-8 flex flex-col space-y-6"
                 >
-                  <div className="flex items-center gap-3 pb-4 border-b-2 border-[#0D0431]">
-                    <div className="w-10 h-10 rounded-xl bg-[#E4CDFB] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center text-[#0D0431]">
+                  <div className="flex items-center gap-3 pb-4 border-b border-line">
+                    <div className="w-10 h-10 rounded-xl bg-indigo-soft border border-indigo-line flex items-center justify-center text-indigo-ink">
                       <Brain className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-heading font-black text-base text-[#0D0431]">
+                      <h3 className="font-heading font-semibold text-base text-ink">
                         Behavioral Evaluation
                       </h3>
-                      <p className="text-xs text-[#0D0431]/70 font-semibold">
+                      <p className="text-xs text-ink-muted">
                         Scenario questions and STAR framing
                       </p>
                     </div>
@@ -658,16 +658,16 @@ export default function CompanyIntelligence() {
                     {companyIntel.behavioral_questions.map((bq, idx) => (
                       <div
                         key={idx}
-                        className="p-4 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] space-y-2"
+                        className="p-4 rounded-xl bg-surface-2 border border-line space-y-2"
                       >
-                        <p className="text-xs font-bold text-[#0D0431] leading-relaxed italic">
+                        <p className="text-xs font-medium text-ink leading-relaxed italic">
                           "{bq.question}"
                         </p>
-                        <div className="pt-2 border-t-2 border-[#0D0431]/15">
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0D0431] block mb-1">
+                        <div className="pt-2 border-t border-line">
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-indigo-ink block mb-1">
                             Strategic Framing
                           </span>
-                          <p className="text-[11px] text-[#0D0431]/80 leading-relaxed">
+                          <p className="text-[11px] text-ink-muted leading-relaxed">
                             {bq.strategy}
                           </p>
                         </div>
@@ -675,14 +675,14 @@ export default function CompanyIntelligence() {
                     ))}
                   </div>
 
-                  <div className="pt-4 border-t-2 border-[#0D0431]">
+                  <div className="pt-4 border-t border-line">
                     <GpButton
-                      variant="stacked-yellow"
+                      variant="stacked"
                       fullWidth
                       icon={false}
                       onClick={() => navigate(`/app/hr-prep?company=${encodeURIComponent(companyIntel.name || searchQuery)}`)}
                     >
-                      <span className="font-bold text-[#0D0431]">
+                      <span className="font-semibold">
                         Practice Behavioral Questions
                       </span>
                     </GpButton>
@@ -693,25 +693,25 @@ export default function CompanyIntelligence() {
               {/* 3. DSA PATTERN MATRIX */}
               {(activeTab === "all" || activeTab === "patterns") && companyIntel.dsa_patterns && companyIntel.dsa_patterns.length > 0 && (
                 <GpCard
-                  theme="white"
-                  shadow="lg"
+                  theme="surface"
+                  shadow="default"
                   className="bento-item md:col-span-12 lg:col-span-7 p-6 sm:p-8 space-y-6"
                 >
-                  <div className="flex items-center justify-between pb-4 border-b-2 border-[#0D0431]">
+                  <div className="flex items-center justify-between pb-4 border-b border-line">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center text-[#0D0431]">
+                      <div className="w-10 h-10 rounded-xl bg-amber-soft border border-amber-line flex items-center justify-center text-amber-ink">
                         <Code2 className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="font-heading font-black text-base text-[#0D0431]">
+                        <h3 className="font-heading font-semibold text-base text-ink">
                           DSA Pattern Frequency
                         </h3>
-                        <p className="text-xs text-[#0D0431]/70 font-semibold">
-                          Data structure & algorithm patterns tested in rounds
+                        <p className="text-xs text-ink-muted">
+                          Data structure &amp; algorithm patterns tested in rounds
                         </p>
                       </div>
                     </div>
-                    <GpBadge theme="yellow">
+                    <GpBadge theme="amber">
                       LeetCode Mapped
                     </GpBadge>
                   </div>
@@ -720,10 +720,10 @@ export default function CompanyIntelligence() {
                     {companyIntel.dsa_patterns.map((pat, idx) => (
                       <div
                         key={idx}
-                        className="p-4 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] space-y-3"
+                        className="p-4 rounded-xl bg-surface-2 border border-line space-y-3"
                       >
                         <div className="flex items-center justify-between">
-                          <h4 className="font-heading font-black text-sm text-[#0D0431]">
+                          <h4 className="font-heading font-semibold text-sm text-ink">
                             {pat.pattern}
                           </h4>
                           <FrequencyBadge value={pat.frequency} />
@@ -734,10 +734,10 @@ export default function CompanyIntelligence() {
                               <Link
                                 key={pIdx}
                                 to={`/app/coding?tab=practice&search=${encodeURIComponent(prob)}`}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border-2 border-[#0D0431] text-xs font-mono font-bold text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] hover:bg-[#FEDF6A] hover:-translate-y-0.5 transition-all"
+                                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface border border-line text-xs font-mono font-medium text-ink hover:bg-surface-hover hover:border-line-strong transition-colors"
                               >
                                 <span>{prob}</span>
-                                <ExternalLink className="w-3 h-3 text-[#0D0431]/60" />
+                                <ExternalLink className="w-3 h-3 text-ink-subtle" />
                               </Link>
                             ))}
                           </div>
@@ -750,32 +750,32 @@ export default function CompanyIntelligence() {
 
               {(activeTab === "patterns" && (!companyIntel.dsa_patterns || companyIntel.dsa_patterns.length === 0)) && (
                 <GpCard
-                  theme="white"
-                  shadow="lg"
-                  className="bento-item md:col-span-12 p-8 text-center space-y-2 border-2 border-[#0D0431]"
+                  theme="surface"
+                  shadow="default"
+                  className="bento-item md:col-span-12 p-8 text-center space-y-2"
                 >
-                  <Code2 className="w-8 h-8 text-[#0D0431]/40 mx-auto" />
-                  <h4 className="font-heading font-black text-sm text-[#0D0431]">No DSA patterns indexed yet</h4>
-                  <p className="text-xs text-[#0D0431]/70 max-w-sm mx-auto">Specific algorithmic matrix for {companyIntel.name} is currently being mapped.</p>
+                  <Code2 className="w-8 h-8 text-ink-subtle mx-auto" />
+                  <h4 className="font-heading font-semibold text-sm text-ink">No DSA patterns indexed yet</h4>
+                  <p className="text-xs text-ink-muted max-w-sm mx-auto">Specific algorithmic matrix for {companyIntel.name} is currently being mapped.</p>
                 </GpCard>
               )}
 
               {/* 4. PRODUCTION TECH STACK */}
               {(activeTab === "all" || activeTab === "stack") && companyIntel.tech_stack && Object.keys(companyIntel.tech_stack).length > 0 && (
                 <GpCard
-                  theme="white"
-                  shadow="lg"
+                  theme="surface"
+                  shadow="default"
                   className="bento-item md:col-span-12 lg:col-span-5 p-6 sm:p-8 space-y-6"
                 >
-                  <div className="flex items-center gap-3 pb-4 border-b-2 border-[#0D0431]">
-                    <div className="w-10 h-10 rounded-xl bg-[#D4FDF7] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center text-[#0D0431]">
+                  <div className="flex items-center gap-3 pb-4 border-b border-line">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-soft border border-emerald-line flex items-center justify-center text-emerald-ink">
                       <Cpu className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-heading font-black text-base text-[#0D0431]">
+                      <h3 className="font-heading font-semibold text-base text-ink">
                         Production Tech Stack
                       </h3>
-                      <p className="text-xs text-[#0D0431]/70 font-semibold">
+                      <p className="text-xs text-ink-muted">
                         Primary languages, frameworks, and infrastructure
                       </p>
                     </div>
@@ -785,9 +785,9 @@ export default function CompanyIntelligence() {
                     {Object.entries(companyIntel.tech_stack).map(([category, items]) => (
                       <div
                         key={category}
-                        className="p-3.5 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] space-y-2"
+                        className="p-3.5 rounded-xl bg-surface-2 border border-line space-y-2"
                       >
-                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0D0431]/70 block">
+                        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted block">
                           {category.replace(/_/g, " ")}
                         </span>
                         <div className="flex flex-wrap gap-1.5">
@@ -795,7 +795,7 @@ export default function CompanyIntelligence() {
                             items.map((tech, tIdx) => (
                               <span
                                 key={tIdx}
-                                className="px-2.5 py-1 rounded-lg bg-white border-2 border-[#0D0431] text-xs font-mono font-bold text-[#0D0431] shadow-[2px_2px_0_0_#0D0431]"
+                                className="px-2.5 py-0.5 rounded-md bg-surface border border-line text-xs font-mono font-medium text-ink"
                               >
                                 {tech}
                               </span>
@@ -809,44 +809,44 @@ export default function CompanyIntelligence() {
 
               {(activeTab === "stack" && (!companyIntel.tech_stack || Object.keys(companyIntel.tech_stack).length === 0)) && (
                 <GpCard
-                  theme="white"
-                  shadow="lg"
-                  className="bento-item md:col-span-12 p-8 text-center space-y-2 border-2 border-[#0D0431]"
+                  theme="surface"
+                  shadow="default"
+                  className="bento-item md:col-span-12 p-8 text-center space-y-2"
                 >
-                  <Cpu className="w-8 h-8 text-[#0D0431]/40 mx-auto" />
-                  <h4 className="font-heading font-black text-sm text-[#0D0431]">Tech stack under analysis</h4>
-                  <p className="text-xs text-[#0D0431]/70 max-w-sm mx-auto">Production frameworks and architectures for {companyIntel.name} are being indexed.</p>
+                  <Cpu className="w-8 h-8 text-ink-subtle mx-auto" />
+                  <h4 className="font-heading font-semibold text-sm text-ink">Tech stack under analysis</h4>
+                  <p className="text-xs text-ink-muted max-w-sm mx-auto">Production frameworks and architectures for {companyIntel.name} are being indexed.</p>
                 </GpCard>
               )}
 
               {/* 5. CORE VALUES & PREPARATION ROADMAP */}
               {(activeTab === "all" || activeTab === "culture") && (
                 <GpCard
-                  theme="white"
-                  shadow="lg"
+                  theme="surface"
+                  shadow="default"
                   className="bento-item md:col-span-12 p-6 sm:p-8 space-y-6"
                 >
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b-2 border-[#0D0431]">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-line">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center text-[#0D0431]">
+                      <div className="w-10 h-10 rounded-xl bg-amber-soft border border-amber-line flex items-center justify-center text-amber-ink">
                         <Award className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="font-heading font-black text-base text-[#0D0431]">
-                          Core Values & Preparation Milestones
+                        <h3 className="font-heading font-semibold text-base text-ink">
+                          Core Values &amp; Preparation Milestones
                         </h3>
-                        <p className="text-xs text-[#0D0431]/70 font-semibold">
+                        <p className="text-xs text-ink-muted">
                           Principles evaluated during debrief and preparation milestones
                         </p>
                       </div>
                     </div>
                     <GpButton
-                      variant="stacked-yellow"
+                      variant="secondary"
                       size="sm"
                       icon={false}
                       onClick={() => navigate("/app/roadmap")}
                     >
-                      <span className="flex items-center gap-1.5 font-bold text-[#0D0431]">
+                      <span className="flex items-center gap-1.5 font-semibold">
                         View Roadmap <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </GpButton>
@@ -855,26 +855,26 @@ export default function CompanyIntelligence() {
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     {/* Core Values */}
                     <div className="space-y-3">
-                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0D0431]/70 block">
-                        Evaluated Values & Principles
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted block">
+                        Evaluated Values &amp; Principles
                       </span>
                       <div className="space-y-2.5">
                         {companyIntel.core_values?.length > 0 ? (
                           companyIntel.core_values.map((val, idx) => (
                             <div
                               key={idx}
-                              className="p-3.5 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] flex items-start gap-3"
+                              className="p-3.5 rounded-xl bg-surface-2 border border-line flex items-start gap-3"
                             >
-                              <div className="w-6 h-6 rounded-full bg-[#FEDF6A] border-2 border-[#0D0431] flex items-center justify-center font-heading font-black text-xs text-[#0D0431] shrink-0 mt-0.5">
+                              <div className="w-6 h-6 rounded-full bg-amber-soft border border-amber-line flex items-center justify-center font-mono font-bold text-xs text-amber-ink shrink-0 mt-0.5">
                                 {idx + 1}
                               </div>
-                              <p className="text-xs font-semibold text-[#0D0431] leading-relaxed">
+                              <p className="text-xs font-medium text-ink leading-relaxed">
                                 {val}
                               </p>
                             </div>
                           ))
                         ) : (
-                          <div className="p-4 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] text-xs text-[#0D0431]/70 font-medium">
+                          <div className="p-4 rounded-xl bg-surface-2 border border-line text-xs text-ink-muted">
                             Core values and leadership principles being indexed.
                           </div>
                         )}
@@ -883,7 +883,7 @@ export default function CompanyIntelligence() {
 
                     {/* Prep Roadmap */}
                     <div className="space-y-3">
-                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0D0431]/70 block">
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted block">
                         Actionable Preparation Milestones
                       </span>
                       <div className="space-y-2.5">
@@ -891,18 +891,18 @@ export default function CompanyIntelligence() {
                           companyIntel.preparation_roadmap.map((step, idx) => (
                             <div
                               key={idx}
-                              className="p-3.5 rounded-2xl bg-[#D4FDF7] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] flex items-start gap-3"
+                              className="p-3.5 rounded-xl bg-emerald-soft/50 border border-emerald-line flex items-start gap-3"
                             >
-                              <div className="w-6 h-6 rounded-full bg-white border-2 border-[#0D0431] flex items-center justify-center font-heading font-black text-xs text-[#0D0431] shrink-0 mt-0.5">
+                              <div className="w-6 h-6 rounded-full bg-surface border border-emerald-line flex items-center justify-center font-mono font-bold text-xs text-emerald-ink shrink-0 mt-0.5">
                                 {idx + 1}
                               </div>
-                              <p className="text-xs font-semibold text-[#0D0431] leading-relaxed">
+                              <p className="text-xs font-medium text-ink leading-relaxed">
                                 {step}
                               </p>
                             </div>
                           ))
                         ) : (
-                          <div className="p-4 rounded-2xl bg-[#D4FDF7] border-2 border-[#0D0431] text-xs text-[#0D0431]/70 font-medium">
+                          <div className="p-4 rounded-xl bg-emerald-soft/50 border border-emerald-line text-xs text-ink-muted">
                             Custom milestone preparation schedule being indexed.
                           </div>
                         )}
@@ -912,15 +912,15 @@ export default function CompanyIntelligence() {
 
                   {/* Recent Highlights */}
                   {companyIntel.recent_highlights?.length > 0 && (
-                    <div className="pt-6 border-t-2 border-[#0D0431] space-y-3">
-                      <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0D0431]/70 block">
+                    <div className="pt-6 border-t border-line space-y-3">
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted block">
                         Recent Engineering Initiatives
                       </span>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                         {companyIntel.recent_highlights.map((h, idx) => (
                           <div
                             key={idx}
-                            className="p-4 rounded-2xl bg-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-xs font-medium text-[#0D0431] leading-relaxed"
+                            className="p-4 rounded-xl bg-surface-2 border border-line text-xs text-ink leading-relaxed"
                           >
                             {h}
                           </div>
@@ -930,11 +930,9 @@ export default function CompanyIntelligence() {
                   )}
                 </GpCard>
               )}
-
             </div>
           </section>
         )}
-
       </div>
     </main>
   );

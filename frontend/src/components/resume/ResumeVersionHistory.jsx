@@ -3,12 +3,6 @@ import {
   History,
   TrendingUp,
   RotateCcw,
-  ArrowRight,
-  Sparkles,
-  Award,
-  Layers,
-  Calendar,
-  ChevronRight,
   X
 } from "lucide-react";
 import GpBadge from "@/components/gp/GpBadge";
@@ -19,7 +13,7 @@ export default function ResumeVersionHistory({
   versions = [],
   onSelectVersion,
   onRevertVersion,
-  currentEvaluation
+  onRestoreVersion
 }) {
   const [compareModalOpen, setCompareModalOpen] = useState(false);
   const [versionA, setVersionA] = useState(null);
@@ -55,24 +49,24 @@ export default function ResumeVersionHistory({
   const overallImprovement = latestVersion && baselineVersion && !isNaN(latestScore - baselineScore) ? latestScore - baselineScore : 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 text-ink">
       
       {/* Overview Card */}
-      <GpCard theme="white" shadow="lg" rounded="3xl" className="p-6 sm:p-7 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#0D0431] pb-5">
+      <GpCard theme="surface" shadow="lg" rounded="2xl" className="p-6 sm:p-7 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
           <div className="space-y-1">
-            <h2 className="text-sm font-heading font-bold uppercase tracking-wider text-[#0D0431] flex items-center gap-2">
-              <History className="w-4 h-4 text-[#896EE2]" />
-              Version History & Score Trajectory
+            <h2 className="text-sm font-mono font-semibold uppercase tracking-wider text-ink flex items-center gap-2">
+              <History className="w-4 h-4 text-indigo-ink" />
+              Version History &amp; Score Trajectory
             </h2>
-            <p className="text-xs text-[#0D0431]/70 font-sans font-medium">
+            <p className="text-xs text-ink-muted font-sans">
               Review previous versions and track ATS improvements over time.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             {overallImprovement !== 0 && (
-              <div className="px-3.5 py-1.5 bg-[#D4FDF7] border-2 border-[#0D0431] rounded-full flex items-center gap-1.5 text-xs text-[#0D0431] font-heading font-bold shadow-[2px_2px_0_0_#0D0431]">
+              <div className="px-3.5 py-1.5 bg-emerald-soft border border-emerald-line rounded-full flex items-center gap-1.5 text-xs text-emerald-ink font-medium">
                 <TrendingUp className="w-3.5 h-3.5" />
                 <span>
                   {overallImprovement > 0 ? `+${overallImprovement}` : overallImprovement} pts since baseline
@@ -83,7 +77,7 @@ export default function ResumeVersionHistory({
             {versions.length >= 2 && (
               <GpButton
                 onClick={() => handleOpenDiff(versions[1], versions[0])}
-                variant="stacked-yellow"
+                variant="stacked"
                 size="sm"
               >
                 Compare Latest vs Prior
@@ -95,7 +89,7 @@ export default function ResumeVersionHistory({
         {/* Versions Timeline List */}
         <div className="space-y-3.5">
           {versions.length === 0 ? (
-            <div className="p-8 text-center text-xs text-[#0D0431]/60 font-medium">
+            <div className="p-8 text-center text-xs text-ink-subtle">
               No version history snapshots available yet.
             </div>
           ) : (
@@ -108,41 +102,41 @@ export default function ResumeVersionHistory({
               return (
                 <div
                   key={ver.id || idx}
-                  className={`border-2 border-[#0D0431] p-4 sm:p-5 rounded-2xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all shadow-[3px_3px_0_0_#0D0431] ${
+                  className={`border p-4 sm:p-5 rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-colors ${
                     isLatest
-                      ? "bg-[#D4FDF7]"
-                      : "bg-white hover:bg-[#FEF9CF]/40"
+                      ? "bg-emerald-soft/40 border-emerald-line"
+                      : "bg-surface-2/60 hover:bg-surface-hover border-line hover:border-line-strong"
                   }`}
                 >
                   <div className="flex items-center gap-4 min-w-0">
                     {/* Score Dial Tag */}
-                    <div className="w-14 h-14 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] flex flex-col items-center justify-center shrink-0 shadow-[2px_2px_0_0_#0D0431]">
-                      <span className="text-xl font-heading font-black text-[#0D0431] leading-none">
+                    <div className="w-14 h-14 rounded-xl bg-surface border border-line flex flex-col items-center justify-center shrink-0">
+                      <span className="text-xl font-heading font-bold font-mono text-ink leading-none">
                         {vScore}
                       </span>
-                      <span className="text-[9px] font-heading font-bold text-[#0D0431]/60 uppercase mt-0.5">ATS</span>
+                      <span className="text-[9px] font-mono font-semibold text-ink-subtle uppercase mt-0.5">ATS</span>
                     </div>
 
                     <div className="space-y-1.5 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h4 className="text-sm font-heading font-bold text-[#0D0431] truncate">
+                        <h4 className="text-sm font-heading font-semibold text-ink truncate">
                           {vName}
                         </h4>
                         {isLatest && (
-                          <GpBadge theme="mint" size="sm">
+                          <GpBadge theme="emerald" size="sm" dot>
                             Active Version
                           </GpBadge>
                         )}
-                        <span className={`px-2.5 py-0.5 text-[9px] font-heading font-bold uppercase rounded-full border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431] ${
+                        <span className={`px-2.5 py-0.5 text-[10px] font-mono font-medium uppercase rounded-full border ${
                           vScore >= 80
-                            ? "bg-[#E4CDFB] text-[#0D0431]"
-                            : "bg-[#FEDF6A] text-[#0D0431]"
+                            ? "bg-indigo-soft text-indigo-ink border-indigo-line"
+                            : "bg-amber-soft text-amber-ink border-amber-line"
                         }`}>
                           {vTier}
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2 text-xs text-[#0D0431]/70 font-mono font-medium">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted font-mono">
                         <span>Role: {ver.targetRole || "Software Engineer"}</span>
                         <span>•</span>
                         <span>{ver.timestamp ? new Date(ver.timestamp).toLocaleString() : "Recently Saved"}</span>
@@ -155,7 +149,7 @@ export default function ResumeVersionHistory({
                     <button
                       type="button"
                       onClick={() => onSelectVersion(ver)}
-                      className="px-3.5 py-1.5 bg-white hover:bg-[#FEF9CF] border-2 border-[#0D0431] text-[#0D0431] rounded-xl text-xs font-heading font-bold transition shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                      className="px-3.5 py-1.5 bg-surface hover:bg-surface-hover border border-line hover:border-line-strong text-ink rounded-lg text-xs font-medium transition-colors cursor-pointer"
                     >
                       Inspect
                     </button>
@@ -165,14 +159,14 @@ export default function ResumeVersionHistory({
                         <button
                           type="button"
                           onClick={() => handleOpenDiff(ver, versions[0])}
-                          className="px-3.5 py-1.5 bg-[#FEDF6A] hover:bg-[#FFE995] border-2 border-[#0D0431] text-[#0D0431] rounded-xl text-xs font-heading font-bold transition shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                          className="px-3.5 py-1.5 bg-indigo-soft hover:bg-indigo-accent/20 border border-indigo-line text-indigo-ink rounded-lg text-xs font-medium transition-colors cursor-pointer"
                         >
                           Diff vs Current
                         </button>
                         <button
                           type="button"
                           onClick={() => (onRestoreVersion ? onRestoreVersion(ver) : onRevertVersion(ver))}
-                          className="flex items-center gap-1 px-3.5 py-1.5 bg-[#FFC5B7] hover:bg-[#F85B52] hover:text-white border-2 border-[#0D0431] text-[#0D0431] rounded-xl text-xs font-heading font-bold transition shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                          className="flex items-center gap-1 px-3.5 py-1.5 bg-coral-soft hover:bg-coral-accent hover:text-white border border-coral-line text-coral-ink rounded-lg text-xs font-medium transition-colors cursor-pointer"
                         >
                           <RotateCcw className="w-3 h-3" />
                           <span>Restore</span>
@@ -189,17 +183,17 @@ export default function ResumeVersionHistory({
 
       {/* Version Diffing Modal */}
       {compareModalOpen && versionA && versionB && (
-        <div className="fixed inset-0 bg-[#0D0431]/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white border-2 border-[#0D0431] rounded-3xl max-w-xl w-full shadow-[8px_8px_0_0_#0D0431] overflow-hidden text-[#0D0431] animate-in zoom-in-95 duration-200">
-            <div className="px-6 py-4 bg-[#FEF9CF] border-b-2 border-[#0D0431] flex items-center justify-between">
-              <h3 className="text-xs font-heading font-bold uppercase tracking-wider text-[#0D0431] flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-[#896EE2]" />
-                Score Trajectory & Category Diff
+        <div className="fixed inset-0 bg-overlay backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
+          <div className="bg-surface border border-line-strong rounded-2xl max-w-xl w-full shadow-[var(--gp-shadow-lg)] overflow-hidden text-ink animate-in zoom-in-95 duration-200">
+            <div className="px-6 py-4 bg-surface-2 border-b border-line flex items-center justify-between">
+              <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink flex items-center gap-2">
+                <TrendingUp className="w-4 h-4 text-indigo-ink" />
+                Score Trajectory &amp; Category Diff
               </h3>
               <button
                 type="button"
                 onClick={() => setCompareModalOpen(false)}
-                className="p-1.5 rounded-full border-2 border-[#0D0431] bg-white hover:bg-[#FFC5B7] text-[#0D0431] transition-all shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                className="p-1.5 rounded-lg border border-line bg-surface hover:bg-coral-soft hover:border-coral-line hover:text-coral-ink text-ink-muted transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -208,21 +202,21 @@ export default function ResumeVersionHistory({
             <div className="p-6 space-y-5">
               {/* Score Comparison Cards */}
               <div className="grid grid-cols-2 gap-3">
-                <div className="bg-[#FEF9CF] p-4 rounded-2xl border-2 border-[#0D0431] space-y-1 shadow-[2px_2px_0_0_#0D0431]">
-                  <span className="text-[10px] font-heading font-bold uppercase text-[#0D0431]/70 block">Baseline Version</span>
-                  <h4 className="text-xs font-heading font-bold text-[#0D0431] truncate">{getVerName(versionA)}</h4>
-                  <div className="text-3xl font-heading font-black text-[#0D0431]">{getVerScore(versionA)}</div>
+                <div className="bg-surface-2 p-4 rounded-xl border border-line space-y-1">
+                  <span className="text-[10px] font-mono font-semibold uppercase text-ink-subtle block">Baseline Version</span>
+                  <h4 className="text-xs font-heading font-semibold text-ink truncate">{getVerName(versionA)}</h4>
+                  <div className="text-3xl font-heading font-bold font-mono text-ink">{getVerScore(versionA)}</div>
                 </div>
 
-                <div className="bg-[#D4FDF7] p-4 rounded-2xl border-2 border-[#0D0431] space-y-1 shadow-[2px_2px_0_0_#0D0431]">
-                  <span className="text-[10px] font-heading font-bold uppercase text-[#0D0431]/70 block">Comparison Version</span>
-                  <h4 className="text-xs font-heading font-bold text-[#0D0431] truncate">{getVerName(versionB)}</h4>
-                  <div className="text-3xl font-heading font-black text-[#0D0431] flex items-center gap-2">
+                <div className="bg-emerald-soft/40 p-4 rounded-xl border border-emerald-line space-y-1">
+                  <span className="text-[10px] font-mono font-semibold uppercase text-emerald-ink block">Comparison Version</span>
+                  <h4 className="text-xs font-heading font-semibold text-ink truncate">{getVerName(versionB)}</h4>
+                  <div className="text-3xl font-heading font-bold font-mono text-ink flex items-center gap-2">
                     {getVerScore(versionB)}
-                    <span className={`text-xs font-mono font-bold px-2 py-0.5 rounded-full border border-[#0D0431] ${
+                    <span className={`text-xs font-mono font-semibold px-2 py-0.5 rounded-full border ${
                       getVerScore(versionB) >= getVerScore(versionA)
-                        ? "bg-[#FEDF6A] text-[#0D0431]"
-                        : "bg-[#FFC5B7] text-[#0D0431]"
+                        ? "bg-emerald-soft text-emerald-ink border-emerald-line"
+                        : "bg-coral-soft text-coral-ink border-coral-line"
                     }`}>
                       {getVerScore(versionB) >= getVerScore(versionA) ? "+" : ""}
                       {getVerScore(versionB) - getVerScore(versionA)} pts
@@ -233,7 +227,7 @@ export default function ResumeVersionHistory({
 
               {/* Category Score Diffs */}
               <div className="space-y-2.5 pt-1">
-                <span className="text-[11px] font-heading font-bold uppercase tracking-wider text-[#0D0431]/70 block">
+                <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-subtle block">
                   Category Score Breakdown Deltas:
                 </span>
                 {(() => {
@@ -242,7 +236,7 @@ export default function ResumeVersionHistory({
                   const allKeys = Array.from(new Set([...Object.keys(catA), ...Object.keys(catB)]));
                   if (allKeys.length === 0) {
                     return (
-                      <div className="text-xs text-[#0D0431]/60 py-2">
+                      <div className="text-xs text-ink-subtle py-2">
                         No category breakdown differences recorded for these versions.
                       </div>
                     );
@@ -255,16 +249,16 @@ export default function ResumeVersionHistory({
                     return (
                       <div
                         key={key}
-                        className="flex items-center justify-between text-xs py-2.5 border-b border-[#0D0431]/20 font-sans"
+                        className="flex items-center justify-between text-xs py-2.5 border-b border-line font-sans"
                       >
-                        <span className="text-[#0D0431] font-semibold">{label}</span>
-                        <div className="flex items-center gap-3 font-mono text-xs font-bold">
-                          <span className="text-[#0D0431]/70">
-                            {valA}% → <strong className="text-[#0D0431]">{valB}%</strong>
+                        <span className="text-ink font-medium">{label}</span>
+                        <div className="flex items-center gap-3 font-mono text-xs font-semibold">
+                          <span className="text-ink-muted">
+                            {valA}% → <strong className="text-ink">{valB}%</strong>
                           </span>
                           <span
-                            className={`px-2 py-0.5 rounded-full border border-[#0D0431] ${
-                              diff >= 0 ? "bg-[#D4FDF7] text-[#0D0431]" : "bg-[#FFC5B7] text-[#0D0431]"
+                            className={`px-2 py-0.5 rounded-full border ${
+                              diff >= 0 ? "bg-emerald-soft text-emerald-ink border-emerald-line" : "bg-coral-soft text-coral-ink border-coral-line"
                             }`}
                           >
                             {diff >= 0 ? `+${diff}%` : `${diff}%`}
@@ -276,11 +270,11 @@ export default function ResumeVersionHistory({
                 })()}
               </div>
 
-              <div className="pt-3 border-t-2 border-[#0D0431] flex justify-end">
+              <div className="pt-3 border-t border-line flex justify-end">
                 <button
                   type="button"
                   onClick={() => setCompareModalOpen(false)}
-                  className="px-4 py-2 bg-white hover:bg-[#FEF9CF] border-2 border-[#0D0431] text-[#0D0431] rounded-xl text-xs font-heading font-bold shadow-[2px_2px_0_0_#0D0431] transition cursor-pointer"
+                  className="px-4 py-2 bg-surface-2 hover:bg-surface-hover border border-line text-ink rounded-lg text-xs font-medium transition-colors cursor-pointer"
                 >
                   Close Comparison
                 </button>

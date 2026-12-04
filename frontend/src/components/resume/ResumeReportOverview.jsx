@@ -7,8 +7,6 @@ import {
   Zap,
   CheckCircle2,
   AlertTriangle,
-  FileText,
-  ChevronRight,
   TrendingUp,
   ShieldCheck,
   Sparkles,
@@ -27,15 +25,15 @@ export default function ResumeReportOverview({
 
   if (!evaluation || (evaluation.ats_score === undefined && evaluation.atsScore === undefined)) {
     return (
-      <div className="bg-white border-2 border-dashed border-[#0D0431] rounded-3xl p-10 sm:p-14 text-center space-y-4 shadow-[4px_4px_0_0_#0D0431]">
-        <div className="w-14 h-14 rounded-2xl bg-[#D4FDF7] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center mx-auto text-[#0D0431]">
-          <Award className="w-7 h-7 text-[#0D0431]" />
+      <div className="bg-surface border border-dashed border-line-strong rounded-2xl p-10 sm:p-14 text-center space-y-4 shadow-[var(--gp-shadow-sm)]">
+        <div className="w-14 h-14 rounded-2xl bg-emerald-soft border border-emerald-line flex items-center justify-center mx-auto text-emerald-ink">
+          <Award className="w-7 h-7" />
         </div>
         <div className="max-w-md mx-auto space-y-1.5">
-          <h3 className="text-base font-heading font-black text-[#0D0431]">
+          <h3 className="text-base font-heading font-semibold text-ink">
             No ATS Evaluation Report Available
           </h3>
-          <p className="text-xs text-[#0D0431]/75 font-sans leading-relaxed">
+          <p className="text-xs text-ink-muted font-sans leading-relaxed">
             Upload your resume above to get a full ATS score breakdown, matched vs missing keyword analysis, and quantifiable impact scoring.
           </p>
         </div>
@@ -111,26 +109,26 @@ export default function ResumeReportOverview({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 text-ink">
       {/* Top ATS Score Summary Banner */}
-      <div className="bg-white border border-[#E2DEEC] rounded-2xl p-6 shadow-[0_2px_8px_rgba(23,16,61,0.02)] flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-surface border border-line rounded-2xl p-6 shadow-[var(--gp-shadow-sm)] flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-center gap-5">
           {/* Radial Score Gauge */}
-          <div className="relative w-20 h-20 rounded-2xl bg-[#17103D] text-[#FFD84D] flex flex-col items-center justify-center font-black shadow-sm shrink-0">
+          <div className="relative w-20 h-20 rounded-xl bg-indigo-soft border border-indigo-line text-indigo-ink flex flex-col items-center justify-center font-mono font-bold shrink-0">
             <span className="text-2xl leading-none">{score}</span>
-            <span className="text-[10px] text-white/70 font-normal">/ 100</span>
+            <span className="text-[10px] text-ink-muted font-normal mt-0.5">/ 100</span>
           </div>
 
           <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-lg font-bold text-[#17103D]">
+              <h3 className="text-lg font-heading font-semibold text-ink">
                 ATS Score: {score >= 80 ? "Strong Placement Ready" : score >= 60 ? "Competitive" : "Needs Optimization"}
               </h3>
-              <GpBadge theme={score >= 80 ? "mint" : score >= 60 ? "yellow" : "coral"} size="sm">
+              <GpBadge theme={score >= 80 ? "emerald" : score >= 60 ? "amber" : "coral"} size="sm">
                 {evaluation.score_tier || "Scored"}
               </GpBadge>
             </div>
-            <p className="text-xs text-[#6F6A80] max-w-xl leading-relaxed">
+            <p className="text-xs text-ink-muted max-w-xl leading-relaxed">
               {typeof evaluation.summary_critique === "string"
                 ? evaluation.summary_critique
                 : typeof evaluation.summary === "string"
@@ -142,19 +140,21 @@ export default function ResumeReportOverview({
 
         <div className="flex items-center gap-2.5 self-start md:self-center shrink-0">
           <button
+            type="button"
             onClick={handleDownloadPDF}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E2DEEC] bg-white hover:bg-[#F2F0FA] text-xs font-semibold text-[#17103D] transition-colors shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-line hover:border-line-strong bg-surface-2 hover:bg-surface-hover text-xs font-medium text-ink transition-colors cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5 text-[#6F6A80]" />
+            <Download className="w-3.5 h-3.5 text-ink-muted" />
             <span>Download Report</span>
           </button>
 
           {onNavigateToActionCenter && (
             <button
+              type="button"
               onClick={onNavigateToActionCenter}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#17103D] hover:bg-[#24195A] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold transition-colors shadow-[var(--gp-shadow-sm)] cursor-pointer"
             >
-              <Zap className="w-3.5 h-3.5 text-[#FFD84D]" />
+              <Zap className="w-3.5 h-3.5" />
               <span>Apply Fixes</span>
             </button>
           )}
@@ -173,16 +173,16 @@ export default function ResumeReportOverview({
             return (
               <div
                 key={catKey}
-                className="bg-white border border-[#E2DEEC] rounded-2xl p-4 shadow-sm space-y-2"
+                className="bg-surface border border-line rounded-xl p-4 shadow-[var(--gp-shadow-sm)] space-y-2"
               >
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-[#6F6A80] truncate">{label}</span>
-                  <span className="font-mono font-bold text-[#17103D]">{numVal}%</span>
+                <div className="flex items-center justify-between text-xs gap-2">
+                  <span className="font-medium text-ink-muted truncate">{label}</span>
+                  <span className="font-mono font-semibold text-ink">{numVal}%</span>
                 </div>
-                <div className="w-full h-1.5 rounded-full bg-[#F2F0FA] overflow-hidden">
+                <div className="w-full h-1.5 rounded-full bg-surface-2 overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
-                      numVal >= 80 ? "bg-[#0D7A68]" : numVal >= 60 ? "bg-[#FFD84D]" : "bg-[#C7382B]"
+                      numVal >= 80 ? "bg-emerald-accent" : numVal >= 60 ? "bg-amber-accent" : "bg-coral-accent"
                     }`}
                     style={{ width: `${Math.min(100, Math.max(0, numVal))}%` }}
                   />
@@ -194,38 +194,41 @@ export default function ResumeReportOverview({
       )}
 
       {/* Keywords Match & Missing Chips */}
-      <div className="bg-white border border-[#E2DEEC] rounded-2xl p-5 shadow-sm space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E2DEEC]">
+      <div className="bg-surface border border-line rounded-2xl p-5 shadow-[var(--gp-shadow-sm)] space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-line">
           <div>
-            <h4 className="text-sm font-bold text-[#17103D]">
-              Keyword & Skill Alignment ({targetRole})
+            <h4 className="text-sm font-heading font-semibold text-ink">
+              Keyword &amp; Skill Alignment ({targetRole})
             </h4>
-            <p className="text-xs text-[#6F6A80]">
+            <p className="text-xs text-ink-muted">
               Identified from industry benchmarks and applicant screening algorithms{jobDescription ? " based on provided JD" : ""}.
             </p>
           </div>
 
-          <div className="inline-flex items-center p-0.5 bg-[#F8F8F5] border border-[#E2DEEC] rounded-xl text-[11px] font-semibold">
+          <div className="inline-flex items-center p-0.5 bg-surface-2 border border-line rounded-lg text-[11px] font-medium self-start sm:self-auto">
             <button
+              type="button"
               onClick={() => setKeywordFilter("all")}
-              className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
-                keywordFilter === "all" ? "bg-white text-[#17103D] shadow-sm font-bold" : "text-[#6F6A80]"
+              className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                keywordFilter === "all" ? "bg-surface text-ink shadow-[var(--gp-shadow-sm)] font-semibold" : "text-ink-muted hover:text-ink"
               }`}
             >
               All ({matchedKeywords.length + missingKeywords.length})
             </button>
             <button
+              type="button"
               onClick={() => setKeywordFilter("matched")}
-              className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
-                keywordFilter === "matched" ? "bg-white text-[#0D7A68] shadow-sm font-bold" : "text-[#6F6A80]"
+              className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                keywordFilter === "matched" ? "bg-surface text-emerald-ink shadow-[var(--gp-shadow-sm)] font-semibold" : "text-ink-muted hover:text-ink"
               }`}
             >
               Matched ({matchedKeywords.length})
             </button>
             <button
+              type="button"
               onClick={() => setKeywordFilter("missing")}
-              className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
-                keywordFilter === "missing" ? "bg-white text-[#C7382B] shadow-sm font-bold" : "text-[#6F6A80]"
+              className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                keywordFilter === "missing" ? "bg-surface text-coral-ink shadow-[var(--gp-shadow-sm)] font-semibold" : "text-ink-muted hover:text-ink"
               }`}
             >
               Missing ({missingKeywords.length})
@@ -242,11 +245,11 @@ export default function ResumeReportOverview({
               return (
                 <span
                   key={`matched-${i}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#D8FAF4] border border-[#B7F4E8] text-xs font-semibold text-[#0D7A68]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-soft border border-emerald-line text-xs font-medium text-emerald-ink"
                 >
                   <Check className="w-3 h-3 shrink-0" />
                   <span>{label}</span>
-                  {meta && <span className="text-[10px] text-[#0D7A68]/70 font-medium ml-0.5">({meta})</span>}
+                  {meta && <span className="text-[10px] opacity-75 font-normal ml-0.5">({meta})</span>}
                 </span>
               );
             })}
@@ -260,12 +263,12 @@ export default function ResumeReportOverview({
               return (
                 <span
                   key={`missing-${i}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#FFE8E5] border border-[#FFC5B7] text-xs font-semibold text-[#C7382B]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-coral-soft border border-coral-line text-xs font-medium text-coral-ink"
                   title={reason || undefined}
                 >
                   <AlertTriangle className="w-3 h-3 shrink-0" />
                   <span>{label}</span>
-                  {meta && <span className="text-[10px] text-[#C7382B]/75 font-medium ml-0.5">({meta})</span>}
+                  {meta && <span className="text-[10px] opacity-75 font-normal ml-0.5">({meta})</span>}
                 </span>
               );
             })}
@@ -274,10 +277,10 @@ export default function ResumeReportOverview({
 
       {/* Suggested Bullet Point Improvements */}
       {Array.isArray(evaluation.bullet_improvements) && evaluation.bullet_improvements.length > 0 && (
-        <div className="bg-white border border-[#E2DEEC] rounded-2xl p-5 shadow-sm space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-[#E2DEEC]">
-            <Sparkles className="w-4 h-4 text-[#6E44FF]" />
-            <h4 className="text-sm font-bold text-[#17103D]">
+        <div className="bg-surface border border-line rounded-2xl p-5 shadow-[var(--gp-shadow-sm)] space-y-4">
+          <div className="flex items-center gap-2 pb-3 border-b border-line">
+            <Sparkles className="w-4 h-4 text-indigo-ink" />
+            <h4 className="text-sm font-heading font-semibold text-ink">
               High-Impact Bullet Point Rewrites
             </h4>
           </div>
@@ -298,25 +301,26 @@ export default function ResumeReportOverview({
               return (
                 <div
                   key={idx}
-                  className="p-4 rounded-xl bg-[#F8F8F5] border border-[#E2DEEC] space-y-2.5"
+                  className="p-4 rounded-xl bg-surface-2 border border-line space-y-2.5"
                 >
                   {original && (
-                    <div className="text-xs text-[#6F6A80] line-through">
+                    <div className="text-xs text-ink-subtle line-through">
                       {original}
                     </div>
                   )}
 
                   <div className="flex items-start justify-between gap-3">
-                    <div className="text-xs font-semibold text-[#17103D] leading-relaxed">
+                    <div className="text-xs font-semibold text-ink leading-relaxed">
                       {improved || original}
                     </div>
                     {improved && (
                       <button
+                        type="button"
                         onClick={() => handleCopyBullet(improved, idx)}
-                        className="p-1.5 rounded-lg border border-[#E2DEEC] bg-white hover:bg-[#F2F0FA] text-[#17103D] text-xs font-medium flex items-center gap-1 shrink-0 cursor-pointer shadow-sm"
+                        className="px-2 py-1 rounded-lg border border-line hover:border-line-strong bg-surface hover:bg-surface-hover text-ink text-xs font-medium flex items-center gap-1 shrink-0 cursor-pointer transition-colors"
                         title="Copy optimized bullet"
                       >
-                        {copiedIndex === idx ? <Check className="w-3.5 h-3.5 text-[#0D7A68]" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedIndex === idx ? <Check className="w-3.5 h-3.5 text-emerald-ink" /> : <Copy className="w-3.5 h-3.5 text-ink-muted" />}
                         <span>{copiedIndex === idx ? "Copied" : "Copy"}</span>
                       </button>
                     )}
@@ -325,13 +329,13 @@ export default function ResumeReportOverview({
                   {(reason || metricAdded) && (
                     <div className="flex flex-wrap items-center gap-3 text-[11px]">
                       {reason && (
-                        <div className="text-[#0D7A68] font-medium flex items-center gap-1">
+                        <div className="text-emerald-ink font-medium flex items-center gap-1">
                           <TrendingUp className="w-3 h-3 shrink-0" />
                           <span>{reason}</span>
                         </div>
                       )}
                       {metricAdded && (
-                        <span className="px-2 py-0.5 rounded-md bg-[#D8FAF4] text-[#0D7A68] font-semibold text-[10px]">
+                        <span className="px-2 py-0.5 rounded-md bg-emerald-soft border border-emerald-line text-emerald-ink font-medium text-[10px]">
                           Metric: {metricAdded}
                         </span>
                       )}
@@ -349,15 +353,15 @@ export default function ResumeReportOverview({
         (Array.isArray(evaluation.weaknesses) && evaluation.weaknesses.length > 0)) && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {Array.isArray(evaluation.strengths) && evaluation.strengths.length > 0 && (
-            <div className="bg-white border border-[#E2DEEC] rounded-2xl p-5 shadow-sm space-y-3">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#E2DEEC]">
-                <CheckCircle2 className="w-4 h-4 text-[#0D7A68]" />
-                <h4 className="text-sm font-bold text-[#17103D]">Key Strengths</h4>
+            <div className="bg-surface border border-line rounded-2xl p-5 shadow-[var(--gp-shadow-sm)] space-y-3">
+              <div className="flex items-center gap-2 pb-2 border-b border-line">
+                <CheckCircle2 className="w-4 h-4 text-emerald-ink" />
+                <h4 className="text-sm font-heading font-semibold text-ink">Key Strengths</h4>
               </div>
               <ul className="space-y-2">
                 {evaluation.strengths.map((str, idx) => (
-                  <li key={idx} className="text-xs text-[#17103D] flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0D7A68] mt-1.5 shrink-0" />
+                  <li key={idx} className="text-xs text-ink flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-accent mt-1.5 shrink-0" />
                     <span>{typeof str === "string" ? str : str?.text || JSON.stringify(str)}</span>
                   </li>
                 ))}
@@ -366,15 +370,15 @@ export default function ResumeReportOverview({
           )}
 
           {Array.isArray(evaluation.weaknesses) && evaluation.weaknesses.length > 0 && (
-            <div className="bg-white border border-[#E2DEEC] rounded-2xl p-5 shadow-sm space-y-3">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#E2DEEC]">
-                <AlertTriangle className="w-4 h-4 text-[#C7382B]" />
-                <h4 className="text-sm font-bold text-[#17103D]">Areas for Improvement</h4>
+            <div className="bg-surface border border-line rounded-2xl p-5 shadow-[var(--gp-shadow-sm)] space-y-3">
+              <div className="flex items-center gap-2 pb-2 border-b border-line">
+                <AlertTriangle className="w-4 h-4 text-coral-ink" />
+                <h4 className="text-sm font-heading font-semibold text-ink">Areas for Improvement</h4>
               </div>
               <ul className="space-y-2">
                 {evaluation.weaknesses.map((weak, idx) => (
-                  <li key={idx} className="text-xs text-[#6F6A80] flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C7382B] mt-1.5 shrink-0" />
+                  <li key={idx} className="text-xs text-ink-muted flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-coral-accent mt-1.5 shrink-0" />
                     <span>{typeof weak === "string" ? weak : weak?.text || JSON.stringify(weak)}</span>
                   </li>
                 ))}
@@ -386,10 +390,10 @@ export default function ResumeReportOverview({
 
       {/* Formatting & Parsing Audit */}
       {Array.isArray(evaluation.formatting_flags) && evaluation.formatting_flags.length > 0 && (
-        <div className="bg-white border border-[#E2DEEC] rounded-2xl p-5 shadow-sm space-y-3">
-          <div className="flex items-center gap-2 pb-2 border-b border-[#E2DEEC]">
-            <ShieldCheck className="w-4 h-4 text-[#6E44FF]" />
-            <h4 className="text-sm font-bold text-[#17103D]">ATS Formatting & Parsing Audit</h4>
+        <div className="bg-surface border border-line rounded-2xl p-5 shadow-[var(--gp-shadow-sm)] space-y-3">
+          <div className="flex items-center gap-2 pb-2 border-b border-line">
+            <ShieldCheck className="w-4 h-4 text-indigo-ink" />
+            <h4 className="text-sm font-heading font-semibold text-ink">ATS Formatting &amp; Parsing Audit</h4>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {evaluation.formatting_flags.map((flag, idx) => {
@@ -397,14 +401,14 @@ export default function ResumeReportOverview({
               const fix = typeof flag === "object" && flag !== null ? flag.fix : null;
               const severity = typeof flag === "object" && flag !== null ? flag.severity : "Notice";
               return (
-                <div key={idx} className="p-3 rounded-xl bg-[#F8F8F5] border border-[#E2DEEC] space-y-1">
+                <div key={idx} className="p-3 rounded-xl bg-surface-2 border border-line space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#17103D]">{issue}</span>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FEF9CF] text-[#17103D] border border-[#E2DEEC]">
+                    <span className="text-xs font-semibold text-ink">{issue}</span>
+                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-amber-soft text-amber-ink border border-amber-line">
                       {severity}
                     </span>
                   </div>
-                  {fix && <p className="text-[11px] text-[#6F6A80]">{fix}</p>}
+                  {fix && <p className="text-[11px] text-ink-muted">{fix}</p>}
                 </div>
               );
             })}

@@ -9,30 +9,17 @@ import {
   AlertCircle,
   Star,
   GitFork,
-  Eye,
   Globe,
-  MapPin,
-  Building,
-  Link2,
   Search,
-  Filter,
-  ArrowUpDown,
-  Clock,
   Sparkles,
   ShieldCheck,
   Code2,
-  Layers,
-  Award,
-  ChevronDown,
-  ChevronUp,
-  Radio,
   BookOpen,
   X,
 } from "lucide-react";
 import { NODE_API_URL } from "@/config/api";
 import GpBadge from "@/components/gp/GpBadge";
-import GpButton, { GpArrow } from "@/components/gp/GpButton";
-import GpCard from "@/components/gp/GpCard";
+import GpButton from "@/components/gp/GpButton";
 
 const LANGUAGE_COLORS = {
   JavaScript: "#f1e05a",
@@ -202,50 +189,6 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
     }
   };
 
-  const formatFullDateTime = (dateStr) => {
-    if (!dateStr) return "Not synced";
-    try {
-      const date = new Date(dateStr);
-      if (isNaN(date.getTime())) return "Not synced";
-      return date.toLocaleDateString("en-GB", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-    } catch {
-      return "Not synced";
-    }
-  };
-
-  const formatRelativeTime = (dateStr) => {
-    if (!dateStr) return "";
-    try {
-      const date = new Date(dateStr);
-      if (isNaN(date.getTime())) return "";
-      const now = new Date();
-      const diffMs = now - date;
-      const diffSecs = Math.floor(diffMs / 1000);
-      const diffMins = Math.floor(diffMs / (1000 * 60));
-      const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-      const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-      if (diffSecs < 45) return "just now";
-      if (diffMins < 60) return `${diffMins} min${diffMins > 1 ? "s" : ""} ago`;
-      if (diffHours < 24) return `${diffHours} hour${diffHours > 1 ? "s" : ""} ago`;
-      if (diffDays === 1) return "yesterday";
-      if (diffDays < 30) return `${diffDays} days ago`;
-      return date.toLocaleDateString(undefined, {
-        month: "short",
-        day: "numeric",
-        year: date.getFullYear() !== now.getFullYear() ? "numeric" : undefined,
-      });
-    } catch {
-      return "";
-    }
-  };
-
   // Filter and sort all repositories for Explorer tab
   const repositories = useMemo(() => profile?.repositories || [], [profile?.repositories]);
   const filteredRepositories = useMemo(() => {
@@ -300,40 +243,40 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
 
   if (loading) {
     return (
-      <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 shadow-[6px_6px_0_0_#0D0431] space-y-4">
-        <div className="h-6 w-48 bg-[#FEF9CF] rounded-xl animate-pulse border border-[#0D0431]" />
-        <div className="h-28 w-full bg-[#FAF7EE] rounded-2xl animate-pulse border border-[#0D0431]" />
+      <div className="bg-surface border border-line rounded-2xl p-6 shadow-[var(--gp-shadow-sm)] space-y-4">
+        <div className="h-6 w-48 bg-surface-2 rounded-lg animate-pulse border border-line" />
+        <div className="h-28 w-full bg-surface-2 rounded-xl animate-pulse border border-line" />
       </div>
     );
   }
 
   const projectScore = profile?.projectScore || 0;
   const getScoreBadgeTheme = (score) => {
-    if (score >= 85) return "mint";
-    if (score >= 70) return "light-purple";
-    if (score >= 50) return "yellow";
+    if (score >= 85) return "emerald";
+    if (score >= 70) return "indigo";
+    if (score >= 50) return "amber";
     return "coral";
   };
 
   return (
-    <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 sm:p-8 shadow-[6px_6px_0_0_#0D0431] space-y-6 text-[#0D0431]">
+    <div className="bg-surface border border-line rounded-2xl p-6 sm:p-7 shadow-[var(--gp-shadow-sm)] space-y-6 text-ink">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#0D0431] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#E4CDFB] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center text-[#0D0431]">
+          <div className="w-10 h-10 rounded-xl bg-indigo-soft border border-indigo-line flex items-center justify-center text-indigo-ink shrink-0">
             <FolderGit2 className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-heading font-black text-xl text-[#0D0431]">GitHub Portfolio</h3>
+              <h3 className="font-heading font-semibold text-lg text-ink">GitHub Portfolio</h3>
               {connected && (
-                <GpBadge theme="mint">
+                <GpBadge theme="emerald" size="sm" dot>
                   Connected
                 </GpBadge>
               )}
             </div>
             {!connected && (
-              <p className="text-xs text-[#0D0431]/80 mt-0.5 font-medium">
+              <p className="text-xs text-ink-muted mt-0.5">
                 Import public repositories, language distribution, and project statistics.
               </p>
             )}
@@ -346,7 +289,7 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
               type="button"
               onClick={handleSync}
               disabled={syncing || disconnecting}
-              className="btn_secondary_wrap px-4 py-2 text-xs font-bold font-mono cursor-pointer flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-lg bg-surface-2 hover:bg-surface-hover text-ink border border-line hover:border-line-strong text-xs font-mono font-medium transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
               title="Fetch latest repositories from GitHub"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${syncing ? "animate-spin" : ""}`} />
@@ -354,20 +297,20 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
             </button>
 
             {showConfirmDisconnect ? (
-              <div className="flex items-center gap-1.5 bg-[#FFC5B7] border-2 border-[#0D0431] px-3 py-1 rounded-xl shadow-[2px_2px_0_0_#0D0431]">
-                <span className="text-xs font-bold text-[#0D0431]">Disconnect?</span>
+              <div className="flex items-center gap-1.5 bg-coral-soft border border-coral-line px-3 py-1 rounded-lg">
+                <span className="text-xs font-medium text-coral-ink">Disconnect?</span>
                 <button
                   type="button"
                   onClick={handleDisconnect}
                   disabled={disconnecting}
-                  className="text-xs bg-[#0D0431] hover:bg-[#896EE2] text-white font-bold px-2.5 py-1 rounded-lg transition cursor-pointer"
+                  className="text-xs bg-coral-accent hover:opacity-90 text-white font-medium px-2.5 py-1 rounded-md transition cursor-pointer"
                 >
                   {disconnecting ? "..." : "Yes"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowConfirmDisconnect(false)}
-                  className="text-xs bg-white hover:bg-zinc-100 text-[#0D0431] font-bold px-2 py-1 rounded-lg border border-[#0D0431] transition cursor-pointer"
+                  className="text-xs bg-surface hover:bg-surface-hover text-ink font-medium px-2 py-1 rounded-md border border-line transition cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -377,7 +320,7 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
                 type="button"
                 onClick={() => setShowConfirmDisconnect(true)}
                 disabled={syncing || disconnecting}
-                className="p-2 rounded-xl border-2 border-[#0D0431] bg-white hover:bg-[#FFC5B7] text-[#0D0431] transition-all shadow-[2px_2px_0_0_#0D0431] text-xs font-bold font-mono cursor-pointer flex items-center gap-1"
+                className="px-3 py-2 rounded-lg border border-line bg-surface-2 hover:bg-coral-soft hover:border-coral-line text-ink-muted hover:text-coral-ink transition-colors text-xs font-mono font-medium cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
                 title="Disconnect GitHub account"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -390,28 +333,28 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
 
       {/* Alerts */}
       {successMsg && (
-        <div className="flex items-center gap-2 bg-[#D4FDF7] border-2 border-[#0D0431] text-[#0D0431] px-4 py-3 rounded-2xl text-xs font-bold font-mono shadow-[3px_3px_0_0_#0D0431]">
-          <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+        <div className="flex items-center gap-2 bg-emerald-soft border border-emerald-line text-emerald-ink px-4 py-3 rounded-xl text-xs font-mono font-medium">
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {errorMsg && (
-        <div className="flex items-center gap-2 bg-[#FFC5B7] border-2 border-[#0D0431] text-[#0D0431] px-4 py-3 rounded-2xl text-xs font-bold font-mono shadow-[3px_3px_0_0_#0D0431]">
-          <AlertCircle className="w-4 h-4 text-[#0D0431] shrink-0" />
+        <div className="flex items-center gap-2 bg-coral-soft border border-coral-line text-coral-ink px-4 py-3 rounded-xl text-xs font-mono font-medium">
+          <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
 
       {/* Graceful sync failure alert */}
       {profile?.syncStatus === "failed" && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FEF9CF] border-2 border-[#0D0431] p-4 rounded-2xl text-xs font-mono font-bold shadow-[3px_3px_0_0_#0D0431]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-soft border border-amber-line text-amber-ink p-4 rounded-xl text-xs font-mono font-medium">
           <div className="flex items-start sm:items-center gap-2.5">
-            <AlertCircle className="w-4 h-4 text-[#0D0431] shrink-0 mt-0.5 sm:mt-0" />
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 sm:mt-0" />
             <div>
               <span>Unable to refresh GitHub repositories. Showing cached snapshot.</span>
               {profile.syncError && (
-                <div className="text-[11px] text-[#0D0431]/70 mt-0.5 font-normal">
+                <div className="text-[11px] text-ink-muted mt-0.5 font-normal">
                   Reason: {profile.syncError}
                 </div>
               )}
@@ -421,7 +364,7 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
             type="button"
             onClick={handleSync}
             disabled={syncing}
-            className="btn_secondary_wrap px-3 py-1.5 text-xs font-bold font-mono shrink-0 self-start sm:self-auto cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-hover text-ink border border-line text-xs font-mono font-medium shrink-0 self-start sm:self-auto cursor-pointer transition-colors"
           >
             {syncing ? "Retrying..." : "Retry Sync"}
           </button>
@@ -430,22 +373,22 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
 
       {/* DISCONNECTED STATE */}
       {!connected && (
-        <div className="bg-[#FEF9CF] border-2 border-[#0D0431] rounded-2xl p-6 space-y-4 shadow-[4px_4px_0_0_#0D0431]">
+        <div className="bg-surface-2 border border-line rounded-xl p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#896EE2]" />
-                <h3 className="font-heading font-black text-base text-[#0D0431]">
+                <Sparkles className="w-4 h-4 text-indigo-ink" />
+                <h3 className="font-heading font-semibold text-base text-ink">
                   Connect GitHub Account
                 </h3>
               </div>
-              <p className="text-xs text-[#0D0431]/80 font-medium">
+              <p className="text-xs text-ink-muted">
                 Import public repositories to evaluate projects and language breakdown.
               </p>
             </div>
 
-            <GpBadge theme="mint">
-              <ShieldCheck className="w-3.5 h-3.5 mr-1" />
+            <GpBadge theme="emerald" size="sm">
+              <ShieldCheck className="w-3.5 h-3.5" />
               Public Read-Only
             </GpBadge>
           </div>
@@ -457,14 +400,14 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
                 value={inputUsername}
                 onChange={(e) => setInputUsername(e.target.value)}
                 placeholder="e.g. torvalds, @username, or https://github.com/username"
-                className="w-full bg-white text-[#0D0431] placeholder-[#0D0431]/40 border-2 border-[#0D0431] rounded-xl px-4 py-2.5 text-xs font-mono font-bold shadow-[3px_3px_0_0_#0D0431] focus:outline-none focus:bg-[#FEF9CF]"
+                className="w-full bg-surface text-ink placeholder:text-ink-subtle border border-line focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 rounded-lg px-4 py-2.5 text-xs font-mono focus:outline-none transition-all"
                 disabled={connecting}
               />
               {inputUsername && (
                 <button
                   type="button"
                   onClick={() => setInputUsername("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#0D0431] hover:text-[#896EE2] p-1"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-ink-subtle hover:text-ink p-1 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -487,13 +430,13 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
       {connected && profile && (
         <div className="space-y-6">
           {/* 1. Header Hero Card */}
-          <div className="bg-[#FEF9CF] border-2 border-[#0D0431] p-5 rounded-2xl shadow-[4px_4px_0_0_#0D0431]">
+          <div className="bg-surface-2 border border-line p-5 rounded-xl">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
                 <img
                   src={profile.avatarUrl || `https://github.com/${profile.username}.png`}
                   alt={profile.username}
-                  className="w-14 h-14 rounded-2xl border-2 border-[#0D0431] object-cover bg-white shadow-[2px_2px_0_0_#0D0431] shrink-0"
+                  className="w-14 h-14 rounded-xl border border-line-strong object-cover bg-surface shrink-0"
                   onError={(e) => {
                     e.target.onerror = null;
                     e.target.src = "https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png";
@@ -501,21 +444,21 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
                 />
                 <div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h3 className="font-heading font-black text-lg text-[#0D0431]">
+                    <h3 className="font-heading font-semibold text-lg text-ink">
                       {profile.name || profile.username}
                     </h3>
                     <a
                       href={profile.profileUrl || `https://github.com/${profile.username}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-mono font-bold text-[#0D0431] hover:underline inline-flex items-center gap-1 bg-white px-2.5 py-0.5 rounded-full border border-[#0D0431]"
+                      className="text-xs font-mono font-medium text-indigo-ink hover:underline inline-flex items-center gap-1 bg-indigo-soft px-2.5 py-0.5 rounded-full border border-indigo-line"
                     >
                       <span>@{profile.username}</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
                   {profile.bio && (
-                    <p className="text-xs text-[#0D0431]/80 mt-1 max-w-xl font-medium line-clamp-2">
+                    <p className="text-xs text-ink-muted mt-1 max-w-xl line-clamp-2">
                       {profile.bio}
                     </p>
                   )}
@@ -523,10 +466,10 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
               </div>
 
               {/* Projects Score Badge */}
-              <div className="bg-white border-2 border-[#0D0431] px-4 py-3 rounded-2xl shadow-[3px_3px_0_0_#0D0431] flex items-center gap-3.5 shrink-0 self-start md:self-auto">
+              <div className="bg-surface border border-line px-4 py-3 rounded-xl flex items-center gap-3.5 shrink-0 self-start md:self-auto">
                 <div>
-                  <div className="text-[10px] text-[#0D0431]/70 font-mono font-bold uppercase">Projects Score</div>
-                  <div className="text-2xl font-heading font-black text-[#0D0431]">
+                  <div className="text-[10px] text-ink-subtle font-mono font-semibold uppercase tracking-wider">Projects Score</div>
+                  <div className="text-2xl font-heading font-bold font-mono text-ink">
                     {projectScore}/100
                   </div>
                 </div>
@@ -539,42 +482,42 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
 
           {/* 2. Portfolio Quick Metrics (4 Cards) */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <div className="bg-[#FAF7EE] border-2 border-[#0D0431] rounded-2xl p-4 space-y-1 shadow-[3px_3px_0_0_#0D0431]">
-              <div className="flex items-center justify-between text-[#0D0431]/70">
-                <span className="text-[10px] uppercase font-mono font-bold">Total Repos</span>
-                <BookOpen className="w-4 h-4 text-[#0D0431]" />
+            <div className="bg-surface-2 border border-line rounded-xl p-4 space-y-1.5">
+              <div className="flex items-center justify-between text-ink-subtle">
+                <span className="text-[10px] uppercase font-mono font-semibold tracking-wider">Total Repos</span>
+                <BookOpen className="w-4 h-4 text-indigo-ink" />
               </div>
-              <div className="text-2xl font-heading font-black text-[#0D0431]">
+              <div className="text-2xl font-heading font-bold font-mono text-ink">
                 {profile.publicReposCount || (profile.repositories ? profile.repositories.length : 0)}
               </div>
             </div>
 
-            <div className="bg-[#FAF7EE] border-2 border-[#0D0431] rounded-2xl p-4 space-y-1 shadow-[3px_3px_0_0_#0D0431]">
-              <div className="flex items-center justify-between text-[#0D0431]/70">
-                <span className="text-[10px] uppercase font-mono font-bold">Original Projects</span>
-                <FolderGit2 className="w-4 h-4 text-[#0D0431]" />
+            <div className="bg-surface-2 border border-line rounded-xl p-4 space-y-1.5">
+              <div className="flex items-center justify-between text-ink-subtle">
+                <span className="text-[10px] uppercase font-mono font-semibold tracking-wider">Original Projects</span>
+                <FolderGit2 className="w-4 h-4 text-blue-ink" />
               </div>
-              <div className="text-2xl font-heading font-black text-[#0D0431]">
+              <div className="text-2xl font-heading font-bold font-mono text-ink">
                 {profile.originalReposCount || 0}
               </div>
             </div>
 
-            <div className="bg-[#FAF7EE] border-2 border-[#0D0431] rounded-2xl p-4 space-y-1 shadow-[3px_3px_0_0_#0D0431]">
-              <div className="flex items-center justify-between text-[#0D0431]/70">
-                <span className="text-[10px] uppercase font-mono font-bold">Total Stars</span>
-                <Star className="w-4 h-4 text-[#0D0431]" />
+            <div className="bg-surface-2 border border-line rounded-xl p-4 space-y-1.5">
+              <div className="flex items-center justify-between text-ink-subtle">
+                <span className="text-[10px] uppercase font-mono font-semibold tracking-wider">Total Stars</span>
+                <Star className="w-4 h-4 text-amber-ink" />
               </div>
-              <div className="text-2xl font-heading font-black text-[#0D0431]">
+              <div className="text-2xl font-heading font-bold font-mono text-ink">
                 {profile.totalStars || 0}
               </div>
             </div>
 
-            <div className="bg-[#FAF7EE] border-2 border-[#0D0431] rounded-2xl p-4 space-y-1 shadow-[3px_3px_0_0_#0D0431]">
-              <div className="flex items-center justify-between text-[#0D0431]/70">
-                <span className="text-[10px] uppercase font-mono font-bold">Total Forks</span>
-                <GitFork className="w-4 h-4 text-[#0D0431]" />
+            <div className="bg-surface-2 border border-line rounded-xl p-4 space-y-1.5">
+              <div className="flex items-center justify-between text-ink-subtle">
+                <span className="text-[10px] uppercase font-mono font-semibold tracking-wider">Total Forks</span>
+                <GitFork className="w-4 h-4 text-emerald-ink" />
               </div>
-              <div className="text-2xl font-heading font-black text-[#0D0431]">
+              <div className="text-2xl font-heading font-bold font-mono text-ink">
                 {profile.totalForks || 0}
               </div>
             </div>
@@ -582,25 +525,25 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
 
           {/* 3. Top Languages Breakdown */}
           {languagesList.length > 0 && (
-            <div className="bg-white border-2 border-[#0D0431] rounded-2xl p-5 space-y-3.5 shadow-[4px_4px_0_0_#0D0431]">
+            <div className="bg-surface-2 border border-line rounded-xl p-5 space-y-3.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Code2 className="w-4 h-4 text-[#0D0431]" />
-                  <h4 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                  <Code2 className="w-4 h-4 text-indigo-ink" />
+                  <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink">
                     Language Distribution
                   </h4>
                 </div>
               </div>
 
               {/* Multi-segment Colored Bar */}
-              <div className="w-full h-3.5 bg-[#FEF9CF] rounded-full overflow-hidden flex border-2 border-[#0D0431]">
+              <div className="w-full h-2.5 bg-surface rounded-full overflow-hidden flex border border-line">
                 {languagesList.slice(0, 7).map((lang, idx) => {
-                  const color = LANGUAGE_COLORS[lang.languageName] || "#896EE2";
+                  const color = LANGUAGE_COLORS[lang.languageName] || "#6366f1";
                   return (
                     <div
                       key={idx}
                       style={{ width: `${lang.percentage}%`, backgroundColor: color }}
-                      className="h-full transition-all duration-500 border-r border-[#0D0431]"
+                      className="h-full transition-all duration-500 border-r border-surface last:border-r-0"
                       title={`${lang.languageName}: ${lang.percentage}% (${lang.repoCount} repos)`}
                     />
                   );
@@ -610,18 +553,18 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
               {/* Language Pill Badges */}
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 {languagesList.map((lang, idx) => {
-                  const color = LANGUAGE_COLORS[lang.languageName] || "#896EE2";
+                  const color = LANGUAGE_COLORS[lang.languageName] || "#6366f1";
                   return (
                     <div
                       key={idx}
-                      className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF7EE] border-2 border-[#0D0431] text-xs font-mono font-bold text-[#0D0431] shadow-[1px_1px_0_0_#0D0431]"
+                      className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-line text-xs font-mono font-medium text-ink"
                     >
                       <span
-                        className="w-2.5 h-2.5 rounded-full shrink-0 border border-[#0D0431]"
+                        className="w-2.5 h-2.5 rounded-full shrink-0"
                         style={{ backgroundColor: color }}
                       />
                       <span>{lang.languageName}</span>
-                      <span className="text-[#0D0431]/70 text-[11px]">
+                      <span className="text-ink-muted text-[11px]">
                         {lang.percentage}% ({lang.repoCount})
                       </span>
                     </div>
@@ -632,30 +575,30 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
           )}
 
           {/* 4. Tab Switcher */}
-          <div className="flex items-center gap-2.5 border-b-2 border-[#0D0431] pb-3">
+          <div className="flex items-center gap-2 border-b border-line pb-3">
             <button
               type="button"
               onClick={() => setActiveTab("featured")}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold font-mono border-2 border-[#0D0431] transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-mono font-medium border transition-colors cursor-pointer ${
                 activeTab === "featured"
-                  ? "bg-[#FEDF6A] text-[#0D0431] shadow-[3px_3px_0_0_#0D0431]"
-                  : "bg-white text-[#0D0431] hover:bg-[#FEF9CF] shadow-[2px_2px_0_0_#0D0431]"
+                  ? "bg-indigo-soft text-indigo-ink border-indigo-line"
+                  : "bg-surface-2 text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
               }`}
             >
-              <Star className="w-3.5 h-3.5 text-[#0D0431]" />
+              <Star className="w-3.5 h-3.5" />
               <span>Featured Repositories ({topReposList.length})</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab("all")}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold font-mono border-2 border-[#0D0431] transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-mono font-medium border transition-colors cursor-pointer ${
                 activeTab === "all"
-                  ? "bg-[#FEDF6A] text-[#0D0431] shadow-[3px_3px_0_0_#0D0431]"
-                  : "bg-white text-[#0D0431] hover:bg-[#FEF9CF] shadow-[2px_2px_0_0_#0D0431]"
+                  ? "bg-indigo-soft text-indigo-ink border-indigo-line"
+                  : "bg-surface-2 text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
               }`}
             >
-              <FolderGit2 className="w-3.5 h-3.5 text-[#0D0431]" />
+              <FolderGit2 className="w-3.5 h-3.5" />
               <span>All Repositories ({repositories.length})</span>
             </button>
           </div>
@@ -664,7 +607,7 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
           {activeTab === "featured" && (
             <div className="space-y-4">
               {topReposList.length === 0 ? (
-                <div className="text-center py-10 bg-[#FEF9CF] rounded-2xl border-2 border-[#0D0431] text-[#0D0431] text-xs font-mono font-bold">
+                <div className="text-center py-10 bg-surface-2 rounded-xl border border-line text-ink-muted text-xs font-mono">
                   No public repositories found for this account.
                 </div>
               ) : (
@@ -685,23 +628,23 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
           {activeTab === "all" && (
             <div className="space-y-4">
               {/* Filter Controls Bar */}
-              <div className="bg-[#FEF9CF] border-2 border-[#0D0431] p-4 rounded-2xl space-y-3 shadow-[3px_3px_0_0_#0D0431]">
+              <div className="bg-surface-2 border border-line p-4 rounded-xl space-y-3">
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                   {/* Search Input */}
                   <div className="relative flex-1">
-                    <Search className="w-4 h-4 text-[#0D0431]/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Search className="w-4 h-4 text-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search repositories..."
-                      className="w-full pl-10 pr-4 py-2 bg-white text-[#0D0431] placeholder-[#0D0431]/40 border-2 border-[#0D0431] rounded-xl text-xs font-mono font-bold shadow-[2px_2px_0_0_#0D0431] focus:outline-none"
+                      className="w-full pl-10 pr-8 py-2 bg-surface text-ink placeholder:text-ink-subtle border border-line focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 rounded-lg text-xs font-mono focus:outline-none transition-all"
                     />
                     {searchQuery && (
                       <button
                         type="button"
                         onClick={() => setSearchQuery("")}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#0D0431] hover:text-[#896EE2] p-1"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-ink-subtle hover:text-ink p-1 cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -712,11 +655,11 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
                   <select
                     value={selectedLanguage}
                     onChange={(e) => setSelectedLanguage(e.target.value)}
-                    className="bg-white border-2 border-[#0D0431] rounded-xl text-xs font-mono font-bold text-[#0D0431] px-3 py-2 shadow-[2px_2px_0_0_#0D0431] focus:outline-none cursor-pointer"
+                    className="bg-surface border border-line rounded-lg text-xs font-mono text-ink px-3 py-2 focus:outline-none focus:border-indigo-accent cursor-pointer"
                   >
-                    <option value="all">All Languages</option>
+                    <option value="all" className="bg-surface text-ink">All Languages</option>
                     {languagesList.map((lang) => (
-                      <option key={lang.languageName} value={lang.languageName}>
+                      <option key={lang.languageName} value={lang.languageName} className="bg-surface text-ink">
                         {lang.languageName} ({lang.repoCount})
                       </option>
                     ))}
@@ -726,28 +669,28 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
                   <select
                     value={selectedType}
                     onChange={(e) => setSelectedType(e.target.value)}
-                    className="bg-white border-2 border-[#0D0431] rounded-xl text-xs font-mono font-bold text-[#0D0431] px-3 py-2 shadow-[2px_2px_0_0_#0D0431] focus:outline-none cursor-pointer"
+                    className="bg-surface border border-line rounded-lg text-xs font-mono text-ink px-3 py-2 focus:outline-none focus:border-indigo-accent cursor-pointer"
                   >
-                    <option value="all">All Types</option>
-                    <option value="original">Original Only</option>
-                    <option value="fork">Forks Only</option>
+                    <option value="all" className="bg-surface text-ink">All Types</option>
+                    <option value="original" className="bg-surface text-ink">Original Only</option>
+                    <option value="fork" className="bg-surface text-ink">Forks Only</option>
                   </select>
 
                   {/* Sort Filter */}
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="bg-white border-2 border-[#0D0431] rounded-xl text-xs font-mono font-bold text-[#0D0431] px-3 py-2 shadow-[2px_2px_0_0_#0D0431] focus:outline-none cursor-pointer"
+                    className="bg-surface border border-line rounded-lg text-xs font-mono text-ink px-3 py-2 focus:outline-none focus:border-indigo-accent cursor-pointer"
                   >
-                    <option value="stars">Sort: Most Stars</option>
-                    <option value="updated">Sort: Recently Updated</option>
-                    <option value="pushed">Sort: Recently Pushed</option>
-                    <option value="name">Sort: Name (A-Z)</option>
-                    <option value="size">Sort: Codebase Size</option>
+                    <option value="stars" className="bg-surface text-ink">Sort: Most Stars</option>
+                    <option value="updated" className="bg-surface text-ink">Sort: Recently Updated</option>
+                    <option value="pushed" className="bg-surface text-ink">Sort: Recently Pushed</option>
+                    <option value="name" className="bg-surface text-ink">Sort: Name (A-Z)</option>
+                    <option value="size" className="bg-surface text-ink">Sort: Codebase Size</option>
                   </select>
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] text-[#0D0431]/70 font-mono font-bold pt-1 border-t border-[#0D0431]/20">
+                <div className="flex items-center justify-between text-[11px] text-ink-subtle font-mono pt-2 border-t border-line">
                   <span>
                     Showing {filteredRepositories.length} of {repositories.length} repositories
                   </span>
@@ -760,7 +703,7 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
                         setSelectedType("all");
                         setSortBy("stars");
                       }}
-                      className="text-[#0D0431] underline cursor-pointer"
+                      className="text-indigo-ink hover:underline cursor-pointer"
                     >
                       Reset filters
                     </button>
@@ -770,7 +713,7 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
 
               {/* Filtered Repos Grid */}
               {filteredRepositories.length === 0 ? (
-                <div className="text-center py-12 bg-[#FAF7EE] rounded-2xl border-2 border-[#0D0431] text-[#0D0431] text-xs font-mono font-bold space-y-2">
+                <div className="text-center py-12 bg-surface-2 rounded-xl border border-line text-ink-muted text-xs font-mono space-y-2">
                   <p>No repositories matched your filters.</p>
                   <button
                     type="button"
@@ -779,9 +722,9 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
                       setSelectedLanguage("all");
                       setSelectedType("all");
                     }}
-                    className="text-[#0D0431] underline cursor-pointer font-bold"
+                    className="text-indigo-ink hover:underline cursor-pointer font-medium"
                   >
-                    Clear search & filters
+                    Clear search &amp; filters
                   </button>
                 </div>
               ) : (
@@ -804,26 +747,26 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
       {selectedRepoModal && (
         <div
           onClick={() => setSelectedRepoModal(null)}
-          className="fixed inset-0 bg-[#0D0431]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-overlay backdrop-blur-sm z-50 flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#FEF9CF] border-2 border-[#0D0431] rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-[8px_8px_0_0_#0D0431] relative"
+            className="bg-surface border border-line-strong rounded-2xl max-w-lg w-full p-6 sm:p-7 space-y-5 shadow-[var(--gp-shadow-lg)] relative text-ink"
           >
-            <div className="flex items-start justify-between border-b-2 border-[#0D0431] pb-3">
+            <div className="flex items-start justify-between border-b border-line pb-3.5 gap-3">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <FolderGit2 className="w-5 h-5 text-[#0D0431]" />
-                  <h3 className="text-base font-heading font-black text-[#0D0431]">
+                  <FolderGit2 className="w-5 h-5 text-indigo-ink shrink-0" />
+                  <h3 className="text-base font-heading font-semibold text-ink">
                     {selectedRepoModal.name}
                   </h3>
                   {selectedRepoModal.isFork && (
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-white text-[#0D0431] border border-[#0D0431] font-mono font-bold">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-surface-2 text-ink-muted border border-line font-mono font-medium">
                       Fork
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-[#0D0431]/80 font-medium">
+                <p className="text-xs text-ink-muted">
                   {selectedRepoModal.description || "Production repository codebase."}
                 </p>
               </div>
@@ -831,34 +774,34 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
               <button
                 type="button"
                 onClick={() => setSelectedRepoModal(null)}
-                className="w-8 h-8 rounded-xl border-2 border-[#0D0431] bg-white hover:bg-[#FEDF6A] flex items-center justify-center text-[#0D0431] shadow-[2px_2px_0_0_#0D0431]"
+                className="w-8 h-8 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover flex items-center justify-center text-ink-muted hover:text-ink cursor-pointer transition-colors shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Metrics Matrix */}
-            <div className="grid grid-cols-3 gap-3 text-center text-xs font-mono font-bold">
-              <div className="p-3 bg-white rounded-2xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-                <span className="text-[10px] text-[#0D0431]/60 uppercase block">Language</span>
-                <span className="font-bold text-[#0D0431]">{selectedRepoModal.language || "TypeScript"}</span>
+            <div className="grid grid-cols-3 gap-3 text-center text-xs font-mono">
+              <div className="p-3 bg-surface-2 rounded-xl border border-line">
+                <span className="text-[10px] text-ink-subtle uppercase block mb-0.5">Language</span>
+                <span className="font-semibold text-ink">{selectedRepoModal.language || "TypeScript"}</span>
               </div>
-              <div className="p-3 bg-white rounded-2xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-                <span className="text-[10px] text-[#0D0431]/60 uppercase block">Stars</span>
-                <span className="font-bold text-[#0D0431]">{selectedRepoModal.stars || 0}</span>
+              <div className="p-3 bg-surface-2 rounded-xl border border-line">
+                <span className="text-[10px] text-ink-subtle uppercase block mb-0.5">Stars</span>
+                <span className="font-semibold text-ink">{selectedRepoModal.stars || 0}</span>
               </div>
-              <div className="p-3 bg-white rounded-2xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-                <span className="text-[10px] text-[#0D0431]/60 uppercase block">Forks</span>
-                <span className="font-bold text-[#0D0431]">{selectedRepoModal.forks || 0}</span>
+              <div className="p-3 bg-surface-2 rounded-xl border border-line">
+                <span className="text-[10px] text-ink-subtle uppercase block mb-0.5">Forks</span>
+                <span className="font-semibold text-ink">{selectedRepoModal.forks || 0}</span>
               </div>
             </div>
 
             {/* Architecture Verdict */}
-            <div className="p-4 bg-white border-2 border-[#0D0431] rounded-2xl space-y-1 text-xs shadow-[2px_2px_0_0_#0D0431]">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#896EE2] font-black block">
+            <div className="p-4 bg-surface-2 border border-line rounded-xl space-y-1 text-xs">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-indigo-ink font-semibold block">
                 Repository Assessment
               </span>
-              <p className="text-[#0D0431] font-medium leading-relaxed text-xs">
+              <p className="text-ink-muted leading-relaxed text-xs">
                 {selectedRepoModal.isFork
                   ? "Open-source contribution and upstream repository fork."
                   : (selectedRepoModal.stars > 5 || selectedRepoModal.hasLiveDemo)
@@ -870,10 +813,10 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
             {/* Topics */}
             {selectedRepoModal.topics && selectedRepoModal.topics.length > 0 && (
               <div className="space-y-1.5">
-                <span className="text-[10px] font-mono uppercase font-bold text-[#0D0431]/70 block">Topics</span>
+                <span className="text-[10px] font-mono uppercase font-semibold text-ink-subtle block">Topics</span>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedRepoModal.topics.map((t, i) => (
-                    <span key={i} className="text-[10px] px-2.5 py-0.5 rounded-full bg-white text-[#0D0431] border border-[#0D0431] font-mono font-bold">
+                    <span key={i} className="text-[10px] px-2.5 py-0.5 rounded-full bg-surface-2 text-ink-muted border border-line font-mono">
                       #{t}
                     </span>
                   ))}
@@ -882,13 +825,13 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
             )}
 
             {/* Modal Actions */}
-            <div className="pt-3 border-t-2 border-[#0D0431] flex items-center justify-between gap-3">
+            <div className="pt-3 border-t border-line flex items-center justify-between gap-3">
               {selectedRepoModal.hasLiveDemo && selectedRepoModal.liveDemoUrl && (
                 <a
                   href={selectedRepoModal.liveDemoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-2.5 rounded-xl bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-xs font-bold font-mono text-center flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold text-center flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <Globe className="w-3.5 h-3.5" />
                   <span>Open Live Demo</span>
@@ -898,7 +841,7 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
                 href={selectedRepoModal.htmlUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 py-2.5 rounded-xl bg-white hover:bg-[#E4CDFB] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-[#0D0431] text-xs font-bold font-mono text-center flex items-center justify-center gap-1.5"
+                className="flex-1 py-2.5 rounded-lg bg-surface-2 hover:bg-surface-hover border border-line hover:border-line-strong text-ink text-xs font-medium text-center flex items-center justify-center gap-1.5 transition-colors"
               >
                 <FolderGit2 className="w-3.5 h-3.5" />
                 <span>View on GitHub</span>
@@ -913,34 +856,34 @@ export default function GitHubConnectCard({ onProfileUpdate }) {
 }
 
 function RepositoryCard({ repo, onSelectRepo }) {
-  const langColor = LANGUAGE_COLORS[repo.language] || "#896EE2";
+  const langColor = LANGUAGE_COLORS[repo.language] || "#6366f1";
 
   return (
-    <div className="bg-[#FAF7EE] hover:bg-white border-2 border-[#0D0431] rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3 transition-all shadow-[3px_3px_0_0_#0D0431] hover:shadow-[5px_5px_0_0_#0D0431] group">
+    <div className="bg-surface-2/60 hover:bg-surface-hover border border-line hover:border-line-strong rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3 transition-all group">
       <div className="space-y-2">
         {/* Title & Badges Header */}
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2 truncate">
-            <FolderGit2 className="w-4 h-4 text-[#0D0431] shrink-0" />
+            <FolderGit2 className="w-4 h-4 text-indigo-ink shrink-0" />
             <a
               href={repo.htmlUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-bold text-[#0D0431] hover:text-[#896EE2] truncate font-heading flex items-center gap-1 group-hover:underline"
+              className="text-sm font-semibold text-ink hover:text-indigo-ink truncate font-heading flex items-center gap-1 group-hover:underline"
             >
               <span>{repo.name}</span>
-              <ExternalLink className="w-3 h-3 text-[#0D0431]/60" />
+              <ExternalLink className="w-3 h-3 text-ink-subtle shrink-0" />
             </a>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0 font-mono text-[10px] font-bold">
+          <div className="flex items-center gap-1.5 shrink-0 font-mono text-[10px] font-medium">
             {repo.isFork && (
-              <span className="px-2 py-0.5 rounded-full bg-white text-[#0D0431] border border-[#0D0431]">
+              <span className="px-2 py-0.5 rounded-full bg-surface text-ink-muted border border-line">
                 Fork
               </span>
             )}
             {repo.isArchived && (
-              <span className="px-2 py-0.5 rounded-full bg-white text-[#0D0431] border border-[#0D0431]">
+              <span className="px-2 py-0.5 rounded-full bg-surface text-ink-muted border border-line">
                 Archived
               </span>
             )}
@@ -948,8 +891,8 @@ function RepositoryCard({ repo, onSelectRepo }) {
         </div>
 
         {/* Description */}
-        <p className="text-xs text-[#0D0431]/80 line-clamp-2 leading-relaxed font-medium">
-          {repo.description || <span className="italic opacity-60">No description provided.</span>}
+        <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed">
+          {repo.description || <span className="italic text-ink-subtle">No description provided.</span>}
         </p>
 
         {/* Topics Pills */}
@@ -958,13 +901,13 @@ function RepositoryCard({ repo, onSelectRepo }) {
             {repo.topics.slice(0, 4).map((topic, i) => (
               <span
                 key={i}
-                className="text-[10px] px-2 py-0.5 rounded-full bg-white text-[#0D0431] border border-[#0D0431] font-mono font-bold"
+                className="text-[10px] px-2 py-0.5 rounded-full bg-surface text-ink-muted border border-line font-mono"
               >
                 #{topic}
               </span>
             ))}
             {repo.topics.length > 4 && (
-              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#E4CDFB] text-[#0D0431] border border-[#0D0431] font-mono font-bold">
+              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-soft text-indigo-ink border border-indigo-line font-mono font-medium">
                 +{repo.topics.length - 4}
               </span>
             )}
@@ -973,12 +916,12 @@ function RepositoryCard({ repo, onSelectRepo }) {
       </div>
 
       {/* Footer Metrics & Actions */}
-      <div className="pt-3 border-t-2 border-[#0D0431]/20 flex items-center justify-between text-xs font-mono font-bold">
-        <div className="flex items-center gap-3 text-[#0D0431]">
+      <div className="pt-3 border-t border-line flex items-center justify-between text-xs font-mono">
+        <div className="flex items-center gap-3 text-ink-muted">
           {repo.language && (
             <span className="flex items-center gap-1.5">
               <span
-                className="w-2.5 h-2.5 rounded-full border border-[#0D0431]"
+                className="w-2.5 h-2.5 rounded-full"
                 style={{ backgroundColor: langColor }}
               />
               <span>{repo.language}</span>
@@ -986,13 +929,13 @@ function RepositoryCard({ repo, onSelectRepo }) {
           )}
 
           <span className="flex items-center gap-1" title={`${repo.stars} stars`}>
-            <Star className="w-3.5 h-3.5 text-[#0D0431] fill-[#FEDF6A]" />
+            <Star className="w-3.5 h-3.5 text-amber-ink fill-current" />
             <span>{repo.stars || 0}</span>
           </span>
 
           {repo.forks > 0 && (
             <span className="flex items-center gap-1" title={`${repo.forks} forks`}>
-              <GitFork className="w-3.5 h-3.5 text-[#0D0431]" />
+              <GitFork className="w-3.5 h-3.5 text-ink-subtle" />
               <span>{repo.forks}</span>
             </span>
           )}
@@ -1004,7 +947,7 @@ function RepositoryCard({ repo, onSelectRepo }) {
             <button
               type="button"
               onClick={() => onSelectRepo(repo)}
-              className="text-[#0D0431] hover:bg-[#FEDF6A] text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg border border-[#0D0431] bg-white transition-all shadow-[1px_1px_0_0_#0D0431] cursor-pointer"
+              className="text-ink hover:bg-surface-hover text-[11px] font-mono font-medium px-2.5 py-1 rounded-md border border-line bg-surface transition-colors cursor-pointer"
             >
               Details
             </button>
@@ -1015,7 +958,7 @@ function RepositoryCard({ repo, onSelectRepo }) {
               href={repo.liveDemoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#D4FDF7] hover:bg-white text-[#0D0431] border border-[#0D0431] text-[11px] font-bold transition-all shadow-[1px_1px_0_0_#0D0431] cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-soft hover:bg-emerald-accent/20 text-emerald-ink border border-emerald-line text-[11px] font-medium transition-colors cursor-pointer"
             >
               <Globe className="w-3 h-3" />
               <span>Demo</span>
@@ -1026,7 +969,7 @@ function RepositoryCard({ repo, onSelectRepo }) {
             href={repo.htmlUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-[#E4CDFB] text-[#0D0431] border border-[#0D0431] text-[11px] font-bold transition-all shadow-[1px_1px_0_0_#0D0431] cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface hover:bg-surface-hover text-ink border border-line text-[11px] font-medium transition-colors cursor-pointer"
           >
             <span>Code</span>
             <ExternalLink className="w-2.5 h-2.5" />

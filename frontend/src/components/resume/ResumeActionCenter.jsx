@@ -6,23 +6,14 @@ import {
   Square,
   Sparkles,
   Zap,
-  AlertTriangle,
   ArrowRight,
   RotateCcw,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   Edit3,
-  SlidersHorizontal,
-  Layers,
-  TrendingUp,
   X,
-  ExternalLink,
-  RefreshCw,
-  ShieldAlert,
-  Info,
   Check,
-  FileText
 } from "lucide-react";
 import axios from "axios";
 import { PY_API_URL } from "@/config/api";
@@ -31,22 +22,22 @@ import GpCard from "@/components/gp/GpCard";
 import GpButton from "@/components/gp/GpButton";
 
 const CATEGORY_THEMES = {
-  Keywords: "mint",
-  "Measurable Impact": "yellow",
-  Projects: "light-purple",
+  Keywords: "emerald",
+  "Measurable Impact": "amber",
+  Projects: "indigo",
   Experience: "blue",
-  Skills: "mint",
-  Formatting: "yellow",
-  Structure: "light-purple",
+  Skills: "emerald",
+  Formatting: "amber",
+  Structure: "indigo",
   Links: "coral",
-  "Role Relevance": "light-purple",
-  Achievements: "yellow",
+  "Role Relevance": "indigo",
+  Achievements: "amber",
   Education: "blue"
 };
 
 const IMPACT_THEMES = {
   HIGH: "coral",
-  MEDIUM: "yellow",
+  MEDIUM: "amber",
   LOW: "blue"
 };
 
@@ -64,8 +55,8 @@ export default function ResumeActionCenter({
   const [selectedIds, setSelectedIds] = useState(new Set());
   const [expandedIds, setExpandedIds] = useState(new Set());
   const [activeCategoryFilter, setActiveCategoryFilter] = useState("ALL");
-  const [activeStatusFilter, setActiveStatusFilter] = useState("ALL");
-  const [sortBy, setSortBy] = useState("impact"); // 'impact' | 'severity' | 'category'
+  const [activeStatusFilter] = useState("ALL");
+  const [sortBy] = useState("impact"); // 'impact' | 'severity' | 'category'
 
   // Preview & Edit Modal State
   const [previewModalOpen, setPreviewModalOpen] = useState(false);
@@ -112,7 +103,6 @@ export default function ResumeActionCenter({
   const totalCount = actions.length;
   const highImpactCount = actions.filter((a) => a.impact === "HIGH" && a.status !== "RESOLVED").length;
   const mediumImpactCount = actions.filter((a) => a.impact === "MEDIUM" && a.status !== "RESOLVED").length;
-  const lowImpactCount = actions.filter((a) => a.impact === "LOW" && a.status !== "RESOLVED").length;
   const resolvedCount = actions.filter((a) => a.status === "RESOLVED").length;
   const openCount = actions.filter((a) => a.status === "OPEN").length;
 
@@ -133,15 +123,15 @@ export default function ResumeActionCenter({
 
   if (!actions || actions.length === 0) {
     return (
-      <div className="bg-white border-2 border-dashed border-[#0D0431] rounded-3xl p-10 sm:p-14 text-center space-y-4 shadow-[4px_4px_0_0_#0D0431]">
-        <div className="w-14 h-14 rounded-2xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center mx-auto text-[#0D0431]">
-          <Sparkles className="w-7 h-7 text-[#0D0431]" />
+      <div className="bg-surface border border-dashed border-line-strong rounded-2xl p-10 sm:p-14 text-center space-y-4 shadow-[var(--gp-shadow-sm)]">
+        <div className="w-14 h-14 rounded-2xl bg-amber-soft border border-amber-line flex items-center justify-center mx-auto text-amber-ink">
+          <Sparkles className="w-7 h-7" />
         </div>
         <div className="max-w-md mx-auto space-y-1.5">
-          <h3 className="text-base font-heading font-black text-[#0D0431]">
+          <h3 className="text-base font-heading font-semibold text-ink">
             No Pending Actions
           </h3>
-          <p className="text-xs text-[#0D0431]/75 font-sans leading-relaxed">
+          <p className="text-xs text-ink-muted font-sans leading-relaxed">
             Upload your resume PDF or paste your resume text above to generate real-time AI action items, missing ATS keywords, and 1-click bullet point enhancements.
           </p>
         </div>
@@ -362,7 +352,7 @@ export default function ResumeActionCenter({
             spread: 70,
             origin: { y: 0.6 }
           });
-        } catch (e) {
+        } catch {
           // ignore
         }
       }
@@ -395,45 +385,45 @@ export default function ResumeActionCenter({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 text-ink">
       
       {/* 1. Header & Summary Statistics Strip */}
-      <GpCard theme="white" shadow="lg" rounded="3xl" className="p-5 sm:p-7 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-[#0D0431] pb-5">
+      <GpCard theme="surface" shadow="lg" rounded="2xl" className="p-5 sm:p-7 space-y-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-line pb-5">
           <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-[#FEDF6A]" />
-              <h2 className="text-base font-heading font-black uppercase tracking-wider text-[#0D0431]">
+            <div className="flex items-center gap-2 flex-wrap">
+              <Zap className="w-4 h-4 text-amber-ink" />
+              <h2 className="text-base font-mono font-semibold uppercase tracking-wider text-ink">
                 Resume Action Center
               </h2>
-              <GpBadge theme="light-purple" size="sm">
+              <GpBadge theme="indigo" size="sm">
                 Recommendation Engine
               </GpBadge>
             </div>
-            <p className="text-xs text-[#0D0431]/70 font-sans font-medium">
+            <p className="text-xs text-ink-muted font-sans">
               Select specific recommendations, preview suggested enhancements, and calculate ATS impact.
             </p>
           </div>
 
           {/* Impact summary badges */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="px-3.5 py-1 bg-[#FEF9CF] border-2 border-[#0D0431] rounded-full flex items-center gap-2 text-xs shadow-[2px_2px_0_0_#0D0431]">
-              <span className="font-heading font-black text-[#0D0431]">{totalCount}</span>
-              <span className="font-sans font-bold text-[#0D0431]/70">Issues</span>
+            <div className="px-3 py-1 bg-surface-2 border border-line rounded-full flex items-center gap-1.5 text-xs">
+              <span className="font-mono font-bold text-ink">{totalCount}</span>
+              <span className="font-sans font-medium text-ink-muted">Issues</span>
             </div>
             {highImpactCount > 0 && (
-              <div className="px-3.5 py-1 bg-[#FFC5B7] border-2 border-[#0D0431] rounded-full flex items-center gap-1.5 text-xs text-[#0D0431] font-heading font-bold shadow-[2px_2px_0_0_#0D0431]">
-                <span className="w-2 h-2 rounded-full bg-[#F85B52] animate-pulse" />
+              <div className="px-3 py-1 bg-coral-soft border border-coral-line rounded-full flex items-center gap-1.5 text-xs text-coral-ink font-medium">
+                <span className="w-2 h-2 rounded-full bg-coral-accent animate-pulse" />
                 <span>{highImpactCount} High Impact</span>
               </div>
             )}
             {mediumImpactCount > 0 && (
-              <div className="px-3.5 py-1 bg-[#FEDF6A] border-2 border-[#0D0431] rounded-full flex items-center gap-1.5 text-xs text-[#0D0431] font-heading font-bold shadow-[2px_2px_0_0_#0D0431]">
+              <div className="px-3 py-1 bg-amber-soft border border-amber-line rounded-full flex items-center gap-1.5 text-xs text-amber-ink font-medium">
                 <span>{mediumImpactCount} Medium</span>
               </div>
             )}
             {resolvedCount > 0 && (
-              <div className="px-3.5 py-1 bg-[#D4FDF7] border-2 border-[#0D0431] rounded-full flex items-center gap-1.5 text-xs text-[#0D0431] font-heading font-bold shadow-[2px_2px_0_0_#0D0431]">
+              <div className="px-3 py-1 bg-emerald-soft border border-emerald-line rounded-full flex items-center gap-1.5 text-xs text-emerald-ink font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>{resolvedCount} Resolved</span>
               </div>
@@ -450,10 +440,10 @@ export default function ResumeActionCenter({
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategoryFilter(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-heading font-bold whitespace-nowrap transition-all duration-150 cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors duration-150 cursor-pointer border ${
                   activeCategoryFilter === cat
-                    ? "bg-[#0D0431] text-white shadow-sm"
-                    : "bg-white text-[#0D0431] hover:bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]"
+                    ? "bg-cta text-cta-fg border-cta shadow-[var(--gp-shadow-sm)] font-semibold"
+                    : "bg-surface-2 text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
                 }`}
               >
                 {cat === "ALL" ? "All Categories" : cat}
@@ -466,9 +456,9 @@ export default function ResumeActionCenter({
             <button
               type="button"
               onClick={handleSelectAll}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-[#FEF9CF] text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-heading font-bold shadow-[2px_2px_0_0_#0D0431] transition cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-surface-2 hover:bg-surface-hover text-ink border border-line hover:border-line-strong rounded-lg text-xs font-medium transition-colors cursor-pointer"
             >
-              <CheckSquare className="w-3.5 h-3.5 text-[#0D0431]" />
+              <CheckSquare className="w-3.5 h-3.5 text-indigo-ink" />
               <span>Select All ({filteredActions.filter((a) => a.status !== "RESOLVED").length})</span>
             </button>
 
@@ -476,10 +466,10 @@ export default function ResumeActionCenter({
               type="button"
               onClick={handleDeselectAll}
               disabled={selectedIds.size === 0}
-              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-heading font-bold transition border-2 border-[#0D0431] ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border ${
                 selectedIds.size > 0
-                  ? "bg-white hover:bg-[#FEF9CF] text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
-                  : "bg-[#F3F3F3] text-[#0D0431]/40 opacity-50 cursor-not-allowed"
+                  ? "bg-surface-2 hover:bg-surface-hover text-ink border-line hover:border-line-strong cursor-pointer"
+                  : "bg-surface-2/40 text-ink-subtle border-line opacity-50 cursor-not-allowed"
               }`}
             >
               <Square className="w-3.5 h-3.5" />
@@ -490,7 +480,7 @@ export default function ResumeActionCenter({
               <button
                 type="button"
                 onClick={handleSelectAllHighImpact}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#FFC5B7] hover:bg-[#F85B52] hover:text-white border-2 border-[#0D0431] text-[#0D0431] rounded-xl text-xs font-heading font-bold shadow-[2px_2px_0_0_#0D0431] transition cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-coral-soft hover:bg-coral-accent/20 border border-coral-line text-coral-ink rounded-lg text-xs font-medium transition-colors cursor-pointer"
               >
                 <Zap className="w-3.5 h-3.5" />
                 <span>High Impact</span>
@@ -500,7 +490,7 @@ export default function ResumeActionCenter({
             {selectedIds.size > 0 && (
               <GpButton
                 onClick={handleFixSelected}
-                variant="stacked-yellow"
+                variant="stacked"
                 size="sm"
               >
                 Apply Selected ({selectedIds.size})
@@ -510,24 +500,24 @@ export default function ResumeActionCenter({
         </div>
 
         {/* Selected Count & Estimated ATS Points Banner */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-[#FEF9CF] border-2 border-[#0D0431] rounded-2xl text-xs shadow-[2px_2px_0_0_#0D0431]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-surface-2 border border-line rounded-xl text-xs">
           <div className="flex items-center gap-3">
-            <span className="font-heading font-bold text-[#0D0431]">
-              Selected: <strong className="text-[#0D0431]">{selectedIds.size}</strong> of {totalCount}
+            <span className="font-medium text-ink-muted">
+              Selected: <strong className="text-ink font-mono">{selectedIds.size}</strong> of {totalCount}
             </span>
             {selectedIds.size > 0 && (
-              <span className="text-[#0D0431]/40">•</span>
+              <span className="text-ink-subtle">•</span>
             )}
             {selectedIds.size > 0 && (
-              <span className="text-[#0D0431] font-sans font-bold">
+              <span className="text-ink font-medium">
                 {selectedIds.size} ready for preview
               </span>
             )}
           </div>
 
           <div className="flex items-center gap-2 font-mono">
-            <span className="text-[#0D0431]/70 font-sans font-bold">Estimated Impact:</span>
-            <span className="px-3 py-1 bg-[#D4FDF7] border-2 border-[#0D0431] text-[#0D0431] font-bold rounded-full shadow-[1px_1px_0_0_#0D0431]">
+            <span className="text-ink-muted font-sans font-medium">Estimated Impact:</span>
+            <span className="px-3 py-1 bg-emerald-soft border border-emerald-line text-emerald-ink font-semibold rounded-full">
               +{estimatedMinGain} to +{estimatedMaxGain} ATS pts (Est.)
             </span>
           </div>
@@ -541,38 +531,38 @@ export default function ResumeActionCenter({
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="p-6 bg-[#E4FFDA] border-2 border-[#0D0431] rounded-3xl space-y-4 shadow-[4px_4px_0_0_#0D0431] relative overflow-hidden"
+            className="p-6 bg-emerald-soft border border-emerald-line rounded-2xl space-y-4 relative overflow-hidden"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-2xl bg-[#9BFFED] border-2 border-[#0D0431] flex items-center justify-center text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-surface border border-emerald-line flex items-center justify-center text-emerald-ink shrink-0">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-base font-heading font-black text-[#0D0431] flex items-center gap-2">
+                  <h3 className="text-base font-heading font-semibold text-ink flex items-center gap-2">
                     Resume Optimizations Applied
-                    <GpBadge theme="mint" size="sm">
+                    <GpBadge theme="emerald" size="sm">
                       Verified
                     </GpBadge>
                   </h3>
-                  <p className="text-xs text-[#0D0431]/80 font-sans font-medium mt-0.5">
+                  <p className="text-xs text-ink-muted font-sans mt-0.5">
                     {lastApplyResult.summary || "ATS evaluation updated for revised content."}
                   </p>
                 </div>
               </div>
 
               {/* Before -> After Score Badge */}
-              <div className="flex items-center gap-3 self-start sm:self-auto bg-white px-4 py-2 rounded-2xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
+              <div className="flex items-center gap-3 self-start sm:self-auto bg-surface px-4 py-2 rounded-xl border border-line">
                 <div className="text-center">
-                  <div className="text-[10px] uppercase font-heading font-bold text-[#0D0431]/60">Previous</div>
-                  <div className="text-base font-heading font-black text-[#0D0431]">{lastApplyResult.before_score}</div>
+                  <div className="text-[10px] uppercase font-mono font-semibold text-ink-subtle">Previous</div>
+                  <div className="text-base font-heading font-bold font-mono text-ink">{lastApplyResult.before_score}</div>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#0D0431]" />
+                <ArrowRight className="w-4 h-4 text-ink-muted" />
                 <div className="text-center">
-                  <div className="text-[10px] uppercase font-heading font-bold text-[#896EE2]">New ATS</div>
-                  <div className="text-xl font-heading font-black text-[#0D0431] flex items-center gap-1">
+                  <div className="text-[10px] uppercase font-mono font-semibold text-indigo-ink">New ATS</div>
+                  <div className="text-xl font-heading font-bold font-mono text-ink flex items-center gap-1">
                     {lastApplyResult.after_score}
-                    <span className="text-xs font-mono font-bold text-[#896EE2]">
+                    <span className="text-xs font-mono font-semibold text-emerald-ink">
                       (+{lastApplyResult.score_delta} pts)
                     </span>
                   </div>
@@ -582,17 +572,17 @@ export default function ResumeActionCenter({
 
             {/* Category Score Breakdown Deltas */}
             {lastApplyResult.category_deltas && Object.keys(lastApplyResult.category_deltas).length > 0 && (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-3 border-t-2 border-[#0D0431]">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 pt-3 border-t border-emerald-line">
                 {Object.entries(lastApplyResult.category_deltas).map(([catKey, deltaObj]) => {
                   const label = catKey.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
                   return (
-                    <div key={catKey} className="bg-white p-3 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-                      <div className="text-[10px] text-[#0D0431]/70 font-heading font-bold truncate mb-1">{label}</div>
-                      <div className="flex items-center justify-between text-xs font-mono font-bold">
-                        <span className="text-[#0D0431]/60">{deltaObj.before}%</span>
-                        <span className="text-[#0D0431]">→ {deltaObj.after}%</span>
+                    <div key={catKey} className="bg-surface p-3 rounded-xl border border-line">
+                      <div className="text-[10px] text-ink-muted font-medium truncate mb-1">{label}</div>
+                      <div className="flex items-center justify-between text-xs font-mono font-semibold">
+                        <span className="text-ink-subtle">{deltaObj.before}%</span>
+                        <span className="text-ink">→ {deltaObj.after}%</span>
                         {deltaObj.delta > 0 && (
-                          <span className="text-[#896EE2]">+{deltaObj.delta}%</span>
+                          <span className="text-emerald-ink">+{deltaObj.delta}%</span>
                         )}
                       </div>
                     </div>
@@ -603,7 +593,7 @@ export default function ResumeActionCenter({
 
             {/* Revert / Undo Controls */}
             <div className="flex items-center justify-between pt-2 text-xs">
-              <div className="text-[#0D0431]/70 font-mono font-semibold">
+              <div className="text-ink-muted font-mono">
                 {openCount} recommendation{openCount !== 1 ? "s" : ""} remaining
               </div>
               <div className="flex items-center gap-2">
@@ -614,7 +604,7 @@ export default function ResumeActionCenter({
                       onRevertEvaluation();
                       setLastApplyResult(null);
                     }}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:bg-[#FEF9CF] text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-heading font-bold shadow-[2px_2px_0_0_#0D0431] transition cursor-pointer"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 bg-surface hover:bg-surface-hover text-ink border border-line hover:border-line-strong rounded-lg text-xs font-medium transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Revert to Previous</span>
@@ -623,7 +613,7 @@ export default function ResumeActionCenter({
                 <button
                   type="button"
                   onClick={() => setLastApplyResult(null)}
-                  className="px-3.5 py-1.5 bg-white hover:bg-[#FEF9CF] text-[#0D0431] border-2 border-[#0D0431] font-heading font-bold rounded-xl text-xs shadow-[2px_2px_0_0_#0D0431] transition cursor-pointer"
+                  className="px-3.5 py-1.5 bg-surface hover:bg-surface-hover text-ink border border-line hover:border-line-strong font-medium rounded-lg text-xs transition-colors cursor-pointer"
                 >
                   Dismiss
                 </button>
@@ -636,10 +626,10 @@ export default function ResumeActionCenter({
       {/* 3. Interactive Action Items List */}
       <div className="space-y-3.5">
         {filteredActions.length === 0 ? (
-          <div className="bg-white border-2 border-dashed border-[#0D0431] rounded-3xl p-10 text-center space-y-2 shadow-[4px_4px_0_0_#0D0431]">
-            <CheckCircle2 className="w-8 h-8 text-[#0D0431] mx-auto" />
-            <h3 className="text-sm font-heading font-bold text-[#0D0431]">No actions match current filters</h3>
-            <p className="text-xs text-[#0D0431]/70 font-sans font-medium">
+          <div className="bg-surface border border-dashed border-line-strong rounded-2xl p-10 text-center space-y-2">
+            <CheckCircle2 className="w-8 h-8 text-emerald-ink mx-auto" />
+            <h3 className="text-sm font-heading font-semibold text-ink">No actions match current filters</h3>
+            <p className="text-xs text-ink-muted font-sans">
               All recommendations in this filter are resolved or skipped.
             </p>
           </div>
@@ -649,20 +639,20 @@ export default function ResumeActionCenter({
             const isExpanded = expandedIds.has(action.id);
             const isResolved = action.status === "RESOLVED";
             const isSkipped = action.status === "SKIPPED";
-            const categoryTheme = CATEGORY_THEMES[action.category] || "light-purple";
+            const categoryTheme = CATEGORY_THEMES[action.category] || "indigo";
             const impactTheme = IMPACT_THEMES[action.impact] || "blue";
 
             return (
               <div
                 key={action.id || idx}
-                className={`border-2 border-[#0D0431] rounded-2xl transition-all duration-200 overflow-hidden ${
+                className={`border rounded-2xl transition-all duration-200 overflow-hidden ${
                   isResolved
-                    ? "bg-[#F3F3F3] border-[#0D0431]/50 opacity-80 shadow-[2px_2px_0_0_#0D0431]"
+                    ? "bg-surface-2/40 border-line opacity-75"
                     : isSkipped
-                    ? "opacity-60 bg-[#F3F3F3] shadow-[1px_1px_0_0_#0D0431]"
+                    ? "bg-surface-2/40 border-line opacity-60"
                     : isSelected
-                    ? "bg-[#FEF9CF] shadow-[5px_5px_0_0_#0D0431]"
-                    : "bg-white hover:bg-[#FEF9CF]/30 shadow-[3px_3px_0_0_#0D0431]"
+                    ? "bg-indigo-soft/40 border-indigo-line shadow-[var(--gp-shadow-sm)]"
+                    : "bg-surface hover:border-line-strong border-line shadow-[var(--gp-shadow-sm)]"
                 }`}
               >
                 {/* Main Card Header Bar */}
@@ -673,12 +663,12 @@ export default function ResumeActionCenter({
                       type="button"
                       disabled={isResolved}
                       onClick={() => handleToggleSelect(action.id)}
-                      className={`mt-0.5 sm:mt-0 w-6 h-6 rounded-lg border-2 border-[#0D0431] flex items-center justify-center transition-all shadow-[1px_1px_0_0_#0D0431] cursor-pointer shrink-0 ${
+                      className={`mt-0.5 sm:mt-0 w-6 h-6 rounded-md border flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
                         isResolved
-                          ? "bg-[#D4FDF7] text-[#0D0431] cursor-default"
+                          ? "bg-emerald-soft border-emerald-line text-emerald-ink cursor-default"
                           : isSelected
-                          ? "bg-[#0D0431] text-white"
-                          : "bg-white text-transparent hover:bg-[#FEF9CF]"
+                          ? "bg-indigo-accent border-indigo-accent text-white"
+                          : "bg-surface-2 border-line-strong text-transparent hover:border-indigo-accent"
                       }`}
                     >
                       <Check className="w-3.5 h-3.5 stroke-[3]" />
@@ -706,36 +696,36 @@ export default function ResumeActionCenter({
 
                         {/* Status Badge */}
                         {isResolved ? (
-                          <span className="px-2.5 py-0.5 text-[10px] font-heading font-bold uppercase bg-[#D4FDF7] text-[#0D0431] border border-[#0D0431] rounded-full flex items-center gap-1 shadow-[1px_1px_0_0_#0D0431]">
+                          <span className="px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase bg-emerald-soft text-emerald-ink border border-emerald-line rounded-full flex items-center gap-1">
                             <Check className="w-3 h-3 stroke-[3]" /> Resolved
                           </span>
                         ) : isSkipped ? (
-                          <span className="px-2.5 py-0.5 text-[10px] font-heading font-bold uppercase bg-[#F3F3F3] text-[#0D0431]/70 border border-[#0D0431] rounded-full shadow-[1px_1px_0_0_#0D0431]">
+                          <span className="px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase bg-surface-2 text-ink-subtle border border-line rounded-full">
                             Skipped
                           </span>
                         ) : (
-                          <span className="px-2.5 py-0.5 text-[10px] font-heading font-bold uppercase bg-[#FEF9CF] text-[#0D0431] border border-[#0D0431] rounded-full shadow-[1px_1px_0_0_#0D0431]">
+                          <span className="px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase bg-amber-soft text-amber-ink border border-amber-line rounded-full">
                             Open
                           </span>
                         )}
 
                         {/* Estimated Impact */}
                         {action.estimatedImpact && (
-                          <span className="text-xs font-mono font-bold text-[#0D0431] ml-auto hidden sm:inline-block">
-                            Est: <strong className="text-[#896EE2]">+{action.estimatedImpact.min}–{action.estimatedImpact.max} pts</strong>
+                          <span className="text-xs font-mono text-ink-muted ml-auto hidden sm:inline-block">
+                            Est: <strong className="text-indigo-ink">+{action.estimatedImpact.min}–{action.estimatedImpact.max} pts</strong>
                           </span>
                         )}
                       </div>
 
                       {/* Title */}
-                      <h4 className={`text-sm font-heading font-bold tracking-tight break-words leading-snug ${
-                        isResolved ? "text-[#0D0431]/50 line-through" : "text-[#0D0431]"
+                      <h4 className={`text-sm font-heading font-semibold tracking-tight break-words leading-snug ${
+                        isResolved ? "text-ink-subtle line-through" : "text-ink"
                       }`}>
                         {action.title}
                       </h4>
 
                       {/* Short Description */}
-                      <p className="text-xs text-[#0D0431]/80 leading-relaxed font-sans font-medium break-words">
+                      <p className="text-xs text-ink-muted leading-relaxed font-sans break-words">
                         {action.description}
                       </p>
                     </div>
@@ -747,9 +737,9 @@ export default function ResumeActionCenter({
                       <button
                         type="button"
                         onClick={() => handleFixSingle(action)}
-                        className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 bg-[#FEDF6A] hover:bg-[#FFE995] active:translate-x-0.5 active:translate-y-0.5 border-2 border-[#0D0431] text-[#0D0431] font-heading font-bold rounded-xl text-xs shadow-[2px_2px_0_0_#0D0431] transition cursor-pointer"
+                        className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 bg-cta hover:bg-cta-hover text-cta-fg font-semibold rounded-lg text-xs transition-colors cursor-pointer"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-[#896EE2]" />
+                        <Sparkles className="w-3.5 h-3.5" />
                         <span>Apply Fix</span>
                       </button>
                     )}
@@ -757,7 +747,7 @@ export default function ResumeActionCenter({
                     <button
                       type="button"
                       onClick={() => handleToggleExpand(action.id)}
-                      className="p-1.5 text-[#0D0431] rounded-xl bg-white hover:bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition cursor-pointer"
+                      className="p-1.5 text-ink-muted hover:text-ink rounded-lg bg-surface-2 hover:bg-surface-hover border border-line hover:border-line-strong transition-colors cursor-pointer"
                       aria-label="Toggle details"
                     >
                       {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -772,42 +762,42 @@ export default function ResumeActionCenter({
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      className="border-t-2 border-[#0D0431] bg-[#FEF9CF]/40 p-4 sm:p-5 space-y-4"
+                      className="border-t border-line bg-surface-2/60 p-4 sm:p-5 space-y-4"
                     >
                       {/* Structured 4-Quadrant Analysis */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                        <div className="p-3.5 bg-white border-2 border-[#0D0431] rounded-2xl space-y-1 shadow-[2px_2px_0_0_#0D0431]">
-                          <span className="text-[10px] font-heading font-bold uppercase tracking-wider text-[#896EE2] block">
+                        <div className="p-3.5 bg-surface border border-line rounded-xl space-y-1">
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-indigo-ink block">
                             Modification
                           </span>
-                          <p className="text-[#0D0431] font-sans font-medium leading-relaxed">
+                          <p className="text-ink-muted font-sans leading-relaxed">
                             {action.what || action.title}
                           </p>
                         </div>
 
-                        <div className="p-3.5 bg-white border-2 border-[#0D0431] rounded-2xl space-y-1 shadow-[2px_2px_0_0_#0D0431]">
-                          <span className="text-[10px] font-heading font-bold uppercase tracking-wider text-[#F85B52] block">
+                        <div className="p-3.5 bg-surface border border-line rounded-xl space-y-1">
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-coral-ink block">
                             Current Limitation
                           </span>
-                          <p className="text-[#0D0431] font-sans font-medium leading-relaxed">
+                          <p className="text-ink-muted font-sans leading-relaxed">
                             {action.why || action.reason}
                           </p>
                         </div>
 
-                        <div className="p-3.5 bg-white border-2 border-[#0D0431] rounded-2xl space-y-1 shadow-[2px_2px_0_0_#0D0431]">
-                          <span className="text-[10px] font-heading font-bold uppercase tracking-wider text-[#0D0431] block">
+                        <div className="p-3.5 bg-surface border border-line rounded-xl space-y-1">
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-emerald-ink block">
                             Impact
                           </span>
-                          <p className="text-[#0D0431] font-sans font-medium leading-relaxed">
+                          <p className="text-ink-muted font-sans leading-relaxed">
                             {action.impactExplanation || "Increases recruiter ranking index and verified ATS score."}
                           </p>
                         </div>
 
-                        <div className="p-3.5 bg-white border-2 border-[#0D0431] rounded-2xl space-y-1 shadow-[2px_2px_0_0_#0D0431]">
-                          <span className="text-[10px] font-heading font-bold uppercase tracking-wider text-[#0D0431] block">
+                        <div className="p-3.5 bg-surface border border-line rounded-xl space-y-1">
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-ink-subtle block">
                             Implementation
                           </span>
-                          <p className="text-[#0D0431] font-sans font-medium leading-relaxed">
+                          <p className="text-ink-muted font-sans leading-relaxed">
                             {action.how || "Click 'Apply Fix' or 'Review' to preview and apply the suggested optimization."}
                           </p>
                         </div>
@@ -815,35 +805,35 @@ export default function ResumeActionCenter({
 
                       {/* Before vs After Visual Diff */}
                       {(action.currentText || action.suggestedText) && (
-                        <div className="space-y-2 pt-2 border-t-2 border-[#0D0431]">
-                          <span className="text-[10px] font-heading font-bold uppercase tracking-wider text-[#0D0431]/70 block">
+                        <div className="space-y-2 pt-3 border-t border-line">
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-ink-subtle block">
                             Comparative Formulation:
                           </span>
 
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             {/* Before */}
-                            <div className="p-3.5 bg-[#FFC5B7]/30 border-2 border-[#0D0431] rounded-2xl border-l-4 border-l-[#F85B52] space-y-1">
-                              <span className="text-[10px] font-heading font-bold uppercase text-[#F85B52] block">
+                            <div className="p-3.5 bg-coral-soft border border-coral-line rounded-xl border-l-4 border-l-coral-accent space-y-1">
+                              <span className="text-[10px] font-mono font-semibold uppercase text-coral-ink block">
                                 Original
                               </span>
-                              <p className="text-xs text-[#0D0431]/80 italic font-sans font-medium">
-                                "{action.currentText || "Vague phrasing or missing required sections."}"
+                              <p className="text-xs text-ink-muted italic font-sans">
+                                &ldquo;{action.currentText || "Vague phrasing or missing required sections."}&rdquo;
                               </p>
                             </div>
 
                             {/* After */}
-                            <div className="p-3.5 bg-[#D4FDF7] border-2 border-[#0D0431] rounded-2xl border-l-4 border-l-[#0D0431] space-y-1 shadow-[2px_2px_0_0_#0D0431]">
-                              <div className="flex items-center justify-between">
-                                <span className="text-[10px] font-heading font-bold uppercase text-[#0D0431] block">
+                            <div className="p-3.5 bg-emerald-soft border border-emerald-line rounded-xl border-l-4 border-l-emerald-accent space-y-1">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-[10px] font-mono font-semibold uppercase text-emerald-ink block">
                                   Recommended (XYZ Metric)
                                 </span>
                                 {action.metricAdded && (
-                                  <span className="text-[9px] font-mono font-bold bg-[#FEDF6A] text-[#0D0431] px-2 py-0.5 rounded-full border border-[#0D0431]">
+                                  <span className="text-[9px] font-mono font-semibold bg-amber-soft text-amber-ink px-2 py-0.5 rounded-full border border-amber-line">
                                     Metric: {action.metricAdded}
                                   </span>
                                 )}
                               </div>
-                              <p className="text-xs text-[#0D0431] font-bold font-sans">
+                              <p className="text-xs text-ink font-semibold font-sans">
                                 {action.suggestedText || "High impact accomplishment statement."}
                               </p>
                             </div>
@@ -857,7 +847,7 @@ export default function ResumeActionCenter({
                           <button
                             type="button"
                             onClick={() => handleSkipAction(action.id)}
-                            className="px-3.5 py-1.5 text-xs text-[#0D0431] font-heading font-bold bg-white hover:bg-[#FEF9CF] border-2 border-[#0D0431] rounded-xl shadow-[2px_2px_0_0_#0D0431] transition cursor-pointer"
+                            className="px-3.5 py-1.5 text-xs text-ink-muted hover:text-ink font-medium bg-surface hover:bg-surface-hover border border-line hover:border-line-strong rounded-lg transition-colors cursor-pointer"
                           >
                             {isSkipped ? "Restore Recommendation" : "Skip Recommendation"}
                           </button>
@@ -868,9 +858,9 @@ export default function ResumeActionCenter({
                             <button
                               type="button"
                               onClick={() => handleFixSingle(action)}
-                              className="px-4 py-1.5 bg-[#FEDF6A] hover:bg-[#FFE995] active:translate-x-0.5 active:translate-y-0.5 border-2 border-[#0D0431] text-[#0D0431] font-heading font-bold rounded-xl text-xs shadow-[2px_2px_0_0_#0D0431] transition flex items-center gap-1.5 cursor-pointer"
+                              className="px-4 py-1.5 bg-cta hover:bg-cta-hover text-cta-fg font-semibold rounded-lg text-xs transition-colors flex items-center gap-1.5 cursor-pointer"
                             >
-                              <Sparkles className="w-3.5 h-3.5 text-[#896EE2]" />
+                              <Sparkles className="w-3.5 h-3.5" />
                               <span>Apply Fix</span>
                             </button>
                           </div>
@@ -895,16 +885,16 @@ export default function ResumeActionCenter({
             exit={{ opacity: 0, y: 30 }}
             className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-full max-w-xl px-4"
           >
-            <div className="bg-[#0D0431] border-2 border-[#0D0431] shadow-[6px_6px_0_0_#FEDF6A] p-3.5 sm:p-4 rounded-3xl flex items-center justify-between gap-4 text-xs text-white">
+            <div className="bg-surface border border-line-strong shadow-[var(--gp-shadow-lg)] p-3.5 sm:p-4 rounded-2xl flex items-center justify-between gap-4 text-xs text-ink">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-2xl bg-[#FEDF6A] border-2 border-[#0D0431] flex items-center justify-center font-heading font-black text-sm text-[#0D0431] shadow-[1px_1px_0_0_#0D0431]">
+                <div className="w-9 h-9 rounded-xl bg-indigo-soft border border-indigo-line flex items-center justify-center font-mono font-bold text-sm text-indigo-ink">
                   {selectedIds.size}
                 </div>
                 <div>
-                  <div className="font-heading font-bold text-white text-xs">
+                  <div className="font-heading font-semibold text-ink text-xs">
                     {selectedIds.size} action{selectedIds.size !== 1 ? "s" : ""} selected
                   </div>
-                  <div className="text-[11px] text-[#9BFFED] font-mono font-bold">
+                  <div className="text-[11px] text-emerald-ink font-mono font-medium">
                     Estimated: +{estimatedMinGain}–{estimatedMaxGain} ATS pts
                   </div>
                 </div>
@@ -914,13 +904,13 @@ export default function ResumeActionCenter({
                 <button
                   type="button"
                   onClick={handleDeselectAll}
-                  className="px-3 py-1.5 text-white/80 hover:text-white font-heading font-bold transition cursor-pointer"
+                  className="px-3 py-1.5 text-ink-muted hover:text-ink font-medium transition-colors cursor-pointer"
                 >
                   Clear
                 </button>
                 <GpButton
                   onClick={handleFixSelected}
-                  variant="stacked-yellow"
+                  variant="stacked"
                   size="sm"
                 >
                   Apply Selected Fixes
@@ -934,28 +924,28 @@ export default function ResumeActionCenter({
       {/* 5. Review Changes & Manual Edit Modal */}
       <AnimatePresence>
         {previewModalOpen && (
-          <div className="fixed inset-0 bg-[#0D0431]/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-200">
+          <div className="fixed inset-0 bg-overlay backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-200">
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white border-2 border-[#0D0431] rounded-3xl max-w-3xl w-full shadow-[8px_8px_0_0_#0D0431] my-8 max-h-[90vh] flex flex-col overflow-hidden text-[#0D0431] animate-in zoom-in-95 duration-200"
+              className="bg-surface border border-line-strong rounded-2xl max-w-3xl w-full shadow-[var(--gp-shadow-lg)] my-8 max-h-[90vh] flex flex-col overflow-hidden text-ink animate-in zoom-in-95 duration-200"
             >
               {/* Modal Header */}
-              <div className="px-6 py-4 bg-[#FEF9CF] border-b-2 border-[#0D0431] flex items-center justify-between shrink-0">
+              <div className="px-6 py-4 bg-surface-2 border-b border-line flex items-center justify-between shrink-0">
                 <div className="space-y-0.5">
-                  <h3 className="text-sm font-heading font-black uppercase tracking-wider text-[#0D0431] flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-[#896EE2]" />
-                    Review & Edit Resume Optimizations
+                  <h3 className="text-sm font-mono font-semibold uppercase tracking-wider text-ink flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-indigo-ink" />
+                    Review &amp; Edit Resume Optimizations
                   </h3>
-                  <p className="text-xs text-[#0D0431]/70 font-sans font-medium">
+                  <p className="text-xs text-ink-muted font-sans">
                     Review suggested enhancements. You can edit text before confirming.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setPreviewModalOpen(false)}
-                  className="p-1.5 rounded-full border-2 border-[#0D0431] bg-white hover:bg-[#FFC5B7] text-[#0D0431] transition-all shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                  className="p-1.5 rounded-lg border border-line bg-surface hover:bg-coral-soft hover:border-coral-line hover:text-coral-ink text-ink-muted transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -966,16 +956,16 @@ export default function ResumeActionCenter({
                 {previewItems.map((item, idx) => (
                   <div
                     key={item.actionId || idx}
-                    className="p-4 bg-[#FEF9CF] border-2 border-[#0D0431] rounded-2xl space-y-3.5 shadow-[2px_2px_0_0_#0D0431]"
+                    className="p-4 bg-surface-2 border border-line rounded-xl space-y-3.5"
                   >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <GpBadge theme="light-purple" size="sm">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <GpBadge theme="indigo" size="sm">
                           {item.category}
                         </GpBadge>
-                        <h4 className="text-xs font-heading font-bold text-[#0D0431]">{item.title}</h4>
+                        <h4 className="text-xs font-heading font-semibold text-ink truncate">{item.title}</h4>
                       </div>
-                      <span className="text-[10px] font-mono font-bold text-[#896EE2]">
+                      <span className="text-[10px] font-mono font-semibold text-indigo-ink shrink-0">
                         Est: +{item.estimatedImpact?.min || 2}–{item.estimatedImpact?.max || 5} pts
                       </span>
                     </div>
@@ -983,11 +973,11 @@ export default function ResumeActionCenter({
                     {/* Original Before */}
                     {item.currentText && (
                       <div className="space-y-1">
-                        <span className="text-[10px] font-heading font-bold uppercase text-[#F85B52] block">
+                        <span className="text-[10px] font-mono font-semibold uppercase text-coral-ink block">
                           Original:
                         </span>
-                        <p className="text-xs text-[#0D0431]/80 italic pl-3 border-l-4 border-l-[#F85B52] bg-white/80 p-2.5 rounded-r-xl font-sans font-medium">
-                          "{item.currentText}"
+                        <p className="text-xs text-ink-muted italic pl-3 border-l-4 border-l-coral-accent bg-surface p-2.5 rounded-r-lg font-sans">
+                          &ldquo;{item.currentText}&rdquo;
                         </p>
                       </div>
                     )}
@@ -995,14 +985,14 @@ export default function ResumeActionCenter({
                     {/* Editable After */}
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-heading font-bold uppercase text-[#0D0431] flex items-center gap-1.5">
-                          <Edit3 className="w-3 h-3" />
+                        <span className="text-[10px] font-mono font-semibold uppercase text-ink flex items-center gap-1.5">
+                          <Edit3 className="w-3 h-3 text-indigo-ink" />
                           Recommended (Editable):
                         </span>
                         <button
                           type="button"
                           onClick={() => handleResetToSuggestion(item.actionId)}
-                          className="text-[10px] text-[#896EE2] hover:underline font-heading font-bold cursor-pointer"
+                          className="text-[10px] text-indigo-ink hover:underline font-medium cursor-pointer"
                         >
                           Reset to Suggestion
                         </button>
@@ -1012,7 +1002,7 @@ export default function ResumeActionCenter({
                         rows={3}
                         value={item.editableText}
                         onChange={(e) => handleUpdateEditableText(item.actionId, e.target.value)}
-                        className="w-full px-4 py-2.5 bg-white border-2 border-[#0D0431] rounded-xl text-xs text-[#0D0431] placeholder-[#0D0431]/40 focus:outline-none focus:bg-[#FEF9CF] transition resize-none font-sans font-medium leading-relaxed shadow-[2px_2px_0_0_#0D0431]"
+                        className="w-full px-4 py-2.5 bg-surface border border-line focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 rounded-xl text-xs text-ink placeholder:text-ink-subtle focus:outline-none transition resize-none font-sans leading-relaxed"
                       />
                     </div>
                   </div>
@@ -1020,8 +1010,8 @@ export default function ResumeActionCenter({
               </div>
 
               {/* Modal Footer */}
-              <div className="border-t-2 border-[#0D0431] px-6 py-4 bg-[#FEF9CF] flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
-                <div className="text-xs text-[#0D0431]/70 font-mono font-semibold">
+              <div className="border-t border-line px-6 py-4 bg-surface-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+                <div className="text-xs text-ink-muted font-mono">
                   {previewItems.length} optimization{previewItems.length !== 1 ? "s" : ""} will be merged into resume
                 </div>
 
@@ -1030,7 +1020,7 @@ export default function ResumeActionCenter({
                     type="button"
                     onClick={() => setPreviewModalOpen(false)}
                     disabled={isApplying}
-                    className="px-4 py-2 bg-white hover:bg-[#FEF9CF] border-2 border-[#0D0431] text-[#0D0431] rounded-xl text-xs font-heading font-bold shadow-[2px_2px_0_0_#0D0431] transition cursor-pointer"
+                    className="px-4 py-2 bg-surface hover:bg-surface-hover border border-line text-ink rounded-lg text-xs font-medium transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -1038,7 +1028,7 @@ export default function ResumeActionCenter({
                   <GpButton
                     onClick={handleConfirmApply}
                     disabled={isApplying}
-                    variant="stacked-yellow"
+                    variant="stacked"
                     size="md"
                   >
                     {isApplying ? (

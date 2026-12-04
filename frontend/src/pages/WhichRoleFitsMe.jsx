@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import gsap from "gsap";
 import {
@@ -45,7 +45,6 @@ import {
 } from "lucide-react";
 import { NODE_API_URL } from "@/config/api";
 import {
-  getCanonicalRoles,
   evaluateRoleFit,
   adoptTargetRole,
 } from "@/services/roleFitService";
@@ -54,8 +53,7 @@ import GpBadge from "@/components/gp/GpBadge";
 import GpButton from "@/components/gp/GpButton";
 
 export default function WhichRoleFitsMe() {
-  const navigate = useNavigate();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
   // Selected query params / deep link
   const initialInspectSlug = searchParams.get("inspect") || "";
@@ -257,62 +255,62 @@ export default function WhichRoleFitsMe() {
   return (
     <div
       ref={containerRef}
-      className="space-y-6 pb-20 font-sans text-[#17103D]"
+      className="space-y-6 pb-20 font-sans text-ink"
     >
       {/* ========================================================================= */}
       {/* 1. TOP HEADER & TELEMETRY SUMMARY */}
       {/* ========================================================================= */}
-      <div className="pb-4 border-b border-[#E2DEEC]">
+      <div className="pb-4 border-b border-line">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#17103D] text-[#FFD84D] flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-indigo-soft border border-indigo-line text-indigo-ink flex items-center justify-center shrink-0">
               <Compass className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-heading font-black text-[#17103D] tracking-tight flex items-center gap-2">
+                <h1 className="text-xl sm:text-2xl font-heading font-bold text-ink tracking-tight flex items-center gap-2">
                   Which Role Fits Me?
                 </h1>
-                <GpBadge theme="light-purple" size="sm">
+                <GpBadge theme="indigo" size="sm">
                   Multi-Evidence AI
                 </GpBadge>
               </div>
-              <p className="text-xs text-[#6F6A80] font-medium font-sans">
-                Transparent role discovery aligning your GitHub repos, LeetCode patterns, verified skills & resume keywords.
+              <p className="text-xs text-ink-muted font-medium font-sans">
+                Transparent role discovery aligning your GitHub repos, LeetCode patterns, verified skills &amp; resume keywords.
               </p>
             </div>
           </div>
 
           {/* Candidate Evidence Telemetry Pills */}
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <div className="px-3 py-1.5 rounded-xl bg-white border border-[#E2DEEC] shadow-sm flex items-center gap-2">
-              <Code2 className="w-3.5 h-3.5 text-[#6E44FF]" />
-              <span className="text-[#6F6A80] text-[11px] font-medium">LeetCode:</span>
-              <span className="font-bold text-[#17103D]">
+            <div className="px-3 py-1.5 rounded-lg bg-surface border border-line flex items-center gap-2">
+              <Code2 className="w-3.5 h-3.5 text-indigo-ink" />
+              <span className="text-ink-muted text-[11px] font-medium">LeetCode:</span>
+              <span className="font-mono font-semibold text-ink">
                 {evaluation.candidateSummary.leetcodeSolved} Solved
               </span>
             </div>
 
-            <div className="px-3 py-1.5 rounded-xl bg-white border border-[#E2DEEC] shadow-sm flex items-center gap-2">
-              <FolderGit2 className="w-3.5 h-3.5 text-[#1D58B5]" />
-              <span className="text-[#6F6A80] text-[11px] font-medium">GitHub:</span>
-              <span className="font-bold text-[#17103D]">
+            <div className="px-3 py-1.5 rounded-lg bg-surface border border-line flex items-center gap-2">
+              <FolderGit2 className="w-3.5 h-3.5 text-blue-ink" />
+              <span className="text-ink-muted text-[11px] font-medium">GitHub:</span>
+              <span className="font-mono font-semibold text-ink">
                 {evaluation.candidateSummary.githubReposCount} Repos
               </span>
             </div>
 
-            <div className="px-3 py-1.5 rounded-xl bg-white border border-[#E2DEEC] shadow-sm flex items-center gap-2">
-              <Layers className="w-3.5 h-3.5 text-[#0D7A68]" />
-              <span className="text-[#6F6A80] text-[11px] font-medium">Skills:</span>
-              <span className="font-bold text-[#17103D]">
+            <div className="px-3 py-1.5 rounded-lg bg-surface border border-line flex items-center gap-2">
+              <Layers className="w-3.5 h-3.5 text-emerald-ink" />
+              <span className="text-ink-muted text-[11px] font-medium">Skills:</span>
+              <span className="font-mono font-semibold text-ink">
                 {evaluation.candidateSummary.totalSkillsCount} Verified
               </span>
             </div>
 
-            <div className="px-3 py-1.5 rounded-xl bg-white border border-[#E2DEEC] shadow-sm flex items-center gap-2">
-              <FileText className="w-3.5 h-3.5 text-[#6E44FF]" />
-              <span className="text-[#6F6A80] text-[11px] font-medium">Resume ATS:</span>
-              <span className="font-bold text-[#17103D]">
+            <div className="px-3 py-1.5 rounded-lg bg-surface border border-line flex items-center gap-2">
+              <FileText className="w-3.5 h-3.5 text-indigo-ink" />
+              <span className="text-ink-muted text-[11px] font-medium">Resume ATS:</span>
+              <span className="font-mono font-semibold text-ink">
                 {evaluation.candidateSummary.resumeScore}%
               </span>
             </div>
@@ -326,19 +324,19 @@ export default function WhichRoleFitsMe() {
         {/* ========================================================================= */}
         {evaluation.hasLowData && (
           <GpCard
-            theme="light-yellow"
+            theme="amber"
             shadow="default"
             className="gsap-fade-in p-5 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-[#0D0431] flex items-center justify-center shrink-0">
-                <AlertTriangle className="w-5 h-5 text-[#0D0431]" />
+              <div className="w-10 h-10 rounded-xl bg-surface border border-amber-line text-amber-ink flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="text-sm font-heading font-black text-[#0D0431]">
+                <h4 className="text-sm font-heading font-semibold text-ink">
                   Sparse Profile Data Detected
                 </h4>
-                <p className="text-xs text-[#0D0431]/80 font-medium">
+                <p className="text-xs text-ink-muted">
                   Connect your GitHub repositories, LeetCode profile, and add self-assessed skills to get 100% accurate evidence matching without estimated fallbacks.
                 </p>
               </div>
@@ -346,7 +344,7 @@ export default function WhichRoleFitsMe() {
             <div className="flex items-center gap-2 shrink-0">
               <GpButton
                 to="/app/profile"
-                variant="stacked-yellow"
+                variant="stacked"
                 size="sm"
                 icon={true}
               >
@@ -361,27 +359,27 @@ export default function WhichRoleFitsMe() {
         {/* ========================================================================= */}
         {topRole && (
           <GpCard
-            theme="light-purple"
+            theme="surface"
             shadow="lg"
-            className="gsap-fade-in p-6 sm:p-8 rounded-3xl relative overflow-hidden"
+            className="gsap-fade-in p-6 sm:p-8 rounded-2xl relative overflow-hidden border-indigo-line bg-gradient-to-b from-indigo-soft/40 to-surface"
           >
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               {/* Left Details */}
               <div className="space-y-4 max-w-2xl">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <GpBadge theme="yellow" size="md">
+                  <GpBadge theme="amber" size="md">
                     <span className="flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" />
                       TOP CAREER FIT
                     </span>
                   </GpBadge>
 
-                  <span className="px-3 py-0.5 rounded-full bg-white text-[#0D0431] font-mono text-xs font-bold border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
+                  <span className="px-3 py-0.5 rounded-full bg-surface-2 text-ink font-mono text-xs font-medium border border-line">
                     {topRole.category}
                   </span>
 
                   {topRole.isCurrentTarget && (
-                    <GpBadge theme="mint" size="md">
+                    <GpBadge theme="emerald" size="md">
                       <span className="flex items-center gap-1">
                         <Check className="w-3.5 h-3.5" /> Current Platform Target
                       </span>
@@ -390,17 +388,17 @@ export default function WhichRoleFitsMe() {
                 </div>
 
                 <div>
-                  <h2 className="text-2xl sm:text-4xl font-heading font-black text-[#0D0431] tracking-tight">
+                  <h2 className="text-2xl sm:text-4xl font-heading font-bold text-ink tracking-tight">
                     {topRole.title}
                   </h2>
-                  <p className="text-sm text-[#0D0431]/85 font-medium mt-1.5 leading-relaxed">
+                  <p className="text-sm text-ink-muted mt-1.5 leading-relaxed">
                     {topRole.summary}
                   </p>
                 </div>
 
                 {/* Evidence highlights */}
                 <div className="space-y-2 pt-1">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#0D0431]/70 font-bold">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-ink-muted font-semibold">
                     Strongest Evidence Signals
                   </span>
                   {topRole.strongMatchingEvidence.length > 0 ? (
@@ -408,35 +406,35 @@ export default function WhichRoleFitsMe() {
                       {topRole.strongMatchingEvidence.slice(0, 4).map((item, idx) => (
                         <div
                           key={idx}
-                          className="flex items-center gap-2 text-xs font-bold text-[#0D0431] bg-white px-3 py-2 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]"
+                          className="flex items-center gap-2 text-xs font-medium text-ink bg-surface px-3 py-2 rounded-lg border border-line"
                         >
-                          <div className="w-4 h-4 rounded-md bg-[#D4FDF7] border border-[#0D0431] flex items-center justify-center shrink-0">
-                            <Check className="w-3 h-3 text-[#0D0431]" />
+                          <div className="w-4 h-4 rounded bg-emerald-soft border border-emerald-line text-emerald-ink flex items-center justify-center shrink-0">
+                            <Check className="w-3 h-3" />
                           </div>
                           <span className="truncate">{item}</span>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <div className="text-xs font-bold text-[#0D0431]/80 bg-white px-3.5 py-2.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
+                    <div className="text-xs text-ink-muted bg-surface px-3.5 py-2.5 rounded-lg border border-line">
                       No verified signals yet — connect your GitHub, LeetCode, or add skills in profile.
                     </div>
                   )}
                 </div>
 
                 {/* Compensation & Industry Info */}
-                <div className="flex flex-wrap items-center gap-3 text-xs pt-2">
-                  <div className="flex items-center gap-1.5 bg-[#FEF9CF] px-3 py-1.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-[#0D0431]">
-                    <Briefcase className="w-3.5 h-3.5 text-[#0D0431]" />
-                    <span className="font-medium">Avg Package:</span>
-                    <span className="font-heading font-black text-[#0D0431]">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs pt-2">
+                  <div className="flex items-center gap-1.5 bg-surface-2 px-3 py-1.5 rounded-lg border border-line text-ink">
+                    <Briefcase className="w-3.5 h-3.5 text-amber-ink" />
+                    <span className="text-ink-muted">Avg Package:</span>
+                    <span className="font-mono font-semibold text-ink">
                       {topRole.avgCompensation.inrRange}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-[#0D0431]">
-                    <Building2 className="w-3.5 h-3.5 text-[#0D0431]" />
-                    <span className="font-medium">Hiring:</span>
-                    <span className="font-bold text-[#0D0431]">
+                  <div className="flex items-center gap-1.5 bg-surface-2 px-3 py-1.5 rounded-lg border border-line text-ink">
+                    <Building2 className="w-3.5 h-3.5 text-indigo-ink" />
+                    <span className="text-ink-muted">Hiring:</span>
+                    <span className="font-medium text-ink">
                       {topRole.topHiringCompanies.slice(0, 4).join(", ")}
                     </span>
                   </div>
@@ -444,31 +442,31 @@ export default function WhichRoleFitsMe() {
               </div>
 
               {/* Right: Big Score Gauge & Action CTAs */}
-              <div className="flex flex-col sm:flex-row lg:flex-col items-center justify-center gap-4 bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] p-6 rounded-3xl shrink-0 min-w-[260px] text-center">
+              <div className="flex flex-col sm:flex-row lg:flex-col items-center justify-center gap-4 bg-surface border border-line shadow-[var(--gp-shadow-md)] p-6 rounded-2xl shrink-0 min-w-[260px] text-center">
                 <div className="relative flex items-center justify-center">
-                  <div className="w-24 h-24 rounded-full border-4 border-[#0D0431] bg-[#FEDF6A] shadow-[3px_3px_0_0_#0D0431] flex flex-col items-center justify-center">
-                    <span className="text-3xl font-heading font-black text-[#0D0431] leading-none">
+                  <div className="w-24 h-24 rounded-full border-2 border-indigo-line bg-indigo-soft flex flex-col items-center justify-center">
+                    <span className="text-3xl font-mono font-bold text-indigo-ink leading-none">
                       {topRole.matchScore}%
                     </span>
-                    <span className="text-[10px] font-mono font-bold text-[#0D0431] uppercase tracking-wider mt-1">
+                    <span className="text-[10px] font-mono font-semibold text-ink-muted uppercase tracking-wider mt-1">
                       Match
                     </span>
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <div className="text-xs font-bold text-[#0D0431] bg-[#FEF9CF] px-3 py-1 rounded-full border-2 border-[#0D0431]">
+                  <div className="text-xs font-medium text-ink bg-surface-2 px-3 py-1 rounded-full border border-line">
                     {topRole.matchGrade}
                   </div>
-                  <p className="text-[11px] text-[#0D0431]/70 font-medium">
+                  <p className="text-[11px] text-ink-muted">
                     Calculated from 5 verified evidence tiers
                   </p>
                 </div>
 
-                <div className="flex flex-col w-full gap-2.5 pt-1">
+                <div className="flex flex-col w-full gap-2 pt-1">
                   <GpButton
                     onClick={() => setInspectedRole(topRole)}
-                    variant="stacked-yellow"
+                    variant="indigo"
                     size="sm"
                     fullWidth
                     icon={true}
@@ -485,12 +483,12 @@ export default function WhichRoleFitsMe() {
                       icon={false}
                     >
                       <span className="flex items-center justify-center gap-1.5">
-                        <Target className="w-3.5 h-3.5 text-[#0D0431]" />
+                        <Target className="w-3.5 h-3.5 text-indigo-ink" />
                         <span>Make This My Target</span>
                       </span>
                     </GpButton>
                   ) : (
-                    <div className="text-[11px] font-mono font-bold text-[#0D0431] bg-[#D4FDF7] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-xl flex items-center justify-center gap-1 py-1.5">
+                    <div className="text-[11px] font-mono font-semibold text-emerald-ink bg-emerald-soft border border-emerald-line rounded-lg flex items-center justify-center gap-1 py-1.5">
                       <Check className="w-3.5 h-3.5" /> Active Platform Target
                     </div>
                   )}
@@ -504,9 +502,9 @@ export default function WhichRoleFitsMe() {
         {/* 4. CONTROLS, SEARCH, AND MODE SELECTORS */}
         {/* ========================================================================= */}
         <GpCard
-          theme="white"
+          theme="surface"
           shadow="default"
-          className="gsap-fade-in flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-2xl"
+          className="gsap-fade-in flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-xl"
         >
           {/* Category Tabs */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
@@ -516,10 +514,10 @@ export default function WhichRoleFitsMe() {
                 <button
                   key={cat.id}
                   onClick={() => setActiveCategoryFilter(cat.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors border cursor-pointer ${
                     isActive
-                      ? "bg-[#0D0431] text-[#FEF9CF]"
-                      : "bg-[#FEF9CF] text-[#0D0431] hover:bg-[#FEDF6A] hover:-translate-y-0.5"
+                      ? "bg-cta text-cta-fg border-transparent font-semibold"
+                      : "bg-surface-2 text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
                   }`}
                 >
                   {cat.label}
@@ -531,18 +529,18 @@ export default function WhichRoleFitsMe() {
           {/* Right Actions: Search & Compare Mode Trigger */}
           <div className="flex items-center gap-3">
             <div className="relative flex-1 sm:w-60">
-              <Search className="w-4 h-4 text-[#0D0431]/60 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 placeholder="Search roles or skills..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-white border-2 border-[#0D0431] rounded-xl pl-9 pr-3 py-1.5 text-xs text-[#0D0431] font-bold placeholder-[#0D0431]/40 shadow-[2px_2px_0_0_#0D0431] focus:outline-none focus:bg-[#FEF9CF] transition-colors"
+                className="w-full bg-surface-2 border border-line rounded-lg pl-9 pr-3 py-1.5 text-xs text-ink font-medium placeholder:text-ink-subtle focus:outline-none focus:bg-surface focus:border-indigo-accent transition-colors"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#0D0431]/60 hover:text-[#0D0431]"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-ink cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -560,15 +558,15 @@ export default function WhichRoleFitsMe() {
                 }
                 setIsCompareMode(!isCompareMode);
               }}
-              variant={isCompareMode ? "stacked-yellow" : "secondary"}
+              variant={isCompareMode ? "indigo" : "secondary"}
               size="sm"
               icon={false}
             >
-              <span className="flex items-center gap-1.5 font-bold">
+              <span className="flex items-center gap-1.5 font-semibold">
                 <Columns className="w-3.5 h-3.5" />
                 <span>{isCompareMode ? "Exit Compare" : "Compare Roles"}</span>
                 {compareList.length > 0 && (
-                  <span className="w-4 h-4 rounded-full bg-[#0D0431] text-[#FEF9CF] text-[10px] flex items-center justify-center font-bold font-mono">
+                  <span className="w-4 h-4 rounded-full bg-indigo-soft text-indigo-ink border border-indigo-line text-[10px] flex items-center justify-center font-bold font-mono">
                     {compareList.length}
                   </span>
                 )}
@@ -582,62 +580,62 @@ export default function WhichRoleFitsMe() {
         {/* ========================================================================= */}
         {isCompareMode ? (
           <section className="gsap-fade-in space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between flex-wrap gap-2">
               <div>
-                <h3 className="text-xl font-heading font-black text-[#0D0431] flex items-center gap-2">
-                  <Columns className="w-5 h-5 text-[#0D0431]" />
+                <h3 className="text-lg font-heading font-semibold text-ink flex items-center gap-2">
+                  <Columns className="w-5 h-5 text-indigo-ink" />
                   Side-by-Side Role Alignment Matrix
                 </h3>
-                <p className="text-xs text-[#0D0431]/80 font-medium">
-                  Comparing {comparedRoles.length} target career tracks across hiring bars, skill gaps, compensation & readiness.
+                <p className="text-xs text-ink-muted">
+                  Comparing {comparedRoles.length} target career tracks across hiring bars, skill gaps, compensation &amp; readiness.
                 </p>
               </div>
-              <div className="text-xs text-[#0D0431] font-mono font-bold bg-[#FEDF6A] px-3 py-1 rounded-full border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
+              <div className="text-xs text-amber-ink font-mono font-semibold bg-amber-soft px-3 py-1 rounded-full border border-amber-line">
                 Select 2 or 3 roles to compare
               </div>
             </div>
 
             {comparedRoles.length === 0 ? (
               <GpCard
-                theme="white"
+                theme="surface"
                 shadow="default"
-                className="p-8 rounded-2xl text-center text-[#0D0431]/70 font-bold text-xs"
+                className="p-8 rounded-xl text-center text-ink-muted font-medium text-xs"
               >
                 No roles selected for comparison. Pick 2-3 roles from the grid below.
               </GpCard>
             ) : (
               <GpCard
-                theme="white"
+                theme="surface"
                 shadow="lg"
-                className="overflow-x-auto rounded-3xl p-0"
+                className="overflow-x-auto rounded-2xl p-0"
               >
                 <table className="w-full text-left border-collapse min-w-[700px]">
                   <thead>
-                    <tr className="border-b-2 border-[#0D0431] bg-[#FEF9CF]">
-                      <th className="p-4 text-xs font-heading font-black text-[#0D0431] w-1/4 uppercase tracking-wider">
+                    <tr className="border-b border-line bg-surface-2">
+                      <th className="p-4 text-xs font-mono font-semibold text-ink-muted w-1/4 uppercase tracking-wider">
                         Dimension / Criteria
                       </th>
                       {comparedRoles.map((role) => (
                         <th
                           key={role.id}
-                          className="p-4 text-xs text-[#0D0431] font-bold w-1/3 border-l-2 border-[#0D0431] bg-[#FEDF6A]/40"
+                          className="p-4 text-xs text-ink font-semibold w-1/3 border-l border-line bg-surface-2/60"
                         >
-                          <div className="flex items-center justify-between">
-                            <span className="text-sm font-heading font-black">{role.title}</span>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-heading font-semibold">{role.title}</span>
                             <button
                               onClick={() => toggleRoleCompare(role.id)}
-                              className="w-6 h-6 rounded-full bg-white border-2 border-[#0D0431] text-[#0D0431] hover:bg-[#FFC5B7] flex items-center justify-center cursor-pointer shadow-[1px_1px_0_0_#0D0431]"
+                              className="w-6 h-6 rounded-full bg-surface border border-line text-ink-muted hover:bg-coral-soft hover:text-coral-ink hover:border-coral-line flex items-center justify-center cursor-pointer transition-colors"
                               title="Remove from comparison"
                             >
                               <X className="w-3.5 h-3.5" />
                             </button>
                           </div>
                           <div className="flex items-center gap-2 mt-1.5">
-                            <span className="text-[11px] font-heading font-black px-2.5 py-0.5 rounded-full bg-[#FEDF6A] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
+                            <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-amber-soft text-amber-ink border border-amber-line">
                               {role.matchScore}% Match
                             </span>
                             {role.isCurrentTarget && (
-                              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#E4CDFB] text-[#0D0431] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
+                              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-indigo-soft text-indigo-ink border border-indigo-line">
                                 Current Target
                               </span>
                             )}
@@ -646,26 +644,26 @@ export default function WhichRoleFitsMe() {
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y-2 divide-[#0D0431] text-xs">
+                  <tbody className="divide-y divide-line text-xs">
                     {/* Overall Match Score */}
-                    <tr className="hover:bg-[#FEF9CF]/40">
-                      <td className="p-4 font-bold text-[#0D0431] font-heading">
+                    <tr className="hover:bg-surface-hover/40">
+                      <td className="p-4 font-semibold text-ink font-heading">
                         Composite Match Score
                       </td>
                       {comparedRoles.map((role) => (
-                        <td key={role.id} className="p-4 border-l-2 border-[#0D0431]">
+                        <td key={role.id} className="p-4 border-l border-line">
                           <div className="flex items-center gap-3">
-                            <div className="flex-1 bg-white rounded-full h-3 overflow-hidden border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431]">
+                            <div className="flex-1 bg-surface-2 rounded-full h-2 overflow-hidden border border-line">
                               <div
-                                className="bg-[#FEDF6A] h-full rounded-full transition-all"
+                                className="bg-indigo-accent h-full rounded-full transition-all"
                                 style={{ width: `${role.matchScore}%` }}
                               />
                             </div>
-                            <span className="font-heading font-black text-[#0D0431] text-base">
+                            <span className="font-mono font-bold text-ink text-base">
                               {role.matchScore}%
                             </span>
                           </div>
-                          <span className="text-[11px] text-[#0D0431]/70 font-bold mt-1 inline-block">
+                          <span className="text-[11px] text-ink-muted mt-1 inline-block">
                             {role.matchGrade}
                           </span>
                         </td>
@@ -673,27 +671,27 @@ export default function WhichRoleFitsMe() {
                     </tr>
 
                     {/* Verified Strengths / Evidence */}
-                    <tr className="hover:bg-[#FEF9CF]/40">
-                      <td className="p-4 font-bold text-[#0D0431] font-heading">
+                    <tr className="hover:bg-surface-hover/40">
+                      <td className="p-4 font-semibold text-ink font-heading">
                         Strongest Matching Signals
                       </td>
                       {comparedRoles.map((role) => (
                         <td
                           key={role.id}
-                          className="p-4 border-l-2 border-[#0D0431] space-y-1.5"
+                          className="p-4 border-l border-line space-y-1.5"
                         >
                           {role.strongMatchingEvidence.length > 0 ? (
                             role.strongMatchingEvidence.map((ev, i) => (
                               <div
                                 key={i}
-                                className="flex items-start gap-1.5 text-[#0D0431] font-medium bg-[#D4FDF7] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] p-1.5 rounded-xl text-xs"
+                                className="flex items-start gap-1.5 text-ink font-medium bg-emerald-soft/60 border border-emerald-line p-2 rounded-lg text-xs"
                               >
-                                <CheckCircle2 className="w-3.5 h-3.5 text-[#0D0431] shrink-0 mt-0.5" />
+                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-ink shrink-0 mt-0.5" />
                                 <span className="leading-tight">{ev}</span>
                               </div>
                             ))
                           ) : (
-                            <span className="text-[#0D0431]/70 text-[11px] font-bold bg-white px-2.5 py-1.5 rounded-xl border border-[#0D0431] inline-block">
+                            <span className="text-ink-muted text-[11px] bg-surface-2 px-2.5 py-1.5 rounded-lg border border-line inline-block">
                               No verified signals
                             </span>
                           )}
@@ -702,29 +700,29 @@ export default function WhichRoleFitsMe() {
                     </tr>
 
                     {/* Skill Gaps */}
-                    <tr className="hover:bg-[#FEF9CF]/40">
-                      <td className="p-4 font-bold text-[#0D0431] font-heading">
+                    <tr className="hover:bg-surface-hover/40">
+                      <td className="p-4 font-semibold text-ink font-heading">
                         Critical Skill Gaps
                       </td>
                       {comparedRoles.map((role) => (
                         <td
                           key={role.id}
-                          className="p-4 border-l-2 border-[#0D0431] space-y-1.5"
+                          className="p-4 border-l border-line space-y-1.5"
                         >
                           {role.missingSkills.length > 0 ? (
                             role.missingSkills.map((gap, i) => (
                               <div
                                 key={i}
-                                className="flex items-center justify-between text-[#0D0431] bg-[#FFC5B7] px-2.5 py-1 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] font-bold"
+                                className="flex items-center justify-between text-ink bg-coral-soft/60 px-2.5 py-1 rounded-lg border border-coral-line font-medium"
                               >
                                 <span>{gap.skill}</span>
-                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white text-[#0D0431] border border-[#0D0431]">
+                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface text-coral-ink border border-coral-line">
                                   {gap.priority}
                                 </span>
                               </div>
                             ))
                           ) : (
-                            <span className="text-[#0D0431] text-[11px] font-bold bg-[#D4FDF7] px-3 py-1.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center gap-1.5">
+                            <span className="text-emerald-ink text-[11px] font-medium bg-emerald-soft px-3 py-1.5 rounded-lg border border-emerald-line flex items-center gap-1.5">
                               <Check className="w-3.5 h-3.5" />
                               All core benchmark skills verified
                             </span>
@@ -734,16 +732,16 @@ export default function WhichRoleFitsMe() {
                     </tr>
 
                     {/* LeetCode & Problem Solving Bar */}
-                    <tr className="hover:bg-[#FEF9CF]/40">
-                      <td className="p-4 font-bold text-[#0D0431] font-heading">
-                        DSA & Algorithmic Bar
+                    <tr className="hover:bg-surface-hover/40">
+                      <td className="p-4 font-semibold text-ink font-heading">
+                        DSA &amp; Algorithmic Bar
                       </td>
                       {comparedRoles.map((role) => (
-                        <td key={role.id} className="p-4 border-l-2 border-[#0D0431]">
-                          <div className="font-heading font-black text-[#0D0431] text-sm">
+                        <td key={role.id} className="p-4 border-l border-line">
+                          <div className="font-mono font-semibold text-ink text-sm">
                             {role.targetDsaSolvedCount}+ Target Solved
                           </div>
-                          <div className="text-[11px] text-[#0D0431]/80 mt-0.5 font-medium">
+                          <div className="text-[11px] text-ink-muted mt-0.5">
                             Focus: {role.idealCoursework[0] || "Advanced Algorithms"}
                           </div>
                         </td>
@@ -751,16 +749,16 @@ export default function WhichRoleFitsMe() {
                     </tr>
 
                     {/* Average Compensation */}
-                    <tr className="hover:bg-[#FEF9CF]/40">
-                      <td className="p-4 font-bold text-[#0D0431] font-heading">
+                    <tr className="hover:bg-surface-hover/40">
+                      <td className="p-4 font-semibold text-ink font-heading">
                         Compensation Benchmark
                       </td>
                       {comparedRoles.map((role) => (
-                        <td key={role.id} className="p-4 border-l-2 border-[#0D0431]">
-                          <div className="font-heading font-black text-[#0D0431] text-base">
+                        <td key={role.id} className="p-4 border-l border-line">
+                          <div className="font-mono font-semibold text-ink text-base">
                             {role.avgCompensation.inrRange}
                           </div>
-                          <div className="text-[10px] text-[#0D0431]/70 font-medium">
+                          <div className="text-[10px] text-ink-muted">
                             Entry: {role.avgCompensation.entryLevel} • Senior: {role.avgCompensation.seniorLevel}
                           </div>
                         </td>
@@ -768,12 +766,12 @@ export default function WhichRoleFitsMe() {
                     </tr>
 
                     {/* Top Hiring Companies */}
-                    <tr className="hover:bg-[#FEF9CF]/40">
-                      <td className="p-4 font-bold text-[#0D0431] font-heading">
+                    <tr className="hover:bg-surface-hover/40">
+                      <td className="p-4 font-semibold text-ink font-heading">
                         Top Hiring Employers
                       </td>
                       {comparedRoles.map((role) => (
-                        <td key={role.id} className="p-4 border-l-2 border-[#0D0431] text-[#0D0431] font-bold">
+                        <td key={role.id} className="p-4 border-l border-line text-ink font-medium">
                           {role.topHiringCompanies.slice(0, 5).join(" • ")}
                         </td>
                       ))}
@@ -781,13 +779,13 @@ export default function WhichRoleFitsMe() {
 
                     {/* Actions */}
                     <tr>
-                      <td className="p-4 font-bold text-[#0D0431] font-heading">
-                        Target Adoption & Actions
+                      <td className="p-4 font-semibold text-ink font-heading">
+                        Target Adoption &amp; Actions
                       </td>
                       {comparedRoles.map((role) => (
                         <td
                           key={role.id}
-                          className="p-4 border-l-2 border-[#0D0431] space-y-2"
+                          className="p-4 border-l border-line space-y-2"
                         >
                           <GpButton
                             onClick={() => setInspectedRole(role)}
@@ -801,7 +799,7 @@ export default function WhichRoleFitsMe() {
                           {!role.isCurrentTarget ? (
                             <GpButton
                               onClick={() => setConfirmAdoptRole(role)}
-                              variant="stacked-yellow"
+                              variant="indigo"
                               size="sm"
                               fullWidth
                               icon={false}
@@ -812,7 +810,7 @@ export default function WhichRoleFitsMe() {
                               </span>
                             </GpButton>
                           ) : (
-                            <div className="text-[11px] font-mono font-bold text-[#0D0431] bg-[#D4FDF7] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] rounded-xl text-center flex items-center justify-center gap-1 py-1.5">
+                            <div className="text-[11px] font-mono font-semibold text-emerald-ink bg-emerald-soft border border-emerald-line rounded-lg text-center flex items-center justify-center gap-1 py-1.5">
                               <Check className="w-3.5 h-3.5" />
                               Active Target
                             </div>
@@ -831,14 +829,14 @@ export default function WhichRoleFitsMe() {
         {/* 6. RANKED BEST ROLE MATCHES GRID (ALL 9 ROLES) */}
         {/* ========================================================================= */}
         <section className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
-              <Award className="w-5 h-5 text-[#0D0431]" />
-              <h3 className="text-lg sm:text-xl font-heading font-black text-[#0D0431] tracking-tight">
+              <Award className="w-5 h-5 text-indigo-ink" />
+              <h3 className="text-lg sm:text-xl font-heading font-bold text-ink tracking-tight">
                 Ranked Best Role Matches ({filteredRoles.length})
               </h3>
             </div>
-            <GpBadge theme="light-purple" size="sm">
+            <GpBadge theme="indigo" size="sm">
               Sorted by Multi-Evidence %
             </GpBadge>
           </div>
@@ -849,44 +847,44 @@ export default function WhichRoleFitsMe() {
                 index === 0 && activeCategoryFilter === "all" && !searchQuery;
               const isCheckedForCompare = compareList.includes(role.id);
 
-              const cardTheme = isTop
-                ? "light-yellow"
+              const cardAccentBorder = isTop
+                ? "border-amber-line"
                 : index === 1
-                ? "light-purple"
+                ? "border-indigo-line"
                 : index === 2
-                ? "light-green"
-                : "white";
+                ? "border-emerald-line"
+                : "";
 
               return (
                 <GpCard
                   key={role.id}
-                  theme={cardTheme}
+                  theme="surface"
                   shadow="default"
                   hoverEffect
-                  className="gsap-fade-in p-5 rounded-3xl flex flex-col justify-between"
+                  className={`gsap-fade-in p-5 rounded-2xl flex flex-col justify-between ${cardAccentBorder}`}
                 >
                   {/* Card Header */}
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-heading font-black text-xs text-[#0D0431] bg-white px-2 py-0.5 rounded-md border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431]">
+                        <span className="font-mono font-bold text-xs text-ink bg-surface-2 px-2 py-0.5 rounded-md border border-line">
                           #{index + 1}
                         </span>
                         {isTop ? (
-                          <GpBadge theme="yellow" size="sm">
+                          <GpBadge theme="amber" size="sm">
                             Top Match
                           </GpBadge>
                         ) : index === 1 ? (
-                          <GpBadge theme="light-purple" size="sm">
+                          <GpBadge theme="indigo" size="sm">
                             Rank 2
                           </GpBadge>
                         ) : index === 2 ? (
-                          <GpBadge theme="mint" size="sm">
+                          <GpBadge theme="emerald" size="sm">
                             Rank 3
                           </GpBadge>
                         ) : null}
 
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-white text-[#0D0431] border-2 border-[#0D0431]">
+                        <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-surface-2 text-ink-muted border border-line">
                           {role.category}
                         </span>
                       </div>
@@ -897,10 +895,10 @@ export default function WhichRoleFitsMe() {
                           e.stopPropagation();
                           toggleRoleCompare(role.id);
                         }}
-                        className={`p-1.5 rounded-xl border-2 border-[#0D0431] transition-all cursor-pointer shadow-[2px_2px_0_0_#0D0431] ${
+                        className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                           isCheckedForCompare
-                            ? "bg-[#0D0431] text-[#FEF9CF]"
-                            : "bg-white text-[#0D0431] hover:bg-[#FEDF6A]"
+                            ? "bg-cta text-cta-fg border-transparent"
+                            : "bg-surface-2 text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
                         }`}
                         title={
                           isCheckedForCompare
@@ -917,28 +915,28 @@ export default function WhichRoleFitsMe() {
                     </div>
 
                     <div>
-                      <div className="flex items-center justify-between">
-                        <h4 className="text-lg font-heading font-black text-[#0D0431]">
+                      <div className="flex items-center justify-between gap-2">
+                        <h4 className="text-lg font-heading font-semibold text-ink">
                           {role.title}
                         </h4>
-                        <span className="text-2xl font-heading font-black text-[#0D0431]">
+                        <span className="text-2xl font-mono font-bold text-indigo-ink shrink-0">
                           {role.matchScore}%
                         </span>
                       </div>
-                      <p className="text-xs text-[#0D0431]/80 font-medium mt-1 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-ink-muted mt-1 line-clamp-2 leading-relaxed">
                         {role.summary}
                       </p>
                     </div>
 
                     {/* Match Score Progress Bar */}
                     <div className="space-y-1">
-                      <div className="flex items-center justify-between text-[11px] font-mono font-bold">
-                        <span className="text-[#0D0431]/70">Alignment Bar</span>
-                        <span className="text-[#0D0431] font-heading">{role.matchGrade}</span>
+                      <div className="flex items-center justify-between text-[11px] font-mono">
+                        <span className="text-ink-muted">Alignment Bar</span>
+                        <span className="text-ink font-semibold">{role.matchGrade}</span>
                       </div>
-                      <div className="w-full bg-white h-2 rounded-full overflow-hidden border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431]">
+                      <div className="w-full bg-surface-2 h-2 rounded-full overflow-hidden border border-line">
                         <div
-                          className="bg-[#FEDF6A] h-full rounded-full transition-all duration-500"
+                          className="bg-indigo-accent h-full rounded-full transition-all duration-500"
                           style={{ width: `${role.matchScore}%` }}
                         />
                       </div>
@@ -946,7 +944,7 @@ export default function WhichRoleFitsMe() {
 
                     {/* Key Matching Evidence */}
                     <div className="space-y-1.5 pt-1">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#0D0431]/70 font-bold">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-ink-subtle font-semibold">
                         Key Alignment Signals
                       </span>
                       <div className="space-y-1">
@@ -954,16 +952,16 @@ export default function WhichRoleFitsMe() {
                           role.strongMatchingEvidence.slice(0, 2).map((ev, i) => (
                             <div
                               key={i}
-                              className="flex items-center gap-1.5 text-xs font-bold text-[#0D0431] bg-white px-2.5 py-1.5 rounded-xl border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431] truncate"
+                              className="flex items-center gap-1.5 text-xs font-medium text-ink bg-surface-2 px-2.5 py-1.5 rounded-lg border border-line truncate"
                             >
-                              <div className="w-3.5 h-3.5 rounded-md bg-[#D4FDF7] border border-[#0D0431] flex items-center justify-center shrink-0">
-                                <Check className="w-2.5 h-2.5 text-[#0D0431]" />
+                              <div className="w-3.5 h-3.5 rounded bg-emerald-soft border border-emerald-line text-emerald-ink flex items-center justify-center shrink-0">
+                                <Check className="w-2.5 h-2.5" />
                               </div>
                               <span className="truncate">{ev}</span>
                             </div>
                           ))
                         ) : (
-                          <div className="text-[11px] font-bold text-[#0D0431]/60 bg-white px-2.5 py-1.5 rounded-xl border border-[#0D0431]/40 truncate">
+                          <div className="text-[11px] text-ink-muted bg-surface-2 px-2.5 py-1.5 rounded-lg border border-line truncate">
                             0 verified signals
                           </div>
                         )}
@@ -973,14 +971,14 @@ export default function WhichRoleFitsMe() {
                     {/* Gaps Preview */}
                     {role.missingSkills.length > 0 && (
                       <div className="pt-1">
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#0D0431]/70 font-bold">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-ink-subtle font-semibold">
                           Priority Gaps ({role.missingSkills.length})
                         </span>
                         <div className="flex flex-wrap gap-1 mt-1">
                           {role.missingSkills.slice(0, 3).map((gap, i) => (
                             <span
                               key={i}
-                              className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-[#FFC5B7] text-[#0D0431] border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431]"
+                              className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-coral-soft text-coral-ink border border-coral-line"
                             >
                               {gap.skill}
                             </span>
@@ -990,18 +988,18 @@ export default function WhichRoleFitsMe() {
                     )}
 
                     {/* Package and hiring companies */}
-                    <div className="pt-2 border-t-2 border-[#0D0431] flex items-center justify-between text-xs">
-                      <span className="text-[#0D0431] font-mono text-[11px] font-bold">
-                        Avg: <span className="font-heading font-black">{role.avgCompensation.inrRange}</span>
+                    <div className="pt-2 border-t border-line flex items-center justify-between text-xs">
+                      <span className="text-ink-muted font-mono text-[11px]">
+                        Avg: <span className="font-semibold text-ink">{role.avgCompensation.inrRange}</span>
                       </span>
-                      <span className="text-[#0D0431]/80 font-bold text-[11px] truncate max-w-[140px]">
+                      <span className="text-ink-muted font-medium text-[11px] truncate max-w-[140px]">
                         {role.topHiringCompanies.slice(0, 2).join(", ")}
                       </span>
                     </div>
                   </div>
 
                   {/* Card Actions Footer */}
-                  <div className="pt-4 mt-3 border-t-2 border-[#0D0431] flex items-center gap-2">
+                  <div className="pt-4 mt-3 border-t border-line flex items-center gap-2">
                     <GpButton
                       onClick={() => setInspectedRole(role)}
                       variant="secondary"
@@ -1015,17 +1013,17 @@ export default function WhichRoleFitsMe() {
                     {!role.isCurrentTarget ? (
                       <GpButton
                         onClick={() => setConfirmAdoptRole(role)}
-                        variant="stacked-yellow"
+                        variant="indigo"
                         size="sm"
                         icon={false}
                       >
-                        <span className="flex items-center gap-1 font-bold">
+                        <span className="flex items-center gap-1 font-semibold">
                           <Target className="w-3.5 h-3.5" />
                           <span className="hidden sm:inline">Target</span>
                         </span>
                       </GpButton>
                     ) : (
-                      <div className="px-3 py-1.5 rounded-xl bg-[#D4FDF7] text-[#0D0431] text-[11px] font-mono font-bold border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center gap-1 shrink-0">
+                      <div className="px-3 py-1.5 rounded-lg bg-emerald-soft text-emerald-ink text-[11px] font-mono font-semibold border border-emerald-line flex items-center gap-1 shrink-0">
                         <Check className="w-3 h-3" /> Target
                       </div>
                     )}
@@ -1041,42 +1039,42 @@ export default function WhichRoleFitsMe() {
       {/* 7. DEEP ROLE INSPECTION MODAL / DRAWER */}
       {/* ========================================================================= */}
       {inspectedRole && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D0431]/80 backdrop-blur-sm overflow-y-auto">
-          <div className="relative w-full max-w-4xl rounded-3xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[8px_8px_0_0_#0D0431] overflow-hidden my-8 flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay backdrop-blur-sm overflow-y-auto">
+          <div className="relative w-full max-w-4xl rounded-2xl bg-surface border border-line-strong shadow-[var(--gp-shadow-lg)] overflow-hidden my-8 flex flex-col">
             {/* Modal Header */}
-            <div className="p-6 border-b-2 border-[#0D0431] bg-[#FEDF6A] flex items-start justify-between gap-4">
+            <div className="p-6 border-b border-line bg-surface-2/60 flex items-start justify-between gap-4">
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <GpBadge theme="dark" size="sm">
+                  <GpBadge theme="indigo" size="sm">
                     {inspectedRole.matchScore}% Match
                   </GpBadge>
-                  <span className="px-3 py-0.5 rounded-full bg-white text-[#0D0431] font-mono text-xs font-bold border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-surface text-ink font-mono text-xs font-medium border border-line">
                     {inspectedRole.category}
                   </span>
                   {inspectedRole.isCurrentTarget && (
-                    <GpBadge theme="mint" size="sm">
+                    <GpBadge theme="emerald" size="sm">
                       Current Target
                     </GpBadge>
                   )}
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-heading font-black text-[#0D0431]">
+                <h2 className="text-2xl sm:text-3xl font-heading font-bold text-ink">
                   {inspectedRole.title}
                 </h2>
-                <p className="text-xs text-[#0D0431]/85 font-medium max-w-2xl">
+                <p className="text-xs text-ink-muted max-w-2xl">
                   {inspectedRole.summary}
                 </p>
               </div>
 
               <button
                 onClick={() => setInspectedRole(null)}
-                className="w-8 h-8 rounded-full border-2 border-[#0D0431] bg-white hover:bg-[#FFC5B7] text-[#0D0431] flex items-center justify-center shadow-[2px_2px_0_0_#0D0431] transition-colors cursor-pointer shrink-0"
+                className="w-8 h-8 rounded-lg border border-line bg-surface hover:bg-coral-soft hover:text-coral-ink hover:border-coral-line text-ink-muted flex items-center justify-center transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Modal Navigation Tabs */}
-            <div className="flex items-center gap-2 px-6 pt-3 border-b-2 border-[#0D0431] bg-[#FEF9CF]">
+            <div className="flex items-center gap-2 px-6 pt-3 border-b border-line bg-surface">
               {[
                 { id: "evidence", label: "Evidence & Alignment" },
                 { id: "bridge", label: "Actionable Skill Bridge" },
@@ -1090,10 +1088,10 @@ export default function WhichRoleFitsMe() {
                   <button
                     key={tab.id}
                     onClick={() => setInspectedTab(tab.id)}
-                    className={`pb-3 px-3.5 text-xs font-heading font-bold border-b-4 transition-all cursor-pointer ${
+                    className={`pb-3 px-3.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer ${
                       isActive
-                        ? "border-[#0D0431] text-[#0D0431]"
-                        : "border-transparent text-[#0D0431]/60 hover:text-[#0D0431]"
+                        ? "border-indigo-accent text-ink"
+                        : "border-transparent text-ink-muted hover:text-ink"
                     }`}
                   >
                     {tab.label}
@@ -1103,48 +1101,48 @@ export default function WhichRoleFitsMe() {
             </div>
 
             {/* Modal Body Content */}
-            <div className="p-6 space-y-6 max-h-[65vh] overflow-y-auto bg-[#FEF9CF]">
+            <div className="p-6 space-y-6 max-h-[65vh] overflow-y-auto bg-surface">
               {inspectedTab === "evidence" && (
                 <div className="space-y-6">
                   {/* Dimension score gauges */}
                   <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                    <div className="p-3 rounded-2xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-center">
-                      <span className="text-[10px] font-mono text-[#0D0431] uppercase font-bold">
+                    <div className="p-3 rounded-xl bg-amber-soft border border-amber-line text-center">
+                      <span className="text-[10px] font-mono text-amber-ink uppercase font-semibold">
                         Skills (28%)
                       </span>
-                      <div className="text-xl font-heading font-black text-[#0D0431] mt-0.5">
+                      <div className="text-xl font-mono font-bold text-ink mt-0.5">
                         {inspectedRole.dimensionScores.skills}%
                       </div>
                     </div>
-                    <div className="p-3 rounded-2xl bg-[#CDE1FF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-center">
-                      <span className="text-[10px] font-mono text-[#0D0431] uppercase font-bold">
+                    <div className="p-3 rounded-xl bg-blue-soft border border-blue-line text-center">
+                      <span className="text-[10px] font-mono text-blue-ink uppercase font-semibold">
                         GitHub (24%)
                       </span>
-                      <div className="text-xl font-heading font-black text-[#0D0431] mt-0.5">
+                      <div className="text-xl font-mono font-bold text-ink mt-0.5">
                         {inspectedRole.dimensionScores.github}%
                       </div>
                     </div>
-                    <div className="p-3 rounded-2xl bg-[#E4CDFB] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-center">
-                      <span className="text-[10px] font-mono text-[#0D0431] uppercase font-bold">
+                    <div className="p-3 rounded-xl bg-indigo-soft border border-indigo-line text-center">
+                      <span className="text-[10px] font-mono text-indigo-ink uppercase font-semibold">
                         LeetCode (20%)
                       </span>
-                      <div className="text-xl font-heading font-black text-[#0D0431] mt-0.5">
+                      <div className="text-xl font-mono font-bold text-ink mt-0.5">
                         {inspectedRole.dimensionScores.dsa}%
                       </div>
                     </div>
-                    <div className="p-3 rounded-2xl bg-[#D4FDF7] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-center">
-                      <span className="text-[10px] font-mono text-[#0D0431] uppercase font-bold">
+                    <div className="p-3 rounded-xl bg-emerald-soft border border-emerald-line text-center">
+                      <span className="text-[10px] font-mono text-emerald-ink uppercase font-semibold">
                         Resume ATS (16%)
                       </span>
-                      <div className="text-xl font-heading font-black text-[#0D0431] mt-0.5">
+                      <div className="text-xl font-mono font-bold text-ink mt-0.5">
                         {inspectedRole.dimensionScores.resume}%
                       </div>
                     </div>
-                    <div className="p-3 rounded-2xl bg-[#FFC5B7] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-center">
-                      <span className="text-[10px] font-mono text-[#0D0431] uppercase font-bold">
+                    <div className="p-3 rounded-xl bg-coral-soft border border-coral-line text-center">
+                      <span className="text-[10px] font-mono text-coral-ink uppercase font-semibold">
                         Academics (12%)
                       </span>
-                      <div className="text-xl font-heading font-black text-[#0D0431] mt-0.5">
+                      <div className="text-xl font-mono font-bold text-ink mt-0.5">
                         {inspectedRole.dimensionScores.academics}%
                       </div>
                     </div>
@@ -1153,8 +1151,8 @@ export default function WhichRoleFitsMe() {
                   {/* You Have vs You Need */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* You Have */}
-                    <div className="p-5 rounded-3xl bg-[#D4FDF7] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] space-y-3">
-                      <div className="flex items-center gap-2 text-[#0D0431] font-heading font-black text-xs uppercase tracking-wider">
+                    <div className="p-5 rounded-2xl bg-emerald-soft/40 border border-emerald-line space-y-3">
+                      <div className="flex items-center gap-2 text-emerald-ink font-mono font-semibold text-xs uppercase tracking-wider">
                         <CheckCircle2 className="w-4 h-4" />
                         <span>You Have (Verified Evidence)</span>
                       </div>
@@ -1163,14 +1161,14 @@ export default function WhichRoleFitsMe() {
                           inspectedRole.strongMatchingEvidence.map((ev, i) => (
                             <div
                               key={i}
-                              className="flex items-start gap-2 text-xs font-bold text-[#0D0431] bg-white p-2.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]"
+                              className="flex items-start gap-2 text-xs font-medium text-ink bg-surface p-2.5 rounded-lg border border-line"
                             >
-                              <Check className="w-3.5 h-3.5 text-[#0D0431] mt-0.5 shrink-0" />
+                              <Check className="w-3.5 h-3.5 text-emerald-ink mt-0.5 shrink-0" />
                               <span>{ev}</span>
                             </div>
                           ))
                         ) : (
-                          <div className="text-xs font-bold text-[#0D0431]/80 bg-white p-3 rounded-xl border-2 border-[#0D0431]">
+                          <div className="text-xs text-ink-muted bg-surface p-3 rounded-lg border border-line">
                             No verified evidence signals for this track yet. Connect your GitHub, LeetCode, or add verified skills in your profile.
                           </div>
                         )}
@@ -1178,8 +1176,8 @@ export default function WhichRoleFitsMe() {
                     </div>
 
                     {/* You Need */}
-                    <div className="p-5 rounded-3xl bg-[#FFC5B7] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] space-y-3">
-                      <div className="flex items-center gap-2 text-[#0D0431] font-heading font-black text-xs uppercase tracking-wider">
+                    <div className="p-5 rounded-2xl bg-coral-soft/40 border border-coral-line space-y-3">
+                      <div className="flex items-center gap-2 text-coral-ink font-mono font-semibold text-xs uppercase tracking-wider">
                         <AlertTriangle className="w-4 h-4" />
                         <span>You Need (Gaps to Close)</span>
                       </div>
@@ -1188,19 +1186,19 @@ export default function WhichRoleFitsMe() {
                           inspectedRole.missingSkills.map((gap, i) => (
                             <div
                               key={i}
-                              className="flex items-center justify-between text-xs font-bold text-[#0D0431] bg-white p-2.5 rounded-xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]"
+                              className="flex items-center justify-between text-xs font-medium text-ink bg-surface p-2.5 rounded-lg border border-line"
                             >
                               <div className="flex items-center gap-2">
-                                <span className="w-2 h-2 rounded-full bg-[#F85B52]" />
+                                <span className="w-2 h-2 rounded-full bg-coral-accent" />
                                 <span>{gap.skill}</span>
                               </div>
-                              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#FEDF6A] text-[#0D0431] border border-[#0D0431]">
+                              <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-amber-soft text-amber-ink border border-amber-line">
                                 {gap.priority} Priority
                               </span>
                             </div>
                           ))
                         ) : (
-                          <div className="text-xs text-[#0D0431] font-bold p-3 bg-white rounded-xl border-2 border-[#0D0431]">
+                          <div className="text-xs text-emerald-ink font-medium p-3 bg-surface rounded-lg border border-line">
                             All core requirements are already matched in your profile.
                           </div>
                         )}
@@ -1209,14 +1207,14 @@ export default function WhichRoleFitsMe() {
                   </div>
 
                   {/* Key Responsibilities */}
-                  <div className="space-y-2 bg-white p-5 rounded-3xl border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431]">
-                    <h4 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                  <div className="space-y-2 bg-surface-2 p-5 rounded-2xl border border-line">
+                    <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted">
                       Role Responsibilities in Industry
                     </h4>
-                    <ul className="space-y-2 text-xs font-medium text-[#0D0431]">
+                    <ul className="space-y-2 text-xs text-ink">
                       {inspectedRole.keyResponsibilities.map((resp, i) => (
                         <li key={i} className="flex items-start gap-2">
-                          <span className="text-[#0D0431] font-bold">›</span>
+                          <span className="text-indigo-ink font-bold">›</span>
                           <span>{resp}</span>
                         </li>
                       ))}
@@ -1228,10 +1226,10 @@ export default function WhichRoleFitsMe() {
               {inspectedTab === "bridge" && (
                 <div className="space-y-4">
                   <div>
-                    <h4 className="text-base font-heading font-black text-[#0D0431]">
+                    <h4 className="text-base font-heading font-semibold text-ink">
                       Actionable Roadmap to 95%+ Fit
                     </h4>
-                    <p className="text-xs text-[#0D0431]/80 font-medium">
+                    <p className="text-xs text-ink-muted">
                       Complete these platform preparation modules to bridge your skill gaps for {inspectedRole.title}.
                     </p>
                   </div>
@@ -1239,72 +1237,72 @@ export default function WhichRoleFitsMe() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <Link
                       to="/app/dsa"
-                      className="p-4 rounded-2xl bg-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] hover:-translate-y-0.5 transition-all group flex flex-col justify-between space-y-2"
+                      className="p-4 rounded-xl bg-surface-2 border border-line hover:border-line-strong hover:bg-surface-hover transition-colors group flex flex-col justify-between space-y-2"
                     >
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2 text-[#0D0431] font-heading font-bold text-xs">
-                          <div className="p-1 rounded-md bg-[#FEDF6A] border border-[#0D0431]">
-                            <Code2 className="w-4 h-4 text-[#0D0431]" />
+                        <div className="flex items-center gap-2 text-ink font-heading font-semibold text-xs">
+                          <div className="p-1.5 rounded-md bg-amber-soft border border-amber-line text-amber-ink">
+                            <Code2 className="w-4 h-4" />
                           </div>
                           <span>DSA Problem Solving Arena</span>
                         </div>
-                        <ArrowUpRight className="w-4 h-4 text-[#0D0431] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </div>
-                      <p className="text-[11px] text-[#0D0431]/80 font-medium">
+                      <p className="text-[11px] text-ink-muted">
                         Target {inspectedRole.targetDsaSolvedCount}+ LeetCode pattern questions required by {inspectedRole.shortTitle} hiring bars.
                       </p>
                     </Link>
 
                     <Link
                       to="/app/coding"
-                      className="p-4 rounded-2xl bg-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] hover:-translate-y-0.5 transition-all group flex flex-col justify-between space-y-2"
+                      className="p-4 rounded-xl bg-surface-2 border border-line hover:border-line-strong hover:bg-surface-hover transition-colors group flex flex-col justify-between space-y-2"
                     >
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2 text-[#0D0431] font-heading font-bold text-xs">
-                          <div className="p-1 rounded-md bg-[#CDE1FF] border border-[#0D0431]">
-                            <Layers className="w-4 h-4 text-[#0D0431]" />
+                        <div className="flex items-center gap-2 text-ink font-heading font-semibold text-xs">
+                          <div className="p-1.5 rounded-md bg-blue-soft border border-blue-line text-blue-ink">
+                            <Layers className="w-4 h-4" />
                           </div>
-                          <span>CS Core & Machine Coding</span>
+                          <span>CS Core &amp; Machine Coding</span>
                         </div>
-                        <ArrowUpRight className="w-4 h-4 text-[#0D0431] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </div>
-                      <p className="text-[11px] text-[#0D0431]/80 font-medium">
+                      <p className="text-[11px] text-ink-muted">
                         Practice Low Level Design, SQL indexes, and concurrency for technical machine rounds.
                       </p>
                     </Link>
 
                     <Link
                       to="/app/roadmap"
-                      className="p-4 rounded-2xl bg-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] hover:-translate-y-0.5 transition-all group flex flex-col justify-between space-y-2"
+                      className="p-4 rounded-xl bg-surface-2 border border-line hover:border-line-strong hover:bg-surface-hover transition-colors group flex flex-col justify-between space-y-2"
                     >
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2 text-[#0D0431] font-heading font-bold text-xs">
-                          <div className="p-1 rounded-md bg-[#E4CDFB] border border-[#0D0431]">
-                            <Target className="w-4 h-4 text-[#0D0431]" />
+                        <div className="flex items-center gap-2 text-ink font-heading font-semibold text-xs">
+                          <div className="p-1.5 rounded-md bg-indigo-soft border border-indigo-line text-indigo-ink">
+                            <Target className="w-4 h-4" />
                           </div>
                           <span>Placement Milestone Roadmap</span>
                         </div>
-                        <ArrowUpRight className="w-4 h-4 text-[#0D0431] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </div>
-                      <p className="text-[11px] text-[#0D0431]/80 font-medium">
+                      <p className="text-[11px] text-ink-muted">
                         Follow a week-by-week curriculum tailored for {inspectedRole.title} specifications.
                       </p>
                     </Link>
 
                     <Link
                       to="/app/resume"
-                      className="p-4 rounded-2xl bg-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] hover:-translate-y-0.5 transition-all group flex flex-col justify-between space-y-2"
+                      className="p-4 rounded-xl bg-surface-2 border border-line hover:border-line-strong hover:bg-surface-hover transition-colors group flex flex-col justify-between space-y-2"
                     >
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2 text-[#0D0431] font-heading font-bold text-xs">
-                          <div className="p-1 rounded-md bg-[#D4FDF7] border border-[#0D0431]">
-                            <FileText className="w-4 h-4 text-[#0D0431]" />
+                        <div className="flex items-center gap-2 text-ink font-heading font-semibold text-xs">
+                          <div className="p-1.5 rounded-md bg-emerald-soft border border-emerald-line text-emerald-ink">
+                            <FileText className="w-4 h-4" />
                           </div>
                           <span>Resume Keyword Optimizer</span>
                         </div>
-                        <ArrowUpRight className="w-4 h-4 text-[#0D0431] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </div>
-                      <p className="text-[11px] text-[#0D0431]/80 font-medium">
+                      <p className="text-[11px] text-ink-muted">
                         Inject Google XYZ impact bullets and verified technical keywords for {inspectedRole.title}.
                       </p>
                     </Link>
@@ -1315,17 +1313,17 @@ export default function WhichRoleFitsMe() {
               {inspectedTab === "jobs" && (
                 <div className="space-y-4">
                   {/* Hiring loop breakdown */}
-                  <div className="p-5 rounded-3xl bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] space-y-3">
-                    <h4 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                  <div className="p-5 rounded-2xl bg-surface-2 border border-line space-y-3">
+                    <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted">
                       Standard Hiring Loop Structure
                     </h4>
                     <div className="space-y-2">
                       {inspectedRole.hiringBars.map((bar, i) => (
                         <div
                           key={i}
-                          className="flex items-center gap-2.5 text-xs font-bold text-[#0D0431] bg-[#FEF9CF] p-2.5 rounded-xl border-2 border-[#0D0431]"
+                          className="flex items-center gap-2.5 text-xs font-medium text-ink bg-surface p-2.5 rounded-lg border border-line"
                         >
-                          <span className="w-6 h-6 rounded-full bg-[#FEDF6A] text-[#0D0431] font-heading font-black text-xs flex items-center justify-center shrink-0 border-2 border-[#0D0431]">
+                          <span className="w-6 h-6 rounded-full bg-indigo-soft text-indigo-ink border border-indigo-line font-mono font-bold text-xs flex items-center justify-center shrink-0">
                             {i + 1}
                           </span>
                           <span>{bar}</span>
@@ -1336,7 +1334,7 @@ export default function WhichRoleFitsMe() {
 
                   {/* Matched marketplace jobs */}
                   <div className="space-y-2">
-                    <h4 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                    <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted">
                       Live Matching Openings ({inspectedRole.matchedJobs.length})
                     </h4>
                     {inspectedRole.matchedJobs.length > 0 ? (
@@ -1344,25 +1342,25 @@ export default function WhichRoleFitsMe() {
                         {inspectedRole.matchedJobs.map((job) => (
                           <div
                             key={job._id || job.id}
-                            className="p-4 rounded-2xl bg-white border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] flex flex-col justify-between space-y-2"
+                            className="p-4 rounded-xl bg-surface-2 border border-line flex flex-col justify-between space-y-2"
                           >
                             <div>
-                              <div className="text-xs font-heading font-black text-[#0D0431]">
+                              <div className="text-xs font-heading font-semibold text-ink">
                                 {job.title}
                               </div>
-                              <div className="text-[11px] text-[#0D0431]/80 font-bold">
+                              <div className="text-[11px] text-ink-muted">
                                 {job.company || "Leading Employer"} • {job.location || "Remote / Hybrid"}
                               </div>
                             </div>
-                            <div className="flex items-center justify-between text-[11px] pt-2 border-t-2 border-[#0D0431]">
-                              <span className="text-[#0D0431] font-mono font-bold">
+                            <div className="flex items-center justify-between text-[11px] pt-2 border-t border-line">
+                              <span className="text-ink font-mono font-semibold">
                                 {job.salary || "Competitive"}
                               </span>
                               <Link
                                 to={`/app/can-i-apply?company=${encodeURIComponent(
                                   job.company || ""
                                 )}&role=${encodeURIComponent(job.title || "")}`}
-                                className="text-[#0D0431] hover:underline font-heading font-bold flex items-center gap-1"
+                                className="text-indigo-ink hover:underline font-medium flex items-center gap-1"
                               >
                                 Can I Apply?
                                 <ArrowRight className="w-3 h-3" />
@@ -1372,7 +1370,7 @@ export default function WhichRoleFitsMe() {
                         ))}
                       </div>
                     ) : (
-                      <div className="p-4 rounded-2xl bg-white border-2 border-[#0D0431] text-[#0D0431]/70 font-bold text-xs text-center">
+                      <div className="p-4 rounded-xl bg-surface-2 border border-line text-ink-muted text-xs text-center">
                         Browse all openings in the Job Matching arena.
                       </div>
                     )}
@@ -1382,10 +1380,10 @@ export default function WhichRoleFitsMe() {
             </div>
 
             {/* Modal Footer Actions */}
-            <div className="p-6 border-t-2 border-[#0D0431] bg-[#FEDF6A] flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div className="text-xs text-[#0D0431] font-bold">
+            <div className="p-6 border-t border-line bg-surface-2/60 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="text-xs text-ink-muted">
                 Avg Compensation:{" "}
-                <span className="font-heading font-black text-sm text-[#0D0431]">
+                <span className="font-mono font-semibold text-sm text-ink">
                   {inspectedRole.avgCompensation.inrRange}
                 </span>
               </div>
@@ -1404,17 +1402,17 @@ export default function WhichRoleFitsMe() {
                     onClick={() => {
                       setConfirmAdoptRole(inspectedRole);
                     }}
-                    variant="stacked-coral"
+                    variant="indigo"
                     size="sm"
                     icon={false}
                   >
-                    <span className="flex items-center gap-1.5 font-bold">
+                    <span className="flex items-center gap-1.5 font-semibold">
                       <Target className="w-4 h-4" />
                       <span>Make This My Target Career Role</span>
                     </span>
                   </GpButton>
                 ) : (
-                  <div className="px-4 py-2 rounded-xl bg-[#D4FDF7] text-[#0D0431] text-xs font-mono font-bold border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center gap-1.5">
+                  <div className="px-4 py-2 rounded-lg bg-emerald-soft text-emerald-ink text-xs font-mono font-semibold border border-emerald-line flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5" /> Current Target Role
                   </div>
                 )}
@@ -1428,33 +1426,33 @@ export default function WhichRoleFitsMe() {
       {/* 8. SAFE TARGET ROLE ADOPTION CONFIRMATION MODAL */}
       {/* ========================================================================= */}
       {confirmAdoptRole && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0D0431]/80 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-3xl bg-[#FEF9CF] border-2 border-[#0D0431] p-6 shadow-[8px_8px_0_0_#0D0431] space-y-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-2xl bg-surface border border-line-strong p-6 shadow-[var(--gp-shadow-lg)] space-y-5">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-[#FEDF6A] text-[#0D0431] flex items-center justify-center shrink-0 border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-                <Target className="w-6 h-6" />
+              <div className="w-11 h-11 rounded-xl bg-indigo-soft text-indigo-ink flex items-center justify-center shrink-0 border border-indigo-line">
+                <Target className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-heading font-black text-[#0D0431]">
+                <h3 className="text-base font-heading font-semibold text-ink">
                   Confirm Target Career Goal
                 </h3>
-                <p className="text-xs text-[#0D0431]/70 font-medium">
+                <p className="text-xs text-ink-muted">
                   Update your platform ambition
                 </p>
               </div>
             </div>
 
             {adoptSuccessMessage ? (
-              <div className="p-4 rounded-2xl bg-[#D4FDF7] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] text-[#0D0431] text-xs font-bold flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#0D0431]" />
+              <div className="p-4 rounded-xl bg-emerald-soft border border-emerald-line text-emerald-ink text-xs font-semibold flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{adoptSuccessMessage}</span>
               </div>
             ) : (
-              <div className="space-y-3 text-xs text-[#0D0431] bg-white p-4 rounded-2xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] font-medium">
-                <p>
-                  Set <strong className="font-heading font-black text-[#0D0431]">"{confirmAdoptRole.title}"</strong> as your primary target career role?
+              <div className="space-y-3 text-xs text-ink-muted bg-surface-2 p-4 rounded-xl border border-line">
+                <p className="text-ink">
+                  Set <strong className="font-semibold text-ink">"{confirmAdoptRole.title}"</strong> as your primary target career role?
                 </p>
-                <ul className="space-y-1 text-[#0D0431]/80 text-[11px] list-disc list-inside">
+                <ul className="space-y-1 text-ink-muted text-[11px] list-disc list-inside">
                   <li>Calculates gap benchmarks against {confirmAdoptRole.title} standards</li>
                   <li>Calibrates your personalized 8-week placement roadmap</li>
                   <li>Reranks job recommendations matching this specialization</li>
@@ -1475,7 +1473,7 @@ export default function WhichRoleFitsMe() {
               <GpButton
                 disabled={isAdopting}
                 onClick={handleExecuteAdoption}
-                variant="stacked-yellow"
+                variant="indigo"
                 size="sm"
                 fullWidth
                 icon={false}
@@ -1486,9 +1484,9 @@ export default function WhichRoleFitsMe() {
                     <span>Saving...</span>
                   </span>
                 ) : (
-                  <span className="flex items-center justify-center gap-1.5 font-bold">
+                  <span className="flex items-center justify-center gap-1.5 font-semibold">
                     <Check className="w-3.5 h-3.5" />
-                    <span>Confirm & Set Target</span>
+                    <span>Confirm &amp; Set Target</span>
                   </span>
                 )}
               </GpButton>

@@ -1,16 +1,32 @@
 <!doctype html>
-<html lang="en" class="bg-[#0D0431]">
+<html lang="en" data-theme="dark" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0D0431" />
-    <title>getPlaced | AI-Powered Placement Prep & Career Intelligence</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#09090B" />
+    <title>getPlaced | Developer-Native Placement & Career OS</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("getplaced_theme");
+          var theme = saved === "light" || saved === "dark" ? saved : "dark";
+          var root = document.documentElement;
+          root.setAttribute("data-theme", theme);
+          root.classList.toggle("dark", theme === "dark");
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#09090B" : "#FAFAFA");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="bg-[#0D0431] text-[#0D0431] antialiased selection:bg-[#FEDF6A] selection:text-[#0D0431]">
-    <div id="root" class="bg-[#0D0431] min-h-screen"></div>
+  <body class="bg-canvas text-ink antialiased selection:bg-indigo-accent/30 selection:text-ink">
+    <div id="root" class="bg-canvas min-h-screen"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

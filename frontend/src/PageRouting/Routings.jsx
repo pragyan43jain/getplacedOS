@@ -28,6 +28,7 @@ import VtopDetails from '@/pages/VtopDetails'
 import PrivacyProtection from '@/pages/PrivacyProtection'
 import CanIApply from '@/pages/CanIApply'
 import WhichRoleFitsMe from '@/pages/WhichRoleFitsMe'
+import ThemeToggle from '@/components/common/ThemeToggle'
 import GpBadge from '@/components/gp/GpBadge'
 import GpButton, { GpArrow } from '@/components/gp/GpButton'
 
@@ -36,7 +37,7 @@ function ProtectedAppLayout() {
   let hasToken = false
   try {
     hasToken = Boolean(localStorage.getItem('getplaced_token'))
-  } catch (error) {
+  } catch {
     // Private browsing or storage restrictions should send the visitor through sign-in.
   }
 
@@ -50,80 +51,79 @@ function ProtectedAppLayout() {
 
 function TermsPage() {
   return (
-    <div className="min-h-screen bg-[#FEF9CF] u-background-grid-yellow text-[#0D0431] font-sans selection:bg-[#FEDF6A] selection:text-[#0D0431] p-4 sm:p-8 md:p-12">
-      <div className="max-w-4xl mx-auto space-y-6 pt-8 pb-16">
-        <div className="flex items-center justify-between">
+    <div className="min-h-screen bg-canvas gp-dot-bg text-ink font-sans p-4 sm:p-8 md:p-12">
+      <div className="max-w-4xl mx-auto space-y-6 pt-4 pb-16">
+        <div className="flex items-center justify-between gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border-2 border-[#0D0431] text-xs font-mono font-bold text-[#0D0431] shadow-[3px_3px_0_0_#0D0431] hover:bg-[#FEDF6A] transition-all"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface border border-line hover:border-line-strong text-xs font-mono font-medium text-ink hover:bg-surface-hover transition-colors"
           >
             <GpArrow className="w-3.5 h-3.5 rotate-180" />
             <span>Return to Home</span>
           </Link>
 
-          <GpBadge theme="light-purple">
-            Platform Policies
-          </GpBadge>
+          <div className="flex items-center gap-2.5">
+            <GpBadge theme="indigo" size="sm">
+              Platform Policies
+            </GpBadge>
+            <ThemeToggle />
+          </div>
         </div>
 
-        <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 sm:p-10 md:p-12 shadow-[8px_8px_0_0_#0D0431] space-y-8">
-          <div className="space-y-3 border-b-2 border-[#0D0431] pb-6">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-black text-[#0D0431] tracking-tight">
+        <div className="bg-surface border border-line-strong rounded-2xl p-6 sm:p-10 space-y-8 shadow-[var(--gp-shadow-md)]">
+          <div className="space-y-2 border-b border-line pb-6">
+            <h1 className="text-2xl sm:text-4xl font-heading font-bold text-ink tracking-tight">
               Terms of Service
             </h1>
-            <p className="text-sm text-[#0D0431]/80 leading-relaxed font-medium">
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
               Welcome to getPlaced. By accessing or using the platform, interview simulation tools, resume analysis, and preparation resources, you agree to these terms.
             </p>
           </div>
 
-          <div className="space-y-6 text-[#0D0431]">
-            <section className="p-5 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] space-y-2">
-              <h2 className="text-lg font-heading font-bold text-[#0D0431] flex items-center gap-2">
-                <span>1. User Account & Security</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-ink">
+            <section className="p-5 rounded-xl bg-surface-2 border border-line space-y-2">
+              <h2 className="text-sm font-heading font-semibold text-ink">
+                1. User Account & Security
               </h2>
-              <p className="text-xs sm:text-sm text-[#0D0431]/90 leading-relaxed font-sans font-medium">
+              <p className="text-xs text-ink-muted leading-relaxed">
                 Users are responsible for maintaining credential confidentiality. Session telemetry and simulation data are protected under standard encryption protocols. You agree to notify us immediately of any unauthorized access to your account.
               </p>
             </section>
 
-            <section className="p-5 rounded-2xl bg-[#E4CDFB] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] space-y-2">
-              <h2 className="text-lg font-heading font-bold text-[#0D0431] flex items-center gap-2">
-                <span>2. Platform Usage & AI Telemetry</span>
+            <section className="p-5 rounded-xl bg-surface-2 border border-line space-y-2">
+              <h2 className="text-sm font-heading font-semibold text-ink">
+                2. Platform Usage & AI Telemetry
               </h2>
-              <p className="text-xs sm:text-sm text-[#0D0431]/90 leading-relaxed font-sans font-medium">
+              <p className="text-xs text-ink-muted leading-relaxed">
                 The platform provides interview practice, speech analysis, LeetCode performance synchronization, and coding environments for placement preparation. User data is strictly isolated and never utilized for public model training.
               </p>
             </section>
 
-            <section className="p-5 rounded-2xl bg-[#D4FDF7] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] space-y-2">
-              <h2 className="text-lg font-heading font-bold text-[#0D0431] flex items-center gap-2">
-                <span>3. Code Sandbox & Contest Rules</span>
+            <section className="p-5 rounded-xl bg-surface-2 border border-line space-y-2">
+              <h2 className="text-sm font-heading font-semibold text-ink">
+                3. Code Sandbox & Contest Rules
               </h2>
-              <p className="text-xs sm:text-sm text-[#0D0431]/90 leading-relaxed font-sans font-medium">
+              <p className="text-xs text-ink-muted leading-relaxed">
                 All code submissions, challenge solutions, and squad competitions must adhere to fair-play guidelines. Automated exploitation of code execution sandboxes or submission fraud is strictly prohibited.
               </p>
             </section>
 
-            <section className="p-5 rounded-2xl bg-[#FFC5B7] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] space-y-2">
-              <h2 className="text-lg font-heading font-bold text-[#0D0431] flex items-center gap-2">
-                <span>4. Privacy & Third-Party Integrations</span>
+            <section className="p-5 rounded-xl bg-surface-2 border border-line space-y-2">
+              <h2 className="text-sm font-heading font-semibold text-ink">
+                4. Privacy & Third-Party Integrations
               </h2>
-              <p className="text-xs sm:text-sm text-[#0D0431]/90 leading-relaxed font-sans font-medium">
+              <p className="text-xs text-ink-muted leading-relaxed">
                 Public profile data retrieved from GitHub and LeetCode is processed in read-only mode to calculate candidate readiness scores. You can disconnect linked accounts anytime from your profile settings.
               </p>
             </section>
           </div>
 
-          <div className="pt-6 border-t-2 border-[#0D0431] flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span className="text-xs font-mono font-bold text-[#0D0431]/70">
+          <div className="pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span className="text-xs font-mono text-ink-subtle">
               Last Updated: August 2026 • getPlaced Platform
             </span>
 
-            <GpButton
-              to="/app"
-              variant="stacked"
-              size="md"
-            >
+            <GpButton to="/app" variant="stacked" size="md">
               Enter Dashboard
             </GpButton>
           </div>
@@ -161,7 +161,7 @@ function Routings() {
           <Route path="/can-i-apply" element={<CanIApply />} />
           <Route path="/onboarding" element={<CareerCoach />} />
           <Route path="/onboarding/coach" element={<CareerCoach />} />
-          <Route path="/privacy" element={<div className="min-h-screen bg-[#1A312C] text-[#FFF4E1]"><PrivacyProtection /></div>} />
+          <Route path="/privacy" element={<div className="min-h-screen bg-canvas text-ink"><PrivacyProtection /></div>} />
           <Route path="/terms" element={<TermsPage />} />
 
           {/* Authenticated Dashboard App Shell */}

@@ -1,8 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import axios from "axios";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import {
   Briefcase,
   Search,
@@ -52,8 +50,8 @@ export default function JobRecommendations() {
   const initialRole = searchParams.get("role") || "ALL";
 
   const [jobs, setJobs] = useState([]);
-  const [recommendedJobs, setRecommendedJobs] = useState([]);
-  const [targetCompanyJobs, setTargetCompanyJobs] = useState([]);
+  const [_recommendedJobs, setRecommendedJobs] = useState([]);
+  const [_targetCompanyJobs, setTargetCompanyJobs] = useState([]);
   const [meta, setMeta] = useState({
     targetCompany: "",
     targetRole: "",
@@ -74,7 +72,7 @@ export default function JobRecommendations() {
 
   const [selectedJob, setSelectedJob] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [_error, setError] = useState(null);
 
   const containerRef = useRef(null);
   const cardsGridRef = useRef(null);
@@ -175,13 +173,13 @@ export default function JobRecommendations() {
   return (
     <div ref={containerRef} className="space-y-6 pb-20">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#E2DEEC]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-heading font-black text-[#17103D] tracking-tight flex items-center gap-2.5">
-            <Briefcase className="w-6 h-6 text-[#6E44FF]" />
-            <span>Tech Jobs Market & Matching</span>
+          <h1 className="text-2xl sm:text-3xl font-heading font-bold text-ink tracking-tight flex items-center gap-2.5">
+            <Briefcase className="w-6 h-6 text-indigo-ink" />
+            <span>Tech Jobs Market &amp; Matching</span>
           </h1>
-          <p className="text-xs sm:text-sm text-[#6F6A80] mt-1">
+          <p className="text-xs sm:text-sm text-ink-muted mt-1">
             Curated campus and off-campus tech openings scored against your verified candidate readiness.
           </p>
         </div>
@@ -190,21 +188,21 @@ export default function JobRecommendations() {
           <button
             type="button"
             onClick={() => navigate("/app/can-i-apply")}
-            className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-[#F2F0FA] text-[#17103D] border border-[#E2DEEC] transition-colors shadow-sm cursor-pointer"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-2 hover:bg-surface-hover text-ink border border-line transition-colors cursor-pointer"
           >
             Can I Apply?
           </button>
           <button
             type="button"
             onClick={() => navigate("/app/role-fit")}
-            className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-[#F2F0FA] text-[#17103D] border border-[#E2DEEC] transition-colors shadow-sm cursor-pointer"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-2 hover:bg-surface-hover text-ink border border-line transition-colors cursor-pointer"
           >
             Role Fit AI
           </button>
           <button
             type="button"
             onClick={() => navigate("/app/company-intel")}
-            className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-[#F2F0FA] text-[#17103D] border border-[#E2DEEC] transition-colors shadow-sm cursor-pointer"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-2 hover:bg-surface-hover text-ink border border-line transition-colors cursor-pointer"
           >
             Company Intel
           </button>
@@ -215,22 +213,22 @@ export default function JobRecommendations() {
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
         {CATEGORY_TABS.map((cat) => {
           const isActive = activeCategory === cat.id;
-          const Icon = cat.icon;
+          const CatIcon = cat.icon;
 
           return (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl whitespace-nowrap transition-all cursor-pointer font-medium ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg whitespace-nowrap transition-all cursor-pointer font-medium ${
                 isActive
-                  ? "bg-[#17103D] text-white font-semibold shadow-sm"
-                  : "bg-white text-[#6F6A80] hover:text-[#17103D] hover:bg-[#F2F0FA] border border-[#E2DEEC]"
+                  ? "bg-cta text-cta-fg font-semibold shadow-[var(--gp-shadow-sm)]"
+                  : "bg-surface text-ink-muted hover:text-ink hover:bg-surface-hover border border-line"
               }`}
             >
-              <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#FFD84D]" : "text-[#6F6A80]"}`} />
+              <CatIcon className={`w-3.5 h-3.5 ${isActive ? "text-cta-fg" : "text-ink-subtle"}`} />
               <span>{cat.label}</span>
               {cat.id === "saved" && meta.savedCount > 0 && (
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[#EFEAFF] text-[#6E44FF] font-bold">
+                <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-indigo-soft text-indigo-ink border border-indigo-line font-mono font-semibold">
                   {meta.savedCount}
                 </span>
               )}
@@ -267,19 +265,19 @@ export default function JobRecommendations() {
 
       {/* Jobs Grid / List */}
       {loading ? (
-        <div className="p-16 text-center text-xs text-[#6F6A80] bg-white rounded-2xl border border-[#E2DEEC]">
+        <div className="p-16 text-center text-xs text-ink-muted bg-surface rounded-2xl border border-line">
           Loading verified job opportunities...
         </div>
       ) : jobs.length === 0 ? (
-        <div className="p-16 text-center space-y-3 bg-white rounded-2xl border border-[#E2DEEC]">
-          <Briefcase className="w-8 h-8 text-[#6F6A80] mx-auto" />
-          <h3 className="text-sm font-bold text-[#17103D]">No opportunities found</h3>
-          <p className="text-xs text-[#6F6A80] max-w-sm mx-auto">
+        <div className="p-16 text-center space-y-3 bg-surface rounded-2xl border border-line">
+          <Briefcase className="w-8 h-8 text-ink-subtle mx-auto" />
+          <h3 className="text-sm font-semibold text-ink">No opportunities found</h3>
+          <p className="text-xs text-ink-muted max-w-sm mx-auto">
             Try adjusting your search criteria, role filter, or location preferences.
           </p>
           <button
             onClick={handleResetFilters}
-            className="px-4 py-2 rounded-xl bg-[#17103D] text-white text-xs font-semibold cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold cursor-pointer transition-colors"
           >
             Reset All Filters
           </button>

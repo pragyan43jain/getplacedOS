@@ -1,24 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  Home,
-  Briefcase,
-  FileText,
-  Terminal,
-  GraduationCap,
-  Target,
-  Sparkles,
-  Layers,
-  FolderGit2,
-  Compass,
-  LogOut,
-  ChevronRight,
-  ShieldCheck,
-  Building2,
-  HelpCircle,
-  TrendingUp,
-  Swords,
-  Award,
-} from "lucide-react";
+import { LogOut, ChevronRight, ChevronDown } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { NODE_API_URL } from "@/config/api";
@@ -33,47 +14,12 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-
-const NAV_SECTIONS = [
-  {
-    label: "Main",
-    items: [
-      { title: "Overview", url: "/app", icon: Home },
-      { title: "Career Roadmap", url: "/app/roadmap", icon: Target },
-      { title: "getPlaced Coach", url: "/app/coach", icon: Sparkles, badge: "AI" },
-      { title: "Progress Tracker", url: "/app/progress", icon: TrendingUp },
-    ],
-  },
-  {
-    label: "Prepare",
-    items: [
-      { title: "Coding IDE", url: "/app/coding", icon: Terminal },
-      { title: "Study Sheets", url: "/app/sheets", icon: Layers },
-      { title: "Dev Projects", url: "/app/development", icon: FolderGit2 },
-      { title: "Resume ATS", url: "/app/resume", icon: FileText },
-      { title: "AI Interview", url: "/app/interview", icon: Sparkles, badge: "AI" },
-      { title: "HR & Behavioral", url: "/app/hr-prep", icon: HelpCircle },
-      { title: "Company Intel", url: "/app/company-intel", icon: Building2 },
-    ],
-  },
-  {
-    label: "Applications & Arena",
-    items: [
-      { title: "Jobs Market", url: "/app/jobs", icon: Briefcase },
-      { title: "Role Fit AI", url: "/app/role-fit", icon: Compass },
-      { title: "Can I Apply?", url: "/app/can-i-apply", icon: ShieldCheck },
-      { title: "Placement Arena", url: "/app/arena", icon: Swords },
-      { title: "Milestones", url: "/app/milestones", icon: Award },
-    ],
-  },
-  {
-    label: "Academics",
-    items: [
-      { title: "Academics", url: "/app/academics", icon: GraduationCap },
-      { title: "VTOP Sync", url: "/app/vtop", icon: GraduationCap, badge: "Live" },
-    ],
-  },
-];
+import {
+  GENERALIZED_NAV_GROUPS,
+  OVERVIEW_NAV_ITEM,
+  findActiveGroupId,
+  isNavItemActive,
+} from "@/config/navigationConfig";
 
 export default function AppSidebar({ className = "" }) {
   const location = useLocation();
@@ -81,6 +27,27 @@ export default function AppSidebar({ className = "" }) {
   const { isMobile, setOpenMobile } = useSidebar();
   const [userName, setUserName] = useState("Candidate");
   const [targetCompany, setTargetCompany] = useState("");
+
+  // Track which generalized sections are expanded as dropdowns
+  const [openGroups, setOpenGroups] = useState(() => {
+    const activeId = findActiveGroupId(location.pathname);
+    return activeId ? { [activeId]: true } : { strategy: true };
+  });
+
+  // Automatically expand the generalized parent when navigating to one of its specialized routes
+  useEffect(() => {
+    const activeId = findActiveGroupId(location.pathname);
+    if (activeId) {
+      setOpenGroups((prev) => (prev[activeId] ? prev : { ...prev, [activeId]: true }));
+    }
+  }, [location.pathname]);
+
+  const toggleGroup = (groupId) => {
+    setOpenGroups((prev) => ({
+      ...prev,
+      [groupId]: !prev[groupId],
+    }));
+  };
 
   const handleNavClick = () => {
     if (isMobile) setOpenMobile(false);
@@ -120,145 +87,189 @@ export default function AppSidebar({ className = "" }) {
     }
   };
 
-  const isCurrentActive = (url) => {
-    const currentPath = location.pathname;
-    if (url === "/app") {
-      return currentPath === "/app";
-    }
-    if (currentPath.startsWith(url)) {
-      return true;
-    }
-    // Route aliases
-    if (url === "/app/jobs" && currentPath.startsWith("/app/job")) {
-      return true;
-    }
-    if (url === "/app/role-fit" && currentPath.startsWith("/app/which-role-fits-me")) {
-      return true;
-    }
-    if (url === "/app/sheets" && currentPath.startsWith("/app/dsa")) {
-      return true;
-    }
-    if (url === "/app/coding" && currentPath.startsWith("/app/problems")) {
-      return true;
-    }
-    return false;
-  };
+  const initials =
+    userName
+      .split(" ")
+      .filter(Boolean)
+      .map((w) => w[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase() || "GP";
 
-  const initials = userName
-    .split(" ")
-    .filter(Boolean)
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase() || "GP";
+  const overviewActive = isNavItemActive(OVERVIEW_NAV_ITEM.url, location.pathname);
 
   return (
-    <Sidebar
-      className={`border-r border-[#E2DEEC] bg-[#FFFFFF] text-[#17103D] w-64 shrink-0 ${className}`}
-    >
-      <SidebarContent className="flex flex-col justify-between h-full bg-white px-3 py-3.5">
-        <div className="space-y-4">
+    <Sidebar className={`border-r border-line bg-surface text-ink w-64 shrink-0 ${className}`}>
+      <SidebarContent className="flex flex-col justify-between h-full bg-surface px-3 py-3.5 overflow-hidden">
+        <div className="flex flex-col min-h-0 flex-1 space-y-3.5">
           {/* 1. Platform Brand Header */}
           <Link
             to="/app"
             onClick={handleNavClick}
-            className="flex items-center gap-2.5 px-2 py-1 group transition-all"
+            className="flex items-center gap-2.5 px-2 py-1 group transition-all shrink-0"
           >
-            <div className="w-8 h-8 rounded-xl bg-[#17103D] flex items-center justify-center text-[#FFD84D] font-black text-sm shadow-sm group-hover:bg-[#24195A] transition-colors">
+            <div className="w-7 h-7 rounded-lg bg-cta text-cta-fg flex items-center justify-center font-mono font-bold text-xs group-hover:opacity-90 transition-opacity">
               GP
             </div>
             <div className="flex flex-col">
-              <span className="font-heading font-black text-base tracking-tight text-[#17103D] leading-none">
-                GetPlaced
+              <span className="font-heading font-bold text-sm tracking-tight text-ink leading-none">
+                get<span className="text-indigo-ink">Placed</span>
               </span>
-              <span className="text-[10px] text-[#6F6A80] font-medium tracking-wide">
-                Career Operating System
+              <span className="text-[10px] font-mono text-ink-subtle tracking-tight mt-0.5">
+                Career OS v2
               </span>
             </div>
           </Link>
 
-          {/* 2. CANDIDATE PROFILE AT THE TOP */}
+          {/* 2. Candidate Profile Card */}
           <Link
             to="/app/profile"
             onClick={handleNavClick}
-            className="flex items-center gap-2.5 p-2 rounded-2xl bg-[#F8F8F5] hover:bg-[#F2F0FA] border border-[#E2DEEC] transition-all group shadow-sm"
+            className="flex items-center gap-2.5 p-2 rounded-xl bg-surface-2 hover:bg-surface-hover border border-line hover:border-line-strong transition-all group shrink-0"
           >
-            <div className="w-8 h-8 rounded-full bg-[#17103D] text-[#FFD84D] flex items-center justify-center font-bold text-xs shrink-0 shadow-sm">
+            <div className="w-7 h-7 rounded-lg bg-indigo-soft border border-indigo-line text-indigo-ink flex items-center justify-center font-mono font-bold text-[11px] shrink-0">
               {initials}
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-xs font-bold text-[#17103D] truncate group-hover:text-[#6E44FF] transition-colors">
+              <div className="text-xs font-semibold text-ink truncate group-hover:text-indigo-ink transition-colors">
                 {userName}
               </div>
-              <div className="text-[10px] text-[#6F6A80] truncate flex items-center gap-1">
-                <span>{targetCompany ? `${targetCompany} Target` : "Candidate Profile"}</span>
+              <div className="text-[10px] font-mono text-ink-subtle truncate">
+                {targetCompany ? `${targetCompany} Target` : "Candidate Profile"}
               </div>
             </div>
-            <ChevronRight className="w-3.5 h-3.5 text-[#6F6A80]/70 group-hover:text-[#17103D] group-hover:translate-x-0.5 transition-all shrink-0" />
+            <ChevronRight className="w-3.5 h-3.5 text-ink-subtle group-hover:text-ink group-hover:translate-x-0.5 transition-all shrink-0" />
           </Link>
 
-          {/* 3. Systematic Navigation Groups */}
-          <div className="space-y-4 pt-1">
-            {NAV_SECTIONS.map((section) => (
-              <SidebarGroup key={section.label} className="p-0 space-y-1">
-                <SidebarGroupLabel className="px-2 text-[10px] font-semibold uppercase tracking-wider text-[#6F6A80]/80 h-auto py-0.5">
-                  {section.label}
-                </SidebarGroupLabel>
-                <SidebarGroupContent>
-                  <SidebarMenu className="space-y-0.5">
-                    {section.items.map((item) => {
-                      const Icon = item.icon;
-                      const active = isCurrentActive(item.url);
+          {/* 3. Generalized Navigation Sections with Dropdowns */}
+          <div className="space-y-3 pt-1 flex-1 min-h-0 overflow-y-auto pr-0.5">
+            <SidebarGroup className="p-0 space-y-1">
+              <SidebarGroupLabel className="px-2 text-[10px] font-mono font-semibold uppercase tracking-wider text-ink-subtle h-auto py-0.5">
+                Workspace
+              </SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu className="space-y-1">
+                  {/* Direct Overview Item */}
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      asChild
+                      className={`w-full flex items-center justify-start gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 ${
+                        overviewActive
+                          ? "bg-surface-2 text-ink font-semibold border border-line-strong shadow-[var(--gp-shadow-sm)]"
+                          : "text-ink-muted hover:text-ink hover:bg-surface-2/60 border border-transparent"
+                      }`}
+                    >
+                      <Link
+                        to={OVERVIEW_NAV_ITEM.url}
+                        onClick={handleNavClick}
+                        className="flex items-center gap-2.5 w-full"
+                      >
+                        <OVERVIEW_NAV_ITEM.icon
+                          className={`w-4 h-4 shrink-0 ${
+                            overviewActive ? "text-indigo-ink" : "text-ink-subtle"
+                          }`}
+                        />
+                        <span className="truncate">{OVERVIEW_NAV_ITEM.title}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
 
-                      return (
-                        <SidebarMenuItem key={item.title}>
-                          <SidebarMenuButton
-                            asChild
-                            className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-150 ${
-                              active
-                                ? "bg-[#17103D] text-white font-semibold shadow-sm"
-                                : "text-[#17103D]/80 hover:text-[#17103D] hover:bg-[#F2F0FA]"
+                  {/* Generalized Collapsible Dropdown Groups */}
+                  {GENERALIZED_NAV_GROUPS.map((group) => {
+                    const GroupIcon = group.icon;
+                    const isOpen = Boolean(openGroups[group.id]);
+                    const hasActiveChild = group.items.some((item) =>
+                      isNavItemActive(item.url, location.pathname)
+                    );
+
+                    return (
+                      <SidebarMenuItem key={group.id} className="space-y-1">
+                        <button
+                          type="button"
+                          onClick={() => toggleGroup(group.id)}
+                          aria-expanded={isOpen}
+                          className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 cursor-pointer border ${
+                            hasActiveChild
+                              ? "bg-surface-2/80 text-ink border-line"
+                              : "text-ink-muted hover:text-ink hover:bg-surface-2/60 border-transparent"
+                          }`}
+                        >
+                          <span className="flex items-center gap-2.5 min-w-0">
+                            <GroupIcon
+                              className={`w-4 h-4 shrink-0 ${
+                                hasActiveChild ? "text-indigo-ink" : "text-ink-subtle"
+                              }`}
+                            />
+                            <span className="truncate font-semibold">{group.label}</span>
+                          </span>
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 text-ink-subtle shrink-0 transition-transform duration-150 ${
+                              isOpen ? "rotate-180 text-ink" : ""
                             }`}
-                          >
-                            <Link to={item.url} onClick={handleNavClick} className="flex items-center gap-2.5">
-                              <div className="flex items-center gap-1.5 shrink-0">
-                                <Icon
-                                  className={`w-4 h-4 shrink-0 ${
-                                    active ? "text-[#FFD84D]" : "text-[#6F6A80]"
+                          />
+                        </button>
+
+                        {isOpen && (
+                          <div className="ml-3 pl-2.5 border-l border-line space-y-0.5 py-0.5">
+                            {group.items.map((item) => {
+                              const ItemIcon = item.icon;
+                              const active = isNavItemActive(item.url, location.pathname);
+
+                              return (
+                                <SidebarMenuButton
+                                  key={item.url}
+                                  asChild
+                                  className={`w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 ${
+                                    active
+                                      ? "bg-indigo-soft text-ink font-semibold border border-indigo-line"
+                                      : "text-ink-muted hover:text-ink hover:bg-surface-2/70 border border-transparent"
                                   }`}
-                                />
-                                {item.badge && (
-                                  <span
-                                    className={`text-[9px] px-1.5 py-0.5 rounded font-mono font-bold shrink-0 tracking-tight leading-none ${
-                                      active
-                                        ? "bg-white/20 text-[#FFD84D]"
-                                        : item.badge === "Live"
-                                        ? "bg-[#D8FAF4] text-[#0D7A68] border border-[#0D7A68]/20"
-                                        : "bg-[#EFEAFF] text-[#6E44FF] border border-[#E2DEEC]"
-                                    }`}
+                                >
+                                  <Link
+                                    to={item.url}
+                                    onClick={handleNavClick}
+                                    className="flex items-center justify-between gap-2 w-full"
                                   >
-                                    {item.badge}
-                                  </span>
-                                )}
-                              </div>
-                              <span className="truncate">{item.title}</span>
-                            </Link>
-                          </SidebarMenuButton>
-                        </SidebarMenuItem>
-                      );
-                    })}
-                  </SidebarMenu>
-                </SidebarGroupContent>
-              </SidebarGroup>
-            ))}
+                                    <div className="flex items-center gap-2 min-w-0">
+                                      <ItemIcon
+                                        className={`w-3.5 h-3.5 shrink-0 ${
+                                          active ? "text-indigo-ink" : "text-ink-subtle"
+                                        }`}
+                                      />
+                                      <span className="truncate">{item.title}</span>
+                                    </div>
+                                    {item.badge && (
+                                      <span
+                                        className={`text-[9px] px-1.5 py-0.5 rounded font-mono font-semibold shrink-0 tracking-tight leading-none ${
+                                          item.badge === "Live"
+                                            ? "bg-emerald-soft text-emerald-ink border border-emerald-line"
+                                            : "bg-indigo-soft text-indigo-ink border border-indigo-line"
+                                        }`}
+                                      >
+                                        {item.badge}
+                                      </span>
+                                    )}
+                                  </Link>
+                                </SidebarMenuButton>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </SidebarMenuItem>
+                    );
+                  })}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
           </div>
         </div>
 
         {/* Footer Logout Action */}
-        <div className="pt-3 border-t border-[#E2DEEC] px-1">
+        <div className="pt-3 border-t border-line px-1 shrink-0">
           <button
+            type="button"
             onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-medium text-[#6F6A80] hover:text-[#C7382B] hover:bg-[#FFE8E5]/50 transition-colors cursor-pointer"
+            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-ink-muted hover:text-coral-ink hover:bg-coral-soft transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out</span>

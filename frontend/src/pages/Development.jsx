@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import axios from "axios";
 import gsap from "gsap";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   FolderGit2,
   GitFork,
@@ -9,33 +9,22 @@ import {
   Globe,
   ExternalLink,
   RefreshCw,
-  Search,
-  Filter,
   CheckCircle2,
   AlertCircle,
   Code2,
   Layers,
   Cpu,
-  Server,
-  ArrowRight,
   ShieldCheck,
   Sparkles,
-  Terminal,
-  Activity,
   BookOpen,
   Check,
   ChevronRight,
   Play,
-  Zap,
-  TrendingUp,
-  Sliders,
-  Award,
   X,
 } from "lucide-react";
 import { NODE_API_URL } from "@/config/api";
 import GpBadge from "@/components/gp/GpBadge";
-import GpCard from "@/components/gp/GpCard";
-import GpButton, { GpArrow } from "@/components/gp/GpButton";
+import GpButton from "@/components/gp/GpButton";
 import GitHubConnectCard from "@/components/github/GitHubConnectCard";
 import { getDevMentorCopy } from "@/utils/dynamicCopy";
 
@@ -103,7 +92,6 @@ const DEV_LEARNING_TRACKS = [
 ];
 
 export default function Development() {
-  const navigate = useNavigate();
   const containerRef = useRef(null);
 
   // Tab State: 'overview' | 'projects' | 'technologies' | 'requirements' | 'deployment' | 'learning'
@@ -114,7 +102,7 @@ export default function Development() {
     try {
       const saved = localStorage.getItem("getplaced_dev_completed_topics");
       return saved ? JSON.parse(saved) : {};
-    } catch (e) {
+    } catch {
       return {};
     }
   });
@@ -130,7 +118,9 @@ export default function Development() {
       const updated = { ...prev, [trackId]: Array.from(trackSet) };
       try {
         localStorage.setItem("getplaced_dev_completed_topics", JSON.stringify(updated));
-      } catch (e) {}
+      } catch {
+        // ignore storage errors
+      }
       return updated;
     });
   };
@@ -270,20 +260,20 @@ export default function Development() {
   }, [projectScore, targetScore, githubProfile, userProfile]);
 
   return (
-    <main className="overflow-x-hidden w-full max-w-full min-h-screen bg-[#FEF9CF] u-background-grid-dark-2 text-[#0D0431] p-4 md:p-8 lg:p-10 font-sans selection:bg-[#FEDF6A] selection:text-[#0D0431]">
+    <main className="overflow-x-hidden w-full max-w-full min-h-screen bg-canvas gp-dot-bg text-ink p-4 md:p-8 lg:p-10 font-sans selection:bg-indigo-soft selection:text-ink">
       <div ref={containerRef} className="max-w-6xl mx-auto space-y-8">
         
         {/* Workspace Top Header */}
-        <header className="gsap-reveal flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b-2 border-[#0D0431] pb-6">
+        <header className="gsap-reveal flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-line pb-6">
           <div className="space-y-2 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border-2 border-[#0D0431] text-[#0D0431] text-xs font-bold font-sans shadow-[2px_2px_0_0_#0D0431]">
-              <FolderGit2 className="w-4 h-4 text-[#896EE2]" />
-              <span>Engineering Portfolio & Deployments</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-line text-ink-muted text-xs font-medium font-sans">
+              <FolderGit2 className="w-3.5 h-3.5 text-indigo-ink" />
+              <span>Engineering Portfolio &amp; Deployments</span>
             </div>
-            <h1 className="text-2xl md:text-3xl font-heading font-black text-[#0D0431] tracking-tight">
+            <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink tracking-tight">
               {devMentor.heading}
             </h1>
-            <p className="text-[#0D0431]/80 text-xs sm:text-sm font-medium leading-relaxed max-w-2xl">
+            <p className="text-ink-muted text-xs sm:text-sm leading-relaxed max-w-2xl">
               {devMentor.subtitle}
             </p>
           </div>
@@ -295,16 +285,16 @@ export default function Development() {
                 type="button"
                 onClick={handleRefreshGithub}
                 disabled={syncingGithub}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FEDF6A] border-2 border-[#0D0431] text-[#0D0431] text-xs font-bold font-mono transition-all shadow-[3px_3px_0_0_#0D0431] cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-2 hover:bg-surface-hover border border-line hover:border-line-strong text-ink text-xs font-mono font-medium transition-colors cursor-pointer disabled:opacity-50"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${syncingGithub ? "animate-spin text-[#896EE2]" : "text-[#0D0431]"}`} />
+                <RefreshCw className={`w-3.5 h-3.5 ${syncingGithub ? "animate-spin text-indigo-ink" : "text-ink-muted"}`} />
                 <span>{syncingGithub ? "Syncing..." : `Sync @${githubProfile.username}`}</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => setActiveTab("projects")}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FEDF6A] hover:bg-[#FFE995] border-2 border-[#0D0431] text-[#0D0431] text-xs font-heading font-bold shadow-[3px_3px_0_0_#0D0431] transition-all cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-heading font-semibold shadow-[var(--gp-shadow-sm)] transition-colors cursor-pointer"
               >
                 <FolderGit2 className="w-4 h-4" />
                 <span>Connect GitHub</span>
@@ -312,11 +302,11 @@ export default function Development() {
             )}
 
             <GpButton
-              variant="stacked-yellow"
+              variant="secondary"
               size="sm"
               to="/app/roadmap"
             >
-              <span>View Tech Roadmap</span>
+              View Tech Roadmap
             </GpButton>
           </div>
         </header>
@@ -338,13 +328,13 @@ export default function Development() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold whitespace-nowrap transition-all border-2 border-[#0D0431] cursor-pointer active:translate-x-0.5 active:translate-y-0.5 ${
+                className={`flex items-center gap-2 px-3.5 py-2 rounded-lg font-medium whitespace-nowrap transition-all border cursor-pointer ${
                   isActive
-                    ? "bg-[#0D0431] text-white shadow-[3px_3px_0_0_#FEDF6A]"
-                    : "bg-white hover:bg-[#FEF9CF] text-[#0D0431] shadow-[2px_2px_0_0_#0D0431]"
+                    ? "bg-indigo-soft text-indigo-ink border-indigo-line shadow-[var(--gp-shadow-sm)]"
+                    : "bg-surface hover:bg-surface-hover text-ink-muted hover:text-ink border-line hover:border-line-strong"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#FEDF6A]" : "text-[#896EE2]"}`} />
+                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-indigo-ink" : "text-ink-subtle"}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -355,32 +345,32 @@ export default function Development() {
         {activeTab === "overview" && (
           <div className="space-y-6">
             {/* Quick Hero Banner */}
-            <section className="gsap-reveal rounded-3xl bg-white border-2 border-[#0D0431] shadow-[6px_6px_0_0_#0D0431] p-6 md:p-8 space-y-6">
+            <section className="gsap-reveal rounded-2xl bg-surface border border-line shadow-[var(--gp-shadow-sm)] p-6 md:p-8 space-y-6">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <GpBadge theme="mint">
-                      <Sparkles className="w-3 h-3 text-[#0D0431]" />
+                    <GpBadge theme="emerald" size="sm">
+                      <Sparkles className="w-3 h-3" />
                       Project Readiness
                     </GpBadge>
-                    <GpBadge theme="yellow">
+                    <GpBadge theme="amber" size="sm">
                       15% Weight
                     </GpBadge>
                   </div>
 
                   <div className="flex items-baseline gap-3">
-                    <span className="text-4xl md:text-5xl font-heading font-black text-[#0D0431] tracking-tight">
+                    <span className="text-4xl md:text-5xl font-heading font-bold font-mono text-ink tracking-tight">
                       {projectScore !== null ? projectScore : "Unassessed"}
                     </span>
-                    {projectScore !== null && <span className="text-lg font-mono font-bold text-[#0D0431]/60">/ 100</span>}
+                    {projectScore !== null && <span className="text-lg font-mono text-ink-subtle">/ 100</span>}
 
-                    <div className="hidden sm:flex flex-col text-xs text-[#0D0431]/80 pl-4 border-l-2 border-[#0D0431]/20 space-y-0.5 font-mono font-semibold">
+                    <div className="hidden sm:flex flex-col text-xs text-ink-muted pl-4 border-l border-line space-y-0.5 font-mono">
                       <div>
-                        Target Bar: <span className="text-[#0D0431] font-bold">{targetScore !== null ? `${targetScore} / 100` : "N/A"}</span>
+                        Target Bar: <span className="text-ink font-semibold">{targetScore !== null ? `${targetScore} / 100` : "N/A"}</span>
                       </div>
                       <div>
                         Status:{" "}
-                        <span className={projectScore !== null && targetScore !== null && projectScore >= targetScore ? "text-[#896EE2] font-bold" : "text-[#F85B52] font-bold"}>
+                        <span className={projectScore !== null && targetScore !== null && projectScore >= targetScore ? "text-emerald-ink font-semibold" : "text-coral-ink font-semibold"}>
                           {projectScore !== null && targetScore !== null
                             ? projectScore >= targetScore ? "Target Met" : `Gap: -${targetScore - projectScore} pts`
                             : "Unassessed"}
@@ -389,25 +379,25 @@ export default function Development() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3 bg-[#FEF9CF] border-2 border-[#0D0431] rounded-2xl p-4 max-w-xl text-xs text-[#0D0431] shadow-[3px_3px_0_0_#0D0431]">
-                    <Sparkles className="w-4 h-4 text-[#896EE2] shrink-0 mt-0.5" />
-                    <p className="leading-relaxed font-medium">{devMentor.mentorTip}</p>
+                  <div className="flex items-start gap-3 bg-surface-2 border border-line rounded-xl p-4 max-w-xl text-xs text-ink-muted">
+                    <Sparkles className="w-4 h-4 text-indigo-ink shrink-0 mt-0.5" />
+                    <p className="leading-relaxed">{devMentor.mentorTip}</p>
                   </div>
                 </div>
 
                 {/* Score vs Target Box */}
-                <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-1 gap-3 bg-[#FEF9CF] border-2 border-[#0D0431] p-4 rounded-2xl shrink-0 text-xs shadow-[4px_4px_0_0_#0D0431]">
+                <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-1 gap-3 bg-surface-2 border border-line p-4 rounded-xl shrink-0 text-xs">
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-1 lg:gap-6">
-                    <span className="text-[#0D0431]/70 font-semibold text-[11px]">Portfolio Score</span>
-                    <span className="font-heading font-black text-[#0D0431]">{projectScore !== null ? `${projectScore}%` : "Unassessed"}</span>
+                    <span className="text-ink-muted text-[11px]">Portfolio Score</span>
+                    <span className="font-mono font-bold text-ink">{projectScore !== null ? `${projectScore}%` : "Unassessed"}</span>
                   </div>
-                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-1 lg:gap-6 border-l-2 lg:border-l-0 lg:border-t-2 border-[#0D0431]/20 pl-3 lg:pl-0 lg:pt-2">
-                    <span className="text-[#0D0431]/70 font-semibold text-[11px]">Benchmark</span>
-                    <span className="font-heading font-black text-[#0D0431]">{targetScore !== null ? `${targetScore}%` : "N/A"}</span>
+                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-1 lg:gap-6 border-l lg:border-l-0 lg:border-t border-line pl-3 lg:pl-0 lg:pt-2">
+                    <span className="text-ink-muted text-[11px]">Benchmark</span>
+                    <span className="font-mono font-bold text-ink">{targetScore !== null ? `${targetScore}%` : "N/A"}</span>
                   </div>
-                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-1 lg:gap-6 border-l-2 lg:border-l-0 lg:border-t-2 border-[#0D0431]/20 pl-3 lg:pl-0 lg:pt-2">
-                    <span className="text-[#0D0431]/70 font-semibold text-[11px]">Status</span>
-                    <span className="font-bold text-[#896EE2]">
+                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-1 lg:gap-6 border-l lg:border-l-0 lg:border-t border-line pl-3 lg:pl-0 lg:pt-2">
+                    <span className="text-ink-muted text-[11px]">Status</span>
+                    <span className={`font-medium ${githubProfile ? "text-emerald-ink" : "text-ink-subtle"}`}>
                       {githubProfile ? "Verified Profile" : "Not Connected"}
                     </span>
                   </div>
@@ -415,21 +405,21 @@ export default function Development() {
               </div>
 
               {/* Progress Bar */}
-              <div className="space-y-1.5 pt-2 border-t-2 border-[#0D0431]/10">
-                <div className="flex justify-between text-[11px] font-mono font-bold text-[#0D0431]/70">
+              <div className="space-y-1.5 pt-3 border-t border-line">
+                <div className="flex justify-between text-[11px] font-mono text-ink-muted">
                   <span>Current: {projectScore !== null ? `${projectScore}%` : "Unassessed"}</span>
                   <span>Target Benchmark: {targetScore !== null ? `${targetScore}%` : "N/A"}</span>
                 </div>
-                <div className="relative w-full bg-[#FEF9CF] border-2 border-[#0D0431] rounded-full h-3 overflow-hidden">
+                <div className="relative w-full bg-surface-2 border border-line rounded-full h-2.5 overflow-hidden">
                   {targetScore !== null && (
                     <div
-                      className="absolute top-0 bottom-0 w-1 bg-[#0D0431] z-10"
+                      className="absolute top-0 bottom-0 w-0.5 bg-ink z-10"
                       style={{ left: `${targetScore}%` }}
                       title={`Target Benchmark: ${targetScore}%`}
                     />
                   )}
                   <div
-                    className="h-full rounded-full bg-[#896EE2] transition-all duration-500"
+                    className="h-full rounded-full bg-indigo-accent transition-all duration-500"
                     style={{ width: `${Math.min(100, Math.max(0, projectScore || 0))}%` }}
                   />
                 </div>
@@ -438,50 +428,58 @@ export default function Development() {
 
             {/* 4 Bento Stat Cards */}
             <section className="gsap-reveal grid grid-cols-2 md:grid-cols-4 gap-3.5">
-              <div className="p-5 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] space-y-1">
-                <div className="flex items-center justify-between text-[#0D0431]">
-                  <span className="text-[10px] font-heading font-bold uppercase tracking-wider">Public Repos</span>
-                  <FolderGit2 className="w-4 h-4 text-[#896EE2]" />
+              <div className="p-5 rounded-xl bg-surface border border-line shadow-[var(--gp-shadow-sm)] space-y-1.5">
+                <div className="flex items-center justify-between text-ink-subtle">
+                  <span className="text-[10px] font-mono font-semibold uppercase tracking-wider">Public Repos</span>
+                  <span className="w-7 h-7 rounded-lg bg-indigo-soft border border-indigo-line flex items-center justify-center text-indigo-ink">
+                    <FolderGit2 className="w-3.5 h-3.5" />
+                  </span>
                 </div>
-                <div className="text-2xl sm:text-3xl font-heading font-black text-[#0D0431]">
+                <div className="text-2xl sm:text-3xl font-heading font-bold font-mono text-ink">
                   {githubProfile?.publicReposCount || (githubProfile?.repositories ? githubProfile.repositories.length : 0)}
                 </div>
-                <p className="text-[11px] text-[#0D0431]/70 font-semibold">
+                <p className="text-[11px] text-ink-muted">
                   {githubProfile?.originalReposCount || 0} original projects
                 </p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#E4CDFB] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] space-y-1">
-                <div className="flex items-center justify-between text-[#0D0431]">
-                  <span className="text-[10px] font-heading font-bold uppercase tracking-wider">Total Stars</span>
-                  <Star className="w-4 h-4 text-[#0D0431]" />
+              <div className="p-5 rounded-xl bg-surface border border-line shadow-[var(--gp-shadow-sm)] space-y-1.5">
+                <div className="flex items-center justify-between text-ink-subtle">
+                  <span className="text-[10px] font-mono font-semibold uppercase tracking-wider">Total Stars</span>
+                  <span className="w-7 h-7 rounded-lg bg-amber-soft border border-amber-line flex items-center justify-center text-amber-ink">
+                    <Star className="w-3.5 h-3.5" />
+                  </span>
                 </div>
-                <div className="text-2xl sm:text-3xl font-heading font-black text-[#0D0431]">
+                <div className="text-2xl sm:text-3xl font-heading font-bold font-mono text-ink">
                   {githubProfile?.totalStars || 0}
                 </div>
-                <p className="text-[11px] text-[#0D0431]/70 font-semibold">Across public repositories</p>
+                <p className="text-[11px] text-ink-muted">Across public repositories</p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#D4FDF7] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] space-y-1">
-                <div className="flex items-center justify-between text-[#0D0431]">
-                  <span className="text-[10px] font-heading font-bold uppercase tracking-wider">Downstream Forks</span>
-                  <GitFork className="w-4 h-4 text-[#0D0431]" />
+              <div className="p-5 rounded-xl bg-surface border border-line shadow-[var(--gp-shadow-sm)] space-y-1.5">
+                <div className="flex items-center justify-between text-ink-subtle">
+                  <span className="text-[10px] font-mono font-semibold uppercase tracking-wider">Downstream Forks</span>
+                  <span className="w-7 h-7 rounded-lg bg-emerald-soft border border-emerald-line flex items-center justify-center text-emerald-ink">
+                    <GitFork className="w-3.5 h-3.5" />
+                  </span>
                 </div>
-                <div className="text-2xl sm:text-3xl font-heading font-black text-[#0D0431]">
+                <div className="text-2xl sm:text-3xl font-heading font-bold font-mono text-ink">
                   {githubProfile?.totalForks || 0}
                 </div>
-                <p className="text-[11px] text-[#0D0431]/70 font-semibold">Downstream repositories</p>
+                <p className="text-[11px] text-ink-muted">Downstream repositories</p>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#CDE1FF] border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] space-y-1">
-                <div className="flex items-center justify-between text-[#0D0431]">
-                  <span className="text-[10px] font-heading font-bold uppercase tracking-wider">Top Tech Stack</span>
-                  <Code2 className="w-4 h-4 text-[#0D0431]" />
+              <div className="p-5 rounded-xl bg-surface border border-line shadow-[var(--gp-shadow-sm)] space-y-1.5">
+                <div className="flex items-center justify-between text-ink-subtle">
+                  <span className="text-[10px] font-mono font-semibold uppercase tracking-wider">Top Tech Stack</span>
+                  <span className="w-7 h-7 rounded-lg bg-blue-soft border border-blue-line flex items-center justify-center text-blue-ink">
+                    <Code2 className="w-3.5 h-3.5" />
+                  </span>
                 </div>
-                <div className="text-2xl sm:text-3xl font-heading font-black text-[#0D0431] truncate">
+                <div className="text-2xl sm:text-3xl font-heading font-bold text-ink truncate">
                   {githubProfile?.languages?.[0]?.languageName || "TypeScript"}
                 </div>
-                <p className="text-[11px] text-[#0D0431]/70 font-semibold">
+                <p className="text-[11px] text-ink-muted">
                   {githubProfile?.languages?.length || 5} active languages
                 </p>
               </div>
@@ -491,15 +489,15 @@ export default function Development() {
             <section className="gsap-reveal space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Star className="w-4 h-4 text-[#0D0431] fill-[#FEDF6A]" />
-                  <h3 className="text-sm font-heading font-bold uppercase tracking-wider text-[#0D0431]">
+                  <Star className="w-4 h-4 text-amber-ink fill-current" />
+                  <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink">
                     Featured Repositories
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveTab("projects")}
-                  className="text-xs font-bold text-[#896EE2] hover:text-[#0D0431] flex items-center gap-1 cursor-pointer transition-colors"
+                  className="text-xs font-medium text-indigo-ink hover:underline flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <span>View all repositories</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -511,7 +509,7 @@ export default function Development() {
                   {githubProfile.topRepositories.slice(0, 3).map((repo, idx) => (
                     <div
                       key={repo.githubId || idx}
-                      className="bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] hover:shadow-[6px_6px_0_0_#0D0431] hover:-translate-x-0.5 hover:-translate-y-0.5 rounded-2xl p-5 space-y-3 flex flex-col justify-between transition-all"
+                      className="bg-surface border border-line hover:border-line-strong shadow-[var(--gp-shadow-sm)] rounded-xl p-5 space-y-3 flex flex-col justify-between transition-colors"
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2">
@@ -519,27 +517,27 @@ export default function Development() {
                             href={repo.htmlUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-heading font-black text-xs text-[#0D0431] hover:text-[#896EE2] truncate transition-colors"
+                            className="font-heading font-semibold text-sm text-ink hover:text-indigo-ink truncate transition-colors"
                           >
                             {repo.name}
                           </a>
-                          <span className="font-mono font-bold text-xs flex items-center gap-1 px-2 py-0.5 bg-[#FEDF6A] text-[#0D0431] rounded-lg border border-[#0D0431] shrink-0">
+                          <span className="font-mono font-medium text-xs flex items-center gap-1 px-2 py-0.5 bg-amber-soft text-amber-ink rounded-md border border-amber-line shrink-0">
                             <Star className="w-3 h-3 fill-current" />
                             {repo.stars || 0}
                           </span>
                         </div>
-                        <p className="text-xs text-[#0D0431]/80 line-clamp-2 leading-relaxed font-medium">
+                        <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed">
                           {repo.description || "Production repository codebase."}
                         </p>
                       </div>
 
-                      <div className="flex items-center justify-between text-[11px] font-mono font-semibold pt-3 text-[#0D0431]/70 border-t-2 border-[#0D0431]/10">
+                      <div className="flex items-center justify-between text-[11px] font-mono pt-3 text-ink-muted border-t border-line">
                         <span>{repo.language || "TypeScript"}</span>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => setSelectedRepoModal(repo)}
-                            className="text-[#0D0431] font-bold hover:bg-[#FEF9CF] px-2 py-1 rounded-lg border border-[#0D0431] transition-colors cursor-pointer"
+                            className="text-ink font-medium hover:bg-surface-hover px-2 py-1 rounded-md border border-line bg-surface-2 transition-colors cursor-pointer"
                           >
                             Details
                           </button>
@@ -548,7 +546,7 @@ export default function Development() {
                               href={repo.liveDemoUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[#896EE2] font-bold hover:underline flex items-center gap-1"
+                              className="text-emerald-ink font-medium hover:underline flex items-center gap-1"
                             >
                               <Globe className="w-3 h-3" />
                               <span>Live Demo</span>
@@ -558,7 +556,7 @@ export default function Development() {
                               href={repo.htmlUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[#0D0431] hover:text-[#896EE2] font-bold flex items-center gap-1"
+                              className="text-indigo-ink hover:underline font-medium flex items-center gap-1"
                             >
                               <span>Code</span>
                               <ExternalLink className="w-2.5 h-2.5" />
@@ -570,15 +568,15 @@ export default function Development() {
                   ))}
                 </div>
               ) : (
-                <div className="p-8 rounded-2xl bg-white border-2 border-dashed border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] text-center space-y-3">
-                  <FolderGit2 className="w-8 h-8 text-[#0D0431] mx-auto" />
-                  <p className="text-xs text-[#0D0431]/80 font-medium">
+                <div className="p-8 rounded-2xl bg-surface border border-dashed border-line-strong text-center space-y-3">
+                  <FolderGit2 className="w-8 h-8 text-ink-muted mx-auto" />
+                  <p className="text-xs text-ink-muted">
                     Connect your GitHub account to import and evaluate repositories.
                   </p>
                   <button
                     type="button"
                     onClick={() => setActiveTab("projects")}
-                    className="px-5 py-2.5 bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] rounded-xl text-xs font-bold cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+                    className="px-5 py-2.5 bg-cta hover:bg-cta-hover text-cta-fg rounded-lg text-xs font-semibold cursor-pointer transition-colors"
                   >
                     Connect GitHub
                   </button>
@@ -590,60 +588,60 @@ export default function Development() {
             <section className="gsap-reveal grid grid-cols-1 md:grid-cols-3 gap-4">
               <div
                 onClick={() => setActiveTab("technologies")}
-                className="bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] hover:shadow-[6px_6px_0_0_#0D0431] hover:-translate-x-0.5 hover:-translate-y-0.5 rounded-2xl p-5 space-y-3 cursor-pointer transition-all group"
+                className="bg-surface border border-line hover:border-line-strong hover:bg-surface-hover rounded-xl p-5 space-y-3 cursor-pointer transition-all group"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="p-2 rounded-xl bg-[#FEDF6A] border-2 border-[#0D0431]">
-                      <Cpu className="w-4 h-4 text-[#0D0431]" />
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-lg bg-amber-soft border border-amber-line text-amber-ink">
+                      <Cpu className="w-4 h-4" />
                     </div>
-                    <h4 className="text-xs font-heading font-bold text-[#0D0431] group-hover:text-[#896EE2]">
+                    <h4 className="text-xs font-heading font-semibold text-ink group-hover:text-indigo-ink transition-colors">
                       Technology Profile
                     </h4>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#0D0431] group-hover:translate-x-0.5 transition-transform" />
+                  <ChevronRight className="w-4 h-4 text-ink-subtle group-hover:text-ink group-hover:translate-x-0.5 transition-all" />
                 </div>
-                <p className="text-xs text-[#0D0431]/80 leading-relaxed font-medium">
+                <p className="text-xs text-ink-muted leading-relaxed">
                   Compare verified technical proficiency against {userProfile?.targetJobRole || "Software Engineer"} benchmark requirements.
                 </p>
               </div>
 
               <div
                 onClick={() => setActiveTab("deployment")}
-                className="bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] hover:shadow-[6px_6px_0_0_#0D0431] hover:-translate-x-0.5 hover:-translate-y-0.5 rounded-2xl p-5 space-y-3 cursor-pointer transition-all group"
+                className="bg-surface border border-line hover:border-line-strong hover:bg-surface-hover rounded-xl p-5 space-y-3 cursor-pointer transition-all group"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="p-2 rounded-xl bg-[#D4FDF7] border-2 border-[#0D0431]">
-                      <Globe className="w-4 h-4 text-[#0D0431]" />
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-lg bg-emerald-soft border border-emerald-line text-emerald-ink">
+                      <Globe className="w-4 h-4" />
                     </div>
-                    <h4 className="text-xs font-heading font-bold text-[#0D0431] group-hover:text-[#896EE2]">
+                    <h4 className="text-xs font-heading font-semibold text-ink group-hover:text-indigo-ink transition-colors">
                       Live Deployments
                     </h4>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#0D0431] group-hover:translate-x-0.5 transition-transform" />
+                  <ChevronRight className="w-4 h-4 text-ink-subtle group-hover:text-ink group-hover:translate-x-0.5 transition-all" />
                 </div>
-                <p className="text-xs text-[#0D0431]/80 leading-relaxed font-medium">
+                <p className="text-xs text-ink-muted leading-relaxed">
                   Test deployed project endpoints, check HTTP response codes, and verify latency.
                 </p>
               </div>
 
               <div
                 onClick={() => setActiveTab("learning")}
-                className="bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] hover:shadow-[6px_6px_0_0_#0D0431] hover:-translate-x-0.5 hover:-translate-y-0.5 rounded-2xl p-5 space-y-3 cursor-pointer transition-all group"
+                className="bg-surface border border-line hover:border-line-strong hover:bg-surface-hover rounded-xl p-5 space-y-3 cursor-pointer transition-all group"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="p-2 rounded-xl bg-[#E4CDFB] border-2 border-[#0D0431]">
-                      <BookOpen className="w-4 h-4 text-[#0D0431]" />
+                  <div className="flex items-center gap-2.5">
+                    <div className="p-2 rounded-lg bg-indigo-soft border border-indigo-line text-indigo-ink">
+                      <BookOpen className="w-4 h-4" />
                     </div>
-                    <h4 className="text-xs font-heading font-bold text-[#0D0431] group-hover:text-[#896EE2]">
+                    <h4 className="text-xs font-heading font-semibold text-ink group-hover:text-indigo-ink transition-colors">
                       Engineering Learning
                     </h4>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#0D0431] group-hover:translate-x-0.5 transition-transform" />
+                  <ChevronRight className="w-4 h-4 text-ink-subtle group-hover:text-ink group-hover:translate-x-0.5 transition-all" />
                 </div>
-                <p className="text-xs text-[#0D0431]/80 leading-relaxed font-medium">
+                <p className="text-xs text-ink-muted leading-relaxed">
                   Curated learning tracks covering system design, containerization, caching, and CI/CD.
                 </p>
               </div>
@@ -661,23 +659,23 @@ export default function Development() {
         {/* TAB 3: TECHNOLOGY PROFILE */}
         {activeTab === "technologies" && (
           <section className="gsap-reveal space-y-6">
-            <div className="bg-white border-2 border-[#0D0431] rounded-3xl shadow-[6px_6px_0_0_#0D0431] p-6 md:p-8 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-[#0D0431]/10">
+            <div className="bg-surface border border-line rounded-2xl shadow-[var(--gp-shadow-sm)] p-6 md:p-8 space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Cpu className="w-5 h-5 text-[#896EE2]" />
-                    <h3 className="text-lg font-heading font-black text-[#0D0431]">
+                    <Cpu className="w-5 h-5 text-indigo-ink" />
+                    <h3 className="text-lg font-heading font-semibold text-ink">
                       Technology Proficiency
                     </h3>
                   </div>
-                  <p className="text-xs text-[#0D0431]/80 font-medium mt-1">
+                  <p className="text-xs text-ink-muted mt-1">
                     Evaluated technical proficiency against {userProfile?.targetJobRole || "Software Engineer"} requirements.
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 text-xs font-mono font-bold">
-                  <span className="text-[#0D0431]/70">Benchmark Bar:</span>
-                  <GpBadge theme="yellow">
+                <div className="flex items-center gap-2 text-xs font-mono">
+                  <span className="text-ink-muted">Benchmark Bar:</span>
+                  <GpBadge theme="amber" size="sm">
                     {userProfile?.targetCompany || "Tier-1 Tech"}
                   </GpBadge>
                 </div>
@@ -693,40 +691,40 @@ export default function Development() {
                     return (
                       <div
                         key={skill.id}
-                        className="bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] rounded-2xl p-5 space-y-3 flex flex-col justify-between"
+                        className="bg-surface-2 border border-line rounded-xl p-5 space-y-3 flex flex-col justify-between"
                       >
                         <div className="space-y-2">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-heading font-black text-xs text-[#0D0431]">{skill.name}</span>
+                            <span className="font-heading font-semibold text-sm text-ink">{skill.name}</span>
                             <GpBadge
-                              theme={skill.importance === "Required" ? "light-purple" : "mint"}
+                              theme={skill.importance === "Required" ? "indigo" : "emerald"}
                               size="sm"
                             >
                               {skill.importance}
                             </GpBadge>
                           </div>
 
-                          <div className="space-y-1 font-mono font-semibold">
-                            <div className="flex items-center justify-between text-xs text-[#0D0431]">
+                          <div className="space-y-1.5 font-mono">
+                            <div className="flex items-center justify-between text-xs text-ink-muted">
                               <span>
                                 Level:{" "}
-                                <strong className="text-[#0D0431] font-heading font-black">
+                                <strong className="text-ink font-semibold">
                                   {hasCurrent ? `${skill.currentLevel}/10` : "Unassessed"}
                                 </strong>
                               </span>
                               <span>
-                                Required: <strong className="font-heading font-black">{skill.requiredLevel}/10</strong>
+                                Required: <strong className="text-ink font-semibold">{skill.requiredLevel}/10</strong>
                               </span>
                             </div>
 
-                            <div className="w-full bg-white border border-[#0D0431] rounded-full h-2.5 overflow-hidden relative">
+                            <div className="w-full bg-surface border border-line rounded-full h-2 overflow-hidden relative">
                               <div
-                                className="absolute top-0 bottom-0 w-1 bg-[#0D0431] z-10"
+                                className="absolute top-0 bottom-0 w-0.5 bg-ink z-10"
                                 style={{ left: `${(skill.requiredLevel / 10) * 100}%` }}
                               />
                               <div
-                                className={`h-full rounded-full ${
-                                  hasCurrent ? (isAboveOrMeets ? "bg-[#896EE2]" : "bg-[#FEDF6A]") : "bg-[#0D0431]/20"
+                                className={`h-full rounded-full transition-all duration-500 ${
+                                  hasCurrent ? (isAboveOrMeets ? "bg-indigo-accent" : "bg-amber-accent") : "bg-ink-subtle/30"
                                 }`}
                                 style={{ width: `${((skill.currentLevel || 0) / 10) * 100}%` }}
                               />
@@ -734,18 +732,18 @@ export default function Development() {
                           </div>
 
                           {skill.evidence && skill.evidence.length > 0 && (
-                            <p className="text-xs text-[#0D0431]/80 leading-relaxed font-sans font-medium pt-1">
+                            <p className="text-xs text-ink-muted leading-relaxed font-sans pt-1">
                               {skill.evidence[0]}
                             </p>
                           )}
                         </div>
 
                         {skill.improvementSteps && skill.improvementSteps.length > 0 && (
-                          <div className="text-xs text-[#0D0431] pt-3 border-t-2 border-[#0D0431]/10 font-sans">
-                            <span className="text-[#896EE2] font-heading font-bold text-[10px] uppercase block mb-0.5">
+                          <div className="text-xs text-ink-muted pt-3 border-t border-line font-sans">
+                            <span className="text-indigo-ink font-mono font-semibold text-[10px] uppercase tracking-wider block mb-0.5">
                               Recommended Action
                             </span>
-                            <p className="line-clamp-2 font-medium">{skill.improvementSteps[0]}</p>
+                            <p className="line-clamp-2">{skill.improvementSteps[0]}</p>
                           </div>
                         )}
                       </div>
@@ -753,7 +751,7 @@ export default function Development() {
                   })}
                 </div>
               ) : (
-                <div className="p-8 text-center text-xs text-[#0D0431]/70 font-mono">
+                <div className="p-8 text-center text-xs text-ink-muted font-mono">
                   Loading technology profile...
                 </div>
               )}
@@ -764,22 +762,22 @@ export default function Development() {
         {/* TAB 4: REQUIREMENTS & EVIDENCE */}
         {activeTab === "requirements" && (
           <section className="gsap-reveal space-y-6">
-            <div className="bg-white border-2 border-[#0D0431] rounded-3xl shadow-[6px_6px_0_0_#0D0431] p-6 md:p-8 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-[#0D0431]/10">
+            <div className="bg-surface border border-line rounded-2xl shadow-[var(--gp-shadow-sm)] p-6 md:p-8 space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-line">
                 <div>
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-5 h-5 text-[#896EE2]" />
-                    <h3 className="text-lg font-heading font-black text-[#0D0431]">
-                      Requirements & Evidence
+                    <ShieldCheck className="w-5 h-5 text-emerald-ink" />
+                    <h3 className="text-lg font-heading font-semibold text-ink">
+                      Requirements &amp; Evidence
                     </h3>
                   </div>
-                  <p className="text-xs text-[#0D0431]/80 font-medium mt-1">
+                  <p className="text-xs text-ink-muted mt-1">
                     Verified evidence from repositories, commit history, and coursework.
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2 text-xs font-mono">
-                  <GpBadge theme="mint">
+                  <GpBadge theme="emerald" size="sm">
                     Verified Evidence
                   </GpBadge>
                 </div>
@@ -790,46 +788,46 @@ export default function Development() {
                   {projectsCategory.items.map((item) => (
                     <div
                       key={item.id}
-                      className="bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] rounded-2xl p-5 space-y-3"
+                      className="bg-surface-2 border border-line rounded-xl p-5 space-y-3"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h4 className="font-heading font-black text-sm text-[#0D0431]">{item.name}</h4>
-                        <div className="flex items-center gap-3 text-xs font-mono font-bold">
-                          <span className="text-[#0D0431]/70">
+                        <h4 className="font-heading font-semibold text-sm text-ink">{item.name}</h4>
+                        <div className="flex items-center gap-3 text-xs font-mono">
+                          <span className="text-ink-muted">
                             Current:{" "}
-                            <strong className="text-[#0D0431]">
+                            <strong className="text-ink">
                               {item.currentLevel !== null ? `${item.currentLevel}/10` : "Pending"}
                             </strong>
                           </span>
-                          <span className="text-[#0D0431]">
-                            Required: <strong className="text-[#896EE2]">{item.requiredLevel}/10</strong>
+                          <span className="text-ink-muted">
+                            Required: <strong className="text-indigo-ink">{item.requiredLevel}/10</strong>
                           </span>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 text-xs font-medium">
-                        <div className="space-y-1.5 bg-white border-2 border-[#0D0431] rounded-xl p-3.5 shadow-[2px_2px_0_0_#0D0431]">
-                          <span className="text-[10px] uppercase font-heading font-bold text-[#0D0431] block">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 text-xs">
+                        <div className="space-y-1.5 bg-surface border border-line rounded-lg p-3.5">
+                          <span className="text-[10px] uppercase font-mono font-semibold tracking-wider text-emerald-ink block">
                             Recorded Evidence
                           </span>
-                          <ul className="space-y-1 text-[#0D0431]">
+                          <ul className="space-y-1 text-ink-muted">
                             {item.evidence?.map((ev, i) => (
                               <li key={i} className="flex items-start gap-2">
-                                <Check className="w-3.5 h-3.5 text-[#896EE2] shrink-0 mt-0.5" />
+                                <Check className="w-3.5 h-3.5 text-emerald-ink shrink-0 mt-0.5" />
                                 <span>{ev}</span>
                               </li>
                             ))}
                           </ul>
                         </div>
 
-                        <div className="space-y-1.5 bg-white border-2 border-[#0D0431] rounded-xl p-3.5 shadow-[2px_2px_0_0_#0D0431]">
-                          <span className="text-[10px] uppercase font-heading font-bold text-[#896EE2] block">
+                        <div className="space-y-1.5 bg-surface border border-line rounded-lg p-3.5">
+                          <span className="text-[10px] uppercase font-mono font-semibold tracking-wider text-indigo-ink block">
                             Recommended Actions
                           </span>
-                          <ul className="space-y-1 text-[#0D0431]">
+                          <ul className="space-y-1 text-ink-muted">
                             {item.improvementSteps?.map((step, i) => (
                               <li key={i} className="flex items-start gap-2">
-                                <ChevronRight className="w-3.5 h-3.5 text-[#896EE2] shrink-0 mt-0.5" />
+                                <ChevronRight className="w-3.5 h-3.5 text-indigo-ink shrink-0 mt-0.5" />
                                 <span>{step}</span>
                               </li>
                             ))}
@@ -840,7 +838,7 @@ export default function Development() {
                   ))}
                 </div>
               ) : (
-                <div className="p-8 text-center text-xs text-[#0D0431]/70 font-mono">
+                <div className="p-8 text-center text-xs text-ink-muted font-mono">
                   Loading requirements...
                 </div>
               )}
@@ -852,13 +850,13 @@ export default function Development() {
         {activeTab === "deployment" && (
           <section className="gsap-reveal space-y-6">
             {/* Live URL Tester Tool */}
-            <div className="bg-white border-2 border-[#0D0431] rounded-3xl shadow-[6px_6px_0_0_#0D0431] p-6 md:p-8 space-y-5">
+            <div className="bg-surface border border-line rounded-2xl shadow-[var(--gp-shadow-sm)] p-6 md:p-8 space-y-5">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <Globe className="w-5 h-5 text-[#896EE2]" />
-                  <h3 className="text-lg font-heading font-black text-[#0D0431]">Live Deployment Health Probe</h3>
+                  <Globe className="w-5 h-5 text-indigo-ink" />
+                  <h3 className="text-lg font-heading font-semibold text-ink">Live Deployment Health Probe</h3>
                 </div>
-                <p className="text-xs text-[#0D0431]/80 font-medium max-w-xl">
+                <p className="text-xs text-ink-muted max-w-xl">
                   Verify endpoint availability, SSL status, and response latency across deployed URLs.
                 </p>
               </div>
@@ -869,13 +867,13 @@ export default function Development() {
                   value={testUrl}
                   onChange={(e) => setTestUrl(e.target.value)}
                   placeholder="https://your-project-demo.vercel.app"
-                  className="flex-1 px-4 py-3 bg-white border-2 border-[#0D0431] rounded-2xl text-xs sm:text-sm text-[#0D0431] placeholder-[#0D0431]/40 shadow-[3px_3px_0_0_#0D0431] focus:outline-none focus:bg-[#FEF9CF] font-mono font-medium"
+                  className="flex-1 px-4 py-2.5 bg-surface-2 border border-line rounded-xl text-xs sm:text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 font-mono transition-all"
                   required
                 />
                 <button
                   type="submit"
                   disabled={testingUrl || !testUrl.trim()}
-                  className="px-6 py-3 bg-[#FEDF6A] hover:bg-[#FFE995] disabled:opacity-50 text-[#0D0431] border-2 border-[#0D0431] rounded-2xl text-xs font-heading font-black shadow-[3px_3px_0_0_#0D0431] transition-all shrink-0 cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+                  className="px-6 py-2.5 bg-cta hover:bg-cta-hover disabled:opacity-50 text-cta-fg rounded-xl text-xs font-heading font-semibold transition-colors shrink-0 cursor-pointer"
                 >
                   {testingUrl ? "Probing..." : "Verify Endpoint"}
                 </button>
@@ -883,33 +881,33 @@ export default function Development() {
 
               {testResult && (
                 <div
-                  className={`p-4 rounded-2xl border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] text-xs font-mono space-y-2 ${
+                  className={`p-4 rounded-xl border text-xs font-mono space-y-2 ${
                     testResult.isLive
-                      ? "bg-[#D4FDF7] text-[#0D0431]"
-                      : "bg-[#FFC5B7] text-[#0D0431]"
+                      ? "bg-emerald-soft border-emerald-line text-emerald-ink"
+                      : "bg-coral-soft border-coral-line text-coral-ink"
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold flex items-center gap-1.5">
-                      {testResult.isLive ? <CheckCircle2 className="w-4 h-4 text-[#0D0431]" /> : <AlertCircle className="w-4 h-4 text-[#0D0431]" />}
+                    <span className="font-semibold flex items-center gap-1.5">
+                      {testResult.isLive ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
                       {testResult.isLive ? "HTTP 200 OK — Endpoint Accessible" : "Unreachable / Host Failure"}
                     </span>
                     {testResult.responseTimeMs && (
-                      <span className="font-black">Latency: {testResult.responseTimeMs}ms</span>
+                      <span className="font-bold">Latency: {testResult.responseTimeMs}ms</span>
                     )}
                   </div>
-                  <p className="font-sans text-xs font-medium text-[#0D0431]">{testResult.message}</p>
+                  <p className="font-sans text-xs text-ink-muted">{testResult.message}</p>
                 </div>
               )}
             </div>
 
             {/* Repositories with Live Demos List */}
-            <div className="bg-white border-2 border-[#0D0431] rounded-3xl shadow-[6px_6px_0_0_#0D0431] p-6 md:p-8 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b-2 border-[#0D0431]/10">
-                <h4 className="text-xs uppercase font-heading font-bold text-[#0D0431] tracking-wider">
+            <div className="bg-surface border border-line rounded-2xl shadow-[var(--gp-shadow-sm)] p-6 md:p-8 space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-line">
+                <h4 className="text-xs uppercase font-mono font-semibold text-ink tracking-wider">
                   Detected Repository Deployments
                 </h4>
-                <GpBadge theme="yellow">
+                <GpBadge theme="amber" size="sm">
                   {githubProfile?.repositories?.filter((r) => r.hasLiveDemo).length || 0} Demos Detected
                 </GpBadge>
               </div>
@@ -921,29 +919,29 @@ export default function Development() {
                     .map((repo) => (
                       <div
                         key={repo.githubId}
-                        className="bg-[#FEF9CF] border-2 border-[#0D0431] shadow-[3px_3px_0_0_#0D0431] rounded-2xl p-5 space-y-3 flex flex-col justify-between"
+                        className="bg-surface-2 border border-line rounded-xl p-5 space-y-3 flex flex-col justify-between"
                       >
                         <div>
                           <div className="flex items-center justify-between">
-                            <span className="font-heading font-black text-xs text-[#0D0431]">{repo.name}</span>
-                            <GpBadge theme="mint" size="sm">
+                            <span className="font-heading font-semibold text-sm text-ink">{repo.name}</span>
+                            <GpBadge theme="emerald" size="sm" dot>
                               Live
                             </GpBadge>
                           </div>
-                          <p className="text-xs text-[#0D0431]/80 mt-1 line-clamp-2 font-medium">
+                          <p className="text-xs text-ink-muted mt-1 line-clamp-2">
                             {repo.description || "Production deployment."}
                           </p>
                         </div>
 
-                        <div className="flex items-center justify-between pt-3 border-t-2 border-[#0D0431]/10 text-xs font-mono font-bold">
+                        <div className="flex items-center justify-between pt-3 border-t border-line text-xs font-mono">
                           <a
                             href={repo.liveDemoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#896EE2] hover:underline flex items-center gap-1"
+                            className="text-indigo-ink hover:underline flex items-center gap-1 truncate mr-2"
                           >
-                            <Globe className="w-3.5 h-3.5" />
-                            <span>{repo.liveDemoUrl.replace(/^https?:\/\//, "")}</span>
+                            <Globe className="w-3.5 h-3.5 shrink-0" />
+                            <span className="truncate">{repo.liveDemoUrl.replace(/^https?:\/\//, "")}</span>
                           </a>
                           <button
                             type="button"
@@ -951,7 +949,7 @@ export default function Development() {
                               setTestUrl(repo.liveDemoUrl);
                               handleVerifyLiveUrl();
                             }}
-                            className="text-xs text-[#0D0431] hover:text-[#896EE2] underline cursor-pointer"
+                            className="text-xs text-ink hover:text-indigo-ink hover:underline shrink-0 cursor-pointer"
                           >
                             Test Probe
                           </button>
@@ -960,10 +958,10 @@ export default function Development() {
                     ))}
                 </div>
               ) : (
-                <div className="p-8 text-center text-xs text-[#0D0431]/80 font-mono space-y-2">
-                  <Globe className="w-8 h-8 text-[#0D0431] mx-auto" />
-                  <p className="font-bold text-[#0D0431]">No repository descriptions contain live demo links yet.</p>
-                  <p className="text-[11px] text-[#0D0431]/70">
+                <div className="p-8 text-center text-xs text-ink-muted font-mono space-y-2">
+                  <Globe className="w-8 h-8 text-ink-subtle mx-auto" />
+                  <p className="font-semibold text-ink">No repository descriptions contain live demo links yet.</p>
+                  <p className="text-[11px] text-ink-subtle">
                     Include preview URLs in your repository homepage field or README to auto-detect.
                   </p>
                 </div>
@@ -977,10 +975,10 @@ export default function Development() {
           <section className="gsap-reveal space-y-6">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                <h3 className="text-base font-heading font-semibold uppercase tracking-wider text-ink">
                   Engineering System Tracks
                 </h3>
-                <p className="text-xs text-[#0D0431]/80 font-medium mt-0.5">
+                <p className="text-xs text-ink-muted mt-0.5">
                   Curated modules for distributed systems, containerization, and infrastructure.
                 </p>
               </div>
@@ -994,21 +992,21 @@ export default function Development() {
                 return (
                   <div
                     key={track.id}
-                    className="bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] hover:shadow-[6px_6px_0_0_#0D0431] hover:-translate-x-0.5 hover:-translate-y-0.5 rounded-3xl p-6 space-y-4 flex flex-col justify-between transition-all"
+                    className="bg-surface border border-line hover:border-line-strong shadow-[var(--gp-shadow-sm)] rounded-2xl p-6 space-y-4 flex flex-col justify-between transition-colors"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <GpBadge theme="light-purple" size="sm">
+                        <GpBadge theme="indigo" size="sm">
                           {track.category}
                         </GpBadge>
-                        <span className="text-xs font-mono font-bold text-[#0D0431]/70">{track.duration}</span>
+                        <span className="text-xs font-mono text-ink-subtle">{track.duration}</span>
                       </div>
 
-                      <h4 className="text-sm font-heading font-black text-[#0D0431] leading-snug">{track.title}</h4>
-                      <p className="text-xs text-[#0D0431]/80 leading-relaxed font-medium">{track.description}</p>
+                      <h4 className="text-sm font-heading font-semibold text-ink leading-snug">{track.title}</h4>
+                      <p className="text-xs text-ink-muted leading-relaxed">{track.description}</p>
 
                       <div className="space-y-1.5 pt-1">
-                        <div className="text-[10px] font-heading font-bold uppercase text-[#0D0431]/70 tracking-wider">
+                        <div className="text-[10px] font-mono font-semibold uppercase text-ink-subtle tracking-wider">
                           Module Topics (Click to mark complete):
                         </div>
                         <div className="flex flex-wrap gap-1.5">
@@ -1020,13 +1018,13 @@ export default function Development() {
                                 type="button"
                                 onClick={() => toggleTopicCompletion(track.id, t)}
                                 title={isDone ? "Mark topic incomplete" : "Mark topic complete"}
-                                className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold border border-[#0D0431] transition-all flex items-center gap-1 cursor-pointer ${
+                                className={`px-2.5 py-1 rounded-md text-[10px] font-mono font-medium border transition-colors flex items-center gap-1 cursor-pointer ${
                                   isDone
-                                    ? "bg-[#D4FDF7] text-[#0D0431] shadow-[1px_1px_0_0_#0D0431]"
-                                    : "bg-[#FEF9CF] text-[#0D0431] hover:bg-[#FFE995]"
+                                    ? "bg-emerald-soft text-emerald-ink border-emerald-line"
+                                    : "bg-surface-2 text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
                                 }`}
                               >
-                                {isDone && <Check className="w-2.5 h-2.5 text-[#0D0431] stroke-[3]" />}
+                                {isDone && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                                 <span>{t}</span>
                               </button>
                             );
@@ -1035,22 +1033,22 @@ export default function Development() {
                       </div>
                     </div>
 
-                    <div className="space-y-2 pt-3 border-t-2 border-[#0D0431]/10">
-                      <div className="flex justify-between text-xs font-mono font-bold text-[#0D0431]/70">
+                    <div className="space-y-2.5 pt-3 border-t border-line">
+                      <div className="flex justify-between text-xs font-mono text-ink-muted">
                         <span>Dynamic Progress</span>
-                        <span className="text-[#896EE2] font-black">{progressVal}%</span>
+                        <span className="text-indigo-ink font-semibold">{progressVal}%</span>
                       </div>
-                      <div className="w-full bg-[#FEF9CF] border border-[#0D0431] rounded-full h-2 overflow-hidden">
+                      <div className="w-full bg-surface-2 border border-line rounded-full h-1.5 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#896EE2] transition-all duration-300"
+                          className="h-full rounded-full bg-indigo-accent transition-all duration-300"
                           style={{ width: `${progressVal}%` }}
                         />
                       </div>
                       <Link
                         to={track.targetRoute || "/app/roadmap"}
-                        className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431] border-2 border-[#0D0431] text-xs font-heading font-black uppercase tracking-wide shadow-[2px_2px_0_0_#0D0431] transition-all mt-1 cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
+                        className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-heading font-semibold transition-colors mt-1 cursor-pointer"
                       >
-                        <Play className="w-3 h-3 fill-current text-[#0D0431]" />
+                        <Play className="w-3 h-3 fill-current" />
                         <span>Start Track</span>
                       </Link>
                     </div>
@@ -1067,27 +1065,27 @@ export default function Development() {
       {selectedRepoModal && (
         <div
           onClick={() => setSelectedRepoModal(null)}
-          className="fixed inset-0 bg-[#0D0431]/75 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 bg-overlay backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white border-2 border-[#0D0431] rounded-3xl max-w-lg w-full shadow-[8px_8px_0_0_#0D0431] overflow-hidden text-[#0D0431] animate-in zoom-in-95 duration-200"
+            className="bg-surface border border-line-strong rounded-2xl max-w-lg w-full shadow-[var(--gp-shadow-lg)] overflow-hidden text-ink animate-in zoom-in-95 duration-200"
           >
             {/* Modal Titlebar */}
-            <div className="px-6 py-4 bg-[#FEF9CF] border-b-2 border-[#0D0431] flex items-start justify-between gap-4">
+            <div className="px-6 py-4 bg-surface-2 border-b border-line flex items-start justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <FolderGit2 className="w-4 h-4 text-[#896EE2]" />
-                  <h3 className="text-base font-heading font-black text-[#0D0431]">
+                  <FolderGit2 className="w-4 h-4 text-indigo-ink" />
+                  <h3 className="text-base font-heading font-semibold text-ink">
                     {selectedRepoModal.name}
                   </h3>
                   {selectedRepoModal.isFork && (
-                    <GpBadge theme="yellow" size="sm">
+                    <GpBadge theme="amber" size="sm">
                       Fork
                     </GpBadge>
                   )}
                 </div>
-                <p className="text-xs text-[#0D0431]/80 font-medium">
+                <p className="text-xs text-ink-muted">
                   {selectedRepoModal.description || "Production repository codebase."}
                 </p>
               </div>
@@ -1095,7 +1093,7 @@ export default function Development() {
               <button
                 type="button"
                 onClick={() => setSelectedRepoModal(null)}
-                className="p-1.5 rounded-full border-2 border-[#0D0431] bg-white hover:bg-[#F85B52] hover:text-white transition-all shadow-[2px_2px_0_0_#0D0431] cursor-pointer"
+                className="p-1.5 rounded-lg border border-line bg-surface hover:bg-coral-soft hover:border-coral-line hover:text-coral-ink text-ink-muted transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1104,27 +1102,27 @@ export default function Development() {
             {/* Modal Body */}
             <div className="p-6 space-y-4">
               {/* Metrics Matrix */}
-              <div className="grid grid-cols-3 gap-2.5 text-center text-xs font-mono font-bold">
-                <div className="p-3 bg-[#FEF9CF] rounded-2xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-                  <span className="text-[10px] text-[#0D0431]/70 block font-heading uppercase">Language</span>
-                  <span className="text-sm font-black text-[#0D0431]">{selectedRepoModal.language || "TypeScript"}</span>
+              <div className="grid grid-cols-3 gap-2.5 text-center text-xs font-mono">
+                <div className="p-3 bg-surface-2 rounded-xl border border-line">
+                  <span className="text-[10px] text-ink-subtle block uppercase mb-0.5">Language</span>
+                  <span className="text-sm font-semibold text-ink">{selectedRepoModal.language || "TypeScript"}</span>
                 </div>
-                <div className="p-3 bg-[#E4CDFB] rounded-2xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-                  <span className="text-[10px] text-[#0D0431]/70 block font-heading uppercase">Stars</span>
-                  <span className="text-sm font-black text-[#0D0431]">{selectedRepoModal.stars || 0}</span>
+                <div className="p-3 bg-surface-2 rounded-xl border border-line">
+                  <span className="text-[10px] text-ink-subtle block uppercase mb-0.5">Stars</span>
+                  <span className="text-sm font-semibold text-ink">{selectedRepoModal.stars || 0}</span>
                 </div>
-                <div className="p-3 bg-[#D4FDF7] rounded-2xl border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-                  <span className="text-[10px] text-[#0D0431]/70 block font-heading uppercase">Forks</span>
-                  <span className="text-sm font-black text-[#0D0431]">{selectedRepoModal.forks || 0}</span>
+                <div className="p-3 bg-surface-2 rounded-xl border border-line">
+                  <span className="text-[10px] text-ink-subtle block uppercase mb-0.5">Forks</span>
+                  <span className="text-sm font-semibold text-ink">{selectedRepoModal.forks || 0}</span>
                 </div>
               </div>
 
               {/* Architecture Verdict */}
-              <div className="p-4 bg-[#FEF9CF] border-2 border-[#0D0431] rounded-2xl space-y-1 text-xs shadow-[3px_3px_0_0_#0D0431]">
-                <span className="text-[10px] font-heading font-black uppercase tracking-wider text-[#896EE2] block">
+              <div className="p-4 bg-surface-2 border border-line rounded-xl space-y-1 text-xs">
+                <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-indigo-ink block">
                   Repository Assessment
                 </span>
-                <p className="text-[#0D0431] font-medium leading-relaxed text-xs">
+                <p className="text-ink-muted leading-relaxed text-xs">
                   {selectedRepoModal.isFork
                     ? "Open-source contribution and upstream repository fork."
                     : (selectedRepoModal.stars > 5 || selectedRepoModal.hasLiveDemo)
@@ -1134,13 +1132,13 @@ export default function Development() {
               </div>
 
               {/* Modal Actions */}
-              <div className="pt-3 border-t-2 border-[#0D0431]/10 flex items-center justify-between gap-3">
+              <div className="pt-3 border-t border-line flex items-center justify-between gap-3">
                 {selectedRepoModal.hasLiveDemo && selectedRepoModal.liveDemoUrl && (
                   <a
                     href={selectedRepoModal.liveDemoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-2.5 rounded-xl bg-[#FEDF6A] hover:bg-[#FFE995] text-[#0D0431] border-2 border-[#0D0431] text-xs font-bold text-center flex items-center justify-center gap-1.5 shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer"
+                    className="flex-1 py-2.5 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold text-center flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Globe className="w-3.5 h-3.5" />
                     <span>Open Live Demo</span>
@@ -1150,11 +1148,11 @@ export default function Development() {
                   href={selectedRepoModal.htmlUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-2.5 rounded-xl bg-white hover:bg-[#FEF9CF] border-2 border-[#0D0431] text-[#0D0431] text-xs font-bold text-center flex items-center justify-center gap-1.5 shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer"
+                  className="flex-1 py-2.5 rounded-lg bg-surface-2 hover:bg-surface-hover border border-line hover:border-line-strong text-ink text-xs font-medium text-center flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <FolderGit2 className="w-3.5 h-3.5" />
                   <span>View on GitHub</span>
-                  <ExternalLink className="w-3 h-3 text-[#0D0431]" />
+                  <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
             </div>

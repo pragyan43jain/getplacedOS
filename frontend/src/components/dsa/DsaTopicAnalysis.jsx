@@ -1,32 +1,26 @@
 import React, { useState, useEffect, useMemo } from "react";
 import axios from "axios";
 import {
-  Code2,
   Search,
-  Filter,
-  SlidersHorizontal,
   LayoutGrid,
   List,
-  Sparkles,
   RefreshCw,
-  Trophy,
   AlertTriangle,
-  CheckCircle2,
   HelpCircle,
-  TrendingUp,
   Layers,
   ChevronDown,
   ChevronUp,
-  ExternalLink,
-  ShieldCheck,
-  Building2,
 } from "lucide-react";
 import { NODE_API_URL } from "@/config/api";
 import TopicSkillCard from "./TopicSkillCard";
 import TopicSummaryHeader from "./TopicSummaryHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export default function DsaTopicAnalysis({ initialData = null, targetCompany = "", targetJobRole = "" }) {
+export default function DsaTopicAnalysis({
+  initialData = null,
+  targetCompany = "",
+  targetJobRole = "",
+}) {
   const [dsaData, setDsaData] = useState(initialData);
   const [loading, setLoading] = useState(!initialData);
   const [refreshing, setRefreshing] = useState(false);
@@ -35,8 +29,8 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
   // Filter and View States
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [statusFilter, setStatusFilter] = useState("all"); // 'all' | 'weakest' | 'strongest' | 'needs_improvement' | 'meets_requirement' | 'unassessed'
-  const [viewMode, setViewMode] = useState("grid"); // 'grid' | 'table'
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [viewMode, setViewMode] = useState("grid");
   const [expandedRows, setExpandedRows] = useState({});
 
   const fetchDsaAnalysis = async (isManualRefresh = false) => {
@@ -72,13 +66,11 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
     setExpandedRows((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  // Filtered Topics Computation
   const filteredTopics = useMemo(() => {
     if (!dsaData?.topics) return [];
 
     let list = [...dsaData.topics];
 
-    // 1. Search Query Filter
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
       list = list.filter((t) => {
@@ -90,16 +82,15 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
       });
     }
 
-    // 2. Category Filter
     if (selectedCategory !== "all") {
       list = list.filter(
-        (t) => t.categoryId === selectedCategory || t.category?.toLowerCase() === selectedCategory.toLowerCase()
+        (t) =>
+          t.categoryId === selectedCategory ||
+          t.category?.toLowerCase() === selectedCategory.toLowerCase()
       );
     }
 
-    // 3. Status Filter Tab
     if (statusFilter === "weakest") {
-      // Prioritize negative gaps or unassessed with high required level
       list = list
         .filter((t) => t.gap !== null || t.requiredLevel !== null)
         .sort((a, b) => {
@@ -111,7 +102,11 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
     } else if (statusFilter === "strongest") {
       list = list
         .filter((t) => t.currentLevel !== null)
-        .sort((a, b) => (b.currentLevel || 0) - (a.currentLevel || 0) || b.problemsSolved.total - a.problemsSolved.total);
+        .sort(
+          (a, b) =>
+            (b.currentLevel || 0) - (a.currentLevel || 0) ||
+            b.problemsSolved.total - a.problemsSolved.total
+        );
     } else if (statusFilter === "needs_improvement") {
       list = list.filter((t) => t.gap !== null && t.gap < 0);
     } else if (statusFilter === "meets_requirement") {
@@ -127,15 +122,15 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
 
   if (loading) {
     return (
-      <div className="space-y-6">
-        <Skeleton className="h-48 w-full bg-white/70 border-2 border-[#0D0431] rounded-3xl shadow-[4px_4px_0_0_#0D0431]" />
+      <div className="space-y-5">
+        <Skeleton className="h-44 w-full bg-surface-2 border border-line rounded-xl" />
         <div className="flex justify-between items-center gap-4">
-          <Skeleton className="h-10 w-64 bg-white/70 border-2 border-[#0D0431] rounded-xl" />
-          <Skeleton className="h-10 w-48 bg-white/70 border-2 border-[#0D0431] rounded-xl" />
+          <Skeleton className="h-9 w-64 bg-surface-2 border border-line rounded-lg" />
+          <Skeleton className="h-9 w-48 bg-surface-2 border border-line rounded-lg" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 6 }).map((_, i) => (
-            <Skeleton key={i} className="h-48 w-full bg-white/70 border-2 border-[#0D0431] rounded-2xl shadow-[4px_4px_0_0_#0D0431]" />
+            <Skeleton key={i} className="h-44 w-full bg-surface-2 border border-line rounded-xl" />
           ))}
         </div>
       </div>
@@ -146,16 +141,17 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
   const effectiveRole = targetJobRole || dsaData?.targetJobRole;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {error && (
-        <div className="rounded-2xl bg-[#FFC5B7] border-2 border-[#0D0431] p-4 text-[#0D0431] text-xs font-bold shadow-[4px_4px_0_0_#0D0431] flex items-center justify-between">
+        <div className="rounded-xl bg-coral-soft border border-coral-line p-3.5 text-coral-ink text-xs font-medium flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-[#0D0431] shrink-0" />
+            <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
           <button
+            type="button"
             onClick={() => fetchDsaAnalysis(true)}
-            className="px-3 py-1 bg-white hover:bg-[#FEDF6A] text-[#0D0431] border-2 border-[#0D0431] rounded-xl text-xs font-bold shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer"
+            className="px-3 py-1 bg-surface hover:bg-surface-hover text-ink border border-line rounded-lg text-xs font-medium transition-colors cursor-pointer"
           >
             Retry
           </button>
@@ -171,17 +167,17 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
 
       {/* 2. Category Proficiency Overview Ribbon */}
       {categoriesList.length > 0 && (
-        <div className="rounded-3xl bg-[#FEF9CF] border-2 border-[#0D0431] p-5 space-y-4 shadow-[4px_4px_0_0_#0D0431]">
+        <div className="rounded-xl bg-surface-2/50 border border-line p-4 sm:p-5 space-y-3.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-lg bg-white border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431]">
-                <Layers className="w-4 h-4 text-[#0D0431]" />
+              <span className="p-1.5 rounded-md bg-surface border border-line text-indigo-ink">
+                <Layers className="w-3.5 h-3.5" />
               </span>
-              <h3 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+              <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink">
                 Category Breakdown
               </h3>
             </div>
-            <span className="text-[11px] text-[#0D0431] font-mono font-bold bg-white border-2 border-[#0D0431] px-2.5 py-0.5 rounded-full shadow-[2px_2px_0_0_#0D0431]">
+            <span className="text-[11px] text-ink-muted font-mono bg-surface border border-line px-2.5 py-0.5 rounded-full">
               {categoriesList.length} Categories
             </span>
           </div>
@@ -194,32 +190,32 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
                   key={cat.id}
                   type="button"
                   onClick={() => setSelectedCategory(isSelected ? "all" : cat.id)}
-                  className={`p-3 rounded-2xl border-2 border-[#0D0431] text-left transition-all cursor-pointer space-y-2 flex flex-col justify-between ${
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer space-y-2 flex flex-col justify-between ${
                     isSelected
-                      ? "bg-[#0D0431] text-white shadow-[3px_3px_0_0_#896EE2]"
-                      : "bg-white text-[#0D0431] hover:bg-[#FEDF6A] shadow-[2px_2px_0_0_#0D0431] hover:-translate-x-0.5 hover:-translate-y-0.5"
+                      ? "bg-indigo-soft text-ink border-indigo-line shadow-[var(--gp-shadow-sm)]"
+                      : "bg-surface text-ink border-line hover:border-line-strong hover:bg-surface-hover"
                   }`}
                 >
                   <div className="space-y-0.5">
-                    <div className="text-[11px] font-heading font-black truncate">{cat.name}</div>
-                    <div className={`text-[10px] font-mono font-semibold ${isSelected ? "text-white/80" : "text-[#0D0431]/70"}`}>
+                    <div className="text-[11px] font-heading font-semibold truncate">{cat.name}</div>
+                    <div className="text-[10px] font-mono text-ink-subtle">
                       {cat.totalProblemsSolved} solved
                     </div>
                   </div>
 
-                  <div className={`flex items-baseline justify-between pt-1.5 border-t-2 font-mono text-[11px] ${isSelected ? "border-white/20" : "border-[#0D0431]/15"}`}>
-                    <span className={`text-[10px] font-bold ${isSelected ? "text-white/70" : "text-[#0D0431]/60"}`}>Avg:</span>
+                  <div className="flex items-baseline justify-between pt-1.5 border-t border-line font-mono text-[11px]">
+                    <span className="text-[10px] text-ink-subtle">Avg</span>
                     <span
-                      className={`font-black px-1.5 py-0.2 rounded border ${
+                      className={`font-semibold px-1.5 py-0.2 rounded border text-[10px] ${
                         isSelected
-                          ? "bg-white text-[#0D0431] border-white"
+                          ? "bg-indigo-accent text-white border-indigo-accent"
                           : cat.averageLevel !== null
                           ? cat.averageLevel >= 8.0
-                            ? "bg-[#D3F8C6] text-[#0D0431] border-[#0D0431]"
+                            ? "bg-emerald-soft text-emerald-ink border-emerald-line"
                             : cat.averageLevel >= 6.5
-                            ? "bg-[#CDE1FF] text-[#0D0431] border-[#0D0431]"
-                            : "bg-[#FEDF6A] text-[#0D0431] border-[#0D0431]"
-                          : "bg-gray-100 text-[#0D0431]/50 border-gray-300"
+                            ? "bg-blue-soft text-blue-ink border-blue-line"
+                            : "bg-amber-soft text-amber-ink border-amber-line"
+                          : "bg-surface-2 text-ink-subtle border-line"
                       }`}
                     >
                       {cat.averageLevel !== null ? `${cat.averageLevel}` : "—"}
@@ -233,23 +229,23 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
       )}
 
       {/* 3. Search and Filtering Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white border-2 border-[#0D0431] p-4 rounded-3xl shadow-[4px_4px_0_0_#0D0431]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-surface-2/50 border border-line p-3.5 rounded-xl">
         <div className="flex flex-1 items-center gap-2 max-w-md">
           <div className="relative w-full">
-            <Search className="w-4 h-4 text-[#0D0431]/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search topics (e.g. Trie, Dynamic Programming, BFS, Two Pointers)..."
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#FEF9CF] border-2 border-[#0D0431] text-xs font-sans font-semibold text-[#0D0431] placeholder:text-[#0D0431]/50 shadow-[2px_2px_0_0_#0D0431] focus:outline-none focus:bg-white transition-all"
+              placeholder="Search topics (e.g. Trie, Dynamic Programming, BFS)..."
+              className="w-full pl-9 pr-4 py-2 rounded-lg bg-surface border border-line text-xs font-sans text-ink placeholder:text-ink-subtle focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-all"
             />
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 self-start md:self-auto shrink-0">
           {/* Status Filter Tabs */}
-          <div className="flex items-center bg-[#FEF9CF] border-2 border-[#0D0431] p-1 rounded-2xl text-xs font-mono gap-1 shadow-[2px_2px_0_0_#0D0431]">
+          <div className="flex items-center bg-surface border border-line p-1 rounded-lg text-xs font-mono gap-1">
             {[
               { id: "all", label: "All" },
               { id: "weakest", label: "Focus / Gaps" },
@@ -261,10 +257,10 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
                 key={tab.id}
                 type="button"
                 onClick={() => setStatusFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer text-[11px] font-bold ${
+                className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer text-[11px] font-medium ${
                   statusFilter === tab.id
-                    ? "bg-[#FEDF6A] text-[#0D0431] border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431]"
-                    : "text-[#0D0431]/70 hover:text-[#0D0431] border-2 border-transparent"
+                    ? "bg-surface-2 text-ink border border-line-strong"
+                    : "text-ink-muted hover:text-ink border border-transparent"
                 }`}
               >
                 {tab.label}
@@ -273,14 +269,14 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
           </div>
 
           {/* View Mode Toggle: Grid vs Table */}
-          <div className="flex items-center bg-[#FEF9CF] border-2 border-[#0D0431] p-1 rounded-2xl gap-1 shadow-[2px_2px_0_0_#0D0431]">
+          <div className="flex items-center bg-surface border border-line p-1 rounded-lg gap-1">
             <button
               type="button"
               onClick={() => setViewMode("grid")}
-              className={`p-1.5 rounded-xl transition-all cursor-pointer border-2 ${
+              className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                 viewMode === "grid"
-                  ? "bg-[#FEDF6A] text-[#0D0431] border-[#0D0431] shadow-[1px_1px_0_0_#0D0431]"
-                  : "bg-transparent text-[#0D0431]/60 border-transparent hover:text-[#0D0431]"
+                  ? "bg-surface-2 text-ink border border-line-strong"
+                  : "text-ink-subtle hover:text-ink border border-transparent"
               }`}
               title="Card Grid View"
             >
@@ -289,10 +285,10 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
             <button
               type="button"
               onClick={() => setViewMode("table")}
-              className={`p-1.5 rounded-xl transition-all cursor-pointer border-2 ${
+              className={`p-1.5 rounded-md transition-colors cursor-pointer ${
                 viewMode === "table"
-                  ? "bg-[#FEDF6A] text-[#0D0431] border-[#0D0431] shadow-[1px_1px_0_0_#0D0431]"
-                  : "bg-transparent text-[#0D0431]/60 border-transparent hover:text-[#0D0431]"
+                  ? "bg-surface-2 text-ink border border-line-strong"
+                  : "text-ink-subtle hover:text-ink border border-transparent"
               }`}
               title="Compact Table View"
             >
@@ -305,18 +301,18 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
             type="button"
             onClick={() => fetchDsaAnalysis(true)}
             disabled={refreshing}
-            className="p-2 rounded-xl bg-white hover:bg-[#FEDF6A] border-2 border-[#0D0431] text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+            className="p-2 rounded-lg bg-surface hover:bg-surface-hover border border-line hover:border-line-strong text-ink-muted hover:text-ink transition-colors cursor-pointer"
             title="Refresh analysis"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin text-[#896EE2]" : ""}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? "animate-spin text-indigo-ink" : ""}`} />
           </button>
         </div>
       </div>
 
       {/* Results Header Count */}
-      <div className="flex items-center justify-between text-xs font-mono font-bold text-[#0D0431]/70 px-1">
+      <div className="flex items-center justify-between text-xs font-mono text-ink-muted px-1">
         <span>
-          Showing <span className="text-[#0D0431] font-black">{filteredTopics.length}</span> topics
+          Showing <span className="text-ink font-semibold">{filteredTopics.length}</span> topics
           {selectedCategory !== "all" ? ` in ${selectedCategory}` : ""}
           {statusFilter !== "all" ? ` (${statusFilter.replace("_", " ")})` : ""}
         </span>
@@ -329,7 +325,7 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
               setSelectedCategory("all");
               setStatusFilter("all");
             }}
-            className="text-[#896EE2] hover:underline cursor-pointer text-[11px] font-bold font-mono"
+            className="text-indigo-ink hover:underline cursor-pointer text-[11px] font-mono"
           >
             Reset Filters
           </button>
@@ -338,17 +334,19 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
 
       {/* 4. Display Topics: Grid View vs Table View */}
       {filteredTopics.length === 0 ? (
-        <div className="rounded-3xl bg-white border-2 border-[#0D0431] p-10 text-center space-y-3 shadow-[4px_4px_0_0_#0D0431]">
-          <div className="w-12 h-12 rounded-2xl bg-[#FEF9CF] border-2 border-[#0D0431] text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center mx-auto">
-            <HelpCircle className="w-6 h-6" />
+        <div className="rounded-xl bg-surface-2/50 border border-line p-10 text-center space-y-2.5">
+          <div className="w-10 h-10 rounded-lg bg-surface border border-line text-ink-subtle flex items-center justify-center mx-auto">
+            <HelpCircle className="w-5 h-5" />
           </div>
-          <h3 className="text-base font-heading font-black text-[#0D0431]">No topics match your current filter</h3>
-          <p className="text-xs text-[#0D0431]/70 font-medium max-w-sm mx-auto">
+          <h3 className="text-sm font-heading font-semibold text-ink">
+            No topics match your current filter
+          </h3>
+          <p className="text-xs text-ink-muted max-w-sm mx-auto">
             Try adjusting your search keyword, category selection, or status filter.
           </p>
         </div>
       ) : viewMode === "grid" ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredTopics.map((topic) => (
             <TopicSkillCard
               key={topic.id}
@@ -359,92 +357,99 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
           ))}
         </div>
       ) : (
-        /* Table View */
-        <div className="rounded-3xl bg-white border-2 border-[#0D0431] shadow-[4px_4px_0_0_#0D0431] overflow-hidden">
+        <div className="rounded-xl border border-line overflow-hidden bg-surface">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b-2 border-[#0D0431] bg-[#FEF9CF] text-[#0D0431] font-heading font-black text-[11px]">
-                  <th className="py-3.5 px-4">Topic & Category</th>
-                  <th className="py-3.5 px-3">Your Level</th>
-                  <th className="py-3.5 px-3">Required Bar</th>
-                  <th className="py-3.5 px-3">Status / Gap</th>
-                  <th className="py-3.5 px-3">Confidence</th>
-                  <th className="py-3.5 px-3">Solved Count</th>
-                  <th className="py-3.5 px-3 text-right">Details</th>
+                <tr className="border-b border-line bg-surface-2/80 text-ink-muted font-mono font-semibold text-[11px] uppercase tracking-wider">
+                  <th className="py-3 px-4">Topic &amp; Category</th>
+                  <th className="py-3 px-3">Your Level</th>
+                  <th className="py-3 px-3">Required Bar</th>
+                  <th className="py-3 px-3">Status / Gap</th>
+                  <th className="py-3 px-3">Confidence</th>
+                  <th className="py-3 px-3">Solved Count</th>
+                  <th className="py-3 px-3 text-right">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y-2 divide-[#0D0431]/15 font-mono text-[#0D0431]">
+              <tbody className="divide-y divide-line font-mono text-ink">
                 {filteredTopics.map((topic) => {
                   const isExpanded = Boolean(expandedRows[topic.id]);
                   return (
                     <React.Fragment key={topic.id}>
-                      <tr className="hover:bg-[#FEF9CF]/50 transition-colors">
-                        <td className="py-3.5 px-4">
-                          <div className="font-heading font-black text-xs text-[#0D0431]">{topic.name}</div>
-                          <div className="text-[10px] text-[#0D0431]/60 font-semibold">{topic.category}</div>
+                      <tr className="hover:bg-surface-hover transition-colors">
+                        <td className="py-3 px-4">
+                          <div className="font-sans font-semibold text-xs text-ink">
+                            {topic.name}
+                          </div>
+                          <div className="text-[10px] text-ink-subtle">{topic.category}</div>
                         </td>
 
-                        <td className="py-3.5 px-3 font-bold">
+                        <td className="py-3 px-3 font-medium">
                           {typeof topic.currentLevel === "number" && !isNaN(topic.currentLevel) ? (
                             <span
-                              className={`px-2 py-0.5 rounded-full border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431] ${
+                              className={`px-2 py-0.5 rounded-full border text-[11px] ${
                                 topic.currentLevel >= 8.0
-                                  ? "bg-[#D3F8C6] text-[#0D0431]"
+                                  ? "bg-emerald-soft text-emerald-ink border-emerald-line"
                                   : topic.currentLevel >= 6.5
-                                  ? "bg-[#CDE1FF] text-[#0D0431]"
-                                  : "bg-[#FEDF6A] text-[#0D0431]"
+                                  ? "bg-blue-soft text-blue-ink border-blue-line"
+                                  : "bg-amber-soft text-amber-ink border-amber-line"
                               }`}
                             >
                               {topic.currentLevel.toFixed(1)} / 10
                             </span>
                           ) : (
-                            <span className="text-[#0D0431]/50">—</span>
+                            <span className="text-ink-subtle">—</span>
                           )}
                         </td>
 
-                        <td className="py-3.5 px-3 text-[#0D0431] font-bold">
-                          {typeof topic.requiredLevel === "number" && !isNaN(topic.requiredLevel) ? `${topic.requiredLevel.toFixed(1)} / 10` : "—"}
+                        <td className="py-3 px-3 text-ink-muted">
+                          {typeof topic.requiredLevel === "number" && !isNaN(topic.requiredLevel)
+                            ? `${topic.requiredLevel.toFixed(1)} / 10`
+                            : "—"}
                         </td>
 
-                        <td className="py-3.5 px-3">
+                        <td className="py-3 px-3">
                           {typeof topic.gap === "number" && !isNaN(topic.gap) ? (
                             <span
-                              className={`inline-block text-[10px] px-2.5 py-0.5 rounded-full font-bold border-2 border-[#0D0431] shadow-[1px_1px_0_0_#0D0431] ${
-                                topic.gap > 0
-                                  ? "bg-[#D3F8C6] text-[#0D0431]"
-                                  : topic.gap === 0
-                                  ? "bg-[#D3F8C6] text-[#0D0431]"
+                              className={`inline-block text-[10px] px-2 py-0.5 rounded-full font-medium border ${
+                                topic.gap >= 0
+                                  ? "bg-emerald-soft text-emerald-ink border-emerald-line"
                                   : topic.gap > -2.0
-                                  ? "bg-[#FEDF6A] text-[#0D0431]"
-                                  : "bg-[#FFC5B7] text-[#0D0431]"
+                                  ? "bg-amber-soft text-amber-ink border-amber-line"
+                                  : "bg-coral-soft text-coral-ink border-coral-line"
                               }`}
                             >
-                              {topic.gap > 0 ? `+${topic.gap.toFixed(1)} Above` : topic.gap === 0 ? "Meets" : `${topic.gap.toFixed(1)} Gap`}
+                              {topic.gap > 0
+                                ? `+${topic.gap.toFixed(1)} Above`
+                                : topic.gap === 0
+                                ? "Meets"
+                                : `${topic.gap.toFixed(1)} Gap`}
                             </span>
                           ) : (
-                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-gray-100 text-[#0D0431]/60 border border-gray-300">Unassessed</span>
+                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-surface-2 text-ink-subtle border border-line">
+                              Unassessed
+                            </span>
                           )}
                         </td>
 
-                        <td className="py-3.5 px-3 text-[#0D0431] font-bold">
+                        <td className="py-3 px-3 text-ink-muted">
                           {topic.confidence > 0 ? `${topic.confidence}%` : "—"}
                         </td>
 
-                        <td className="py-3.5 px-3 text-[#0D0431] font-bold">
+                        <td className="py-3 px-3 text-ink">
                           {topic.problemsSolved?.total || 0}
                           {topic.problemsSolved?.total > 0 && (
-                            <span className="text-[10px] text-[#0D0431]/60 font-semibold block">
+                            <span className="text-[10px] text-ink-subtle block">
                               {topic.problemsSolved.medium}M · {topic.problemsSolved.hard}H
                             </span>
                           )}
                         </td>
 
-                        <td className="py-3.5 px-3 text-right">
+                        <td className="py-3 px-3 text-right">
                           <button
                             type="button"
                             onClick={() => toggleRowExpand(topic.id)}
-                            className="p-1.5 rounded-xl border-2 border-[#0D0431] bg-white hover:bg-[#FEDF6A] text-[#0D0431] shadow-[2px_2px_0_0_#0D0431] transition-all cursor-pointer"
+                            className="p-1.5 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover text-ink-muted hover:text-ink transition-colors cursor-pointer"
                           >
                             {isExpanded ? (
                               <ChevronUp className="w-3.5 h-3.5" />
@@ -456,12 +461,14 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
                       </tr>
 
                       {isExpanded && (
-                        <tr className="bg-[#FEF9CF]/40 border-b-2 border-[#0D0431]">
-                          <td colSpan={7} className="p-5 space-y-3 text-xs font-sans text-[#0D0431]">
-                            <p className="text-[#0D0431]/80 text-xs font-medium">{topic.description}</p>
+                        <tr className="bg-surface-2/40 border-b border-line">
+                          <td colSpan={7} className="p-4 sm:p-5 space-y-3 text-xs font-sans text-ink">
+                            <p className="text-ink-muted text-xs">{topic.description}</p>
                             <div className="space-y-1">
-                              <span className="text-[10px] font-mono text-[#0D0431] font-bold uppercase tracking-wider">Evidence:</span>
-                              <ul className="list-disc list-inside space-y-0.5 text-[#0D0431] text-xs font-medium">
+                              <span className="text-[10px] font-mono text-ink-subtle font-semibold uppercase tracking-wider">
+                                Evidence:
+                              </span>
+                              <ul className="list-disc list-inside space-y-0.5 text-ink-muted text-xs">
                                 {topic.evidence?.map((e, idx) => (
                                   <li key={idx}>{e}</li>
                                 ))}
@@ -469,9 +476,12 @@ export default function DsaTopicAnalysis({ initialData = null, targetCompany = "
                             </div>
                             {topic.recommendedPatterns && (
                               <div className="flex flex-wrap items-center gap-1.5 pt-1 font-mono text-[10px]">
-                                <span className="text-[#0D0431] font-bold">Patterns:</span>
+                                <span className="text-ink-subtle font-semibold">Patterns:</span>
                                 {topic.recommendedPatterns.map((p, idx) => (
-                                  <span key={idx} className="bg-white px-2.5 py-0.5 rounded-lg border-2 border-[#0D0431] text-[#0D0431] font-bold shadow-[1px_1px_0_0_#0D0431]">
+                                  <span
+                                    key={idx}
+                                    className="bg-surface px-2 py-0.5 rounded border border-line text-ink"
+                                  >
                                     {p}
                                   </span>
                                 ))}

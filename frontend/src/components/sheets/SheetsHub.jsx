@@ -71,7 +71,7 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
           setLoading(false);
         }
       })
-      .catch((err) => {
+      .catch(() => {
         if (isMounted) {
           setError("Failed to load curricula sheets.");
           setLoading(false);
@@ -121,17 +121,17 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
   if (loading && !overviewData) {
     return (
       <div className="py-24 flex flex-col items-center justify-center space-y-4">
-        <div className="w-8 h-8 rounded-full border-3 border-[#17103D] border-t-transparent animate-spin" />
-        <p className="text-xs font-mono font-bold text-[#17103D]">Loading curricula catalog...</p>
+        <div className="w-8 h-8 rounded-full border-2 border-indigo-accent border-t-transparent animate-spin" />
+        <p className="text-xs font-mono font-medium text-ink-muted">Loading curricula catalog...</p>
       </div>
     );
   }
 
   if (error && !overviewData) {
     return (
-      <div className="py-16 text-center space-y-4 bg-white border border-[#E2DEEC] rounded-2xl p-8 shadow-sm">
-        <h3 className="text-base font-bold text-[#17103D]">Unable to load curricula</h3>
-        <p className="text-xs text-[#6F6A80]">{error}</p>
+      <div className="py-16 text-center space-y-4 bg-surface border border-line rounded-2xl p-8">
+        <h3 className="text-base font-heading font-bold text-ink">Unable to load curricula</h3>
+        <p className="text-xs text-ink-muted">{error}</p>
         <button
           type="button"
           onClick={() => {
@@ -148,7 +148,7 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
                 setLoading(false);
               });
           }}
-          className="px-4 py-2 rounded-xl bg-[#17103D] text-white text-xs font-semibold cursor-pointer"
+          className="px-4 py-2 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold cursor-pointer transition-colors"
         >
           Retry
         </button>
@@ -165,29 +165,29 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
   return (
     <div ref={containerRef} className="space-y-6">
       {/* Top Banner Header */}
-      <div className="flex flex-col gap-4 pb-4 border-b border-[#E2DEEC]">
+      <div className="flex flex-col gap-4 pb-4 border-b border-line">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl sm:text-2xl font-heading font-black text-[#17103D] tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-heading font-bold text-ink tracking-tight">
               Curriculum Sheets & DSA Playlists
             </h2>
-            <p className="text-xs sm:text-sm text-[#6F6A80] mt-0.5">
+            <p className="text-xs sm:text-sm text-ink-muted mt-0.5">
               28 structured interview sheets, 3,150 problems, and video tutorials.
             </p>
           </div>
 
           {/* Universal Problem Search */}
           <div className="relative w-full sm:w-80">
-            <Search className="w-4 h-4 text-[#6F6A80] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-ink-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               placeholder="Search 3,150 problems..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-white border border-[#E2DEEC] rounded-xl pl-9 pr-3.5 py-2 text-xs text-[#17103D] placeholder-[#6F6A80]/60 focus:outline-none focus:border-[#6E44FF] shadow-sm"
+              className="w-full bg-surface-2 border border-line rounded-lg pl-9 pr-3.5 py-2 text-xs text-ink placeholder:text-ink-subtle focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-all"
             />
             {searching && (
-              <div className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 border-[#6E44FF] border-t-transparent animate-spin" />
+              <div className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 border-indigo-accent border-t-transparent animate-spin" />
             )}
           </div>
         </div>
@@ -204,13 +204,13 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveCategoryTab(tab.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl whitespace-nowrap transition-all cursor-pointer font-medium ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg whitespace-nowrap transition-all cursor-pointer font-medium border ${
                     isActive
-                      ? "bg-[#17103D] text-white font-semibold shadow-sm"
-                      : "bg-white text-[#6F6A80] hover:text-[#17103D] hover:bg-[#F2F0FA] border border-[#E2DEEC]"
+                      ? "bg-cta text-cta-fg border-transparent font-semibold shadow-[var(--gp-shadow-sm)]"
+                      : "bg-surface-2 text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? "text-[#FFD84D]" : "text-[#6F6A80]"}`} />
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? "text-current" : "text-ink-subtle"}`} />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -222,7 +222,7 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
       {/* Core Spotlight High-Yield Tracks */}
       {!searchQuery && activeCategoryTab === "all" && (
         <div className="space-y-3">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6F6A80]">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-muted">
             Core High-Yield Tracks
           </span>
 
@@ -263,32 +263,32 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
       {searchQuery && searchResults && (
         <div className="space-y-3">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-[#17103D]">
+            <span className="font-semibold text-ink">
               Search Results ({searchResults.total} problem{searchResults.total !== 1 ? "s" : ""} found)
             </span>
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              className="text-[#6E44FF] hover:underline cursor-pointer"
+              className="text-indigo-ink hover:underline cursor-pointer"
             >
               Clear Search
             </button>
           </div>
 
           {searchResults.problems.length === 0 ? (
-            <div className="p-8 text-center rounded-2xl bg-white border border-[#E2DEEC] text-[#6F6A80] text-xs">
+            <div className="p-8 text-center rounded-xl bg-surface border border-line text-ink-muted text-xs">
               No problems found matching &quot;{searchQuery}&quot;.
             </div>
           ) : (
-            <div className="bg-white border border-[#E2DEEC] rounded-2xl divide-y divide-[#E2DEEC] overflow-hidden shadow-sm">
+            <div className="bg-surface border border-line rounded-xl divide-y divide-line overflow-hidden">
               {searchResults.problems.map((prob) => {
                 const diffLower = (prob.difficulty || "").toLowerCase();
                 const diffBadge =
                   diffLower === "easy"
-                    ? "bg-[#D8FAF4] text-[#0D7A68]"
+                    ? "bg-emerald-soft text-emerald-ink border border-emerald-line"
                     : diffLower === "medium"
-                    ? "bg-[#FEF6D6] text-[#9E6700]"
-                    : "bg-[#FFE8E5] text-[#C7382B]";
+                    ? "bg-amber-soft text-amber-ink border border-amber-line"
+                    : "bg-coral-soft text-coral-ink border border-coral-line";
 
                 const sheetTitle =
                   prob.sheet_title || prob.sheet_name || prob.sheetTitle || prob.sheetName || "Curriculum Sheet";
@@ -313,23 +313,23 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
                 return (
                   <div
                     key={prob.id || prob.problem_id || prob.problem_name}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 hover:bg-[#F8F8F5] transition-colors"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 hover:bg-surface-hover transition-colors"
                   >
                     <div className="space-y-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs sm:text-sm font-bold text-[#17103D] truncate">
+                        <span className="text-xs sm:text-sm font-semibold text-ink truncate">
                           {prob.problem_name || prob.problemName || prob.title}
                         </span>
-                        <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${diffBadge}`}>
+                        <span className={`text-[10px] font-mono font-medium px-2 py-0.5 rounded-full ${diffBadge}`}>
                           {prob.difficulty}
                         </span>
                       </div>
-                      <div className="text-[11px] text-[#6F6A80] flex items-center gap-1.5 flex-wrap">
+                      <div className="text-[11px] text-ink-muted flex items-center gap-1.5 flex-wrap">
                         <span>
-                          Sheet: <span className="font-medium text-[#17103D]">{sheetTitle}</span>
+                          Sheet: <span className="font-medium text-ink">{sheetTitle}</span>
                         </span>
                         <span>•</span>
-                        <span className="px-1.5 py-0.5 rounded bg-[#F2F0FA] text-[#6E44FF] font-medium">
+                        <span className="px-1.5 py-0.5 rounded bg-indigo-soft text-indigo-ink border border-indigo-line font-medium">
                           {topicTitle}
                         </span>
                       </div>
@@ -343,10 +343,10 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
                           onClick={() =>
                             setActiveArticleSlug(articleSlug || prob.problem_name || prob.problemName)
                           }
-                          className="px-2.5 py-1 text-xs rounded-lg border border-[#E2DEEC] bg-[#EFEAFF] hover:bg-[#E2DEEC] text-[#6E44FF] font-medium flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 text-xs rounded-lg border border-indigo-line bg-indigo-soft hover:bg-indigo-accent/20 text-indigo-ink font-medium flex items-center gap-1 cursor-pointer transition-colors"
                           title="Read offline tutorial"
                         >
-                          <BookOpen className="w-3 h-3 text-[#6E44FF]" />
+                          <BookOpen className="w-3 h-3" />
                           <span>Tutorial</span>
                         </button>
                       )}
@@ -362,7 +362,7 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
                               title: prob.problem_name || prob.problemName || prob.title,
                             })
                           }
-                          className="px-2.5 py-1 text-xs rounded-lg border border-[#E2DEEC] bg-[#FFE8E5] hover:bg-[#FFD4CE] text-[#C7382B] font-medium flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 text-xs rounded-lg border border-coral-line bg-coral-soft hover:bg-coral-accent/20 text-coral-ink font-medium flex items-center gap-1 cursor-pointer transition-colors"
                           title="Watch video solution"
                         >
                           <Play className="w-3 h-3 fill-current" />
@@ -374,7 +374,7 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
                       {isRunnable && leetcodeSlug ? (
                         <Link
                           to={`/app/coding/${leetcodeSlug}`}
-                          className="px-2.5 py-1 text-xs rounded-lg bg-[#FFD84D] hover:bg-[#F2CC3F] text-[#17103D] font-bold flex items-center gap-1 shadow-sm"
+                          className="px-2.5 py-1 text-xs rounded-lg bg-amber-soft hover:bg-amber-accent/20 text-amber-ink border border-amber-line font-semibold flex items-center gap-1 transition-colors"
                           title="Solve in live Monaco IDE"
                         >
                           <Terminal className="w-3 h-3" />
@@ -385,10 +385,10 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
                           href={solveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-2.5 py-1 text-xs rounded-lg border border-[#E2DEEC] bg-white hover:bg-[#F2F0FA] text-[#17103D] flex items-center gap-1"
+                          className="px-2.5 py-1 text-xs rounded-lg border border-line bg-surface-2 hover:bg-surface-hover text-ink flex items-center gap-1 transition-colors"
                         >
                           <span>Solve</span>
-                          <ExternalLink className="w-3 h-3 text-[#6F6A80]" />
+                          <ExternalLink className="w-3 h-3 text-ink-subtle" />
                         </a>
                       ) : null}
 
@@ -396,7 +396,7 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
                       <button
                         type="button"
                         onClick={() => setSelectedSheetId(prob.sheet_id || prob.sheetId)}
-                        className="px-2.5 py-1 text-xs rounded-lg bg-[#17103D] text-white hover:bg-[#24195A] font-semibold flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1 text-xs rounded-lg bg-cta hover:bg-cta-hover text-cta-fg font-semibold flex items-center gap-1 cursor-pointer transition-colors"
                       >
                         <span>Open Sheet</span>
                         <ArrowRight className="w-3 h-3" />
@@ -416,10 +416,10 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
           {displayedCategories.map((category) => (
             <div key={category.id} className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-[#17103D] flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-[#6E44FF]" />
+                <h3 className="text-sm font-heading font-semibold text-ink flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-indigo-ink" />
                   <span>{category.title || category.name}</span>
-                  <span className="text-xs text-[#6F6A80] font-normal">
+                  <span className="text-xs text-ink-muted font-normal">
                     ({category.sheets?.length || 0} sheets)
                   </span>
                 </h3>
@@ -464,40 +464,40 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
                     <div
                       key={sheet.id}
                       onClick={() => setSelectedSheetId(sheet.id)}
-                      className="bg-white border border-[#E2DEEC] hover:border-[#C8C3D8] rounded-2xl p-4 shadow-[0_2px_6px_rgba(23,16,61,0.02)] hover:shadow-[0_6px_16px_rgba(23,16,61,0.06)] hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between space-y-3 group"
+                      className="bg-surface border border-line hover:border-line-strong hover:bg-surface-hover rounded-xl p-4 transition-all cursor-pointer flex flex-col justify-between space-y-3 group"
                     >
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#F2F0FA] text-[#6E44FF]">
+                          <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-indigo-soft text-indigo-ink border border-indigo-line">
                             {topics} Topics
                           </span>
-                          <span className="text-[11px] text-[#6F6A80] font-mono">
+                          <span className="text-[11px] text-ink-muted font-mono">
                             {solvedCount}/{total} Solved
                           </span>
                         </div>
 
-                        <h4 className="text-sm font-bold text-[#17103D] group-hover:text-[#6E44FF] transition-colors line-clamp-1">
+                        <h4 className="text-sm font-heading font-semibold text-ink group-hover:text-indigo-ink transition-colors line-clamp-1">
                           {sheetTitle}
                         </h4>
-                        <p className="text-xs text-[#6F6A80] line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed">
                           {sheet.description || "Structured problem track with video tutorials and practice sandboxes."}
                         </p>
                       </div>
 
                       {/* Progress Bar & CTA */}
-                      <div className="space-y-2 pt-2 border-t border-[#E2DEEC]">
-                        <div className="w-full h-1.5 rounded-full bg-[#F2F0FA] overflow-hidden">
+                      <div className="space-y-2 pt-2 border-t border-line">
+                        <div className="w-full h-1.5 rounded-full bg-surface-2 overflow-hidden">
                           <div
-                            className="h-full bg-[#6E44FF] rounded-full transition-all duration-300"
+                            className="h-full bg-indigo-accent rounded-full transition-all duration-300"
                             style={{ width: `${Math.max(pct, solvedCount > 0 ? 5 : 0)}%` }}
                           />
                         </div>
 
                         <div className="flex items-center justify-between text-xs">
-                          <span className="text-[11px] font-bold text-[#17103D]">
+                          <span className="text-[11px] font-semibold text-ink font-mono">
                             {pct}% Completed
                           </span>
-                          <span className="text-[#6E44FF] font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                          <span className="text-indigo-ink font-medium flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                             <span>Open Sheet</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                           </span>
@@ -536,28 +536,28 @@ export default function SheetsHub({ initialSheetId = null, onSelectSheet = null,
 
 function SpotlightCard({ title, subtitle, badge, theme = "purple", onClick }) {
   const badgeStyle = {
-    purple: "bg-[#EFEAFF] text-[#6E44FF]",
-    yellow: "bg-[#FEF6D6] text-[#9E6700]",
-    mint: "bg-[#D8FAF4] text-[#0D7A68]",
-    coral: "bg-[#FFE8E5] text-[#C7382B]",
-  }[theme] || "bg-[#EFEAFF] text-[#6E44FF]";
+    purple: "bg-indigo-soft text-indigo-ink border-indigo-line",
+    yellow: "bg-amber-soft text-amber-ink border-amber-line",
+    mint: "bg-emerald-soft text-emerald-ink border-emerald-line",
+    coral: "bg-coral-soft text-coral-ink border-coral-line",
+  }[theme] || "bg-indigo-soft text-indigo-ink border-indigo-line";
 
   return (
     <div
       onClick={onClick}
-      className="bg-white border border-[#E2DEEC] hover:border-[#6E44FF] rounded-2xl p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col justify-between space-y-3 group"
+      className="bg-surface border border-line hover:border-line-strong hover:bg-surface-hover rounded-xl p-4 transition-all cursor-pointer flex flex-col justify-between space-y-3 group"
     >
       <div className="space-y-1.5">
-        <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${badgeStyle}`}>
+        <span className={`inline-block text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border ${badgeStyle}`}>
           {badge}
         </span>
-        <h4 className="text-sm font-bold text-[#17103D] group-hover:text-[#6E44FF] transition-colors truncate">
+        <h4 className="text-sm font-heading font-semibold text-ink group-hover:text-indigo-ink transition-colors truncate">
           {title}
         </h4>
-        <p className="text-xs text-[#6F6A80]">{subtitle}</p>
+        <p className="text-xs text-ink-muted">{subtitle}</p>
       </div>
 
-      <div className="pt-2 border-t border-[#E2DEEC] flex items-center justify-between text-xs font-semibold text-[#6E44FF]">
+      <div className="pt-2 border-t border-line flex items-center justify-between text-xs font-medium text-indigo-ink">
         <span>Start Practice</span>
         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
       </div>

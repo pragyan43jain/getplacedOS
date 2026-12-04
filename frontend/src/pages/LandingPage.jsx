@@ -13,9 +13,6 @@ import {
   Code2,
   FileText,
   BrainCog,
-  GraduationCap,
-  Sparkles,
-  CheckCircle2,
   ShieldCheck,
   Target,
   Zap,
@@ -60,7 +57,7 @@ function WorkflowSection() {
     },
     {
       num: "05",
-      title: "Apply with High Confidence",
+      title: "Apply with Confidence",
       desc: "Match verified readiness against curated job openings and university eligibility criteria.",
       icon: ShieldCheck,
       cta: "jobs",
@@ -69,48 +66,48 @@ function WorkflowSection() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-[#F8F8F5] text-[#17103D] border-t border-[#E2DEEC]">
+    <section className="py-20 md:py-28 bg-canvas text-ink border-b border-line">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <GpBadge theme="light-purple" size="sm">
+          <GpBadge theme="indigo" size="sm">
             Proven Strategy
           </GpBadge>
-          <h2 className="text-2xl sm:text-4xl font-heading font-black text-[#17103D] tracking-tight">
-            How GetPlaced Works
+          <h2 className="text-2xl sm:text-4xl font-heading font-bold text-ink tracking-tight">
+            How getPlaced Works
           </h2>
-          <p className="text-xs sm:text-sm text-[#6F6A80] font-medium leading-relaxed">
-            A structured 5-step methodology taking students from initial preparation to Tier-1 job offers.
+          <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+            A structured 5-step methodology taking engineering candidates from baseline calibration to Tier-1 offers.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-          {steps.map((s, idx) => {
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-3.5">
+          {steps.map((s) => {
             const Icon = s.icon;
             return (
               <Link
-                key={idx}
+                key={s.num}
                 to={getCtaHref(s.cta, "login", s.targetPath)}
-                className="p-5 rounded-2xl bg-white border border-[#E2DEEC] shadow-sm flex flex-col justify-between space-y-3 hover:border-[#6E44FF] transition-all hover:-translate-y-1 group block"
+                className="p-5 rounded-xl bg-surface border border-line hover:border-indigo-line hover:bg-surface-hover flex flex-col justify-between space-y-4 transition-all group"
               >
-                <div className="space-y-2.5">
+                <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold text-[#6E44FF] bg-[#EFEAFF] px-2 py-0.5 rounded-lg group-hover:bg-[#6E44FF] group-hover:text-white transition-colors">
+                    <span className="text-[11px] font-mono font-semibold text-indigo-ink bg-indigo-soft border border-indigo-line px-2 py-0.5 rounded-md">
                       {s.num}
                     </span>
-                    <Icon className="w-4 h-4 text-[#17103D] group-hover:text-[#6E44FF] transition-colors" />
+                    <Icon className="w-4 h-4 text-ink-muted group-hover:text-indigo-ink transition-colors" />
                   </div>
 
-                  <h3 className="text-sm font-bold text-[#17103D] group-hover:text-[#6E44FF] transition-colors">
+                  <h3 className="text-sm font-semibold text-ink group-hover:text-indigo-ink transition-colors">
                     {s.title}
                   </h3>
-                  <p className="text-xs text-[#6F6A80] leading-relaxed">
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     {s.desc}
                   </p>
                 </div>
 
-                <div className="pt-2 flex items-center gap-1 text-[11px] font-bold text-[#6E44FF] opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="pt-2 border-t border-line flex items-center gap-1 text-[11px] font-mono font-medium text-ink-subtle group-hover:text-indigo-ink transition-colors">
                   <span>Explore Step</span>
-                  <ArrowRight className="w-3 h-3" />
+                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </Link>
             );
@@ -133,11 +130,11 @@ function FaqSection() {
       a: "The optimizer parses your resume against specific company job descriptions and industry benchmarks. It scores keyword match density, XYZ formula quantification, and formatting readability out of 100.",
     },
     {
-      q: "How is GetPlaced different from regular LeetCode or YouTube playlists?",
-      a: "GetPlaced unifies all placement preparation dimensions in one workspace: 28 structured DSA sheets, AI resume ATS auditing, real-time mock interviews, and university VTOP cutoff intelligence.",
+      q: "How is getPlaced different from regular LeetCode or YouTube playlists?",
+      a: "getPlaced unifies all placement preparation dimensions in one workspace: 28 structured DSA sheets, AI resume ATS auditing, real-time mock interviews, and university VTOP cutoff intelligence.",
     },
     {
-      q: "Can I practice coding problems directly in GetPlaced?",
+      q: "Can I practice coding problems directly in getPlaced?",
       a: "Yes. Our Coding Workspace includes an integrated Monaco IDE with multi-language execution (Python, C++, Java, JS) and instant test-case validation.",
     },
     {
@@ -151,45 +148,49 @@ function FaqSection() {
   ];
 
   return (
-    <section id="faqs" className="py-20 md:py-28 bg-white text-[#17103D] border-t border-[#E2DEEC]">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="text-center space-y-2">
-          <GpBadge theme="yellow" size="sm">
+    <section id="faqs" className="py-20 md:py-28 bg-canvas text-ink border-b border-line">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="text-center space-y-2.5">
+          <GpBadge theme="emerald" size="sm">
             Frequently Asked Questions
           </GpBadge>
-          <h2 className="text-2xl sm:text-4xl font-heading font-black text-[#17103D] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-heading font-bold text-ink tracking-tight">
             Everything You Need to Know
           </h2>
-          <p className="text-xs sm:text-sm text-[#6F6A80] font-medium">
-            Common questions about preparing for placement season with GetPlaced.
+          <p className="text-xs sm:text-sm text-ink-muted">
+            Common questions about preparing for placement season with getPlaced.
           </p>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {faqs.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (
               <div
                 key={idx}
-                className="rounded-2xl bg-[#F8F8F5] border border-[#E2DEEC] overflow-hidden transition-all"
+                className={`rounded-xl border transition-colors ${
+                  isOpen
+                    ? "bg-surface border-line-strong"
+                    : "bg-surface/60 border-line hover:border-line-strong"
+                }`}
               >
                 <button
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer font-bold text-sm sm:text-base text-[#17103D]"
+                  className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 cursor-pointer font-medium text-sm sm:text-base text-ink"
                 >
                   <span>{faq.q}</span>
                   <div
-                    className={`w-6 h-6 rounded-lg bg-white border border-[#E2DEEC] flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180" : ""
+                    className={`w-6 h-6 rounded-md bg-surface-2 border border-line flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-indigo-ink" : "text-ink-muted"
                     }`}
                   >
-                    <ChevronDown className="w-3.5 h-3.5 text-[#17103D]" />
+                    <ChevronDown className="w-3.5 h-3.5" />
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#6F6A80] leading-relaxed border-t border-[#E2DEEC]/60">
+                  <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 text-xs sm:text-sm text-ink-muted leading-relaxed border-t border-line">
                     {faq.a}
                   </div>
                 )}
@@ -207,28 +208,39 @@ function FaqSection() {
  */
 function FinalCtaSection() {
   return (
-    <section className="py-20 bg-[#17103D] text-white text-center relative overflow-hidden">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 relative z-10">
-        <div className="w-12 h-12 rounded-2xl bg-[#FFD84D] text-[#17103D] flex items-center justify-center font-black mx-auto shadow-sm">
-          <Zap className="w-6 h-6" />
-        </div>
+    <section className="py-20 md:py-24 bg-canvas text-ink relative overflow-hidden">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative rounded-2xl border border-line-strong bg-surface p-8 sm:p-14 text-center overflow-hidden shadow-[var(--gp-shadow-lg)]">
+          <div className="absolute inset-0 gp-hero-glow pointer-events-none" />
+          <div className="relative z-10 max-w-2xl mx-auto space-y-5">
+            <div className="w-11 h-11 rounded-xl bg-indigo-soft border border-indigo-line text-indigo-ink flex items-center justify-center mx-auto">
+              <Zap className="w-5 h-5" />
+            </div>
 
-        <h2 className="text-3xl sm:text-5xl font-heading font-black tracking-tight text-white leading-tight">
-          Prepare smarter for your placement season.
-        </h2>
+            <h2 className="text-2xl sm:text-4xl font-heading font-bold tracking-tight text-ink leading-tight">
+              Prepare smarter for your placement season.
+            </h2>
 
-        <p className="text-sm sm:text-base text-white/80 max-w-xl mx-auto leading-relaxed">
-          Join thousands of engineering students using GetPlaced to master DSA, polish resumes, and secure top offers.
-        </p>
+            <p className="text-xs sm:text-sm text-ink-muted max-w-xl mx-auto leading-relaxed">
+              Calibrate your target company roadmap, ship stronger resumes, and practice interview rounds inside one unified workspace.
+            </p>
 
-        <div className="pt-2">
-          <Link
-            to={getCtaHref("general", "register")}
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#FFD84D] hover:bg-[#FEDF6A] text-[#17103D] font-bold text-sm transition-all shadow-lg hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-          >
-            <span>Get Started for Free</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link
+                to={getCtaHref("general", "register")}
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg font-semibold text-sm transition-all shadow-[var(--gp-shadow-sm)] cursor-pointer"
+              >
+                <span>Get Started for Free</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/login"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-surface-2 hover:bg-surface-hover text-ink border border-line font-medium text-sm transition-colors"
+              >
+                <span>Sign In to Workspace</span>
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -237,7 +249,7 @@ function FinalCtaSection() {
 
 export default function LandingPage() {
   return (
-    <div className="overflow-x-hidden w-full max-w-full bg-[#F8F8F5] text-[#17103D] min-h-screen font-sans">
+    <div className="overflow-x-hidden w-full max-w-full bg-canvas text-ink min-h-screen font-sans">
       <Navbar />
       <Hero />
       <GpMarquee />

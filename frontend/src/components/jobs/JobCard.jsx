@@ -66,7 +66,7 @@ export default function JobCard({
   job = {},
   onSelect,
   onToggleSave,
-  onLearnSkill,
+  onLearnSkill: _onLearnSkill,
   viewMode = "grid",
 }) {
   const [hasImgError, setHasImgError] = React.useState(false);
@@ -75,22 +75,10 @@ export default function JobCard({
   const companyLogo = job.companyLogo || job.employer_logo || "";
   const initial = (employerName.charAt(0) || "C").toUpperCase();
   const city = job.city || job.job_city || job.location || "Bengaluru";
-  const isRemote =
-    job.workMode === "Remote" ||
-    job.job_is_remote === true ||
-    (city || "").toLowerCase().includes("remote");
 
   React.useEffect(() => {
     setHasImgError(false);
   }, [companyLogo]);
-
-  const postedDate =
-    job.postedDate || job.job_posted_at_datetime_utc
-      ? new Date(job.postedDate || job.job_posted_at_datetime_utc).toLocaleDateString("en-US", {
-          month: "short",
-          day: "numeric",
-        })
-      : "Recently";
 
   const rawSkills = job.skills || job.job_required_skills || [];
   const skillsList = Array.isArray(rawSkills)
@@ -105,10 +93,10 @@ export default function JobCard({
   const matchScore = job.matchScore != null ? job.matchScore : null;
 
   const getScoreBadgeTheme = (score) => {
-    if (score == null) return "yellow";
-    if (score >= 80) return "mint";
+    if (score == null) return "amber";
+    if (score >= 80) return "emerald";
     if (score >= 65) return "blue";
-    return "yellow";
+    return "amber";
   };
 
   // LIST VIEW
@@ -116,25 +104,25 @@ export default function JobCard({
     return (
       <div
         onClick={() => onSelect(job)}
-        className="group relative rounded-2xl bg-white border border-[#E2DEEC] hover:border-[#C8C3D8] shadow-sm hover:shadow-md hover:-translate-y-0.5 p-4 transition-all cursor-pointer flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+        className="group relative rounded-xl bg-surface border border-line hover:border-line-strong hover:bg-surface-hover/30 shadow-[var(--gp-shadow-sm)] p-4 transition-all cursor-pointer flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
       >
         <div className="flex items-start gap-3.5 flex-1 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center font-heading font-black text-sm text-[#0D0431] shrink-0 overflow-hidden">
+          <div className="w-10 h-10 rounded-lg bg-surface-2 border border-line flex items-center justify-center font-heading font-bold text-sm text-indigo-ink shrink-0 overflow-hidden">
             {!hasImgError && companyLogo ? (
               <img
                 src={companyLogo}
                 alt={employerName}
-                className="w-full h-full object-contain p-1 rounded-xl bg-white"
+                className="w-full h-full object-contain p-1 rounded-lg bg-white/95"
                 onError={() => setHasImgError(true)}
               />
             ) : (
-              <span className="font-heading font-black text-base text-[#0D0431]">{initial}</span>
+              <span className="font-heading font-bold text-base text-indigo-ink">{initial}</span>
             )}
           </div>
 
           <div className="space-y-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-sm font-bold text-[#17103D] group-hover:text-[#6E44FF] transition-colors truncate">
+              <h3 className="text-sm font-semibold text-ink group-hover:text-indigo-ink transition-colors truncate">
                 {title}
               </h3>
               {matchScore != null && (
@@ -144,8 +132,8 @@ export default function JobCard({
               )}
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-[#6F6A80] flex-wrap">
-              <span className="font-semibold text-[#17103D]">{employerName}</span>
+            <div className="flex items-center gap-2 text-xs text-ink-muted flex-wrap">
+              <span className="font-medium text-ink">{employerName}</span>
               <span>•</span>
               <span className="flex items-center gap-1">
                 <MapPin className="w-3 h-3" />
@@ -163,14 +151,14 @@ export default function JobCard({
               e.stopPropagation();
               onToggleSave(job);
             }}
-            className="p-2 rounded-xl border border-[#E2DEEC] hover:bg-[#F8F8F5] text-[#6F6A80] hover:text-[#17103D] transition-colors"
+            className="p-2 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover text-ink-muted hover:text-ink transition-colors cursor-pointer"
           >
-            <Bookmark className={`w-3.5 h-3.5 ${job.isSaved ? "fill-[#6E44FF] text-[#6E44FF]" : ""}`} />
+            <Bookmark className={`w-3.5 h-3.5 ${job.isSaved ? "fill-indigo-ink text-indigo-ink" : ""}`} />
           </button>
 
           <button
             onClick={() => onSelect(job)}
-            className="px-3.5 py-1.5 rounded-xl bg-[#17103D] hover:bg-[#24195A] text-white text-xs font-semibold flex items-center gap-1 transition-all"
+            className="px-3.5 py-1.5 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer"
           >
             <span>View Details</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -184,29 +172,29 @@ export default function JobCard({
   return (
     <div
       onClick={() => onSelect(job)}
-      className="group relative rounded-2xl bg-white border border-[#E2DEEC] hover:border-[#C8C3D8] shadow-sm hover:shadow-md hover:-translate-y-0.5 p-5 transition-all cursor-pointer flex flex-col justify-between space-y-4"
+      className="group relative rounded-xl bg-surface border border-line hover:border-line-strong hover:bg-surface-hover/30 shadow-[var(--gp-shadow-sm)] p-5 transition-all cursor-pointer flex flex-col justify-between space-y-4"
     >
       <div className="space-y-3">
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center font-heading font-black text-sm text-[#0D0431] shrink-0 overflow-hidden">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-lg bg-surface-2 border border-line flex items-center justify-center font-heading font-bold text-sm text-indigo-ink shrink-0 overflow-hidden">
               {!hasImgError && companyLogo ? (
                 <img
                   src={companyLogo}
                   alt={employerName}
-                  className="w-full h-full object-contain p-1 rounded-xl bg-white"
+                  className="w-full h-full object-contain p-1 rounded-lg bg-white/95"
                   onError={() => setHasImgError(true)}
                 />
               ) : (
-                <span className="font-heading font-black text-base text-[#0D0431]">{initial}</span>
+                <span className="font-heading font-bold text-base text-indigo-ink">{initial}</span>
               )}
             </div>
 
             <div className="min-w-0">
-              <div className="text-xs font-bold text-[#17103D] truncate">{employerName}</div>
-              <div className="text-[11px] text-[#6F6A80] flex items-center gap-1">
-                <MapPin className="w-3 h-3" />
-                <span>{city}</span>
+              <div className="text-xs font-semibold text-ink truncate">{employerName}</div>
+              <div className="text-[11px] text-ink-muted flex items-center gap-1">
+                <MapPin className="w-3 h-3 shrink-0" />
+                <span className="truncate">{city}</span>
               </div>
             </div>
           </div>
@@ -216,17 +204,17 @@ export default function JobCard({
               e.stopPropagation();
               onToggleSave(job);
             }}
-            className="p-1.5 rounded-lg border border-[#E2DEEC] hover:bg-[#F8F8F5] text-[#6F6A80] hover:text-[#17103D] transition-colors"
+            className="p-1.5 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover text-ink-muted hover:text-ink transition-colors cursor-pointer shrink-0"
           >
-            <Bookmark className={`w-3.5 h-3.5 ${job.isSaved ? "fill-[#6E44FF] text-[#6E44FF]" : ""}`} />
+            <Bookmark className={`w-3.5 h-3.5 ${job.isSaved ? "fill-indigo-ink text-indigo-ink" : ""}`} />
           </button>
         </div>
 
         <div className="space-y-1">
-          <h3 className="text-sm font-bold text-[#17103D] group-hover:text-[#6E44FF] transition-colors line-clamp-1">
+          <h3 className="text-sm font-semibold text-ink group-hover:text-indigo-ink transition-colors line-clamp-1">
             {title}
           </h3>
-          <p className="text-xs text-[#6F6A80] line-clamp-2 leading-relaxed">
+          <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed">
             {job.description || "Exciting opportunity to build scalable systems with modern technologies."}
           </p>
         </div>
@@ -237,13 +225,13 @@ export default function JobCard({
             {skillsList.slice(0, 3).map((skill, i) => (
               <span
                 key={i}
-                className="text-[10px] font-medium px-2 py-0.5 rounded-lg bg-[#F8F8F5] border border-[#E2DEEC] text-[#6F6A80]"
+                className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-surface-2 border border-line text-ink-muted"
               >
                 {skill}
               </span>
             ))}
             {skillsList.length > 3 && (
-              <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-lg text-[#6F6A80]">
+              <span className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded-md text-ink-subtle">
                 +{skillsList.length - 3}
               </span>
             )}
@@ -252,12 +240,12 @@ export default function JobCard({
       </div>
 
       {/* Footer Meta & Score */}
-      <div className="pt-3 border-t border-[#E2DEEC] flex items-center justify-between text-xs">
+      <div className="pt-3 border-t border-line flex items-center justify-between text-xs">
         <div>
-          <span className="font-mono font-bold text-[#17103D] block text-xs">
+          <span className="font-mono font-semibold text-ink block text-xs">
             {salary}
           </span>
-          <span className="text-[10px] text-[#6F6A80]">{employmentType}</span>
+          <span className="text-[10px] text-ink-subtle">{employmentType}</span>
         </div>
 
         {matchScore != null ? (
@@ -265,7 +253,7 @@ export default function JobCard({
             {matchScore}% Match
           </GpBadge>
         ) : (
-          <span className="text-xs font-semibold text-[#6E44FF] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+          <span className="text-xs font-medium text-indigo-ink flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
             <span>Details</span>
             <ArrowRight className="w-3 h-3" />
           </span>

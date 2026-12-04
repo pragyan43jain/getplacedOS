@@ -339,8 +339,8 @@ export default function Profile() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[350px] gap-3">
-        <Loader2 className="w-8 h-8 text-[#17103D] animate-spin" />
-        <span className="text-xs font-semibold text-[#6F6A80]">
+        <Loader2 className="w-7 h-7 text-indigo-ink animate-spin" />
+        <span className="text-xs font-mono text-ink-muted">
           Loading candidate profile...
         </span>
       </div>
@@ -350,22 +350,23 @@ export default function Profile() {
   return (
     <div ref={containerRef} className="space-y-6 pb-24">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#E2DEEC]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-line">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-heading font-black text-[#17103D] tracking-tight flex items-center gap-2.5">
-            <User className="w-6 h-6 text-[#6E44FF]" />
+          <h1 className="text-2xl sm:text-3xl font-heading font-bold text-ink tracking-tight flex items-center gap-2.5">
+            <User className="w-6 h-6 text-indigo-ink" />
             <span>Candidate Profile</span>
           </h1>
-          <p className="text-xs sm:text-sm text-[#6F6A80] mt-1">
+          <p className="text-xs sm:text-sm text-ink-muted mt-1">
             Manage your personal credentials, university information, and placement target preferences.
           </p>
         </div>
 
         {isDirty && (
           <button
+            type="button"
             onClick={handleSubmit}
             disabled={saving}
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#17103D] hover:bg-[#24195A] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold transition-colors shadow-[var(--gp-shadow-sm)] cursor-pointer"
           >
             {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
             <span>Save Profile</span>
@@ -375,44 +376,44 @@ export default function Profile() {
 
       {/* Notifications */}
       {successMessage && (
-        <div className="p-3.5 rounded-xl bg-[#D8FAF4] border border-[#B7F4E8] text-[#0D7A68] text-xs font-semibold flex items-center gap-2.5 shadow-sm">
+        <div className="p-3.5 rounded-xl bg-emerald-soft border border-emerald-line text-emerald-ink text-xs font-medium flex items-center gap-2.5">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{successMessage}</span>
         </div>
       )}
 
       {errorMessage && (
-        <div className="p-3.5 rounded-xl bg-[#FFE8E5] border border-[#FFC5B7] text-[#C7382B] text-xs font-semibold flex items-center gap-2.5 shadow-sm">
+        <div className="p-3.5 rounded-xl bg-coral-soft border border-coral-line text-coral-ink text-xs font-medium flex items-center gap-2.5">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMessage}</span>
         </div>
       )}
 
       {/* Candidate Identity Summary Card */}
-      <div className="bg-white border border-[#E2DEEC] rounded-2xl p-5 sm:p-6 shadow-[0_2px_8px_rgba(23,16,61,0.02)] flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6 shadow-[var(--gp-shadow-sm)] flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-[#17103D] text-[#FFD84D] flex items-center justify-center font-black text-xl shadow-sm shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-indigo-soft border border-indigo-line text-indigo-ink flex items-center justify-center font-mono font-bold text-lg shrink-0">
             {initials}
           </div>
           <div className="space-y-1 min-w-0">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <h2 className="text-lg sm:text-xl font-bold text-[#17103D] truncate">
+              <h2 className="text-lg sm:text-xl font-heading font-semibold text-ink truncate">
                 {formData.name || "Candidate Name"}
               </h2>
               {formData.targetCompany && (
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FEF9CF] border border-[#0D0431] text-xs font-bold text-[#0D0431] shadow-[1px_1px_0_0_#0D0431]">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-soft border border-indigo-line text-xs font-mono font-medium text-indigo-ink">
                   <CompanyLogo company={formData.targetCompany} size="xs" bordered={false} className="bg-transparent" />
                   <span>{formData.targetCompany} Target</span>
                 </div>
               )}
             </div>
-            <p className="text-xs text-[#6F6A80] flex items-center gap-2 flex-wrap font-medium">
+            <p className="text-xs text-ink-muted flex items-center gap-2 flex-wrap">
               <span>{formData.targetJobRole || "Role Not Specified"}</span>
-              <span>•</span>
+              <span>·</span>
               <span>{formData.college || "University Not Specified"}</span>
               {formData.graduationYear && (
                 <>
-                  <span>•</span>
+                  <span>·</span>
                   <span>Batch of {formData.graduationYear}</span>
                 </>
               )}
@@ -421,15 +422,15 @@ export default function Profile() {
         </div>
 
         {/* Profile Completion Indicator */}
-        <div className="flex items-center gap-4 border-t md:border-t-0 md:border-l border-[#E2DEEC] pt-4 md:pt-0 md:pl-6 shrink-0">
-          <div className="space-y-1">
-            <div className="flex items-center justify-between text-xs font-bold gap-4">
-              <span className="text-[#17103D]">Profile Completeness</span>
-              <span className="text-[#6E44FF]">{completion}%</span>
+        <div className="flex items-center gap-4 border-t md:border-t-0 md:border-l border-line pt-4 md:pt-0 md:pl-6 shrink-0">
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-mono gap-4">
+              <span className="text-ink-muted">Profile Completeness</span>
+              <span className="text-indigo-ink font-semibold">{completion}%</span>
             </div>
-            <div className="w-44 h-2 rounded-full bg-[#F2F0FA] overflow-hidden">
+            <div className="w-44 h-1.5 rounded-full bg-surface-2 overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-[#FFD84D] to-[#6E44FF] rounded-full transition-all duration-500"
+                className="h-full bg-gradient-to-r from-indigo-accent to-emerald-accent rounded-full transition-all duration-500"
                 style={{ width: `${completion}%` }}
               />
             </div>
@@ -440,17 +441,17 @@ export default function Profile() {
       {/* 2-Column Balanced Form Grid */}
       <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         {/* Column 1: Personal & Education Details */}
-        <div className="bg-white border border-[#E2DEEC] rounded-2xl p-5 sm:p-6 shadow-[0_2px_8px_rgba(23,16,61,0.02)] space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-[#E2DEEC]">
-            <GraduationCap className="w-4 h-4 text-[#6E44FF]" />
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#17103D]">
-              Personal & Academic Details
+        <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6 shadow-[var(--gp-shadow-sm)] space-y-4">
+          <div className="flex items-center gap-2 pb-3 border-b border-line">
+            <GraduationCap className="w-4 h-4 text-indigo-ink" />
+            <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink">
+              Personal &amp; Academic Details
             </h3>
           </div>
 
           <div className="space-y-3.5">
             <div>
-              <label className="block text-xs font-semibold text-[#6F6A80] mb-1">
+              <label className="block text-xs font-medium text-ink-muted mb-1">
                 Full Name *
               </label>
               <input
@@ -459,27 +460,27 @@ export default function Profile() {
                 value={formData.name}
                 onChange={handleChange}
                 placeholder="e.g. Abhishek Sharma"
-                className={`w-full bg-white border ${
-                  errors.name ? "border-[#C7382B]" : "border-[#E2DEEC]"
-                } rounded-xl px-3.5 py-2 text-sm text-[#17103D] focus:outline-none focus:border-[#6E44FF]`}
+                className={`w-full bg-surface-2 border ${
+                  errors.name ? "border-coral-accent" : "border-line"
+                } rounded-lg px-3.5 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-colors`}
               />
-              {errors.name && <p className="text-[11px] text-[#C7382B] mt-1">{errors.name}</p>}
+              {errors.name && <p className="text-[11px] text-coral-ink mt-1">{errors.name}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#6F6A80] mb-1">
+              <label className="block text-xs font-medium text-ink-muted mb-1">
                 Email Address
               </label>
               <input
                 type="email"
                 value={formData.email}
                 disabled
-                className="w-full bg-[#F8F8F5] border border-[#E2DEEC] rounded-xl px-3.5 py-2 text-sm text-[#6F6A80] cursor-not-allowed font-medium"
+                className="w-full bg-surface-2/60 border border-line rounded-lg px-3.5 py-2 text-sm text-ink-subtle cursor-not-allowed"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#6F6A80] mb-1">
+              <label className="block text-xs font-medium text-ink-muted mb-1">
                 College / University *
               </label>
               <input
@@ -488,15 +489,15 @@ export default function Profile() {
                 value={formData.college}
                 onChange={handleChange}
                 placeholder="e.g. VIT Chennai"
-                className={`w-full bg-white border ${
-                  errors.college ? "border-[#C7382B]" : "border-[#E2DEEC]"
-                } rounded-xl px-3.5 py-2 text-sm text-[#17103D] focus:outline-none focus:border-[#6E44FF]`}
+                className={`w-full bg-surface-2 border ${
+                  errors.college ? "border-coral-accent" : "border-line"
+                } rounded-lg px-3.5 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-colors`}
               />
-              {errors.college && <p className="text-[11px] text-[#C7382B] mt-1">{errors.college}</p>}
+              {errors.college && <p className="text-[11px] text-coral-ink mt-1">{errors.college}</p>}
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#6F6A80] mb-1">
+              <label className="block text-xs font-medium text-ink-muted mb-1">
                 Branch / Discipline
               </label>
               <input
@@ -505,53 +506,73 @@ export default function Profile() {
                 value={formData.branch}
                 onChange={handleChange}
                 placeholder="e.g. Computer Science & Engineering"
-                className="w-full bg-white border border-[#E2DEEC] rounded-xl px-3.5 py-2 text-sm text-[#17103D] focus:outline-none focus:border-[#6E44FF]"
+                className="w-full bg-surface-2 border border-line rounded-lg px-3.5 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-colors"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-[#6F6A80] mb-1">
+                <label className="block text-xs font-medium text-ink-muted mb-1">
                   Degree Program *
                 </label>
                 <select
                   name="degree"
                   value={formData.degree}
                   onChange={handleChange}
-                  className="w-full bg-white border border-[#E2DEEC] rounded-xl px-3 py-2 text-sm text-[#17103D] focus:outline-none focus:border-[#6E44FF]"
+                  className="w-full bg-surface-2 border border-line rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-colors"
                 >
-                  <option value="">Select Degree</option>
+                  <option value="" className="bg-surface text-ink">Select Degree</option>
                   {DEGREE_OPTIONS.map((d) => (
-                    <option key={d} value={d}>
+                    <option key={d} value={d} className="bg-surface text-ink">
                       {d}
                     </option>
                   ))}
                 </select>
+                {errors.degree && <p className="text-[11px] text-coral-ink mt-1">{errors.degree}</p>}
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#6F6A80] mb-1">
+                <label className="block text-xs font-medium text-ink-muted mb-1">
                   Graduation Year *
                 </label>
                 <select
                   name="graduationYear"
                   value={formData.graduationYear}
                   onChange={handleChange}
-                  className="w-full bg-white border border-[#E2DEEC] rounded-xl px-3 py-2 text-sm text-[#17103D] focus:outline-none focus:border-[#6E44FF]"
+                  className="w-full bg-surface-2 border border-line rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-colors"
                 >
-                  <option value="">Select Year</option>
+                  <option value="" className="bg-surface text-ink">Select Year</option>
                   {GRADUATION_YEARS.map((y) => (
-                    <option key={y} value={y}>
+                    <option key={y} value={y} className="bg-surface text-ink">
                       {y}
                     </option>
                   ))}
                 </select>
+                {errors.graduationYear && (
+                  <p className="text-[11px] text-coral-ink mt-1">{errors.graduationYear}</p>
+                )}
               </div>
             </div>
 
+            {formData.degree === "Other" && (
+              <div>
+                <label className="block text-xs font-medium text-ink-muted mb-1">
+                  Specify Degree *
+                </label>
+                <input
+                  name="customDegree"
+                  type="text"
+                  value={formData.customDegree}
+                  onChange={handleChange}
+                  placeholder="e.g. Integrated M.Sc."
+                  className="w-full bg-surface-2 border border-line rounded-lg px-3.5 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 transition-colors"
+                />
+              </div>
+            )}
+
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
               <div>
-                <label className="block text-xs font-semibold text-[#6F6A80] mb-1">
+                <label className="block text-xs font-medium text-ink-muted mb-1">
                   CGPA (0-10) *
                 </label>
                 <input
@@ -561,14 +582,15 @@ export default function Profile() {
                   value={formData.cgpa}
                   onChange={handleChange}
                   placeholder="8.80"
-                  className={`w-full bg-white border ${
-                    errors.cgpa ? "border-[#C7382B]" : "border-[#E2DEEC]"
-                  } rounded-xl px-3 py-2 text-sm text-[#17103D] focus:outline-none focus:border-[#6E44FF] font-mono`}
+                  className={`w-full bg-surface-2 border ${
+                    errors.cgpa ? "border-coral-accent" : "border-line"
+                  } rounded-lg px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-indigo-accent font-mono`}
                 />
+                {errors.cgpa && <p className="text-[11px] text-coral-ink mt-1">{errors.cgpa}</p>}
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#6F6A80] mb-1">
+                <label className="block text-xs font-medium text-ink-muted mb-1">
                   10th %
                 </label>
                 <input
@@ -578,12 +600,12 @@ export default function Profile() {
                   value={formData.tenthPercentage}
                   onChange={handleChange}
                   placeholder="92.5"
-                  className="w-full bg-white border border-[#E2DEEC] rounded-xl px-3 py-2 text-sm text-[#17103D] focus:outline-none focus:border-[#6E44FF] font-mono"
+                  className="w-full bg-surface-2 border border-line rounded-lg px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-indigo-accent font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#6F6A80] mb-1">
+                <label className="block text-xs font-medium text-ink-muted mb-1">
                   12th %
                 </label>
                 <input
@@ -593,12 +615,12 @@ export default function Profile() {
                   value={formData.twelfthPercentage}
                   onChange={handleChange}
                   placeholder="89.0"
-                  className="w-full bg-white border border-[#E2DEEC] rounded-xl px-3 py-2 text-sm text-[#17103D] focus:outline-none focus:border-[#6E44FF] font-mono"
+                  className="w-full bg-surface-2 border border-line rounded-lg px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-indigo-accent font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#6F6A80] mb-1">
+                <label className="block text-xs font-medium text-ink-muted mb-1">
                   Active Backlogs
                 </label>
                 <input
@@ -608,12 +630,12 @@ export default function Profile() {
                   value={formData.activeBacklogs}
                   onChange={handleChange}
                   placeholder="0"
-                  className="w-full bg-white border border-[#E2DEEC] rounded-xl px-3 py-2 text-sm text-[#17103D] focus:outline-none focus:border-[#6E44FF] font-mono"
+                  className="w-full bg-surface-2 border border-line rounded-lg px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-indigo-accent font-mono"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#6F6A80] mb-1">
+                <label className="block text-xs font-medium text-ink-muted mb-1">
                   History of Backlogs
                 </label>
                 <input
@@ -623,7 +645,7 @@ export default function Profile() {
                   value={formData.historyOfBacklogs}
                   onChange={handleChange}
                   placeholder="0"
-                  className="w-full bg-white border border-[#E2DEEC] rounded-xl px-3 py-2 text-sm text-[#17103D] focus:outline-none focus:border-[#6E44FF] font-mono"
+                  className="w-full bg-surface-2 border border-line rounded-lg px-3 py-2 text-sm text-ink placeholder-ink-subtle focus:outline-none focus:border-indigo-accent font-mono"
                 />
               </div>
             </div>
@@ -631,17 +653,17 @@ export default function Profile() {
         </div>
 
         {/* Column 2: Placement Ambition & Role Preferences */}
-        <div className="bg-white border border-[#E2DEEC] rounded-2xl p-5 sm:p-6 shadow-[0_2px_8px_rgba(23,16,61,0.02)] space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-[#E2DEEC]">
-            <Target className="w-4 h-4 text-[#FFD84D]" />
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#17103D]">
-              Placement Ambition & Role Fit
+        <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6 shadow-[var(--gp-shadow-sm)] space-y-4">
+          <div className="flex items-center gap-2 pb-3 border-b border-line">
+            <Target className="w-4 h-4 text-amber-ink" />
+            <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink">
+              Placement Ambition &amp; Role Fit
             </h3>
           </div>
 
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-[#6F6A80] mb-1">
+              <label className="block text-xs font-medium text-ink-muted mb-1">
                 Target Job Role *
               </label>
               <SearchableCombobox
@@ -659,8 +681,8 @@ export default function Profile() {
                     onClick={() => handleCustomFieldChange("targetJobRole", role)}
                     className={`text-[11px] px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
                       formData.targetJobRole === role
-                        ? "bg-[#17103D] text-white border-[#17103D]"
-                        : "bg-[#F8F8F5] text-[#6F6A80] border-[#E2DEEC] hover:bg-[#F2F0FA] hover:text-[#17103D]"
+                        ? "bg-indigo-soft text-indigo-ink border-indigo-line font-semibold"
+                        : "bg-surface-2 text-ink-muted border-line hover:bg-surface-hover hover:text-ink"
                     }`}
                   >
                     {role}
@@ -670,7 +692,7 @@ export default function Profile() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#6F6A80] mb-1">
+              <label className="block text-xs font-medium text-ink-muted mb-1">
                 Dream Target Company *
               </label>
               <SearchableCombobox
@@ -686,10 +708,10 @@ export default function Profile() {
                     key={comp}
                     type="button"
                     onClick={() => handleCustomFieldChange("targetCompany", comp)}
-                    className={`inline-flex items-center gap-1 text-[11px] px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
                       formData.targetCompany === comp
-                        ? "bg-[#17103D] text-white border-[#17103D]"
-                        : "bg-[#F8F8F5] text-[#6F6A80] border-[#E2DEEC] hover:bg-[#F2F0FA] hover:text-[#17103D]"
+                        ? "bg-indigo-soft text-indigo-ink border-indigo-line font-semibold"
+                        : "bg-surface-2 text-ink-muted border-line hover:bg-surface-hover hover:text-ink"
                     }`}
                   >
                     <CompanyLogo company={comp} size="xs" bordered={false} className="bg-transparent" />
@@ -700,7 +722,7 @@ export default function Profile() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#6F6A80] mb-1">
+              <label className="block text-xs font-medium text-ink-muted mb-1">
                 Preferred Work Location
               </label>
               <SearchableCombobox
@@ -714,16 +736,16 @@ export default function Profile() {
         </div>
       </form>
 
-      {/* Developer Activity & Linked Profiles Summary (Compact, non-congested) */}
-      <div className="bg-white border border-[#E2DEEC] rounded-2xl p-5 sm:p-6 shadow-[0_2px_8px_rgba(23,16,61,0.02)] space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-[#E2DEEC]">
+      {/* Developer Activity & Linked Profiles Summary */}
+      <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6 shadow-[var(--gp-shadow-sm)] space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-line">
           <div className="flex items-center gap-2">
-            <Code2 className="w-4 h-4 text-[#6E44FF]" />
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#17103D]">
-              Developer Activity & Linked Profiles
+            <Code2 className="w-4 h-4 text-indigo-ink" />
+            <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink">
+              Developer Activity &amp; Linked Profiles
             </h3>
           </div>
-          <span className="text-xs text-[#6F6A80]">
+          <span className="text-xs text-ink-subtle">
             Detailed metrics available in dedicated workspaces
           </span>
         </div>
@@ -731,27 +753,32 @@ export default function Profile() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* GitHub Compact Summary Card */}
           {(() => {
-            const isGithubConnected = Boolean(githubSummary && (githubSummary.username || githubSummary.syncStatus === "synced"));
+            const isGithubConnected = Boolean(
+              githubSummary && (githubSummary.username || githubSummary.syncStatus === "synced")
+            );
             const reposCount = isGithubConnected
-              ? (githubSummary.publicReposCount ?? githubSummary.publicRepos ?? (githubSummary.repositories?.length ?? 0))
+              ? githubSummary.publicReposCount ??
+                githubSummary.publicRepos ??
+                githubSummary.repositories?.length ??
+                0
               : "—";
-            const starsCount = isGithubConnected ? (githubSummary.totalStars ?? 0) : "—";
+            const starsCount = isGithubConnected ? githubSummary.totalStars ?? 0 : "—";
             const projectScoreVal = isGithubConnected
-              ? (githubSummary.projectScore !== undefined && githubSummary.projectScore !== null
-                  ? `${githubSummary.projectScore}%`
-                  : "—")
+              ? githubSummary.projectScore !== undefined && githubSummary.projectScore !== null
+                ? `${githubSummary.projectScore}%`
+                : "—"
               : "—";
 
             return (
-              <div className="p-4 rounded-xl bg-[#F8F8F5] border border-[#E2DEEC] flex flex-col justify-between space-y-3">
+              <div className="p-4 rounded-xl bg-surface-2/70 border border-line flex flex-col justify-between space-y-3">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-[#17103D] text-white flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-surface border border-line text-ink flex items-center justify-center">
                       <FolderGit2 className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-[#17103D]">GitHub Account</h4>
-                      <p className="text-[11px] text-[#6F6A80]">
+                      <h4 className="text-xs font-semibold text-ink">GitHub Account</h4>
+                      <p className="text-[11px] font-mono text-ink-muted">
                         {isGithubConnected ? `@${githubSummary.username}` : "No account linked"}
                       </p>
                     </div>
@@ -762,24 +789,24 @@ export default function Profile() {
                   </GpBadge>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 text-center text-xs py-1">
-                  <div className="p-2 rounded-lg bg-white border border-[#E2DEEC]">
-                    <div className="font-bold text-[#17103D]">{reposCount}</div>
-                    <div className="text-[10px] text-[#6F6A80]">Repos</div>
+                <div className="grid grid-cols-3 gap-2 text-center text-xs py-1 font-mono">
+                  <div className="p-2 rounded-lg bg-surface border border-line">
+                    <div className="font-semibold text-ink">{reposCount}</div>
+                    <div className="text-[10px] text-ink-subtle">Repos</div>
                   </div>
-                  <div className="p-2 rounded-lg bg-white border border-[#E2DEEC]">
-                    <div className="font-bold text-[#17103D]">{starsCount}</div>
-                    <div className="text-[10px] text-[#6F6A80]">Stars</div>
+                  <div className="p-2 rounded-lg bg-surface border border-line">
+                    <div className="font-semibold text-ink">{starsCount}</div>
+                    <div className="text-[10px] text-ink-subtle">Stars</div>
                   </div>
-                  <div className="p-2 rounded-lg bg-white border border-[#E2DEEC]">
-                    <div className="font-bold text-[#17103D]">{projectScoreVal}</div>
-                    <div className="text-[10px] text-[#6F6A80]">Score</div>
+                  <div className="p-2 rounded-lg bg-surface border border-line">
+                    <div className="font-semibold text-ink">{projectScoreVal}</div>
+                    <div className="text-[10px] text-ink-subtle">Score</div>
                   </div>
                 </div>
 
                 <Link
                   to="/app/development"
-                  className="inline-flex items-center justify-between text-xs font-semibold text-[#6E44FF] hover:underline pt-1 border-t border-[#E2DEEC]"
+                  className="inline-flex items-center justify-between text-xs font-medium text-indigo-ink hover:underline pt-2 border-t border-line"
                 >
                   <span>{isGithubConnected ? "View Projects & Repos" : "Connect GitHub Profile"}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -790,31 +817,41 @@ export default function Profile() {
 
           {/* LeetCode Compact Summary Card */}
           {(() => {
-            const isLeetcodeConnected = Boolean(leetcodeSummary && (leetcodeSummary.username || leetcodeSummary.syncStatus === "synced"));
-            const solvedCount = isLeetcodeConnected ? (leetcodeSummary.totalSolved ?? 0) : "—";
+            const isLeetcodeConnected = Boolean(
+              leetcodeSummary && (leetcodeSummary.username || leetcodeSummary.syncStatus === "synced")
+            );
+            const solvedCount = isLeetcodeConnected ? leetcodeSummary.totalSolved ?? 0 : "—";
             const accuracyVal = isLeetcodeConnected
-              ? (leetcodeSummary.acceptanceRate !== undefined && leetcodeSummary.acceptanceRate !== null
-                  ? `${Number(leetcodeSummary.acceptanceRate).toFixed(1)}%`
-                  : "—")
+              ? leetcodeSummary.acceptanceRate !== undefined &&
+                leetcodeSummary.acceptanceRate !== null
+                ? `${Number(leetcodeSummary.acceptanceRate).toFixed(1)}%`
+                : "—"
               : "—";
             const dsaScoreVal = isLeetcodeConnected
-              ? (leetcodeSummary.dsaScore !== undefined && leetcodeSummary.dsaScore !== null
-                  ? `${leetcodeSummary.dsaScore}%`
-                  : (leetcodeSummary.totalSolved > 0
-                      ? `${Math.min(100, Math.round(((leetcodeSummary.easySolved || 0) * 0.5) + ((leetcodeSummary.mediumSolved || 0) * 1.0) + ((leetcodeSummary.hardSolved || 0) * 2.0)))}%`
-                      : "0%"))
+              ? leetcodeSummary.dsaScore !== undefined && leetcodeSummary.dsaScore !== null
+                ? `${leetcodeSummary.dsaScore}%`
+                : leetcodeSummary.totalSolved > 0
+                ? `${Math.min(
+                    100,
+                    Math.round(
+                      (leetcodeSummary.easySolved || 0) * 0.5 +
+                        (leetcodeSummary.mediumSolved || 0) * 1.0 +
+                        (leetcodeSummary.hardSolved || 0) * 2.0
+                    )
+                  )}%`
+                : "0%"
               : "—";
 
             return (
-              <div className="p-4 rounded-xl bg-[#F8F8F5] border border-[#E2DEEC] flex flex-col justify-between space-y-3">
+              <div className="p-4 rounded-xl bg-surface-2/70 border border-line flex flex-col justify-between space-y-3">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-[#FFD84D] text-[#17103D] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-amber-soft border border-amber-line text-amber-ink flex items-center justify-center">
                       <Code2 className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-[#17103D]">LeetCode Profile</h4>
-                      <p className="text-[11px] text-[#6F6A80]">
+                      <h4 className="text-xs font-semibold text-ink">LeetCode Profile</h4>
+                      <p className="text-[11px] font-mono text-ink-muted">
                         {isLeetcodeConnected ? `@${leetcodeSummary.username}` : "No account linked"}
                       </p>
                     </div>
@@ -825,26 +862,30 @@ export default function Profile() {
                   </GpBadge>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 text-center text-xs py-1">
-                  <div className="p-2 rounded-lg bg-white border border-[#E2DEEC]">
-                    <div className="font-bold text-[#17103D]">{solvedCount}</div>
-                    <div className="text-[10px] text-[#6F6A80]">Solved</div>
+                <div className="grid grid-cols-3 gap-2 text-center text-xs py-1 font-mono">
+                  <div className="p-2 rounded-lg bg-surface border border-line">
+                    <div className="font-semibold text-ink">{solvedCount}</div>
+                    <div className="text-[10px] text-ink-subtle">Solved</div>
                   </div>
-                  <div className="p-2 rounded-lg bg-white border border-[#E2DEEC]">
-                    <div className="font-bold text-[#17103D]">{accuracyVal}</div>
-                    <div className="text-[10px] text-[#6F6A80]">Accuracy</div>
+                  <div className="p-2 rounded-lg bg-surface border border-line">
+                    <div className="font-semibold text-ink">{accuracyVal}</div>
+                    <div className="text-[10px] text-ink-subtle">Accuracy</div>
                   </div>
-                  <div className="p-2 rounded-lg bg-white border border-[#E2DEEC]">
-                    <div className="font-bold text-[#17103D]">{dsaScoreVal}</div>
-                    <div className="text-[10px] text-[#6F6A80]">DSA Score</div>
+                  <div className="p-2 rounded-lg bg-surface border border-line">
+                    <div className="font-semibold text-ink">{dsaScoreVal}</div>
+                    <div className="text-[10px] text-ink-subtle">DSA Score</div>
                   </div>
                 </div>
 
                 <Link
                   to="/app/coding?tab=submissions"
-                  className="inline-flex items-center justify-between text-xs font-semibold text-[#6E44FF] hover:underline pt-1 border-t border-[#E2DEEC]"
+                  className="inline-flex items-center justify-between text-xs font-medium text-indigo-ink hover:underline pt-2 border-t border-line"
                 >
-                  <span>{isLeetcodeConnected ? "Open Coding Workspace & Analytics" : "Connect LeetCode Profile"}</span>
+                  <span>
+                    {isLeetcodeConnected
+                      ? "Open Coding Workspace & Analytics"
+                      : "Connect LeetCode Profile"}
+                  </span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -853,11 +894,11 @@ export default function Profile() {
         </div>
       </div>
 
-      {/* Sticky Bottom Save Bar (Appears only on dirty edits) */}
+      {/* Sticky Bottom Save Bar */}
       {isDirty && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-full max-w-lg px-4 animate-in fade-in slide-in-from-bottom-5 duration-200">
-          <div className="bg-[#17103D] text-white p-3.5 sm:p-4 rounded-2xl shadow-[0_12px_32px_rgba(23,16,61,0.25)] border border-white/10 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-xs text-[#FFD84D] font-medium">
+        <div className="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 w-full max-w-lg px-4 animate-in fade-in slide-in-from-bottom-5 duration-200">
+          <div className="bg-surface-2 text-ink p-3.5 sm:p-4 rounded-xl shadow-[var(--gp-shadow-lg)] border border-line-strong flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2 text-xs text-amber-ink font-medium">
               <Sparkles className="w-4 h-4 shrink-0" />
               <span>You have unsaved changes</span>
             </div>
@@ -867,7 +908,7 @@ export default function Profile() {
                 type="button"
                 onClick={handleDiscardChanges}
                 disabled={saving}
-                className="px-3.5 py-1.5 rounded-xl text-xs text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-lg text-xs text-ink-muted hover:text-ink hover:bg-surface-hover transition-colors cursor-pointer"
               >
                 Discard
               </button>
@@ -875,9 +916,13 @@ export default function Profile() {
                 type="button"
                 onClick={handleSubmit}
                 disabled={saving}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#FFD84D] hover:bg-[#FEDF6A] text-[#17103D] text-xs font-bold transition-all shadow-sm cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold transition-colors shadow-[var(--gp-shadow-sm)] cursor-pointer"
               >
-                {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+                {saving ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Save className="w-3.5 h-3.5" />
+                )}
                 <span>Save Changes</span>
               </button>
             </div>

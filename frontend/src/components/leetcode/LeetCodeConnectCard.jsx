@@ -7,36 +7,26 @@ import {
   CheckCircle2,
   AlertCircle,
   Trophy,
-  Target,
   Sparkles,
   Layers,
   Clock,
   ShieldCheck,
   Check,
-  Flame,
-  ArrowRight,
-  TrendingUp,
   Activity,
   Award,
   Crown,
   Star,
   CheckCircle,
   XCircle,
-  Calendar,
-  Zap,
   BarChart3,
   ChevronDown,
   ChevronUp,
-  UserCheck,
-  UserPlus,
   ArrowLeftRight,
-  X,
 } from "lucide-react";
 import { leetcodeService } from "@/services/leetcodeService";
 import LeetCodeSubmissionAnalysis from "./LeetCodeSubmissionAnalysis";
 import GpBadge from "@/components/gp/GpBadge";
-import GpButton, { GpArrow } from "@/components/gp/GpButton";
-import GpCard from "@/components/gp/GpCard";
+import GpButton from "@/components/gp/GpButton";
 
 export default function LeetCodeConnectCard({ onProfileUpdate }) {
   const [profile, setProfile] = useState(null);
@@ -228,9 +218,9 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
 
   if (loading) {
     return (
-      <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 shadow-[6px_6px_0_0_#0D0431] space-y-4">
-        <div className="h-6 w-48 bg-[#FEF9CF] rounded-xl animate-pulse border border-[#0D0431]" />
-        <div className="h-28 w-full bg-[#FAF7EE] rounded-2xl animate-pulse border border-[#0D0431]" />
+      <div className="bg-surface border border-line rounded-2xl p-6 shadow-[var(--gp-shadow-sm)] space-y-4">
+        <div className="h-6 w-48 bg-surface-2 rounded-lg animate-pulse border border-line" />
+        <div className="h-28 w-full bg-surface-2 rounded-xl animate-pulse border border-line" />
       </div>
     );
   }
@@ -281,10 +271,6 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
     contest.contestsAttended !== undefined && contest.contestsAttended !== null
       ? contest.contestsAttended
       : null;
-  const contestTopPercentage =
-    contest.topPercentage !== undefined && contest.topPercentage !== null
-      ? contest.topPercentage
-      : null;
   const contestBadge = contest.badge || null;
 
   const languages = Array.isArray(profile?.languages) ? profile.languages : [];
@@ -314,24 +300,24 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
       : 1;
 
   return (
-    <div className="bg-white border-2 border-[#0D0431] rounded-3xl p-6 sm:p-8 shadow-[6px_6px_0_0_#0D0431] space-y-6 text-[#0D0431]">
+    <div className="bg-surface border border-line rounded-2xl p-6 sm:p-7 shadow-[var(--gp-shadow-sm)] space-y-6 text-ink">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#0D0431] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#FEDF6A] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] flex items-center justify-center text-[#0D0431]">
+          <div className="w-10 h-10 rounded-xl bg-amber-soft border border-amber-line flex items-center justify-center text-amber-ink shrink-0">
             <Code2 className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-heading font-black text-xl text-[#0D0431]">LeetCode Analytics</h3>
+              <h3 className="font-heading font-semibold text-lg text-ink">LeetCode Analytics</h3>
               {connected && (
-                <GpBadge theme="mint">
+                <GpBadge theme="emerald" size="sm" dot>
                   Connected
                 </GpBadge>
               )}
             </div>
             {!connected && (
-              <p className="text-xs text-[#0D0431]/80 mt-0.5 font-medium">
+              <p className="text-xs text-ink-muted mt-0.5">
                 Connect your public LeetCode profile to import problems, contest rating, and topic analytics.
               </p>
             )}
@@ -348,10 +334,10 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                 setSuccessMsg("");
               }}
               disabled={syncing || disconnecting || connecting}
-              className="p-2 rounded-xl border-2 border-[#0D0431] bg-white hover:bg-[#FEF9CF] text-[#0D0431] transition-all shadow-[2px_2px_0_0_#0D0431] text-xs font-bold font-mono cursor-pointer flex items-center gap-1.5"
+              className="px-3 py-2 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover hover:border-line-strong text-ink transition-colors text-xs font-mono font-medium cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
               title="Connect a different LeetCode account"
             >
-              <ArrowLeftRight className="w-3.5 h-3.5 text-[#0D0431]" />
+              <ArrowLeftRight className="w-3.5 h-3.5 text-ink-muted" />
               <span className="hidden sm:inline">Change Account</span>
             </button>
 
@@ -359,7 +345,7 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
               type="button"
               onClick={handleSync}
               disabled={syncing || disconnecting || connecting}
-              className="btn_secondary_wrap px-4 py-2 text-xs font-bold font-mono cursor-pointer flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover hover:border-line-strong text-ink transition-colors text-xs font-mono font-medium cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
               title="Fetch latest stats from LeetCode"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${syncing ? "animate-spin" : ""}`} />
@@ -367,20 +353,20 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
             </button>
 
             {showConfirmDisconnect ? (
-              <div className="flex items-center gap-1.5 bg-[#FFC5B7] border-2 border-[#0D0431] px-3 py-1 rounded-xl shadow-[2px_2px_0_0_#0D0431]">
-                <span className="text-xs font-bold text-[#0D0431]">Disconnect?</span>
+              <div className="flex items-center gap-1.5 bg-coral-soft border border-coral-line px-3 py-1 rounded-lg">
+                <span className="text-xs font-medium text-coral-ink">Disconnect?</span>
                 <button
                   type="button"
                   onClick={handleDisconnect}
                   disabled={disconnecting}
-                  className="text-xs bg-[#0D0431] hover:bg-[#896EE2] text-white font-bold px-2.5 py-1 rounded-lg transition cursor-pointer"
+                  className="text-xs bg-coral-accent hover:opacity-90 text-white font-medium px-2.5 py-1 rounded-md transition cursor-pointer"
                 >
                   {disconnecting ? "..." : "Yes"}
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowConfirmDisconnect(false)}
-                  className="text-xs bg-white hover:bg-zinc-100 text-[#0D0431] font-bold px-2 py-1 rounded-lg border border-[#0D0431] transition cursor-pointer"
+                  className="text-xs bg-surface hover:bg-surface-hover text-ink font-medium px-2 py-1 rounded-md border border-line transition cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -390,7 +376,7 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                 type="button"
                 onClick={() => setShowConfirmDisconnect(true)}
                 disabled={syncing || disconnecting || connecting}
-                className="p-2 rounded-xl border-2 border-[#0D0431] bg-white hover:bg-[#FFC5B7] text-[#0D0431] transition-all shadow-[2px_2px_0_0_#0D0431] text-xs font-bold font-mono cursor-pointer flex items-center gap-1"
+                className="px-3 py-2 rounded-lg border border-line bg-surface-2 hover:bg-coral-soft hover:border-coral-line text-ink-muted hover:text-coral-ink transition-colors text-xs font-mono font-medium cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
                 title="Disconnect LeetCode profile"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -403,15 +389,15 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
 
       {/* Change Account Inline Modal */}
       {connected && isChangingAccount && (
-        <div className="bg-[#FEF9CF] border-2 border-[#0D0431] rounded-2xl p-4 sm:p-5 space-y-3 shadow-[3px_3px_0_0_#0D0431]">
+        <div className="bg-surface-2 border border-line rounded-xl p-4 sm:p-5 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <ArrowLeftRight className="w-4 h-4 text-[#0D0431]" />
-              <span className="text-xs font-heading font-black text-[#0D0431]">
+              <ArrowLeftRight className="w-4 h-4 text-indigo-ink" />
+              <span className="text-xs font-heading font-semibold text-ink">
                 Switch LeetCode Account
               </span>
             </div>
-            <span className="text-[11px] text-[#0D0431]/80 font-mono font-bold">
+            <span className="text-[11px] text-ink-muted font-mono">
               Current: @{profile?.username}
             </span>
           </div>
@@ -425,20 +411,20 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
               value={changeUsernameInput}
               onChange={(e) => setChangeUsernameInput(e.target.value)}
               placeholder="e.g. username or profile URL"
-              className="bg-white border-2 border-[#0D0431] text-[#0D0431] placeholder-[#0D0431]/40 rounded-xl px-4 py-2 text-xs font-mono font-bold shadow-[2px_2px_0_0_#0D0431] focus:outline-none flex-1"
+              className="bg-surface border border-line focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 text-ink placeholder:text-ink-subtle rounded-lg px-4 py-2 text-xs font-mono focus:outline-none flex-1 transition-all"
             />
             <div className="flex items-center gap-2">
               <button
                 type="submit"
                 disabled={connecting || !changeUsernameInput.trim()}
-                className="btn_secondary_wrap px-4 py-2 text-xs font-bold font-mono cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-cta hover:bg-cta-hover text-cta-fg text-xs font-semibold cursor-pointer transition-colors disabled:opacity-50"
               >
                 {connecting ? "Connecting..." : "Verify & Switch"}
               </button>
               <button
                 type="button"
                 onClick={() => setIsChangingAccount(false)}
-                className="px-3 py-2 text-xs font-mono font-bold text-[#0D0431] hover:underline cursor-pointer"
+                className="px-3 py-2 text-xs font-mono font-medium text-ink-muted hover:text-ink cursor-pointer"
               >
                 Cancel
               </button>
@@ -449,28 +435,28 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
 
       {/* Alerts & Messages */}
       {successMsg && (
-        <div className="flex items-center gap-2 bg-[#D4FDF7] border-2 border-[#0D0431] text-[#0D0431] px-4 py-3 rounded-2xl text-xs font-bold font-mono shadow-[3px_3px_0_0_#0D0431]">
-          <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+        <div className="flex items-center gap-2 bg-emerald-soft border border-emerald-line text-emerald-ink px-4 py-3 rounded-xl text-xs font-mono font-medium">
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {errorMsg && (
-        <div className="flex items-center gap-2 bg-[#FFC5B7] border-2 border-[#0D0431] text-[#0D0431] px-4 py-3 rounded-2xl text-xs font-bold font-mono shadow-[3px_3px_0_0_#0D0431]">
-          <AlertCircle className="w-4 h-4 text-[#0D0431] shrink-0" />
+        <div className="flex items-center gap-2 bg-coral-soft border border-coral-line text-coral-ink px-4 py-3 rounded-xl text-xs font-mono font-medium">
+          <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
 
       {/* Graceful sync failure alert */}
       {profile?.syncStatus === "failed" && (
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#FEF9CF] border-2 border-[#0D0431] p-4 rounded-2xl text-xs font-mono font-bold shadow-[3px_3px_0_0_#0D0431]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-amber-soft border border-amber-line text-amber-ink p-4 rounded-xl text-xs font-mono font-medium">
           <div className="flex items-start sm:items-center gap-2.5">
-            <AlertCircle className="w-4 h-4 text-[#0D0431] shrink-0 mt-0.5 sm:mt-0" />
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 sm:mt-0" />
             <div>
               <span>Unable to refresh live stats from LeetCode. Showing cached submission snapshot.</span>
               {profile.syncError && (
-                <div className="text-[11px] text-[#0D0431]/70 font-normal mt-0.5">
+                <div className="text-[11px] text-ink-muted font-normal mt-0.5">
                   Reason: {profile.syncError}
                 </div>
               )}
@@ -480,7 +466,7 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
             type="button"
             onClick={handleSync}
             disabled={syncing}
-            className="btn_secondary_wrap px-3 py-1.5 text-xs font-bold font-mono shrink-0 self-start sm:self-auto cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-hover text-ink border border-line text-xs font-mono font-medium shrink-0 self-start sm:self-auto cursor-pointer transition-colors"
           >
             {syncing ? "Retrying..." : "Retry Sync"}
           </button>
@@ -491,21 +477,21 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
       {connected && profile ? (
         <div className="space-y-6">
           {/* 1. LeetCode Profile Summary Banner */}
-          <div className="bg-[#FEF9CF] border-2 border-[#0D0431] rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[4px_4px_0_0_#0D0431]">
+          <div className="bg-surface-2 border border-line rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-[#FEDF6A] border-2 border-[#0D0431] flex items-center justify-center text-[#0D0431] font-heading font-black text-2xl font-mono shrink-0 shadow-[2px_2px_0_0_#0D0431]">
+              <div className="w-14 h-14 rounded-xl bg-amber-soft border border-amber-line flex items-center justify-center text-amber-ink font-heading font-bold text-2xl font-mono shrink-0">
                 {profile.username?.charAt(0)?.toUpperCase() || "L"}
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h3 className="font-heading font-black text-lg sm:text-xl text-[#0D0431]">
+                  <h3 className="font-heading font-semibold text-lg sm:text-xl text-ink">
                     {profile.realName || profile.username}
                   </h3>
                   <a
                     href={profile.profileUrl || `https://leetcode.com/u/${profile.username}/`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-[#0D0431] font-mono font-bold bg-white px-3 py-0.5 rounded-full border border-[#0D0431] shadow-[1px_1px_0_0_#0D0431] hover:bg-[#FEDF6A] transition-colors"
+                    className="inline-flex items-center gap-1 text-xs text-indigo-ink font-mono font-medium bg-indigo-soft px-2.5 py-0.5 rounded-full border border-indigo-line hover:underline transition-colors"
                     title="Open LeetCode profile in new tab"
                   >
                     <span>@{profile.username}</span>
@@ -513,29 +499,29 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                   </a>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 text-xs text-[#0D0431]/80 mt-1.5 font-mono font-bold">
+                <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted mt-1.5 font-mono">
                   {profile.ranking && profile.ranking < 5000000 ? (
-                    <span className="flex items-center gap-1 text-[#0D0431]">
-                      <Trophy className="w-3.5 h-3.5 text-[#0D0431]" />
+                    <span className="flex items-center gap-1 text-ink font-medium">
+                      <Trophy className="w-3.5 h-3.5 text-amber-ink" />
                       Rank #{profile.ranking.toLocaleString()}
                     </span>
                   ) : (
-                    <span className="flex items-center gap-1 text-[#0D0431]/60">
+                    <span className="flex items-center gap-1 text-ink-subtle">
                       <Trophy className="w-3.5 h-3.5" />
                       Unranked
                     </span>
                   )}
 
                   {contestRating !== null && (
-                    <span className="flex items-center gap-1 text-[#0D0431]">
-                      <Award className="w-3.5 h-3.5 text-[#0D0431]" />
+                    <span className="flex items-center gap-1 text-ink font-medium">
+                      <Award className="w-3.5 h-3.5 text-indigo-ink" />
                       Rating: {contestRating.toLocaleString()}
                     </span>
                   )}
 
                   {profile.lastSyncedAt && (
                     <span
-                      className="flex items-center gap-1 text-[#0D0431]/70"
+                      className="flex items-center gap-1 text-ink-subtle"
                       title={formatFullDateTime(profile.lastSyncedAt)}
                     >
                       <Clock className="w-3 h-3" />
@@ -547,28 +533,28 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
             </div>
 
             {/* Total Solved Overview Badge */}
-            <div className="flex items-center gap-4 bg-white border-2 border-[#0D0431] px-5 py-3 rounded-2xl shadow-[3px_3px_0_0_#0D0431] shrink-0 self-start md:self-auto">
+            <div className="flex items-center gap-4 bg-surface border border-line px-5 py-3 rounded-xl shrink-0 self-start md:self-auto">
               <div className="space-y-0.5">
-                <div className="text-[10px] uppercase font-mono font-bold text-[#0D0431]/70">
+                <div className="text-[10px] uppercase font-mono font-semibold tracking-wider text-ink-subtle">
                   Total Solved
                 </div>
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-3xl font-heading font-black text-[#0D0431]">
+                  <span className="text-3xl font-heading font-bold font-mono text-ink">
                     {totalSolved}
                   </span>
                   {totalQuestions > 0 && (
-                    <span className="text-xs font-mono font-bold text-[#0D0431]/60">
+                    <span className="text-xs font-mono text-ink-subtle">
                       / {totalQuestions}
                     </span>
                   )}
                 </div>
               </div>
               {acceptanceRate !== null && (
-                <div className="pl-4 border-l-2 border-[#0D0431]/20 space-y-0.5">
-                  <div className="text-[10px] uppercase font-mono font-bold text-[#0D0431]/70">
+                <div className="pl-4 border-l border-line space-y-0.5">
+                  <div className="text-[10px] uppercase font-mono font-semibold tracking-wider text-ink-subtle">
                     Accuracy
                   </div>
-                  <div className="text-lg font-heading font-black text-[#0D0431]">
+                  <div className="text-lg font-heading font-bold font-mono text-emerald-ink">
                     {acceptanceRate}%
                   </div>
                 </div>
@@ -577,31 +563,31 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
           </div>
 
           {/* Sub-view switcher tabs */}
-          <div className="flex items-center gap-2.5 border-b-2 border-[#0D0431] pb-3">
+          <div className="flex flex-wrap items-center gap-2 border-b border-line pb-3">
             <button
               type="button"
               onClick={() => setActiveView("overview")}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold font-mono border-2 border-[#0D0431] transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-mono font-medium border transition-colors cursor-pointer ${
                 activeView === "overview"
-                  ? "bg-[#FEDF6A] text-[#0D0431] shadow-[3px_3px_0_0_#0D0431]"
-                  : "bg-white text-[#0D0431] hover:bg-[#FEF9CF] shadow-[2px_2px_0_0_#0D0431]"
+                  ? "bg-indigo-soft text-indigo-ink border-indigo-line"
+                  : "bg-surface-2 text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
               }`}
             >
-              <Layers className="w-3.5 h-3.5 text-[#0D0431]" />
-              <span>Overview & Topic Strengths</span>
+              <Layers className="w-3.5 h-3.5" />
+              <span>Overview &amp; Topic Strengths</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveView("submissions")}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold font-mono border-2 border-[#0D0431] transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-mono font-medium border transition-colors cursor-pointer ${
                 activeView === "submissions"
-                  ? "bg-[#FEDF6A] text-[#0D0431] shadow-[3px_3px_0_0_#0D0431]"
-                  : "bg-white text-[#0D0431] hover:bg-[#FEF9CF] shadow-[2px_2px_0_0_#0D0431]"
+                  ? "bg-indigo-soft text-indigo-ink border-indigo-line"
+                  : "bg-surface-2 text-ink-muted hover:text-ink hover:bg-surface-hover border-line"
               }`}
             >
-              <Activity className="w-3.5 h-3.5 text-[#0D0431]" />
-              <span>Submission Activity & Consistency</span>
+              <Activity className="w-3.5 h-3.5" />
+              <span>Submission Activity &amp; Consistency</span>
             </button>
           </div>
 
@@ -613,32 +599,32 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <BarChart3 className="w-4 h-4 text-[#0D0431]" />
-                    <h4 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                    <BarChart3 className="w-4 h-4 text-indigo-ink" />
+                    <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink">
                       Difficulty Distribution
                     </h4>
                   </div>
-                  <span className="text-xs text-[#0D0431]/80 font-mono font-bold">
+                  <span className="text-xs text-ink-muted font-mono">
                     {totalSolved} problem{totalSolved === 1 ? "" : "s"} resolved
                   </span>
                 </div>
 
                 {/* Combined Multi-segment Bar */}
                 {totalSolved > 0 && (
-                  <div className="w-full h-3.5 bg-white rounded-full overflow-hidden flex border-2 border-[#0D0431]">
+                  <div className="w-full h-2.5 bg-surface-2 rounded-full overflow-hidden flex border border-line">
                     <div
                       style={{ width: `${easyPct}%` }}
-                      className="bg-[#D4FDF7] transition-all duration-500 border-r border-[#0D0431]"
+                      className="bg-emerald-accent transition-all duration-500 border-r border-surface last:border-r-0"
                       title={`Easy: ${easySolved} (${easyPct}%)`}
                     />
                     <div
                       style={{ width: `${mediumPct}%` }}
-                      className="bg-[#FEDF6A] transition-all duration-500 border-r border-[#0D0431]"
+                      className="bg-amber-accent transition-all duration-500 border-r border-surface last:border-r-0"
                       title={`Medium: ${mediumSolved} (${mediumPct}%)`}
                     />
                     <div
                       style={{ width: `${hardPct}%` }}
-                      className="bg-[#FFC5B7] transition-all duration-500"
+                      className="bg-coral-accent transition-all duration-500"
                       title={`Hard: ${hardSolved} (${hardPct}%)`}
                     />
                   </div>
@@ -647,20 +633,20 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                 {/* Individual Difficulty Breakdown Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {/* Easy Card */}
-                  <div className="bg-[#D4FDF7] border-2 border-[#0D0431] rounded-2xl p-5 space-y-3 shadow-[4px_4px_0_0_#0D0431]">
+                  <div className="bg-emerald-soft border border-emerald-line rounded-xl p-5 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431] flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 border border-[#0D0431]" />
+                      <span className="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-ink flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-emerald-accent" />
                         Easy
                       </span>
-                      <span className="text-sm font-mono font-black text-[#0D0431]">
+                      <span className="text-sm font-mono font-bold text-ink">
                         {easySolved} Solved
                       </span>
                     </div>
 
-                    <div className="w-full bg-white rounded-full h-2 overflow-hidden border border-[#0D0431]">
+                    <div className="w-full bg-surface rounded-full h-2 overflow-hidden border border-line">
                       <div
-                        className="bg-emerald-500 h-full rounded-full transition-all duration-500"
+                        className="bg-emerald-accent h-full rounded-full transition-all duration-500"
                         style={{
                           width: `${Math.min(
                             100,
@@ -669,27 +655,27 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                         }}
                       />
                     </div>
-                    <div className="flex justify-between text-[11px] text-[#0D0431] font-mono font-bold">
+                    <div className="flex justify-between text-[11px] text-emerald-ink font-mono font-medium">
                       <span>Share of Solved</span>
                       <span>{easyPct}%</span>
                     </div>
                   </div>
 
                   {/* Medium Card */}
-                  <div className="bg-[#FEDF6A] border-2 border-[#0D0431] rounded-2xl p-5 space-y-3 shadow-[4px_4px_0_0_#0D0431]">
+                  <div className="bg-amber-soft border border-amber-line rounded-xl p-5 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431] flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-amber-600 border border-[#0D0431]" />
+                      <span className="text-xs font-mono font-semibold uppercase tracking-wider text-amber-ink flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-amber-accent" />
                         Medium
                       </span>
-                      <span className="text-sm font-mono font-black text-[#0D0431]">
+                      <span className="text-sm font-mono font-bold text-ink">
                         {mediumSolved} Solved
                       </span>
                     </div>
 
-                    <div className="w-full bg-white rounded-full h-2 overflow-hidden border border-[#0D0431]">
+                    <div className="w-full bg-surface rounded-full h-2 overflow-hidden border border-line">
                       <div
-                        className="bg-amber-500 h-full rounded-full transition-all duration-500"
+                        className="bg-amber-accent h-full rounded-full transition-all duration-500"
                         style={{
                           width: `${Math.min(
                             100,
@@ -698,27 +684,27 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                         }}
                       />
                     </div>
-                    <div className="flex justify-between text-[11px] text-[#0D0431] font-mono font-bold">
+                    <div className="flex justify-between text-[11px] text-amber-ink font-mono font-medium">
                       <span>Share of Solved</span>
                       <span>{mediumPct}%</span>
                     </div>
                   </div>
 
                   {/* Hard Card */}
-                  <div className="bg-[#FFC5B7] border-2 border-[#0D0431] rounded-2xl p-5 space-y-3 shadow-[4px_4px_0_0_#0D0431]">
+                  <div className="bg-coral-soft border border-coral-line rounded-xl p-5 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431] flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-rose-600 border border-[#0D0431]" />
+                      <span className="text-xs font-mono font-semibold uppercase tracking-wider text-coral-ink flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-coral-accent" />
                         Hard
                       </span>
-                      <span className="text-sm font-mono font-black text-[#0D0431]">
+                      <span className="text-sm font-mono font-bold text-ink">
                         {hardSolved} Solved
                       </span>
                     </div>
 
-                    <div className="w-full bg-white rounded-full h-2 overflow-hidden border border-[#0D0431]">
+                    <div className="w-full bg-surface rounded-full h-2 overflow-hidden border border-line">
                       <div
-                        className="bg-rose-500 h-full rounded-full transition-all duration-500"
+                        className="bg-coral-accent h-full rounded-full transition-all duration-500"
                         style={{
                           width: `${Math.min(
                             100,
@@ -727,7 +713,7 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                         }}
                       />
                     </div>
-                    <div className="flex justify-between text-[11px] text-[#0D0431] font-mono font-bold">
+                    <div className="flex justify-between text-[11px] text-coral-ink font-mono font-medium">
                       <span>Share of Solved</span>
                       <span>{hardPct}%</span>
                     </div>
@@ -738,39 +724,39 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
               {/* 3. Middle Section: Submission Activity & Contest & Rating */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Submission Activity Card */}
-                <div className="bg-[#FAF7EE] border-2 border-[#0D0431] rounded-2xl p-5 space-y-4 shadow-[3px_3px_0_0_#0D0431]">
-                  <div className="flex items-center justify-between border-b border-[#0D0431]/20 pb-3">
+                <div className="bg-surface-2 border border-line rounded-xl p-5 space-y-4">
+                  <div className="flex items-center justify-between border-b border-line pb-3">
                     <div className="flex items-center gap-2">
-                      <Activity className="w-4 h-4 text-[#0D0431]" />
-                      <h4 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                      <Activity className="w-4 h-4 text-indigo-ink" />
+                      <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink">
                         Submission Activity
                       </h4>
                     </div>
                     {acceptanceRate !== null && (
-                      <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#E4CDFB] border border-[#0D0431]">
+                      <span className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-indigo-soft text-indigo-ink border border-indigo-line">
                         {acceptanceRate}% Success Rate
                       </span>
                     )}
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                    <div className="bg-white border-2 border-[#0D0431] p-3 rounded-xl space-y-0.5 shadow-[1px_1px_0_0_#0D0431]">
-                      <div className="text-[10px] text-[#0D0431]/70 font-mono font-bold uppercase">Total Submissions</div>
-                      <div className="text-base font-heading font-black text-[#0D0431]">
+                    <div className="bg-surface border border-line p-3 rounded-lg space-y-0.5">
+                      <div className="text-[10px] text-ink-subtle font-mono uppercase">Total Submissions</div>
+                      <div className="text-base font-heading font-bold font-mono text-ink">
                         {totalSubmissions !== null ? totalSubmissions.toLocaleString() : "N/A"}
                       </div>
                     </div>
 
-                    <div className="bg-white border-2 border-[#0D0431] p-3 rounded-xl space-y-0.5 shadow-[1px_1px_0_0_#0D0431]">
-                      <div className="text-[10px] text-[#0D0431]/70 font-mono font-bold uppercase">Accepted</div>
-                      <div className="text-base font-heading font-black text-emerald-700">
+                    <div className="bg-surface border border-line p-3 rounded-lg space-y-0.5">
+                      <div className="text-[10px] text-ink-subtle font-mono uppercase">Accepted</div>
+                      <div className="text-base font-heading font-bold font-mono text-emerald-ink">
                         {acceptedSubmissions !== null ? acceptedSubmissions.toLocaleString() : "N/A"}
                       </div>
                     </div>
 
-                    <div className="bg-white border-2 border-[#0D0431] p-3 rounded-xl space-y-0.5 col-span-2 sm:col-span-1 shadow-[1px_1px_0_0_#0D0431]">
-                      <div className="text-[10px] text-[#0D0431]/70 font-mono font-bold uppercase">Rejected / Other</div>
-                      <div className="text-base font-heading font-black text-[#F85B52]">
+                    <div className="bg-surface border border-line p-3 rounded-lg space-y-0.5 col-span-2 sm:col-span-1">
+                      <div className="text-[10px] text-ink-subtle font-mono uppercase">Rejected / Other</div>
+                      <div className="text-base font-heading font-bold font-mono text-coral-ink">
                         {rejectedSubmissions !== null ? rejectedSubmissions.toLocaleString() : "N/A"}
                       </div>
                     </div>
@@ -778,42 +764,42 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                 </div>
 
                 {/* Contest & Rating Card */}
-                <div className="bg-[#FAF7EE] border-2 border-[#0D0431] rounded-2xl p-5 space-y-4 shadow-[3px_3px_0_0_#0D0431]">
-                  <div className="flex items-center justify-between border-b border-[#0D0431]/20 pb-3">
+                <div className="bg-surface-2 border border-line rounded-xl p-5 space-y-4">
+                  <div className="flex items-center justify-between border-b border-line pb-3">
                     <div className="flex items-center gap-2">
-                      <Trophy className="w-4 h-4 text-[#0D0431]" />
-                      <h4 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
-                        Contest & Rating
+                      <Trophy className="w-4 h-4 text-amber-ink" />
+                      <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink">
+                        Contest &amp; Rating
                       </h4>
                     </div>
                     {contestBadge ? (
-                      <GpBadge theme="yellow">
-                        <Crown className="w-3 h-3 mr-1" />
+                      <GpBadge theme="amber" size="sm">
+                        <Crown className="w-3 h-3" />
                         {contestBadge}
                       </GpBadge>
                     ) : contestRating !== null ? (
-                      <GpBadge theme="mint">Active Competitor</GpBadge>
+                      <GpBadge theme="emerald" size="sm">Active Competitor</GpBadge>
                     ) : null}
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                    <div className="bg-white border-2 border-[#0D0431] p-3 rounded-xl space-y-0.5 shadow-[1px_1px_0_0_#0D0431]">
-                      <div className="text-[10px] text-[#0D0431]/70 font-mono font-bold uppercase">Contest Rating</div>
-                      <div className="text-base font-heading font-black text-[#0D0431]">
+                    <div className="bg-surface border border-line p-3 rounded-lg space-y-0.5">
+                      <div className="text-[10px] text-ink-subtle font-mono uppercase">Contest Rating</div>
+                      <div className="text-base font-heading font-bold font-mono text-ink">
                         {contestRating !== null ? contestRating.toLocaleString() : "N/A"}
                       </div>
                     </div>
 
-                    <div className="bg-white border-2 border-[#0D0431] p-3 rounded-xl space-y-0.5 shadow-[1px_1px_0_0_#0D0431]">
-                      <div className="text-[10px] text-[#0D0431]/70 font-mono font-bold uppercase">Global Rank</div>
-                      <div className="text-base font-heading font-black text-[#0D0431]">
+                    <div className="bg-surface border border-line p-3 rounded-lg space-y-0.5">
+                      <div className="text-[10px] text-ink-subtle font-mono uppercase">Global Rank</div>
+                      <div className="text-base font-heading font-bold font-mono text-ink">
                         {contestGlobalRank !== null ? `#${contestGlobalRank.toLocaleString()}` : "N/A"}
                       </div>
                     </div>
 
-                    <div className="bg-white border-2 border-[#0D0431] p-3 rounded-xl space-y-0.5 col-span-2 sm:col-span-1 shadow-[1px_1px_0_0_#0D0431]">
-                      <div className="text-[10px] text-[#0D0431]/70 font-mono font-bold uppercase">Attended</div>
-                      <div className="text-base font-heading font-black text-[#0D0431]">
+                    <div className="bg-surface border border-line p-3 rounded-lg space-y-0.5 col-span-2 sm:col-span-1">
+                      <div className="text-[10px] text-ink-subtle font-mono uppercase">Attended</div>
+                      <div className="text-base font-heading font-bold font-mono text-ink">
                         {contestsAttended !== null ? `${contestsAttended} contests` : "N/A"}
                       </div>
                     </div>
@@ -822,16 +808,16 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
               </div>
 
               {/* 4. Programming Languages Card */}
-              <div className="bg-white border-2 border-[#0D0431] rounded-2xl p-5 space-y-4 shadow-[4px_4px_0_0_#0D0431]">
-                <div className="flex items-center justify-between border-b border-[#0D0431]/20 pb-3">
+              <div className="bg-surface-2 border border-line rounded-xl p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
                   <div className="flex items-center gap-2">
-                    <Code2 className="w-4 h-4 text-[#0D0431]" />
-                    <h4 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                    <Code2 className="w-4 h-4 text-indigo-ink" />
+                    <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink">
                       Programming Languages
                     </h4>
                   </div>
                   {primaryLanguage && (
-                    <span className="text-xs font-mono font-bold bg-[#FEF9CF] px-3 py-1 rounded-full border border-[#0D0431]">
+                    <span className="text-xs font-mono font-medium bg-indigo-soft text-indigo-ink px-3 py-1 rounded-full border border-indigo-line">
                       Primary: <strong>{primaryLanguage.name}</strong> ({primaryLanguage.solved} solved)
                     </span>
                   )}
@@ -848,24 +834,24 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                       return (
                         <div
                           key={lang.languageName || idx}
-                          className={`p-3.5 rounded-xl border-2 border-[#0D0431] transition-all ${
+                          className={`p-3.5 rounded-xl border transition-colors ${
                             isPrimary
-                              ? "bg-[#FEDF6A] shadow-[3px_3px_0_0_#0D0431]"
-                              : "bg-[#FAF7EE] shadow-[2px_2px_0_0_#0D0431]"
+                              ? "bg-indigo-soft border-indigo-line"
+                              : "bg-surface border-line"
                           }`}
                         >
-                          <div className="flex items-center justify-between text-xs mb-1.5 font-bold">
-                            <span className="text-[#0D0431] flex items-center gap-1.5 font-heading">
-                              {isPrimary && <Star className="w-3 h-3 text-[#0D0431] fill-[#0D0431]" />}
+                          <div className="flex items-center justify-between text-xs mb-1.5 font-semibold">
+                            <span className="text-ink flex items-center gap-1.5 font-heading">
+                              {isPrimary && <Star className="w-3 h-3 text-indigo-ink fill-current" />}
                               {lang.languageName}
                             </span>
-                            <span className="font-mono">
+                            <span className="font-mono text-ink-muted">
                               {lang.problemsSolved} solved
                             </span>
                           </div>
-                          <div className="w-full bg-white rounded-full h-2 overflow-hidden border border-[#0D0431]">
+                          <div className="w-full bg-surface-2 rounded-full h-1.5 overflow-hidden">
                             <div
-                              className="h-full rounded-full transition-all duration-500 bg-[#896EE2]"
+                              className="h-full rounded-full transition-all duration-500 bg-indigo-accent"
                               style={{
                                 width: `${Math.min(
                                   100,
@@ -874,7 +860,7 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                               }}
                             />
                           </div>
-                          <div className="flex justify-end text-[10px] text-[#0D0431]/70 font-mono font-bold mt-1">
+                          <div className="flex justify-end text-[10px] text-ink-subtle font-mono mt-1">
                             <span>{pct}% of profile</span>
                           </div>
                         </div>
@@ -882,7 +868,7 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                     })}
                   </div>
                 ) : (
-                  <div className="text-xs text-[#0D0431]/70 font-mono py-4 text-center bg-[#FAF7EE] rounded-xl border border-[#0D0431]">
+                  <div className="text-xs text-ink-muted font-mono py-4 text-center bg-surface rounded-xl border border-line">
                     No language data available.
                   </div>
                 )}
@@ -890,11 +876,11 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
 
               {/* 5. Topic Strengths Section */}
               {topicTags.length > 0 && (
-                <div className="bg-white border-2 border-[#0D0431] rounded-2xl p-5 space-y-3 shadow-[4px_4px_0_0_#0D0431]">
-                  <div className="flex items-center justify-between border-b border-[#0D0431]/20 pb-3">
+                <div className="bg-surface-2 border border-line rounded-xl p-5 space-y-3">
+                  <div className="flex items-center justify-between border-b border-line pb-3">
                     <div className="flex items-center gap-2">
-                      <Layers className="w-4 h-4 text-[#0D0431]" />
-                      <h4 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                      <Layers className="w-4 h-4 text-indigo-ink" />
+                      <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink">
                         Topic Strengths ({topicTags.length})
                       </h4>
                     </div>
@@ -904,10 +890,10 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                     {(showAllTopics ? topicTags : topicTags.slice(0, 16)).map((tag, idx) => (
                       <div
                         key={tag.tagSlug || idx}
-                        className="inline-flex items-center gap-2 bg-[#FEF9CF] hover:bg-[#FEDF6A] border-2 border-[#0D0431] px-3 py-1 rounded-xl text-xs font-mono font-bold shadow-[2px_2px_0_0_#0D0431] transition-all"
+                        className="inline-flex items-center gap-2 bg-surface hover:bg-surface-hover border border-line hover:border-line-strong px-3 py-1 rounded-lg text-xs font-mono transition-colors"
                       >
-                        <span className="text-[#0D0431]">{tag.tagName}</span>
-                        <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-white border border-[#0D0431]">
+                        <span className="text-ink">{tag.tagName}</span>
+                        <span className="text-[10px] px-1.5 py-0.2 rounded bg-surface-2 border border-line text-ink-muted">
                           {tag.problemsSolved}
                         </span>
                       </div>
@@ -919,7 +905,7 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                       <button
                         type="button"
                         onClick={() => setShowAllTopics((prev) => !prev)}
-                        className="text-xs text-[#0D0431] font-mono font-bold underline flex items-center gap-1 cursor-pointer"
+                        className="text-xs text-indigo-ink font-mono font-medium hover:underline flex items-center gap-1 cursor-pointer"
                       >
                         {showAllTopics ? (
                           <>
@@ -939,11 +925,11 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
               )}
 
               {/* 6. Recent Submissions Section */}
-              <div className="bg-white border-2 border-[#0D0431] rounded-2xl p-5 space-y-3 shadow-[4px_4px_0_0_#0D0431]">
-                <div className="flex items-center justify-between border-b border-[#0D0431]/20 pb-3">
+              <div className="bg-surface-2 border border-line rounded-xl p-5 space-y-3">
+                <div className="flex items-center justify-between border-b border-line pb-3">
                   <div className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-[#0D0431]" />
-                    <h4 className="text-xs font-heading font-black uppercase tracking-wider text-[#0D0431]">
+                    <Clock className="w-4 h-4 text-indigo-ink" />
+                    <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-ink">
                       Recent Submissions
                     </h4>
                   </div>
@@ -959,13 +945,13 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                       return (
                         <div
                           key={idx}
-                          className="flex flex-col sm:flex-row sm:items-center justify-between text-xs py-2.5 px-4 rounded-xl bg-[#FAF7EE] border-2 border-[#0D0431] shadow-[2px_2px_0_0_#0D0431] gap-2"
+                          className="flex flex-col sm:flex-row sm:items-center justify-between text-xs py-2.5 px-4 rounded-lg bg-surface border border-line hover:border-line-strong transition-colors gap-2"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             {isAccepted ? (
-                              <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                              <CheckCircle className="w-4 h-4 text-emerald-ink shrink-0" />
                             ) : (
-                              <XCircle className="w-4 h-4 text-[#F85B52] shrink-0" />
+                              <XCircle className="w-4 h-4 text-coral-ink shrink-0" />
                             )}
                             <div className="min-w-0">
                               {sub.titleSlug ? (
@@ -973,19 +959,19 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                                   href={`https://leetcode.com/problems/${sub.titleSlug}/`}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-[#0D0431] font-bold font-heading truncate inline-flex items-center gap-1 hover:underline"
+                                  className="text-ink font-heading font-semibold truncate inline-flex items-center gap-1 hover:text-indigo-ink hover:underline"
                                 >
                                   <span>{sub.title || sub.titleSlug}</span>
-                                  <ExternalLink className="w-2.5 h-2.5 text-[#0D0431]/60 shrink-0" />
+                                  <ExternalLink className="w-2.5 h-2.5 text-ink-subtle shrink-0" />
                                 </a>
                               ) : (
-                                <div className="text-[#0D0431] font-bold truncate">
+                                <div className="text-ink font-semibold truncate">
                                   {sub.title || "Submission"}
                                 </div>
                               )}
-                              <div className="text-[10px] text-[#0D0431]/70 font-mono font-bold flex items-center gap-2 mt-0.5">
+                              <div className="text-[10px] text-ink-muted font-mono flex items-center gap-2 mt-0.5">
                                 {sub.lang && (
-                                  <span className="px-1.5 py-0.2 rounded bg-white border border-[#0D0431]">
+                                  <span className="px-1.5 py-0.2 rounded bg-surface-2 border border-line">
                                     {sub.lang}
                                   </span>
                                 )}
@@ -998,14 +984,14 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
 
                           <div className="self-end sm:self-auto shrink-0">
                             <span
-                              className={`text-[10px] px-2.5 py-1 rounded-full font-mono font-black border ${
+                              className={`text-[10px] px-2.5 py-1 rounded-full font-mono font-semibold border ${
                                 isAccepted
-                                  ? "bg-[#D4FDF7] text-[#0D0431] border-[#0D0431]"
+                                  ? "bg-emerald-soft text-emerald-ink border-emerald-line"
                                   : isWrong
-                                  ? "bg-[#FFC5B7] text-[#0D0431] border-[#0D0431]"
+                                  ? "bg-coral-soft text-coral-ink border-coral-line"
                                   : isTLE
-                                  ? "bg-[#FEDF6A] text-[#0D0431] border-[#0D0431]"
-                                  : "bg-white text-[#0D0431] border-[#0D0431]"
+                                  ? "bg-amber-soft text-amber-ink border-amber-line"
+                                  : "bg-surface-2 text-ink-muted border-line"
                               }`}
                             >
                               {sub.statusDisplay || "Submitted"}
@@ -1016,7 +1002,7 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                     })}
                   </div>
                 ) : (
-                  <div className="text-xs text-[#0D0431]/70 font-mono py-6 text-center bg-[#FAF7EE] rounded-xl border border-[#0D0431]">
+                  <div className="text-xs text-ink-muted font-mono py-6 text-center bg-surface rounded-xl border border-line">
                     No recent submissions recorded on public endpoint.
                   </div>
                 )}
@@ -1026,12 +1012,12 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
         </div>
       ) : (
         /* DISCONNECTED STATE */
-        <div className="bg-[#FEF9CF] border-2 border-[#0D0431] rounded-2xl p-6 space-y-4 shadow-[4px_4px_0_0_#0D0431]">
+        <div className="bg-surface-2 border border-line rounded-xl p-6 space-y-4">
           <div className="space-y-1">
-            <h4 className="font-heading font-black text-base text-[#0D0431]">
+            <h4 className="font-heading font-semibold text-base text-ink">
               Connect your LeetCode profile
             </h4>
-            <p className="text-xs text-[#0D0431]/80 leading-relaxed font-medium">
+            <p className="text-xs text-ink-muted leading-relaxed">
               Enter your public LeetCode username or profile link below. We query LeetCode’s public GraphQL endpoints to import your verified problem counts, difficulty breakdown, submission activity, contest ranking, and programming languages.
             </p>
           </div>
@@ -1044,7 +1030,7 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
                   value={inputUsername}
                   onChange={(e) => setInputUsername(e.target.value)}
                   placeholder="Enter LeetCode username (e.g. tourist) or profile URL"
-                  className="w-full bg-white text-[#0D0431] placeholder-[#0D0431]/40 border-2 border-[#0D0431] rounded-xl px-4 py-2.5 text-xs font-mono font-bold shadow-[3px_3px_0_0_#0D0431] focus:outline-none focus:bg-[#FEF9CF]"
+                  className="w-full bg-surface text-ink placeholder:text-ink-subtle border border-line focus:border-indigo-accent focus:ring-2 focus:ring-indigo-accent/20 rounded-lg px-4 py-2.5 text-xs font-mono focus:outline-none transition-all"
                   disabled={connecting}
                 />
               </div>
@@ -1052,7 +1038,7 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
               <GpButton
                 type="submit"
                 disabled={connecting || !inputUsername.trim()}
-                variant="stacked-yellow"
+                variant="stacked"
                 size="md"
               >
                 {connecting ? "Connecting..." : "Connect LeetCode"}
@@ -1060,23 +1046,23 @@ export default function LeetCodeConnectCard({ onProfileUpdate }) {
             </div>
 
             {connecting && (
-              <div className="text-[11px] font-mono font-bold text-[#0D0431] flex items-center gap-2 bg-white border-2 border-[#0D0431] px-3 py-2 rounded-xl shadow-[2px_2px_0_0_#0D0431]">
-                <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#896EE2] shrink-0" />
+              <div className="text-[11px] font-mono text-ink-muted flex items-center gap-2 bg-surface border border-line px-3 py-2 rounded-lg">
+                <RefreshCw className="w-3.5 h-3.5 animate-spin text-indigo-ink shrink-0" />
                 <span>Querying LeetCode public GraphQL: Verifying profile, solved counts, accuracy, and topic breakdown...</span>
               </div>
             )}
 
-            <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono font-bold text-[#0D0431] pt-1">
+            <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono text-ink-muted pt-1">
               <span className="flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-ink" />
                 Public stats only
               </span>
               <span className="flex items-center gap-1">
-                <Check className="w-3.5 h-3.5 text-emerald-700" />
+                <Check className="w-3.5 h-3.5 text-emerald-ink" />
                 No password required
               </span>
               <span className="flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-[#896EE2]" />
+                <Sparkles className="w-3.5 h-3.5 text-indigo-ink" />
                 Auto-updates readiness score
               </span>
             </div>
