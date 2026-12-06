@@ -8,7 +8,7 @@ export function isUserLoggedIn() {
     const token = localStorage.getItem("getplaced_token");
     const user = localStorage.getItem("getplaced_user");
     return Boolean(token || user);
-  } catch (e) {
+  } catch {
     return false;
   }
 }

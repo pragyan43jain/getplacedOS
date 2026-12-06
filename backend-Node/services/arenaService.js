@@ -15,7 +15,6 @@ export const ACTIVE_WEEKLY_CHALLENGES = [
     badgeReward: "DP Sprint Ace",
     icon: "Cpu",
     endsInDays: 4,
-    participantsCount: 342,
   },
   {
     id: "chal-ats-polish",
@@ -28,7 +27,6 @@ export const ACTIVE_WEEKLY_CHALLENGES = [
     badgeReward: "ATS Terminator",
     icon: "FileCheck",
     endsInDays: 5,
-    participantsCount: 289,
   },
   {
     id: "chal-study-streak",
@@ -41,7 +39,6 @@ export const ACTIVE_WEEKLY_CHALLENGES = [
     badgeReward: "Streak Machine",
     icon: "Flame",
     endsInDays: 3,
-    participantsCount: 512,
   },
 ];
 

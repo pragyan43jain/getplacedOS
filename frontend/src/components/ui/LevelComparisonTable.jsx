@@ -175,13 +175,13 @@ export default function LevelComparisonTable({
             <h2 className="text-lg md:text-xl font-heading font-semibold text-ink tracking-tight">
               Current Level vs Required Target Level
             </h2>
-            <p className="text-xs text-ink-muted max-w-2xl leading-relaxed">
+            <p className="text-sm text-ink-muted max-w-2xl leading-relaxed">
               Granular benchmark comparison across 9 placement dimensions calibrated for{" "}
               <span className="font-semibold text-ink">
                 {gapData?.targetCompany || targetCompany || "Target Company"}
               </span>{" "}
               (
-              <span className="font-mono text-indigo-ink">
+              <span className="font-medium text-indigo-ink">
                 {gapData?.targetJobRole || targetJobRole || "Target Role"}
               </span>
               ).
@@ -189,32 +189,32 @@ export default function LevelComparisonTable({
           </div>
 
           {/* Summary Stat Chips */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0 font-mono text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0 text-xs">
             <div className="bg-surface border border-line p-3 rounded-xl flex flex-col justify-between">
-              <span className="text-[10px] text-ink-subtle uppercase font-medium">Analyzed</span>
+              <span className="text-[11px] text-ink-muted uppercase tracking-wide font-semibold">Analyzed</span>
               <div className="flex items-baseline gap-1 mt-1">
-                <span className="text-xl font-bold text-ink">{summary.analyzedItems}</span>
-                <span className="text-[10px] text-ink-subtle">/ {summary.totalItems}</span>
+                <span className="text-xl font-heading font-bold text-ink">{summary.analyzedItems}</span>
+                <span className="text-xs text-ink-subtle">/ {summary.totalItems}</span>
               </div>
             </div>
 
             <div className="bg-surface border border-emerald-line p-3 rounded-xl flex flex-col justify-between">
-              <span className="text-[10px] text-emerald-ink uppercase font-medium">Meets / Exceeds</span>
-              <div className="text-xl font-bold text-emerald-ink mt-1">
+              <span className="text-[11px] text-emerald-ink uppercase tracking-wide font-semibold">Meets / Exceeds</span>
+              <div className="text-xl font-heading font-bold text-emerald-ink mt-1">
                 {summary.meetsOrAboveCount}
               </div>
             </div>
 
             <div className="bg-surface border border-coral-line p-3 rounded-xl flex flex-col justify-between">
-              <span className="text-[10px] text-coral-ink uppercase font-medium">Needs Work</span>
-              <div className="text-xl font-bold text-coral-ink mt-1">
+              <span className="text-[11px] text-coral-ink uppercase tracking-wide font-semibold">Needs Work</span>
+              <div className="text-xl font-heading font-bold text-coral-ink mt-1">
                 {summary.needsImprovementCount}
               </div>
             </div>
 
             <div className="bg-surface border border-blue-line p-3 rounded-xl flex flex-col justify-between">
-              <span className="text-[10px] text-blue-ink uppercase font-medium">Pending</span>
-              <div className="text-xl font-bold text-blue-ink mt-1">
+              <span className="text-[11px] text-blue-ink uppercase tracking-wide font-semibold">Pending</span>
+              <div className="text-xl font-heading font-bold text-blue-ink mt-1">
                 {summary.notAnalyzedCount}
               </div>
             </div>
@@ -291,8 +291,8 @@ export default function LevelComparisonTable({
           </div>
         </div>
 
-        {/* Category Horizontal Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar text-xs">
+        {/* Category Filter Pills */}
+        <div className="flex flex-wrap items-center gap-1.5 text-xs">
           {CATEGORIES.map((cat) => {
             const Icon = cat.icon || Code2;
             const isSelected = selectedCategory === cat.id;
@@ -321,13 +321,13 @@ export default function LevelComparisonTable({
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-line bg-surface-2/80 text-ink-muted font-mono font-semibold text-[11px] uppercase tracking-wider">
-                <th className="py-3 px-4">Skill / Topic Area</th>
-                <th className="py-3 px-3">Category</th>
-                <th className="py-3 px-4 min-w-[220px]">YOU vs TARGET (0–10)</th>
-                <th className="py-3 px-3 text-center">To Close</th>
-                <th className="py-3 px-3 text-center">Status</th>
-                <th className="py-3 px-4 text-right">Action</th>
+              <tr className="border-b border-line bg-surface-2/90 text-ink-muted font-sans font-semibold text-xs tracking-wide">
+                <th className="py-3.5 px-4">Skill / Topic Area</th>
+                <th className="py-3.5 px-3">Category</th>
+                <th className="py-3.5 px-4 min-w-[220px]">You vs Target (0–10)</th>
+                <th className="py-3.5 px-3 text-center">To Close</th>
+                <th className="py-3.5 px-3 text-center">Status</th>
+                <th className="py-3.5 px-4 text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -390,9 +390,23 @@ export default function LevelComparisonTable({
                       </td>
 
                       <td className="py-3.5 px-3">
-                        <span className="inline-block text-[11px] px-2 py-0.5 rounded-md bg-surface-2 text-ink-muted border border-line font-mono">
-                          {item.category}
-                        </span>
+                        <div className="flex flex-col items-start gap-1">
+                          <span className="inline-block text-[11px] px-2 py-0.5 rounded-md bg-surface-2 text-ink-muted border border-line font-medium">
+                            {item.category}
+                          </span>
+                          <span className="text-[10px] text-ink-subtle font-mono">
+                            {item.sourceSignal ||
+                              (item.category === "DSA"
+                                ? "LeetCode GraphQL"
+                                : item.category === "Technologies" || item.category === "Projects"
+                                  ? "GitHub API"
+                                  : item.category === "Resume"
+                                    ? "FastAPI ATS Engine"
+                                    : item.category === "Academics"
+                                      ? "VTOP Live Sync"
+                                      : "Company Benchmark")}
+                          </span>
+                        </div>
                       </td>
 
                       <td className="py-3.5 px-4">

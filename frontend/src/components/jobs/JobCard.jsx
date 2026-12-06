@@ -66,7 +66,6 @@ export default function JobCard({
   job = {},
   onSelect,
   onToggleSave,
-  onLearnSkill: _onLearnSkill,
   viewMode = "grid",
 }) {
   const [hasImgError, setHasImgError] = React.useState(false);

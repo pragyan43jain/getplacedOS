@@ -11,8 +11,9 @@ import { getActionCardMeta } from "./ActionCard";
 function stripEmojis(text) {
   if (typeof text !== "string") return text;
   return text
-    .replace(/[\u{1F300}-\u{1F6FF}\u{1F900}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F600}-\u{1F64F}\u{1F900}-\u{1F9FF}]/gu, "")
-    .replace(/^[\s🚀📚📊🎯🏢📄🎙️💬💼🎓📈⚔️✨💡🔥⚡]+/, "")
+    .replace(/[\u{1F300}-\u{1F6FF}\u{1F900}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F600}-\u{1F64F}]/gu, "")
+    .replace(/\uFE0F/g, "")
+    .replace(/^\s+/u, "")
     .trim();
 }
 
@@ -26,7 +27,7 @@ function cleanLinkChildren(children) {
   return children;
 }
 
-function CodeBlock({ node, inline, className, children, onNavigate, ...props }) {
+function CodeBlock({ inline, className, children, onNavigate, ...props }) {
   const [copied, setCopied] = useState(false);
   const navigate = useNavigate();
 
@@ -160,51 +161,51 @@ export default function MarkdownRenderer({ content, onNavigate, className = "" }
         components={{
           code: (props) => <CodeBlock {...props} onNavigate={onNavigate} />,
           a: (props) => <CustomLink {...props} onNavigate={onNavigate} />,
-          h1: ({ node, ...props }) => (
+          h1: (props) => (
             <h1 className="text-base sm:text-lg font-semibold text-ink tracking-tight mt-3.5 mb-2 pb-1.5 border-b border-line" {...props} />
           ),
-          h2: ({ node, ...props }) => (
+          h2: (props) => (
             <h2 className="text-sm sm:text-base font-semibold text-ink tracking-tight mt-3 mb-1.5" {...props} />
           ),
-          h3: ({ node, ...props }) => (
+          h3: (props) => (
             <h3 className="text-sm sm:text-[15px] font-semibold text-ink tracking-tight mt-2.5 mb-1" {...props} />
           ),
-          p: ({ node, ...props }) => (
+          p: (props) => (
             <p className="my-1.5 leading-relaxed text-ink text-sm sm:text-[14.5px]" {...props} />
           ),
-          ul: ({ node, ...props }) => (
+          ul: (props) => (
             <ul className="my-1.5 space-y-1.5 text-ink text-sm sm:text-[14.5px] list-disc list-inside marker:text-indigo-ink" {...props} />
           ),
-          ol: ({ node, ...props }) => (
+          ol: (props) => (
             <ol className="my-1.5 space-y-1.5 text-ink list-decimal list-inside text-sm sm:text-[14.5px] marker:text-indigo-ink font-mono" {...props} />
           ),
-          li: ({ node, ...props }) => (
+          li: (props) => (
             <li className="leading-relaxed" {...props} />
           ),
-          blockquote: ({ node, ...props }) => (
+          blockquote: (props) => (
             <blockquote className="my-2.5 pl-3.5 py-1.5 border-l-2 border-indigo-accent bg-surface-2 text-ink rounded-r text-sm sm:text-[14.5px] leading-relaxed" {...props} />
           ),
-          table: ({ node, ...props }) => (
+          table: (props) => (
             <div className="my-2.5 overflow-x-auto rounded-xl border border-line bg-surface">
               <table className="w-full text-left text-xs sm:text-sm font-sans border-collapse" {...props} />
             </div>
           ),
-          thead: ({ node, ...props }) => (
+          thead: (props) => (
             <thead className="bg-surface-2 text-ink font-semibold text-xs uppercase tracking-wider border-b border-line" {...props} />
           ),
-          tbody: ({ node, ...props }) => (
+          tbody: (props) => (
             <tbody className="divide-y divide-line" {...props} />
           ),
-          tr: ({ node, ...props }) => (
+          tr: (props) => (
             <tr className="hover:bg-surface-hover transition-colors" {...props} />
           ),
-          th: ({ node, ...props }) => (
+          th: (props) => (
             <th className="px-3.5 py-2 font-semibold text-ink" {...props} />
           ),
-          td: ({ node, ...props }) => (
+          td: (props) => (
             <td className="px-3.5 py-2 text-ink align-top" {...props} />
           ),
-          hr: ({ node, ...props }) => (
+          hr: (props) => (
             <hr className="my-2.5 border-line" {...props} />
           ),
         }}

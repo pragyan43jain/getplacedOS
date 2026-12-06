@@ -190,12 +190,16 @@ export default function GlobalCoachSidekick() {
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         try {
           window.speechSynthesis.cancel();
-        } catch (e) {}
+        } catch {
+          // Speech synthesis may not be active
+        }
       }
       if (recognitionRef.current) {
         try {
           recognitionRef.current.stop();
-        } catch (e) {}
+        } catch {
+          // Recognition may already be stopped
+        }
       }
     };
   }, []);
@@ -204,13 +208,17 @@ export default function GlobalCoachSidekick() {
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       try {
         window.speechSynthesis.cancel();
-      } catch (e) {}
+      } catch {
+        // Ignore cleanup errors
+      }
     }
     setSpeakingMsgIdx(null);
     if (recognitionRef.current) {
       try {
         recognitionRef.current.stop();
-      } catch (e) {}
+      } catch {
+        // Ignore cleanup errors
+      }
     }
     setIsListening(false);
 
@@ -276,7 +284,9 @@ export default function GlobalCoachSidekick() {
       if (recognitionRef.current) {
         try {
           recognitionRef.current.stop();
-        } catch (err) {}
+        } catch {
+          // Ignore stop errors
+        }
       }
       setIsListening(false);
       return;

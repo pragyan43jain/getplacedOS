@@ -298,14 +298,14 @@ export default function PlacementArena() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-surface-2 text-ink-muted font-mono font-semibold uppercase tracking-wider text-[11px] border-b border-line">
-                    <th className="py-3 px-4 w-16">Rank</th>
-                    <th className="py-3 px-4">Candidate</th>
-                    <th className="py-3 px-4">College</th>
-                    <th className="py-3 px-4">Target Role</th>
-                    <th className="py-3 px-4 text-center">Problems</th>
-                    <th className="py-3 px-4 text-center">Streak</th>
-                    <th className="py-3 px-4 text-right">Readiness</th>
+                  <tr className="bg-surface-2/90 text-ink-muted font-sans font-semibold tracking-wide text-xs border-b border-line">
+                    <th className="py-3.5 px-4 w-16">Rank</th>
+                    <th className="py-3.5 px-4">Candidate</th>
+                    <th className="py-3.5 px-4">College</th>
+                    <th className="py-3.5 px-4">Target Role</th>
+                    <th className="py-3.5 px-4 text-center">Problems</th>
+                    <th className="py-3.5 px-4 text-center">Streak</th>
+                    <th className="py-3.5 px-4 text-right">Readiness</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">

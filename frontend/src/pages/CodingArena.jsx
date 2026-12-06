@@ -702,7 +702,7 @@ export default function CodingArena() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-line text-[11px] font-mono font-medium text-ink-muted uppercase tracking-wider bg-surface-2/50">
+                      <tr className="border-b border-line text-xs font-sans font-semibold text-ink-muted tracking-wide bg-surface-2/90">
                         <th className="py-3.5 px-4 w-14 text-center">Status</th>
                         <th className="py-3.5 px-4 w-16">#</th>
                         <th className="py-3.5 px-4">Title</th>

@@ -40,11 +40,10 @@ export const calculateJobMatch = (job, user = null, userReadiness = null) => {
   const targetJobRole = user?.targetJobRole?.trim() || "";
   const locationPref = user?.locationPreference?.trim() || "";
 
-  // Derive known candidate skills from target role / profile baseline
-  const defaultSkills = ["Java", "Python", "SQL", "Git", "Data Structures", "Algorithms", "React", "REST APIs"];
-  const candidateSkills = (user?.skills && user.skills.length > 0)
-    ? user.skills.map((s) => (typeof s === "string" ? s.toLowerCase() : s.name?.toLowerCase()))
-    : defaultSkills.map((s) => s.toLowerCase());
+  const hasUserSkills = Boolean(user?.skills && user.skills.length > 0);
+  const candidateSkills = hasUserSkills
+    ? user.skills.map((s) => (typeof s === "string" ? s.toLowerCase() : s.name?.toLowerCase())).filter(Boolean)
+    : [];
 
   const jobSkills = (job.skills || []).map((s) => s.trim());
   const matchedSkills = [];
@@ -64,10 +63,9 @@ export const calculateJobMatch = (job, user = null, userReadiness = null) => {
 
   // 1. Skills Match Score (35%)
   const totalSkillsCount = Math.max(jobSkills.length, 1);
-  const skillsScore = Math.min(
-    100,
-    Math.max(45, Math.round((matchedSkills.length / totalSkillsCount) * 100))
-  );
+  const skillsScore = hasUserSkills
+    ? Math.min(100, Math.max(45, Math.round((matchedSkills.length / totalSkillsCount) * 100)))
+    : 0;
 
   // 2. Role Relevance Score (25%)
   let roleScore = 70;
@@ -142,15 +140,15 @@ export const calculateJobMatch = (job, user = null, userReadiness = null) => {
     companyScore * 0.15 +
     locationScore * 0.10
   );
-  const matchScore = Math.min(98, Math.max(42, rawMatchScore));
+  const matchScore = hasUserSkills ? Math.min(98, Math.max(42, rawMatchScore)) : null;
 
   // Determine fit category
-  let fitStatus = "Explore";
+  let fitStatus = hasUserSkills ? "Explore" : "Uncalibrated";
   let fitBadgeClass = "bg-zinc-800 text-zinc-300 border-zinc-700";
-  if (matchScore >= 80) {
+  if (hasUserSkills && matchScore >= 80) {
     fitStatus = "Best Fit";
     fitBadgeClass = "bg-emerald-500/10 text-emerald-400 border-emerald-500/20";
-  } else if (matchScore >= 65) {
+  } else if (hasUserSkills && matchScore >= 65) {
     fitStatus = "Stretch Opportunity";
     fitBadgeClass = "bg-amber-500/10 text-amber-400 border-amber-500/20";
   }
@@ -213,6 +211,7 @@ export const calculateJobMatch = (job, user = null, userReadiness = null) => {
   ];
 
   return {
+    calibrated: hasUserSkills,
     matchScore,
     fitStatus,
     fitBadgeClass,
@@ -229,9 +228,11 @@ export const calculateJobMatch = (job, user = null, userReadiness = null) => {
     readinessComparison: {
       readinessScore: userReadiness,
       matchScore,
-      summaryNote: userReadiness !== null && userReadiness !== undefined
-        ? `You match this role's requirements at ${matchScore}%. Your current placement readiness is ${userReadiness}%.`
-        : `You match this role's requirements at ${matchScore}%. Placement readiness unassessed.`,
+      summaryNote: !hasUserSkills
+        ? "Add verified skills to your profile to compute a personalized role match."
+        : userReadiness !== null && userReadiness !== undefined
+          ? `You match this role's requirements at ${matchScore}%. Your current placement readiness is ${userReadiness}%.`
+          : `You match this role's requirements at ${matchScore}%. Placement readiness unassessed.`,
     },
     preparationPlan,
   };

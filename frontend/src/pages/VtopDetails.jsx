@@ -1147,7 +1147,7 @@ export default function VtopDetails() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-surface-2 text-ink-muted font-medium uppercase tracking-wider text-[11px] border-b border-line">
+                  <tr className="bg-surface-2/90 text-ink-muted font-sans font-semibold tracking-wide text-xs border-b border-line">
                     <th className="py-2.5 px-3">Subject Code</th>
                     <th className="py-2.5 px-3">Subject Name</th>
                     <th className="py-2.5 px-3 text-center">Credits</th>
@@ -1224,7 +1224,7 @@ export default function VtopDetails() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-surface-2 text-ink-muted font-medium uppercase tracking-wider text-[11px] border-b border-line">
+                  <tr className="bg-surface-2/90 text-ink-muted font-sans font-semibold tracking-wide text-xs border-b border-line">
                     <th className="py-3 px-3">Code</th>
                     <th className="py-3 px-3">Subject Name</th>
                     <th className="py-3 px-3">Faculty</th>

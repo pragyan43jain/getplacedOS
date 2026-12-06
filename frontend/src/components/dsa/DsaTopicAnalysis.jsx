@@ -25,6 +25,7 @@ export default function DsaTopicAnalysis({
   const [loading, setLoading] = useState(!initialData);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
+  const [authRequired, setAuthRequired] = useState(false);
 
   // Filter and View States
   const [searchQuery, setSearchQuery] = useState("");
@@ -37,6 +38,7 @@ export default function DsaTopicAnalysis({
     if (isManualRefresh) setRefreshing(true);
     else setLoading(true);
     setError("");
+    setAuthRequired(false);
 
     try {
       const res = await axios.get(`${NODE_API_URL}/api/dsa/topics`, {
@@ -46,8 +48,12 @@ export default function DsaTopicAnalysis({
         setDsaData(res.data);
       }
     } catch (err) {
-      console.error("Could not fetch DSA topic analysis:", err);
-      setError("Failed to load DSA topic analysis. Please ensure you are logged in.");
+      if (err.response?.status === 401 || err.response?.status === 403) {
+        setAuthRequired(true);
+      } else {
+        console.error("Could not fetch DSA topic analysis:", err);
+        setError("Unable to load DSA topic analysis right now.");
+      }
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -59,6 +65,9 @@ export default function DsaTopicAnalysis({
       fetchDsaAnalysis();
     } else {
       setDsaData(initialData);
+      setError("");
+      setAuthRequired(false);
+      setLoading(false);
     }
   }, [initialData]);
 
@@ -142,6 +151,21 @@ export default function DsaTopicAnalysis({
 
   return (
     <div className="space-y-5">
+      {authRequired && !initialData && (
+        <div className="rounded-xl bg-surface-2 border border-line p-4 text-ink-muted text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span>
+            Sign in and connect your LeetCode profile to unlock live topic-by-topic DSA calibration.
+          </span>
+          <button
+            type="button"
+            onClick={() => fetchDsaAnalysis(true)}
+            className="px-3 py-1.5 bg-surface hover:bg-surface-hover text-ink border border-line rounded-lg text-xs font-medium transition-colors cursor-pointer self-start sm:self-auto"
+          >
+            Refresh Status
+          </button>
+        </div>
+      )}
+
       {error && (
         <div className="rounded-xl bg-coral-soft border border-coral-line p-3.5 text-coral-ink text-xs font-medium flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -361,14 +385,14 @@ export default function DsaTopicAnalysis({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-line bg-surface-2/80 text-ink-muted font-mono font-semibold text-[11px] uppercase tracking-wider">
-                  <th className="py-3 px-4">Topic &amp; Category</th>
-                  <th className="py-3 px-3">Your Level</th>
-                  <th className="py-3 px-3">Required Bar</th>
-                  <th className="py-3 px-3">Status / Gap</th>
-                  <th className="py-3 px-3">Confidence</th>
-                  <th className="py-3 px-3">Solved Count</th>
-                  <th className="py-3 px-3 text-right">Details</th>
+                <tr className="border-b border-line bg-surface-2/90 text-ink-muted font-sans font-semibold text-xs tracking-wide">
+                  <th className="py-3.5 px-4">Topic &amp; Category</th>
+                  <th className="py-3.5 px-3">Your Level</th>
+                  <th className="py-3.5 px-3">Required Bar</th>
+                  <th className="py-3.5 px-3">Status / Gap</th>
+                  <th className="py-3.5 px-3">Confidence</th>
+                  <th className="py-3.5 px-3">Solved Count</th>
+                  <th className="py-3.5 px-3 text-right">Details</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line font-mono text-ink">

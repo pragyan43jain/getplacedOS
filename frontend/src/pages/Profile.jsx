@@ -28,7 +28,6 @@ import {
   CURATED_COMPANIES,
   CANONICAL_ROLES,
   CURATED_COMPANY_NAMES,
-  getRolesForCompany,
   normalizeCompanyName,
   normalizeRoleName,
 } from "@/data/curatedCompanies";
@@ -306,7 +305,7 @@ export default function Profile() {
         locationPreference: formData.locationPreference.trim(),
       };
 
-      const response = await axios.put(`${NODE_API_URL}/api/users/profile`, payload, {
+      await axios.put(`${NODE_API_URL}/api/users/profile`, payload, {
         withCredentials: true,
       });
 
@@ -321,7 +320,9 @@ export default function Profile() {
           u.name = formData.name.trim();
           localStorage.setItem("getplaced_user", JSON.stringify(u));
         }
-      } catch (err) {}
+      } catch {
+        // Ignore storage errors
+      }
 
       setTimeout(() => {
         setSuccessMessage("");

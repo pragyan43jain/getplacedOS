@@ -19,6 +19,7 @@ import GpButton from "@/components/gp/GpButton";
 import LevelComparisonTable from "@/components/ui/LevelComparisonTable";
 import DsaTopicAnalysis from "@/components/dsa/DsaTopicAnalysis";
 import WhatToDoNext from "@/components/dashboard/WhatToDoNext";
+import { SAMPLE_CANDIDATE_SNAPSHOT } from "@/data/sampleCandidateSnapshot";
 
 export default function Dashboard() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -29,6 +30,7 @@ export default function Dashboard() {
   const [gapData, setGapData] = useState(null);
   const [githubProfile, setGithubProfile] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [demoMode, setDemoMode] = useState(false);
 
   // Multi-Pillar Placement Audit / Celebration Modal State
   const [showAuditModal, setShowAuditModal] = useState(isOnboardingAudit);
@@ -114,34 +116,39 @@ export default function Dashboard() {
     fetchDashboardData();
   }, []);
 
-  const overallScore = readiness?.overallScore ?? null;
-  const targetCompany = userProfile?.targetCompany || readiness?.targetCompany || "";
+  const activeUserProfile = demoMode ? SAMPLE_CANDIDATE_SNAPSHOT.userProfile : userProfile;
+  const activeReadiness = demoMode ? SAMPLE_CANDIDATE_SNAPSHOT.readiness : readiness;
+  const activeGapData = demoMode ? SAMPLE_CANDIDATE_SNAPSHOT.gapData : gapData;
+  const activeGithubProfile = demoMode ? SAMPLE_CANDIDATE_SNAPSHOT.githubProfile : githubProfile;
+
+  const overallScore = activeReadiness?.overallScore ?? null;
+  const targetCompany = activeUserProfile?.targetCompany || activeReadiness?.targetCompany || "";
   const targetRole =
-    userProfile?.targetJobRole || userProfile?.targetRole || readiness?.targetJobRole || "";
+    activeUserProfile?.targetJobRole || activeUserProfile?.targetRole || activeReadiness?.targetJobRole || "";
 
   // 4 Core Pillar Metrics
-  const codingScore = readiness?.dimensions?.dsa?.score ?? null;
-  const codingTarget = readiness?.dimensions?.dsa?.requiredScore ?? 80;
+  const codingScore = activeReadiness?.dimensions?.dsa?.score ?? null;
+  const codingTarget = activeReadiness?.dimensions?.dsa?.requiredScore ?? 80;
 
   const devScore =
-    (githubProfile?.projectScore !== undefined && githubProfile?.projectScore !== null
-      ? githubProfile.projectScore
-      : readiness?.dimensions?.projects?.score) ?? null;
-  const devTarget = readiness?.dimensions?.projects?.requiredScore ?? 75;
+    (activeGithubProfile?.projectScore !== undefined && activeGithubProfile?.projectScore !== null
+      ? activeGithubProfile.projectScore
+      : activeReadiness?.dimensions?.projects?.score) ?? null;
+  const devTarget = activeReadiness?.dimensions?.projects?.requiredScore ?? 75;
 
   const resumeScore =
-    (userProfile?.resumeScore !== undefined && userProfile?.resumeScore !== null
-      ? userProfile.resumeScore
-      : userProfile?.resumeAnalysis?.ats_score ??
-        userProfile?.resumeAnalysis?.atsScore ??
-        readiness?.dimensions?.resume?.score) ?? null;
-  const resumeTarget = readiness?.dimensions?.resume?.requiredScore ?? 85;
+    (activeUserProfile?.resumeScore !== undefined && activeUserProfile?.resumeScore !== null
+      ? activeUserProfile.resumeScore
+      : activeUserProfile?.resumeAnalysis?.ats_score ??
+        activeUserProfile?.resumeAnalysis?.atsScore ??
+        activeReadiness?.dimensions?.resume?.score) ?? null;
+  const resumeTarget = activeReadiness?.dimensions?.resume?.requiredScore ?? 85;
 
   const hasCgpa =
-    userProfile?.cgpa !== null &&
-    userProfile?.cgpa !== undefined &&
-    !isNaN(Number(userProfile.cgpa));
-  const academicScore = hasCgpa ? Number((userProfile.cgpa * 10).toFixed(0)) : null;
+    activeUserProfile?.cgpa !== null &&
+    activeUserProfile?.cgpa !== undefined &&
+    !isNaN(Number(activeUserProfile.cgpa));
+  const academicScore = hasCgpa ? Number((activeUserProfile.cgpa * 10).toFixed(0)) : null;
   const academicTarget = 80;
 
   return (
@@ -186,6 +193,11 @@ export default function Dashboard() {
             <GpBadge theme={targetCompany ? "amber" : "neutral"} size="sm" dot={Boolean(targetCompany)}>
               {targetCompany ? `${targetCompany} Candidate` : "Ambition Pending"}
             </GpBadge>
+            {demoMode && (
+              <GpBadge theme="indigo" size="sm" dot>
+                Sample Candidate Preview
+              </GpBadge>
+            )}
           </div>
 
           <div>
@@ -221,6 +233,28 @@ export default function Dashboard() {
               <Sparkles className="w-3.5 h-3.5 text-indigo-ink" />
               <span>Consult AI Coach</span>
             </Link>
+
+            {!demoMode && overallScore === null && (
+              <button
+                type="button"
+                onClick={() => setDemoMode(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-indigo-line bg-indigo-soft hover:bg-indigo-accent/20 text-xs font-semibold text-indigo-ink transition-colors cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Preview Sample Candidate</span>
+              </button>
+            )}
+
+            {demoMode && (
+              <button
+                type="button"
+                onClick={() => setDemoMode(false)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover text-xs font-medium text-ink-muted hover:text-ink transition-colors cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+                <span>Exit Sample Preview</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -451,8 +485,8 @@ export default function Dashboard() {
         </div>
 
         <LevelComparisonTable
-          gapData={gapData}
-          loading={loading}
+          gapData={activeGapData}
+          loading={loading && !demoMode}
           targetCompany={targetCompany}
           targetJobRole={targetRole}
         />
@@ -460,7 +494,11 @@ export default function Dashboard() {
 
       {/* DSA Topic Mastery Breakdown */}
       <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6">
-        <DsaTopicAnalysis />
+        <DsaTopicAnalysis
+          initialData={demoMode ? SAMPLE_CANDIDATE_SNAPSHOT.dsaData : null}
+          targetCompany={targetCompany}
+          targetJobRole={targetRole}
+        />
       </div>
 
       {/* Onboarding Completion Celebration / Audit Modal */}

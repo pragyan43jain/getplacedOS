@@ -14,8 +14,8 @@
   --gp-border-strong: rgba(255, 255, 255, 0.16);
 
   --gp-text: #fafafa;
-  --gp-text-muted: #a1a1aa;
-  --gp-text-subtle: #71717a;
+  --gp-text-muted: #c2c2cc;
+  --gp-text-subtle: #9696a4;
 
   --gp-primary: #fafafa;
   --gp-primary-hover: #e4e4e7;
@@ -91,8 +91,8 @@
   --gp-border-strong: #d4d4d8;
 
   --gp-text: #09090b;
-  --gp-text-muted: #52525b;
-  --gp-text-subtle: #71717a;
+  --gp-text-muted: #4b4b55;
+  --gp-text-subtle: #646470;
 
   --gp-primary: #09090b;
   --gp-primary-hover: #27272a;
@@ -376,6 +376,14 @@
 }
 
 /* Custom Thin Scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

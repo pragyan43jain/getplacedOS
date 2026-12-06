@@ -21,7 +21,9 @@ const loadLocalCache = (key) => {
 const saveLocalCache = (key, data) => {
   try {
     localStorage.setItem(key, JSON.stringify(data));
-  } catch {}
+  } catch {
+    // Ignore localStorage quota errors
+  }
 };
 
 let workspaceCache = {

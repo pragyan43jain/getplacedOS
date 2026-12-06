@@ -51,7 +51,6 @@ import {
   getRolesForCompany,
   normalizeCompanyName,
   normalizeRoleName,
-  getCompanyDetails,
 } from "@/data/curatedCompanies";
 
 const STEPS_MAP = [
@@ -74,17 +73,16 @@ export default function CareerCoach() {
   const [onboardingStep, setOnboardingStep] = useState(1);
   const [isCompleted, setIsCompleted] = useState(false);
   const [extractedProfile, setExtractedProfile] = useState({});
-  const [collectedData, setCollectedData] = useState({});
+  const [, setCollectedData] = useState({});
   const [connectedProfiles, setConnectedProfiles] = useState({});
-  const [discoveredProjects, setDiscoveredProjects] = useState([]);
-  const [evidenceSkills, setEvidenceSkills] = useState([]);
+  const [, setDiscoveredProjects] = useState([]);
+  const [, setEvidenceSkills] = useState([]);
   const [readinessSnapshot, setReadinessSnapshot] = useState(null);
   const [profileCompletion, setProfileCompletion] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [messageError, setMessageError] = useState("");
   const [applyingProfile, setApplyingProfile] = useState(false);
-  const [showSummaryDrawer, setShowSummaryDrawer] = useState(false);
   const [mobileActiveTab, setMobileActiveTab] = useState("chat");
 
   const isOnboardingParam = searchParams.get("onboarding") === "true";
@@ -102,12 +100,16 @@ export default function CareerCoach() {
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         try {
           window.speechSynthesis.cancel();
-        } catch (e) {}
+        } catch {
+          // Ignore TTS cleanup errors
+        }
       }
       if (recognitionRef.current) {
         try {
           recognitionRef.current.stop();
-        } catch (e) {}
+        } catch {
+          // Ignore recognition cleanup errors
+        }
       }
     };
   }, []);
@@ -154,7 +156,7 @@ export default function CareerCoach() {
   const [resumeFile, setResumeFile] = useState(null);
   const [resumeUploading, setResumeUploading] = useState(false);
   const [resumeError, setResumeError] = useState("");
-  const [resumeSuccessData, setResumeSuccessData] = useState(null);
+  const [, setResumeSuccessData] = useState(null);
 
   // Edit Inferred Profile Modal State
   const [showEditModal, setShowEditModal] = useState(false);
@@ -177,7 +179,7 @@ export default function CareerCoach() {
         origin: { y: 0.8 },
         colors: ["#6366F1", "#10B981", "#F59E0B", "#60A5FA", "#FAFAFA"],
       });
-    } catch (e) {
+    } catch {
       // non-fatal
     }
   };
@@ -383,7 +385,6 @@ export default function CareerCoach() {
     if (!text || !text.trim() || sending) return;
 
     const trimmed = text.trim();
-    const previousInput = inputMessage;
 
     // Normalize skip commands typed by the user
     let messagePayload = trimmed;
@@ -641,7 +642,9 @@ export default function CareerCoach() {
           { extractedProfile },
           { withCredentials: true }
         );
-      } catch (e2) {}
+      } catch {
+        // Ignore fallback apply error before navigation
+      }
       navigate("/app?onboarding=complete");
     } finally {
       setApplyingProfile(false);

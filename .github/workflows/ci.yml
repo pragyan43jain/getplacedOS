@@ -1,0 +1,68 @@
+name: CI Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  node-backend:
+    name: Node.js Tests & Benchmarks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        working-directory: backend-Node
+        run: npm ci
+      - name: Run Node service & coach resilience tests
+        working-directory: backend-Node
+        run: npm test
+      - name: Run Node experimental benchmarks
+        run: node benchmarks/run_node_experiments.mjs
+
+  python-backend:
+    name: Python FastAPI Tests & ATS Benchmarks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python dependencies
+        working-directory: backend-Py
+        run: pip install -r requirements.txt
+      - name: Run Python unit tests
+        working-directory: backend-Py
+        run: python -m unittest discover -s tests -v
+      - name: Run Python ATS experimental benchmark
+        run: python benchmarks/run_py_experiments.py
+
+  frontend:
+    name: Frontend Lint, Captcha Tests & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile
+      - name: ESLint (0 errors)
+        working-directory: frontend
+        run: npx eslint . --quiet
+      - name: Run captcha tests
+        working-directory: frontend
+        run: npm run test:captcha
+      - name: Build production bundle
+        working-directory: frontend
+        run: npm run build

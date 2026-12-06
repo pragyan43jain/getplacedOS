@@ -486,7 +486,6 @@ export function getDevMentorCopy({
   targetScore = 70,
   repoCount = 0,
   targetCompany = "",
-  topFramework = "",
 } = {}) {
   const score = projectScore !== null ? Number(projectScore) : null;
   const company = targetCompany?.trim() || "Tech";
@@ -569,10 +568,8 @@ export function getResumeMentorCopy({
  * Mock Interview & HR Prep Contextual Copy.
  */
 export function getInterviewMentorCopy({
-  communicationScore = null,
   companyName = "",
   interviewType = "HR",
-  targetRole = "Software Engineer",
 } = {}) {
   const company = companyName?.trim() || "Top Tech";
 

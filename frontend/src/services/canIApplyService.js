@@ -1228,13 +1228,10 @@ export function evaluateApplicationReadiness({
   }
 
   let systemDesignScore = null;
-  let systemDesignAssessed = false;
   if (readinessData?.dimensions?.systemDesign?.score != null && !isNaN(Number(readinessData.dimensions.systemDesign.score))) {
     systemDesignScore = Number(readinessData.dimensions.systemDesign.score);
-    systemDesignAssessed = true;
   } else if (dsaAssessed && coreCsAssessed) {
     systemDesignScore = Math.round(dsaDimScore * 0.4 + coreCsDimScore * 0.6);
-    systemDesignAssessed = true;
   }
 
   const assessedTechScores = [];

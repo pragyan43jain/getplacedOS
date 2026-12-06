@@ -96,7 +96,6 @@ export default function JobFiltersBar({
   onSelectSkill = () => {},
   viewMode = "grid",
   onViewModeChange = () => {},
-  totalResults: _totalResults,
   onResetFilters,
   hasActiveFilters,
 }) {

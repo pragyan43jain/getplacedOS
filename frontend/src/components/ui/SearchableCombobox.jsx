@@ -15,7 +15,6 @@ export default function SearchableCombobox({
   id = "",
   required = false,
   icon: Icon = null,
-  quickSuggestions = [],
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState(value || "");

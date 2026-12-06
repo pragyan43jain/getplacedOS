@@ -612,7 +612,7 @@ export default function WhichRoleFitsMe() {
                 <table className="w-full text-left border-collapse min-w-[700px]">
                   <thead>
                     <tr className="border-b border-line bg-surface-2">
-                      <th className="p-4 text-xs font-mono font-semibold text-ink-muted w-1/4 uppercase tracking-wider">
+                      <th className="p-4 text-xs font-sans font-semibold text-ink-muted w-1/4 tracking-wide">
                         Dimension / Criteria
                       </th>
                       {comparedRoles.map((role) => (
