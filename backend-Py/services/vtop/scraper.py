@@ -154,8 +154,13 @@ def _step(
 
 
 def fetch_semesters(session: VTOPSession) -> List[Dict[str, str]]:
+    primary_ep = (
+        C.SEMESTER_LIST_CHENNAI
+        if getattr(session, "campus", C.CAMPUS) == "chennai"
+        else C.SEMESTER_LIST
+    )
     try:
-        html = session.post_menu(C.SEMESTER_LIST)
+        html = session.post_menu(primary_ep)
         sems = P.parse_semesters(html)
         if sems:
             return sems
@@ -165,12 +170,15 @@ def fetch_semesters(session: VTOPSession) -> List[Dict[str, str]]:
     # Fallback to candidate menu endpoints that also contain #semesterSubId
     fallback_endpoints = [
         "academics/common/StudentTimeTable",
-        "academics/common/StudentAttendanceChn",
+        "academics/common/StudentTimeTableChn",
         "academics/common/StudentAttendance",
+        "academics/common/StudentAttendanceChn",
         "examinations/doStudentMarkView",
         "examinations/StudentMarkView",
     ]
     for alt_ep in fallback_endpoints:
+        if alt_ep == primary_ep:
+            continue
         try:
             alt_html = session.post_menu(alt_ep)
             alt_sems = P.parse_semesters(alt_html)

@@ -13,7 +13,11 @@ load_dotenv(os.path.join(os.path.dirname(__file__), "..", "..", ".env"), overrid
 logger = logging.getLogger("gemini_client")
 
 MODELS_PRIORITY = [
+    "gemini-3.5-flash",
     "gemini-3.6-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-flash-latest",
+    "gemini-3.7-flash",
 ]
 
 DEFAULT_GEMINI_REQUEST_TIMEOUT_MS = 20_000

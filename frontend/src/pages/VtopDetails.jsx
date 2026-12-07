@@ -57,6 +57,7 @@ export default function VtopDetails() {
 
   // Live Login Modal States
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const [vtopCampus, setVtopCampus] = useState("vellore");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [captchaText, setCaptchaText] = useState("");
@@ -171,15 +172,16 @@ export default function VtopDetails() {
   };
 
   // 4. Fetch Live Captcha
-  const fetchLiveCaptcha = async (currentSessionId = null) => {
+  const fetchLiveCaptcha = async (currentSessionId = null, campusOverride = null) => {
     try {
       setLoadingCaptcha(true);
       setModalError("");
       setCaptchaText("");
       const activeSess = currentSessionId || sessionId;
-      const url = activeSess
-        ? `${NODE_API_URL}/api/vtop/live-captcha?sessionId=${encodeURIComponent(activeSess)}`
-        : `${NODE_API_URL}/api/vtop/live-captcha`;
+      const campusParam = campusOverride || vtopCampus || "vellore";
+      const qs = new URLSearchParams({ campus: campusParam });
+      if (activeSess && !campusOverride) qs.set("sessionId", activeSess);
+      const url = `${NODE_API_URL}/api/vtop/live-captcha?${qs.toString()}`;
 
       const res = await axios.get(url, { withCredentials: true });
 
@@ -236,6 +238,7 @@ export default function VtopDetails() {
           password: password.trim(),
           captchaStr: captchaText.trim(),
           sessionId,
+          campus: vtopCampus,
           semesterId: selectedSemester || undefined,
         },
         { withCredentials: true }
@@ -1351,6 +1354,38 @@ export default function VtopDetails() {
             )}
 
             <form onSubmit={handleLiveVtopLogin} className="space-y-3.5 text-xs">
+              <div>
+                <label className="block font-medium text-ink-muted mb-1">
+                  VIT Campus Portal
+                </label>
+                <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-surface-2 border border-line">
+                  {[
+                    { id: "vellore", label: "VIT Vellore", sub: "vtop.vit.ac.in" },
+                    { id: "chennai", label: "VIT Chennai", sub: "vtopcc.vit.ac.in" },
+                  ].map((c) => (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => {
+                        if (vtopCampus !== c.id) {
+                          setVtopCampus(c.id);
+                          setSessionId("");
+                          fetchLiveCaptcha(null, c.id);
+                        }
+                      }}
+                      className={`px-2.5 py-1.5 rounded-md text-left transition-colors cursor-pointer ${
+                        vtopCampus === c.id
+                          ? "bg-surface text-ink border border-line shadow-xs"
+                          : "text-ink-muted hover:text-ink"
+                      }`}
+                    >
+                      <div className="font-semibold text-[11px]">{c.label}</div>
+                      <div className="font-mono text-[10px] text-ink-subtle">{c.sub}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               <div>
                 <label className="block font-medium text-ink-muted mb-1">
                   Registration Number

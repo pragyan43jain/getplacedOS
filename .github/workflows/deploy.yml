@@ -18,7 +18,21 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Check EC2 deployment secrets
+        id: check_secrets
+        env:
+          HAS_HOST: ${{ secrets.EC2_HOST != '' }}
+          HAS_KEY: ${{ secrets.EC2_SSH_KEY != '' }}
+        run: |
+          if [ "$HAS_HOST" = "true" ] && [ "$HAS_KEY" = "true" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "EC2_HOST / EC2_SSH_KEY secrets are not set; skipping EC2 deployment."
+          fi
+
       - name: Configure SSH Key
+        if: steps.check_secrets.outputs.configured == 'true'
         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/id_rsa
@@ -26,6 +40,7 @@ jobs:
           ssh-keyscan -H "${{ secrets.EC2_HOST }}" >> ~/.ssh/known_hosts
 
       - name: Execute Deployment on EC2
+        if: steps.check_secrets.outputs.configured == 'true'
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
           EC2_USER: ${{ secrets.EC2_USER || 'ubuntu' }}

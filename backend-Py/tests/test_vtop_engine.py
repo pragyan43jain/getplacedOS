@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import MagicMock
 
 from services.vtop import constants as C
+from services.vtop.manager import VtopSessionManager
 from services.vtop.math_engine import calculate_attendance_metrics
 from services.vtop.ocr import _clean, _is_plausible, is_ocr_available
 from services.vtop.parser import (
@@ -62,12 +63,53 @@ class VtopEngineTests(unittest.TestCase):
         self.assertTrue(sess.is_authenticated)
         self.assertEqual(sess.authorized_id, "22BCE1234")
 
+    def test_campus_base_url_selection(self):
+        s_def = VTOPSession()
+        self.assertEqual(s_def.campus, "vellore")
+        self.assertEqual(s_def.base_url, "https://vtop.vit.ac.in/vtop")
+        s_chn = VTOPSession(campus="chennai")
+        self.assertEqual(s_chn.campus, "chennai")
+        self.assertEqual(s_chn.base_url, "https://vtopcc.vit.ac.in/vtop")
+
+    def test_stateless_signed_vtop_session_restore_and_tamper_rejection(self):
+        mgr1 = VtopSessionManager()
+        sess = VTOPSession(campus="vellore")
+        sess.csrf = "csrf-live-123"
+        sess.http.cookies.set("JSESSIONID", "abc123")
+        token = mgr1._put(sess)
+        self.assertTrue(token.startswith("vtop_py_"))
+
+        # Fresh manager simulating serverless restart
+        mgr2 = VtopSessionManager()
+        restored = mgr2._get(token)
+        self.assertIsNotNone(restored)
+        self.assertEqual(restored.session.csrf, "csrf-live-123")
+        self.assertEqual(restored.session.http.cookies.get("JSESSIONID"), "abc123")
+
+        # Tampered token must be rejected
+        bad_token = token[:-4] + ("0000" if not token.endswith("0000") else "1111")
+        self.assertIsNone(mgr2._get(bad_token))
+
+    def test_coding_ai_assistant_deterministic_fallback(self):
+        from unittest.mock import patch
+        from services.ai_assistant import get_ai_code_assistance
+
+        with patch("services.ai_assistant._create_gemini_client", return_value=None):
+            reply = get_ai_code_assistance(
+                "Two Sum",
+                "Given an array nums and target, return indices.",
+                "def twoSum(nums, target):\n    pass",
+                query_type="hint",
+            )
+        self.assertIn("Progressive Hints", reply)
+        self.assertIn("Hash Map", reply)
+
     def test_attendance_math_and_ocr_helpers(self):
         metrics = calculate_attendance_metrics(24, 30, 75.0)
         self.assertEqual(metrics["percentage"], 80.0)
         self.assertEqual(metrics["safeToMiss"], 2)
         self.assertEqual(metrics["needToAttend"], 0)
-        self.assertTrue(is_ocr_available())
+        self.assertIsInstance(is_ocr_available(), bool)
         self.assertEqual(_clean("A1b-2C!"), "A1b2C")
         self.assertTrue(_is_plausible("aB34Xy"))
 

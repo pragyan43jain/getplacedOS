@@ -1,10 +1,16 @@
-"""In-memory session manager bridging CampusOS's VTOPSession/scraper to getPlacedOS."""
+"""Hybrid L1 in-memory + HMAC-signed stateless VTOP session manager."""
 
 from __future__ import annotations
 
+import base64
+import hashlib
+import hmac
+import json
 import logging
+import os
 import secrets
 import threading
+import time
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional
 
@@ -15,6 +21,45 @@ from .session import VTOPAuthError, VTOPSession
 logger = logging.getLogger("vtop.manager")
 
 SESSION_TTL = timedelta(minutes=20)
+_PROCESS_EPHEMERAL_SECRET = secrets.token_hex(32)
+
+
+def _signing_secret() -> bytes:
+    raw = (
+        os.getenv("VTOP_SESSION_SECRET")
+        or os.getenv("JWT_SECRET")
+        or _PROCESS_EPHEMERAL_SECRET
+    )
+    return raw.encode("utf-8")
+
+
+def _encode_signed_token(session: VTOPSession) -> str:
+    payload = {
+        "campus": getattr(session, "campus", "vellore"),
+        "exp": int(time.time() + SESSION_TTL.total_seconds()),
+        "state": session.serialize_state(),
+    }
+    raw = json.dumps(payload, separators=(",", ":"), sort_keys=True).encode("utf-8")
+    b64 = base64.urlsafe_b64encode(raw).decode("ascii").rstrip("=")
+    sig = hmac.new(_signing_secret(), b64.encode("ascii"), hashlib.sha256).hexdigest()
+    return f"vtop_py_{b64}.{sig}"
+
+
+def _decode_signed_token(session_id: str) -> Optional[Dict[str, Any]]:
+    if not session_id.startswith("vtop_py_") or "." not in session_id:
+        return None
+    body_part, sig = session_id[len("vtop_py_"):].rsplit(".", 1)
+    expected = hmac.new(_signing_secret(), body_part.encode("ascii"), hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(sig, expected):
+        return None
+    try:
+        padding = "=" * ((4 - len(body_part) % 4) % 4)
+        payload = json.loads(base64.urlsafe_b64decode(body_part + padding).decode("utf-8"))
+        if int(payload.get("exp", 0)) < int(time.time()):
+            return None
+        return payload
+    except Exception:
+        return None
 
 
 class _SessionHandle:
@@ -35,7 +80,7 @@ class _SessionHandle:
 
 
 class VtopSessionManager:
-    """Thread-safe ephemeral holder of VTOPSession objects (passwords are never stored)."""
+    """Thread-safe ephemeral + stateless-restorable holder of VTOPSession objects."""
 
     def __init__(self) -> None:
         self._sessions: Dict[str, _SessionHandle] = {}
@@ -46,7 +91,7 @@ class VtopSessionManager:
             self._sessions.pop(sid, None)
 
     def _put(self, session: VTOPSession) -> str:
-        sid = f"vtop_py_{secrets.token_urlsafe(24)}"
+        sid = _encode_signed_token(session)
         with self._lock:
             self._prune()
             self._sessions[sid] = _SessionHandle(session)
@@ -60,7 +105,18 @@ class VtopSessionManager:
             handle = self._sessions.get(session_id)
             if handle is not None:
                 handle.touch()
+                return handle
+
+        # Stateless fallback across cold-starts / multi-worker deployments
+        payload = _decode_signed_token(session_id)
+        if payload and isinstance(payload.get("state"), dict):
+            restored = VTOPSession(campus=payload.get("campus") or "vellore")
+            restored.restore_state(payload["state"])
+            handle = _SessionHandle(restored)
+            with self._lock:
+                self._sessions[session_id] = handle
             return handle
+        return None
 
     def _drop(self, session_id: Optional[str]) -> None:
         if not session_id:
@@ -68,17 +124,25 @@ class VtopSessionManager:
         with self._lock:
             self._sessions.pop(session_id, None)
 
-    def issue_captcha(self, existing_session_id: Optional[str] = None) -> Dict[str, Any]:
+    def issue_captcha(self, existing_session_id: Optional[str] = None, campus: str = "vellore") -> Dict[str, Any]:
+        campus_key = (campus or "vellore").strip().lower()
         handle = self._get(existing_session_id)
-        if handle is not None and not handle.session.is_authenticated:
+        if (
+            handle is not None
+            and not handle.session.is_authenticated
+            and getattr(handle.session, "campus", "vellore") == campus_key
+        ):
             try:
-                # Re-running start_handshake guarantees fresh CSRF + paired captcha image
+                handle.session._login_page_html = None
                 handle.session.start_handshake()
                 cap = handle.session.fetch_captcha()
                 if cap.get("captchaImage"):
+                    new_sid = self._put(handle.session)
+                    self._drop(existing_session_id)
                     return {
                         "success": True,
-                        "sessionId": existing_session_id,
+                        "sessionId": new_sid,
+                        "campus": handle.session.campus,
                         "portalConnected": True,
                         "ocrAvailable": is_ocr_available(),
                         **cap,
@@ -87,7 +151,7 @@ class VtopSessionManager:
                 logger.debug("[VTOP] Existing captcha session refresh failed: %s", exc)
                 self._drop(existing_session_id)
 
-        session = VTOPSession()
+        session = VTOPSession(campus=campus_key)
         try:
             session.start_handshake()
             cap = session.fetch_captcha()
@@ -95,6 +159,7 @@ class VtopSessionManager:
             return {
                 "success": False,
                 "sessionId": None,
+                "campus": session.campus,
                 "portalConnected": False,
                 "captchaImage": "",
                 "solvedCaptcha": "",
@@ -106,6 +171,7 @@ class VtopSessionManager:
             return {
                 "success": False,
                 "sessionId": None,
+                "campus": session.campus,
                 "portalConnected": False,
                 "captchaImage": "",
                 "solvedCaptcha": "",
@@ -116,6 +182,7 @@ class VtopSessionManager:
         return {
             "success": bool(cap.get("captchaImage")),
             "sessionId": sid,
+            "campus": session.campus,
             "portalConnected": bool(cap.get("captchaImage")),
             "ocrAvailable": is_ocr_available(),
             **cap,
@@ -153,14 +220,16 @@ class VtopSessionManager:
         except VTOPAuthError as exc:
             new_cap_img = ""
             new_solved = ""
+            next_sid = session_id
             if exc.retryable:
                 try:
-                    # Reset login page cache so we obtain a paired captcha + fresh CSRF token
                     session._login_page_html = None
                     session.start_handshake()
                     refreshed = session.fetch_captcha()
                     new_cap_img = refreshed.get("captchaImage") or ""
                     new_solved = refreshed.get("solvedCaptcha") or ""
+                    next_sid = self._put(session)
+                    self._drop(session_id)
                 except Exception as ref_exc:
                     logger.debug("[VTOP] Post-failure captcha refresh failed: %s", ref_exc)
             return {
@@ -168,7 +237,7 @@ class VtopSessionManager:
                 "error": exc.message,
                 "code": exc.code,
                 "retryable": exc.retryable,
-                "sessionId": session_id,
+                "sessionId": next_sid,
                 "newCaptchaImage": new_cap_img,
                 "solvedCaptcha": new_solved,
             }
@@ -181,7 +250,6 @@ class VtopSessionManager:
             }
 
         try:
-            # Rotate handle key on authenticated login
             self._drop(session_id)
             auth_sid = self._put(session)
             payload = scraper.sync(session, semester_id=semester_id, fast_mode=False)
@@ -207,7 +275,8 @@ class VtopSessionManager:
             }
         try:
             payload = scraper.sync(handle.session, semester_id=semester_id, fast_mode=False)
-            return {"success": True, "sessionId": session_id, "data": payload}
+            next_sid = self._put(handle.session)
+            return {"success": True, "sessionId": next_sid, "data": payload}
         except VTOPAuthError as exc:
             self._drop(session_id)
             return {"success": False, "sessionExpired": True, "error": exc.message, "code": exc.code}

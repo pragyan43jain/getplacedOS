@@ -11,8 +11,12 @@ suffix on the timetable menu endpoint, and `doStudentMarkView` rather than
 All module paths are relative to BASE_URL.
 """
 
-CAMPUS = "chennai"
-BASE_URL = "https://vtopcc.vit.ac.in/vtop"
+CAMPUS = "vellore"
+BASE_URL = "https://vtop.vit.ac.in/vtop"
+CAMPUS_BASE_URLS = {
+    "vellore": "https://vtop.vit.ac.in/vtop",
+    "chennai": "https://vtopcc.vit.ac.in/vtop",
+}
 
 # ---------------------------------------------------------------------------
 # Pre-login / auth
@@ -35,8 +39,9 @@ UNAUTHORIZED_MARKER = "not authorized"
 # ---------------------------------------------------------------------------
 # Module endpoints
 # ---------------------------------------------------------------------------
-# Semester dropdown. The `Chn` suffix is Chennai-specific.
-SEMESTER_LIST = "academics/common/StudentTimeTableChn"
+# Semester dropdown. Defaults to Vellore path, with Chennai (Chn) fallback in scraper.
+SEMESTER_LIST = "academics/common/StudentTimeTable"
+SEMESTER_LIST_CHENNAI = "academics/common/StudentTimeTableChn"
 
 # Serves double duty: the registered-course table (#studentDetailsList) and
 # the timetable grid (#timeTableStyle) both come from this one endpoint.

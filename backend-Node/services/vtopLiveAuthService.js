@@ -5,10 +5,20 @@ import User from "../models/userModel.js";
 import { computeVtopPlacementImpact } from "./vtopService.js";
 import { getStudyMaterialUrl } from "./vtopStudyMaterialService.js";
 
-const VTOP_BASE_URL = "https://vtopcc.vit.ac.in/vtop";
+const VTOP_BASE_URLS = {
+  vellore: "https://vtop.vit.ac.in/vtop",
+  chennai: "https://vtopcc.vit.ac.in/vtop",
+};
+const DEFAULT_VTOP_CAMPUS = "vellore";
 
 function getPythonBaseUrl() {
-  return (process.env.PY_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+  if (process.env.PY_API_URL && process.env.PY_API_URL.trim()) {
+    return process.env.PY_API_URL.trim().replace(/\/$/, "");
+  }
+  if (process.env.NODE_ENV === "production") {
+    return "";
+  }
+  return "http://127.0.0.1:8000";
 }
 
 // Tracks ownership (userId -> active Python sessionId & metadata)
@@ -90,7 +100,7 @@ function mapCoursesToVtopSchema(pyCourses = []) {
   });
 }
 
-function applyCampusOsSyncToVtopDoc(payload, vtop, requestedSemesterId = null) {
+function applyCampusOsSyncToVtopDoc(payload, vtop, requestedSemesterId = null, campus = DEFAULT_VTOP_CAMPUS) {
   const student = payload?.student || {};
   const selectedSemester = payload?.selectedSemester || {};
   const availableSemesters = Array.isArray(payload?.semesters) ? payload.semesters : [];
@@ -101,9 +111,10 @@ function applyCampusOsSyncToVtopDoc(payload, vtop, requestedSemesterId = null) {
   const receipts = Array.isArray(payload?.receipts) ? payload.receipts : [];
   const dues = payload?.dues || {};
 
+  const campusKey = String(campus || DEFAULT_VTOP_CAMPUS).toLowerCase() === "chennai" ? "chennai" : "vellore";
   if (student.regNo) vtop.regNo = String(student.regNo).trim().toUpperCase();
   if (student.name) vtop.studentName = student.name;
-  vtop.campus = "VIT Chennai";
+  vtop.campus = campusKey === "chennai" ? "VIT Chennai" : "VIT Vellore";
   if (student.program) vtop.program = student.program;
   if (student.branch) vtop.branch = student.branch;
   if (student.school) vtop.school = student.school;
@@ -279,27 +290,41 @@ function applyCampusOsSyncToVtopDoc(payload, vtop, requestedSemesterId = null) {
   return { mappedCourses, activeSemId, activeSemName };
 }
 
-export async function getLiveVtopCaptcha(userId, existingSessionId = null) {
+export async function getLiveVtopCaptcha(userId, existingSessionId = null, campus = DEFAULT_VTOP_CAMPUS) {
   pruneExpiredSessions();
   const pyUrl = getPythonBaseUrl();
+  if (!pyUrl) {
+    return {
+      success: false,
+      sessionId: null,
+      campus: DEFAULT_VTOP_CAMPUS,
+      captchaImage: "",
+      solvedCaptcha: "",
+      portalConnected: false,
+      error: "Python VTOP engine URL (PY_API_URL) is not configured in this production deployment.",
+    };
+  }
+  const campusKey = String(campus || DEFAULT_VTOP_CAMPUS).toLowerCase() === "chennai" ? "chennai" : "vellore";
+  const portalBase = VTOP_BASE_URLS[campusKey] || VTOP_BASE_URLS.vellore;
 
   let pySessionId = null;
   if (existingSessionId && activeSessions.has(existingSessionId)) {
     const owned = activeSessions.get(existingSessionId);
-    if (String(owned.userId) === String(userId)) {
+    if (String(owned.userId) === String(userId) && owned.campus === campusKey) {
       pySessionId = owned.pySessionId || existingSessionId;
     }
   }
 
   try {
     const res = await axios.get(`${pyUrl}/api/vtop/internal/captcha`, {
-      params: pySessionId ? { sessionId: pySessionId } : {},
+      params: pySessionId ? { sessionId: pySessionId, campus: campusKey } : { campus: campusKey },
       timeout: 25000,
     });
     const d = res.data || {};
     if (d.success && d.captchaImage && d.sessionId) {
       activeSessions.set(d.sessionId, {
         pySessionId: d.sessionId,
+        campus: campusKey,
         userId,
         createdAt: Date.now(),
         updatedAt: Date.now(),
@@ -307,18 +332,20 @@ export async function getLiveVtopCaptcha(userId, existingSessionId = null) {
       return {
         success: true,
         sessionId: d.sessionId,
+        campus: campusKey,
         captchaImage: d.captchaImage,
         solvedCaptcha: d.solvedCaptcha || "",
         ocrAvailable: Boolean(d.ocrAvailable),
         captchaKind: d.captchaKind || "default",
         portalConnected: true,
-        portalUrl: `${VTOP_BASE_URL}/login`,
+        portalUrl: `${portalBase}/login`,
       };
     }
 
     return {
       success: false,
       sessionId: existingSessionId || null,
+      campus: campusKey,
       captchaImage: "",
       solvedCaptcha: "",
       portalConnected: false,
@@ -329,6 +356,7 @@ export async function getLiveVtopCaptcha(userId, existingSessionId = null) {
     return {
       success: false,
       sessionId: existingSessionId || null,
+      campus: campusKey,
       captchaImage: "",
       solvedCaptcha: "",
       portalConnected: false,
@@ -339,7 +367,8 @@ export async function getLiveVtopCaptcha(userId, existingSessionId = null) {
 
 export async function authenticateAndScrapeVtop(userId, credentials) {
   pruneExpiredSessions();
-  const { username, password, captchaStr, sessionId, semesterId } = credentials || {};
+  const { username, password, captchaStr, sessionId, semesterId, campus } = credentials || {};
+  const campusKey = String(campus || DEFAULT_VTOP_CAMPUS).toLowerCase() === "chennai" ? "chennai" : "vellore";
 
   if (!username || !password) {
     return { success: false, error: "Registration number and password are required." };
@@ -349,10 +378,24 @@ export async function authenticateAndScrapeVtop(userId, credentials) {
   }
 
   const owned = sessionId ? activeSessions.get(sessionId) : null;
-  if (!owned || String(owned.userId) !== String(userId)) {
+  if (owned && String(owned.userId) !== String(userId)) {
+    return {
+      success: false,
+      error: "VTOP session mismatch. Please refresh the captcha and try again.",
+    };
+  }
+  if (!owned && !String(sessionId || "").startsWith("vtop_py_")) {
     return {
       success: false,
       error: "VTOP session expired. Please refresh the captcha and try again.",
+    };
+  }
+
+  const pyUrl = getPythonBaseUrl();
+  if (!pyUrl) {
+    return {
+      success: false,
+      error: "Python VTOP engine URL (PY_API_URL) is not configured in this production deployment.",
     };
   }
 
@@ -369,11 +412,10 @@ export async function authenticateAndScrapeVtop(userId, credentials) {
   }
 
   try {
-    const pyUrl = getPythonBaseUrl();
     const res = await axios.post(
       `${pyUrl}/api/vtop/internal/login-sync`,
       {
-        sessionId: owned.pySessionId || sessionId,
+        sessionId: owned?.pySessionId || sessionId,
         username: username.trim(),
         password,
         captcha: captchaStr.trim(),
@@ -387,8 +429,9 @@ export async function authenticateAndScrapeVtop(userId, credentials) {
       if (pyData.sessionId) {
         activeSessions.set(pyData.sessionId, {
           pySessionId: pyData.sessionId,
+          campus: owned?.campus || campusKey,
           userId,
-          createdAt: owned.createdAt || Date.now(),
+          createdAt: owned?.createdAt || Date.now(),
           updatedAt: Date.now(),
         });
       }
@@ -402,7 +445,8 @@ export async function authenticateAndScrapeVtop(userId, credentials) {
     }
 
     const payload = pyData.data || {};
-    applyCampusOsSyncToVtopDoc(payload, vtop, semesterId);
+    const activeCampus = owned?.campus || campusKey;
+    applyCampusOsSyncToVtopDoc(payload, vtop, semesterId, activeCampus);
 
     vtop.lastSyncedAt = new Date();
     vtop.syncStatus = "synced";
@@ -414,7 +458,7 @@ export async function authenticateAndScrapeVtop(userId, credentials) {
         currentCgpa: vtop.currentCgpa,
         activeBacklogs: vtop.activeBacklogs || 0,
         historyOfBacklogs: vtop.historyOfBacklogs || 0,
-        college: vtop.campus || "VIT Chennai",
+        college: vtop.campus || "VIT Vellore",
         degree: vtop.program || "B.Tech",
         branch: vtop.branch || "",
       },
@@ -434,6 +478,7 @@ export async function authenticateAndScrapeVtop(userId, credentials) {
     const userSessionKey = `user_session_${userId}`;
     activeSessions.set(userSessionKey, {
       pySessionId: pyData.sessionId,
+      campus: activeCampus,
       userId,
       createdAt: Date.now(),
       updatedAt: Date.now(),
@@ -483,7 +528,8 @@ export async function fetchSemesterDataFromVtop(userId, semesterId) {
         const { mappedCourses, activeSemId, activeSemName } = applyCampusOsSyncToVtopDoc(
           pyData.data,
           vtop,
-          semesterId
+          semesterId,
+          session.campus || DEFAULT_VTOP_CAMPUS
         );
         vtop.lastSyncedAt = new Date();
         await vtop.save();

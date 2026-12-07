@@ -94,8 +94,10 @@ class VTOPSession:
     any number of ``post_semester()`` / ``post_menu()`` calls.
     """
 
-    def __init__(self, user_agent: Optional[str] = None):
-        self.base_url = C.BASE_URL
+    def __init__(self, user_agent: Optional[str] = None, campus: str = "vellore"):
+        campus_key = (campus or C.CAMPUS).strip().lower()
+        self.campus = campus_key if campus_key in C.CAMPUS_BASE_URLS else C.CAMPUS
+        self.base_url = C.CAMPUS_BASE_URLS.get(self.campus, C.BASE_URL)
         self.http = requests.Session()
         # Authenticate VTOP with authentic Sectigo certificate chain of trust
         self.http.verify = get_vtop_ca_bundle()
@@ -262,8 +264,11 @@ class VTOPSession:
 
     @staticmethod
     def _detect_captcha_kind(html: str) -> str:
-        """VTOP serves either its own image captcha or an invisible reCAPTCHA."""
-        if 'class="g-recaptcha"' in html or 'g-recaptcha-response' in html or 'grecaptcha.render' in html:
+        """VTOP serves either its own image captcha (#captchaBlock / captchaStr) or Google reCAPTCHA."""
+        soup = BeautifulSoup(html, "html.parser")
+        if soup.find(id="captchaBlock") or soup.find("input", attrs={"name": "captchaStr"}):
+            return "default"
+        if soup.select_one(".g-recaptcha, #gResponse"):
             return "grecaptcha"
         return "default"
 

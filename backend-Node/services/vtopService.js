@@ -144,7 +144,11 @@ export function computeVtopPlacementImpact(vtopProfile) {
  */
 export function getVtopAuthProtocolSummary() {
   return {
-    portalUrl: "https://vtopcc.vit.ac.in/vtop",
+    portalUrl: "https://vtop.vit.ac.in/vtop",
+    alternatePortals: {
+      vellore: "https://vtop.vit.ac.in/vtop",
+      chennai: "https://vtopcc.vit.ac.in/vtop",
+    },
     loginMechanism: "Multi-step Form Session Auth with OCR Captcha Handling",
     steps: [
       {

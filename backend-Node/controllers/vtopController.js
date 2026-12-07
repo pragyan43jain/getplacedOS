@@ -183,8 +183,8 @@ export const getLiveCaptchaHandler = asyncHandler(async (req, res) => {
     userId = `anon_${Date.now()}`;
   }
 
-  const { sessionId } = req.query;
-  const result = await getLiveVtopCaptcha(userId, sessionId);
+  const { sessionId, campus } = req.query;
+  const result = await getLiveVtopCaptcha(userId, sessionId, campus || "vellore");
   if (!result.success && result.error) {
     return res.status(502).json(result);
   }
@@ -196,7 +196,7 @@ export const getLiveCaptchaHandler = asyncHandler(async (req, res) => {
 // @access  Private
 export const liveLoginHandler = asyncHandler(async (req, res) => {
   const userId = req.user._id;
-  const { username, password, captchaStr, sessionId, semesterId } = req.body;
+  const { username, password, captchaStr, sessionId, semesterId, campus } = req.body;
 
   if (!username || !password || !captchaStr) {
     return res.status(400).json({
@@ -211,6 +211,7 @@ export const liveLoginHandler = asyncHandler(async (req, res) => {
     captchaStr: captchaStr.trim(),
     sessionId,
     semesterId,
+    campus: campus || "vellore",
   });
 
   if (!result.success && result.error) {

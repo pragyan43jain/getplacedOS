@@ -80,7 +80,7 @@ app.add_middleware(
         "http://127.0.0.1:8000",
         "http://localhost",
     ],
-    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$|^https://[a-zA-Z0-9-]+\.vercel\.app$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -941,9 +941,12 @@ class VtopSemesterSyncRequest(BaseModel):
     semesterId: str
 
 @app.get("/api/vtop/internal/captcha")
-def vtop_internal_captcha(sessionId: Optional[str] = Query(None)):
-    """Initiates VTOP handshake via pinned Sectigo CA bundle + Tesseract OCR suggestion."""
-    return vtop_manager.issue_captcha(existing_session_id=sessionId)
+def vtop_internal_captcha(
+    sessionId: Optional[str] = Query(None),
+    campus: str = Query("vellore"),
+):
+    """Initiates VTOP handshake via pinned CA bundle + Tesseract OCR suggestion."""
+    return vtop_manager.issue_captcha(existing_session_id=sessionId, campus=campus)
 
 @app.post("/api/vtop/internal/login-sync")
 def vtop_internal_login_sync(req: VtopLoginSyncRequest):
