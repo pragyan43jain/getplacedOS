@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import axios from "axios";
 import {
   GraduationCap,
@@ -61,50 +61,12 @@ export default function VtopDetails() {
   const [password, setPassword] = useState("");
   const [captchaText, setCaptchaText] = useState("");
   const [captchaImage, setCaptchaImage] = useState("");
+  const [ocrSuggested, setOcrSuggested] = useState(false);
   const [sessionId, setSessionId] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  // 1. Fetch Complete VTOP Profile
-  const fetchVtopProfile = async () => {
-    try {
-      setLoadingProfile(true);
-      setProfileError("");
-      const res = await axios.get(`${NODE_API_URL}/api/vtop/profile`, {
-        withCredentials: true,
-      });
-
-      if (res.data?.success && res.data.vtop) {
-        const vtop = res.data.vtop;
-        setVtopData(vtop);
-
-        // Determine active semester
-        const initialSem =
-          vtop.activeSemesterId ||
-          (vtop.availableSemesters?.length > 0 ? vtop.availableSemesters[0].id : "") ||
-          (vtop.semesters?.length > 0 ? vtop.semesters[0].semesterId : "");
-
-        if (initialSem) {
-          setSelectedSemester(initialSem);
-          loadSemesterSubjects(initialSem, vtop);
-        }
-
-        if (vtop.regNo) {
-          setUsername(vtop.regNo);
-        }
-      } else {
-        setVtopData(null);
-      }
-    } catch (err) {
-      console.warn("Error loading VTOP profile:", err.message);
-      setProfileError("VTOP data is currently unavailable. Please check backend connection.");
-      setVtopData(null);
-    } finally {
-      setLoadingProfile(false);
-    }
-  };
-
   // 2. Load / Filter subjects specifically for the chosen semester
-  const loadSemesterSubjects = async (semesterId, currentVtop = null) => {
+  const loadSemesterSubjects = useCallback(async (semesterId, currentVtop = null) => {
     if (!semesterId) return;
 
     setLoadingSemester(true);
@@ -151,7 +113,47 @@ export default function VtopDetails() {
     } finally {
       setLoadingSemester(false);
     }
-  };
+  }, [vtopData]);
+
+  // 1. Fetch Complete VTOP Profile
+  const fetchVtopProfile = useCallback(async () => {
+    try {
+      setLoadingProfile(true);
+      setProfileError("");
+      const res = await axios.get(`${NODE_API_URL}/api/vtop/profile`, {
+        withCredentials: true,
+      });
+
+      if (res.data?.success && res.data.vtop) {
+        const vtop = res.data.vtop;
+        setVtopData(vtop);
+
+        // Determine active semester
+        const initialSem =
+          vtop.activeSemesterId ||
+          (vtop.availableSemesters?.length > 0 ? vtop.availableSemesters[0].id : "") ||
+          (vtop.semesters?.length > 0 ? vtop.semesters[0].semesterId : "");
+
+        if (initialSem) {
+          setSelectedSemester(initialSem);
+          loadSemesterSubjects(initialSem, vtop);
+        }
+
+        if (vtop.regNo) {
+          setUsername(vtop.regNo);
+        }
+      } else {
+        setVtopData(null);
+      }
+    } catch (err) {
+      console.warn("Error loading VTOP profile:", err.message);
+      setProfileError("VTOP data is currently unavailable. Please check backend connection.");
+      setVtopData(null);
+    } finally {
+      setLoadingProfile(false);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // 3. Handle Semester Switch
   const handleSemesterChange = (semesterId) => {
@@ -184,13 +186,21 @@ export default function VtopDetails() {
       if (res.data?.success && res.data.captchaImage) {
         setCaptchaImage(res.data.captchaImage);
         setSessionId(res.data.sessionId);
+        if (res.data.solvedCaptcha) {
+          setCaptchaText(res.data.solvedCaptcha);
+          setOcrSuggested(true);
+        } else {
+          setOcrSuggested(false);
+        }
       } else {
         setModalError(res.data?.error || "Could not fetch dynamic captcha from VTOP.");
         setCaptchaImage("");
+        setOcrSuggested(false);
       }
     } catch {
       setModalError("Could not load live captcha from VTOP portal. Please check connection.");
       setCaptchaImage("");
+      setOcrSuggested(false);
     } finally {
       setLoadingCaptcha(false);
     }
@@ -250,10 +260,13 @@ export default function VtopDetails() {
         if (res.data?.newCaptchaImage) {
           setCaptchaImage(res.data.newCaptchaImage);
           if (res.data.sessionId) setSessionId(res.data.sessionId);
+          setCaptchaText(res.data.solvedCaptcha || "");
+          setOcrSuggested(Boolean(res.data.solvedCaptcha));
         } else {
           fetchLiveCaptcha(sessionId);
+          setCaptchaText("");
+          setOcrSuggested(false);
         }
-        setCaptchaText("");
       }
     } catch (err) {
       setModalError(
@@ -264,10 +277,13 @@ export default function VtopDetails() {
       if (err.response?.data?.newCaptchaImage) {
         setCaptchaImage(err.response.data.newCaptchaImage);
         if (err.response.data.sessionId) setSessionId(err.response.data.sessionId);
+        setCaptchaText(err.response.data.solvedCaptcha || "");
+        setOcrSuggested(Boolean(err.response.data.solvedCaptcha));
       } else {
         fetchLiveCaptcha(sessionId);
+        setCaptchaText("");
+        setOcrSuggested(false);
       }
-      setCaptchaText("");
     } finally {
       setIsSyncing(false);
     }
@@ -275,7 +291,7 @@ export default function VtopDetails() {
 
   useEffect(() => {
     fetchVtopProfile();
-  }, []);
+  }, [fetchVtopProfile]);
 
   const isConnected = Boolean(vtopData && vtopData.regNo && vtopData.syncStatus === "synced");
 
@@ -1406,12 +1422,20 @@ export default function VtopDetails() {
                   <input
                     type="text"
                     value={captchaText}
-                    onChange={(e) => setCaptchaText(e.target.value)}
-                    placeholder="Enter captcha"
+                    onChange={(e) => {
+                      setCaptchaText(e.target.value);
+                      setOcrSuggested(false);
+                    }}
+                    placeholder="Enter captcha (case-sensitive)"
                     required
-                    className="w-full bg-surface-2 border border-line rounded-lg px-3 py-2 text-sm font-mono uppercase text-ink placeholder:text-ink-subtle focus:outline-none focus:bg-surface focus:border-indigo-accent"
+                    className="w-full bg-surface-2 border border-line rounded-lg px-3 py-2 text-sm font-mono text-ink placeholder:text-ink-subtle focus:outline-none focus:bg-surface focus:border-indigo-accent"
                   />
                 </div>
+                {ocrSuggested && (
+                  <p className="text-[10px] font-mono text-indigo-ink">
+                    Auto-OCR suggestion pre-filled — verify exact characters against the image before signing in.
+                  </p>
+                )}
               </div>
 
               <div className="pt-2 flex justify-end gap-2">

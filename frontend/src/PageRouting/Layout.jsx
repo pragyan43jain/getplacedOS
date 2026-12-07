@@ -8,7 +8,9 @@ import GlobalCoachSidekick from "@/components/coach/GlobalCoachSidekick";
 import SpotlightCommandPalette from "@/components/navigation/SpotlightCommandPalette";
 import HeaderNavMenu from "@/components/navigation/HeaderNavMenu";
 import ThemeToggle from "@/components/common/ThemeToggle";
+import SystemHealthPill from "@/components/common/SystemHealthPill";
 import { GENERALIZED_NAV_GROUPS, OVERVIEW_NAV_ITEM, isNavItemActive } from "@/config/navigationConfig";
+import { isDemoSession } from "@/utils/authUtils";
 import { Search, ChevronDown, LayoutGrid } from "lucide-react";
 
 /**
@@ -135,6 +137,11 @@ export default function Layout() {
 
   // Load candidate info for header avatar
   useEffect(() => {
+    if (isDemoSession()) {
+      setUserName("Aarav Sharma");
+      return;
+    }
+
     try {
       const stored = localStorage.getItem("getplaced_user");
       if (stored) {
@@ -228,6 +235,8 @@ export default function Layout() {
                   ⌘K
                 </kbd>
               </button>
+
+              <SystemHealthPill />
 
               <ThemeToggle />
 

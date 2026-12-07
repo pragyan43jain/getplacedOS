@@ -20,6 +20,9 @@ export const SAMPLE_CANDIDATE_SNAPSHOT = {
   },
   readiness: {
     overallScore: 81,
+    activeWeightCoverage: 85,
+    calibrationConfidence: "High",
+    isProvisionalCoverage: false,
     targetCompany: "Microsoft",
     targetJobRole: "Software Development Engineer (SDE)",
     overallStatus: { code: "ready", label: "Interview Ready" },

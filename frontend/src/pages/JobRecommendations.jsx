@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import axios from "axios";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import {
@@ -77,7 +77,7 @@ export default function JobRecommendations() {
   const containerRef = useRef(null);
   const cardsGridRef = useRef(null);
 
-  const fetchJobs = async () => {
+  const fetchJobs = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -117,11 +117,11 @@ export default function JobRecommendations() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [search, role, location, workMode, experience, selectedSkill, minSalary, sort, activeCategory]);
 
   useEffect(() => {
     fetchJobs();
-  }, [search, role, location, workMode, experience, selectedSkill, minSalary, sort, activeCategory]);
+  }, [fetchJobs]);
 
   const handleToggleSave = async (jobToToggle) => {
     const targetId = jobToToggle._id || jobToToggle.jobId || jobToToggle.id;

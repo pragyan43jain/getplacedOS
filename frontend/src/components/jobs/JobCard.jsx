@@ -124,9 +124,13 @@ export default function JobCard({
               <h3 className="text-sm font-semibold text-ink group-hover:text-indigo-ink transition-colors truncate">
                 {title}
               </h3>
-              {matchScore != null && (
+              {matchScore != null ? (
                 <GpBadge theme={getScoreBadgeTheme(matchScore)} size="sm">
                   {matchScore}% Match
+                </GpBadge>
+              ) : (
+                <GpBadge theme="neutral" size="sm">
+                  Add Skills to Match
                 </GpBadge>
               )}
             </div>
@@ -252,10 +256,15 @@ export default function JobCard({
             {matchScore}% Match
           </GpBadge>
         ) : (
-          <span className="text-xs font-medium text-indigo-ink flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-            <span>Details</span>
-            <ArrowRight className="w-3 h-3" />
-          </span>
+          <div className="flex items-center gap-2">
+            <GpBadge theme="neutral" size="sm">
+              Uncalibrated
+            </GpBadge>
+            <span className="text-xs font-medium text-indigo-ink flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+              <span>Details</span>
+              <ArrowRight className="w-3 h-3" />
+            </span>
+          </div>
         )}
       </div>
     </div>

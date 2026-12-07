@@ -31,6 +31,7 @@ import WhichRoleFitsMe from '@/pages/WhichRoleFitsMe'
 import ThemeToggle from '@/components/common/ThemeToggle'
 import GpBadge from '@/components/gp/GpBadge'
 import GpButton, { GpArrow } from '@/components/gp/GpButton'
+import { isDemoSession } from '@/utils/authUtils'
 
 function ProtectedAppLayout() {
   const location = useLocation()
@@ -41,7 +42,7 @@ function ProtectedAppLayout() {
     // Private browsing or storage restrictions should send the visitor through sign-in.
   }
 
-  if (!hasToken) {
+  if (!hasToken && !isDemoSession()) {
     const returnTo = `${location.pathname}${location.search}`
     return <Navigate to={`/login?redirect=${encodeURIComponent(returnTo)}`} replace />
   }

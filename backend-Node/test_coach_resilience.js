@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
-import { runGeminiCoachTurn } from "./services/geminiCoachEngine.js";
+import {
+  COACH_TOOL_DECLARATIONS,
+  executeCoachTool,
+  runGeminiCoachTurn,
+} from "./services/geminiCoachEngine.js";
 
 async function test(name, fn) {
   try {
@@ -96,6 +100,41 @@ try {
     assert.deepEqual(models, ["gemini-3.5-flash", "gemini-3.6-flash"]);
     assert.equal(result.modelUsed, "gemini-3.6-flash");
     assert.equal(result.replyText, "Fallback model response");
+  });
+
+  await test("declares all 18 coach tools and returns honest unassessed interview state", async () => {
+    assert.equal(COACH_TOOL_DECLARATIONS.length, 18);
+    const { result, telemetry } = await executeCoachTool("get_mock_interview_history", {}, null, {
+      name: "Fresh Candidate",
+    });
+    assert.equal(result.assessed, false);
+    assert.equal(result.pastInterviewsCount, 0);
+    assert.equal(result.averageScore, null);
+    assert.equal(telemetry.status, "SUCCESS");
+  });
+
+  await test("runs local tools in deterministic day-to-day fallback when models fail", async () => {
+    const injectedClient = {
+      models: {
+        generateContent: async () => {
+          throw new Error("503 UNAVAILABLE");
+        },
+      },
+    };
+
+    const result = await runGeminiCoachTurn({
+      userMessage: "Audit my profile gap and suggest DSA problems",
+      user: { name: "Candidate", cgpa: 8.5, targetCompany: "Microsoft", targetJobRole: "SDE" },
+      injectedClient,
+      isOnboarding: false,
+      modelAttemptTimeoutMs: 30,
+      responseBudgetMs: 400,
+    });
+
+    assert.equal(result.modelUsed, "getPlacedAI-fallback");
+    assert.ok(result.toolCallsExecuted.length >= 2);
+    assert.match(result.replyText, /Calibrated Placement Snapshot/);
+    assert.ok(result.actionCards.length >= 1);
   });
 } finally {
   console.warn = originalWarn;

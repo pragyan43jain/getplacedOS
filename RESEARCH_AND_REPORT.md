@@ -19,9 +19,9 @@ Campus hiring has shifted from volume-based mass recruitment toward selective, s
 | :--- | :--- | :--- | :--- |
 | **1** | **Lexical ATS Screening** (2022–2024 IEEE/Springer ATS studies) | TF-IDF vectorization + Cosine Similarity between resume and JD | Blind to impact metrics and structure; vulnerable to **keyword stuffing**. *Derived Baseline 1: Naive TF-IDF Cosine Scorer.* |
 | **2** | **Explainable Hybrid ATS** (2023–2024 XAI-ATS studies) | Section/NER extraction + transparent breakdown lists | Needs actionable remediation tied to target company role profiles rather than static scores. |
-| **3** | **V. Hegde et al. (2023)**, *ICCCNT (IEEE)* & **K. V. Kumar et al. (2022)**, *MACS (IEEE)* | CGPA + academic feature classification (PCA / SVM / RF) | Academic-only predictors create **false positives** when DSA/project proof is missing. *Derived Baseline 2: CGPA-Only Screening.* |
-| **4** | **N. Kathirisetty et al. (2023)**, *IEEE Access* | Multi-attribute probabilistic placement assessment beyond CGPA | Validates combining academic baseline with non-academic readiness signals. |
-| **5** | **S. Yao et al. (2023)**, *ICLR* (*ReAct*) | Synergizing LLM reasoning with external tool calls | Single-model prompts lack live state grounding and fail under transient API outages. *Derived Baseline 3: Single-Model Unbounded Call.* |
+| **3** | **V. Hegde et al. (2023)**, *ICCCNT (IEEE)* ([DOI](https://doi.org/10.1109/ICCCNT56998.2023.10307185)) & **N. Divya et al. (2023)**, *ICCES (IEEE)* ([DOI](https://doi.org/10.1109/ICCES57224.2023.10192633)) | CGPA + academic feature classification (PCA / SVM / RF) | Academic-only predictors create **false positives** when DSA/project proof is missing. *Derived Baseline 2: CGPA-Only Screening.* |
+| **4** | **N. Kathirisetty et al. (2023)**, *IEEE Access* ([DOI](https://doi.org/10.1109/ACCESS.2023.3330320)) | Multi-attribute probabilistic placement assessment beyond CGPA | Validates combining academic baseline with non-academic readiness signals. |
+| **5** | **S. Yao et al. (2023)**, *ICLR* (*ReAct*, [arXiv:2210.03629](https://arxiv.org/abs/2210.03629)) | Synergizing LLM reasoning with external tool calls | Single-model prompts lack live state grounding and fail under transient API outages. *Derived Baseline 3: Single-Model Unbounded Call.* |
 
 ---
 
@@ -60,16 +60,16 @@ All experiments below are reproducible via `benchmarks/run_node_experiments.mjs`
 
 ### Experiment 2: CGPA-Only Baseline vs. Multi-Signal Readiness & Eligibility
 *Baseline:* CGPA-only tier classifier (`>= 8.5` Tier-1 Ready, `>= 7.0` Tier-2 Ready, `activeBacklogs > 0` Ineligible).
-*Proposed:* `calculatePlacementReadiness` + `evaluateAllCompaniesEligibility` (across 24 curated campus company benchmarks).
+*Proposed:* `calculatePlacementReadiness` + `evaluateAllCompaniesEligibility` (across 36 curated campus company benchmarks).
 
 | Candidate Persona | CGPA | CGPA-Only Baseline | getPlaced Readiness | Calibration State | Academic Eligibility |
 | :--- | :---: | :--- | :---: | :--- | :---: |
-| High-CGPA / Zero-Tech (False Positive Risk) | `9.2` | `Tier-1 Ready (CGPA-Only)` | `79` | `Interview Ready` | `17/24 (71%)` |
-| Moderate-CGPA / 1 Active Backlog | `7.8` | `Ineligible` | `75` | `Interview Ready` | `1/24 (4%)` |
-| Borderline-CGPA / Clean Record | `6.9` | `Needs Improvement` | `72` | `Developing` | `9/24 (38%)` |
-| Uncalibrated / Incomplete Profile | `0.0` | `Needs Improvement` | `null` | `Not Analyzed` | `0/24 (0%)` |
+| High-CGPA / Zero-Tech (False Positive Risk) | `9.2` | `Tier-1 Ready (CGPA-Only)` | `92` | `Provisional Calibration` | `18/36 (50%)` |
+| Moderate-CGPA / 1 Active Backlog | `7.8` | `Ineligible` | `60` | `Provisional Calibration` | `1/36 (3%)` |
+| Borderline-CGPA / Clean Record | `6.9` | `Needs Improvement` | `71` | `Provisional Calibration` | `9/36 (25%)` |
+| Uncalibrated / Incomplete Profile | `0.0` | `Needs Improvement` | `null` | `Not Analyzed` | `0/36 (0%)` |
 
-**Result:** Unlike the CGPA-only baseline, `getPlaced` explicitly refuses to fabricate a score (`null` / `Not Analyzed`) for uncalibrated users and exposes granular company eligibility (`17/24` vs `1/24` with 1 active backlog).
+**Result:** Unlike the CGPA-only baseline, `getPlaced` explicitly refuses to claim `"Interview Ready"` on low-coverage (`10%`) partial profiles (`Provisional Calibration`), deducts for active backlogs (`75 → 60`), returns `null` for uncalibrated users, and exposes granular 36-company eligibility (`18/36` vs `1/36` with 1 active backlog).
 
 ### Experiment 3: Naive TF-IDF Baseline vs. Multi-Factor ATS Engine
 *Baseline:* Lexical TF-IDF + Cosine Similarity (0–100).

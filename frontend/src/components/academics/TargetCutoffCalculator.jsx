@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Calculator,
   Target,
@@ -21,17 +21,19 @@ export default function TargetCutoffCalculator({
   targetCgpa = 8.5,
   onTargetChange,
 }) {
-  const [currCgpa, setCurrCgpa] = useState(currentCgpa);
-  const [completed, setCompleted] = useState(completedSemesters);
-  const [total, setTotal] = useState(totalSemesters);
-  const [target, setTarget] = useState(targetCgpa);
+  const [currCgpa, setCurrCgpa] = useState(currentCgpa ?? 8.0);
+  const [completed, setCompleted] = useState(completedSemesters ?? 5);
+  const [total, setTotal] = useState(totalSemesters ?? 8);
+  const [target, setTarget] = useState(targetCgpa ?? 8.5);
   const [analysis, setAnalysis] = useState(null);
+  const onTargetChangeRef = useRef(onTargetChange);
+  onTargetChangeRef.current = onTargetChange;
 
   useEffect(() => {
-    setCurrCgpa(currentCgpa);
-    setCompleted(completedSemesters);
-    setTotal(totalSemesters);
-    setTarget(targetCgpa);
+    setCurrCgpa(currentCgpa ?? 8.0);
+    setCompleted(completedSemesters ?? 5);
+    setTotal(totalSemesters ?? 8);
+    setTarget(targetCgpa ?? 8.5);
   }, [currentCgpa, completedSemesters, totalSemesters, targetCgpa]);
 
   useEffect(() => {
@@ -90,8 +92,8 @@ export default function TargetCutoffCalculator({
       statusMessage: message,
     });
 
-    if (onTargetChange) {
-      onTargetChange(targetNum);
+    if (onTargetChangeRef.current) {
+      onTargetChangeRef.current(targetNum);
     }
   }, [currCgpa, completed, total, target]);
 

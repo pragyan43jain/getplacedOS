@@ -464,7 +464,7 @@ export default function CanIApply() {
     };
 
     fetchUserData();
-  }, []);
+  }, [queryCompany, queryRole]);
 
   // Fetch Company Intelligence when company selection changes
   useEffect(() => {

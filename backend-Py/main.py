@@ -54,6 +54,7 @@ from services.company_intelligence_service import (
     get_company_intelligence,
     list_featured_companies
 )
+from services.vtop import vtop_manager
 
 # Load environment variables
 load_dotenv(override=True)
@@ -135,6 +136,19 @@ def extract_text_from_pdf(pdf_path: str) -> str:
             print("OCR fallback error:", e)
 
     return text.strip()
+
+
+def extract_text_from_upload(file_path: str, filename: str = "") -> str:
+    """Extract resume text cleanly from PDF, TXT, or Markdown uploads."""
+    ext = os.path.splitext(filename or "")[1].lower()
+    if ext in (".txt", ".md"):
+        try:
+            with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
+                return f.read().strip()
+        except Exception as e:
+            print("Plaintext resume read error:", e)
+            return ""
+    return extract_text_from_pdf(file_path)
 
 class ResumeAnalyzeJsonRequest(BaseModel):
     resume_text: str
@@ -223,8 +237,16 @@ def analyze_resume_upload_api(
         with open(file_path, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
 
-        resume_text = extract_text_from_pdf(file_path)
-        analysis_data = analyze_resume_comprehensive(resume_text, job_description)
+        resume_text = extract_text_from_upload(file_path, file.filename or "resume.pdf")
+        if len(resume_text.strip()) < 20:
+            raise HTTPException(
+                status_code=400,
+                detail="Could not extract readable text from file. Ensure the PDF/TXT has selectable text or paste text directly."
+            )
+        effective_jd = job_description.strip() if job_description and job_description.strip() else (
+            f"Target Role: {target_role.strip()}" if target_role and target_role.strip() else None
+        )
+        analysis_data = analyze_resume_comprehensive(resume_text, effective_jd)
         ats = analysis_data.get('ats_score')
         tier = analysis_data.get('score_tier')
         cat_scores = analysis_data.get('category_scores', {})
@@ -245,6 +267,8 @@ def analyze_resume_upload_api(
             "category_scores": cat_scores,
             "categoryScores": cat_scores,
         }
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Failed to process resume file: {str(e)}")
     finally:
@@ -253,8 +277,13 @@ def analyze_resume_upload_api(
 @app.post("/api/resume/analyze-text")
 def analyze_resume_text_api(req: ResumeAnalyzeJsonRequest):
     """Direct JSON payload ATS evaluation."""
+    if not req.resume_text or len(req.resume_text.strip()) < 20:
+        raise HTTPException(status_code=400, detail="Please enter at least 20 characters of resume text.")
     try:
-        analysis_data = analyze_resume_comprehensive(req.resume_text, req.job_description)
+        effective_jd = req.job_description.strip() if req.job_description and req.job_description.strip() else (
+            f"Target Role: {req.target_role.strip()}" if req.target_role and req.target_role.strip() else None
+        )
+        analysis_data = analyze_resume_comprehensive(req.resume_text, effective_jd)
         ats = analysis_data.get('ats_score')
         tier = analysis_data.get('score_tier')
         cat_scores = analysis_data.get('category_scores', {})
@@ -894,6 +923,46 @@ def get_sheet_api(sheet_id: str):
     if not sheet:
         raise HTTPException(status_code=404, detail=f"Sheet '{sheet_id}' not found.")
     return sheet
+
+
+# ==========================================
+# 6. Hardened VTOP Bridge API (CampusOS Engine)
+# ==========================================
+
+class VtopLoginSyncRequest(BaseModel):
+    sessionId: Optional[str] = None
+    username: str
+    password: str
+    captcha: Optional[str] = None
+    semesterId: Optional[str] = None
+
+class VtopSemesterSyncRequest(BaseModel):
+    sessionId: str
+    semesterId: str
+
+@app.get("/api/vtop/internal/captcha")
+def vtop_internal_captcha(sessionId: Optional[str] = Query(None)):
+    """Initiates VTOP handshake via pinned Sectigo CA bundle + Tesseract OCR suggestion."""
+    return vtop_manager.issue_captcha(existing_session_id=sessionId)
+
+@app.post("/api/vtop/internal/login-sync")
+def vtop_internal_login_sync(req: VtopLoginSyncRequest):
+    """Authenticates in-memory and executes sequential CSRF-safe CampusOS VTOP sync."""
+    return vtop_manager.login_and_sync(
+        session_id=req.sessionId,
+        username=req.username,
+        password=req.password,
+        captcha=req.captcha,
+        semester_id=req.semesterId,
+    )
+
+@app.post("/api/vtop/internal/semester-sync")
+def vtop_internal_semester_sync(req: VtopSemesterSyncRequest):
+    """Syncs a specific semester using an active authenticated VTOP Python session."""
+    return vtop_manager.sync_semester(
+        session_id=req.sessionId,
+        semester_id=req.semesterId,
+    )
 
 
 if __name__ == "__main__":

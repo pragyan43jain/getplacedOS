@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
-import { AlertCircle, Loader2, ArrowRight, Eye, EyeOff } from "lucide-react";
+import { AlertCircle, Loader2, ArrowRight, Eye, EyeOff, Sparkles } from "lucide-react";
 import { NODE_API_URL } from "@/config/api";
 import { getCtaFeature } from "@/config/ctaFeatures";
+import { enterDemoSession, exitDemoSession } from "@/utils/authUtils";
 
 export function LoginForm({ className = "", ...rest }) {
   const navigate = useNavigate();
@@ -34,6 +35,7 @@ export function LoginForm({ className = "", ...rest }) {
         { withCredentials: true }
       );
 
+      exitDemoSession();
       if (res.data?.token) {
         localStorage.setItem("getplaced_token", res.data.token);
       }
@@ -67,10 +69,9 @@ export function LoginForm({ className = "", ...rest }) {
     }
   };
 
-  const handleAutofillDemo = () => {
-    setEmail("test@example.com");
-    setPassword("password123");
-    setError("");
+  const handleEnterDemoWorkspace = () => {
+    enterDemoSession();
+    navigate(redirectParam || "/app");
   };
 
   return (
@@ -146,11 +147,12 @@ export function LoginForm({ className = "", ...rest }) {
 
         <button
           type="button"
-          onClick={handleAutofillDemo}
+          onClick={handleEnterDemoWorkspace}
           disabled={loading}
-          className="w-full py-2 text-xs font-mono text-ink-subtle hover:text-ink transition-colors cursor-pointer text-center"
+          className="w-full py-2.5 px-3 rounded-lg border border-indigo-line bg-indigo-soft hover:bg-indigo-accent/20 text-xs font-semibold text-indigo-ink transition-colors cursor-pointer flex items-center justify-center gap-1.5"
         >
-          Fill demo account (test@example.com)
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Explore Sample Candidate Demo (No Sign-Up)</span>
         </button>
       </div>
     </form>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import jsPDF from "jspdf";
@@ -203,6 +203,18 @@ export default function MockInterview() {
     };
   }, [phase, cameraActive]);
 
+  const speakQuestion = useCallback((text) => {
+    if (!synthRef.current || audioMuted) return;
+    synthRef.current.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 1.0;
+    utterance.pitch = 1.0;
+    utterance.onstart = () => setInterviewerSpeaking(true);
+    utterance.onend = () => setInterviewerSpeaking(false);
+    utterance.onerror = () => setInterviewerSpeaking(false);
+    synthRef.current.speak(utterance);
+  }, [audioMuted]);
+
   // Handle Question Timer & Telemetry
   useEffect(() => {
     if (phase === "room" && !evaluatingAnswer && !liveFeedback) {
@@ -228,21 +240,7 @@ export default function MockInterview() {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [phase, currentIndex, questions, audioMuted, evaluatingAnswer, liveFeedback]);
-
-
-
-  const speakQuestion = (text) => {
-    if (!synthRef.current || audioMuted) return;
-    synthRef.current.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = 1.0;
-    utterance.pitch = 1.0;
-    utterance.onstart = () => setInterviewerSpeaking(true);
-    utterance.onend = () => setInterviewerSpeaking(false);
-    utterance.onerror = () => setInterviewerSpeaking(false);
-    synthRef.current.speak(utterance);
-  };
+  }, [phase, currentIndex, questions, audioMuted, evaluatingAnswer, liveFeedback, speakQuestion]);
 
   const handleStartInterview = async () => {
     setEvaluatingAnswer(true);

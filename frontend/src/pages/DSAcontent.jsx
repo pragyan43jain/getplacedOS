@@ -14,7 +14,7 @@ export default function DSAContent({ defaultTab = null }) {
   const containerRef = useRef(null);
 
   useEffect(() => {
-    if (tabFromUrl && tabFromUrl !== mainTab) {
+    if (tabFromUrl) {
       setMainTab(tabFromUrl);
     }
   }, [tabFromUrl]);

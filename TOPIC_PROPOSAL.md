@@ -22,11 +22,11 @@ The research component investigates three limitations identified in prior litera
 ---
 
 **4. Initial References**
-1. V. Hegde et al., *"Predicting Student Placement using PCA and Machine Learning Technique,"* 14th International Conference on Computing Communication and Networking Technologies (ICCCNT), IEEE, 2023.
-2. N. Kathirisetty et al., *"Student Placement Probabilistic Assessment Using Emotional Quotient With Machine Learning,"* IEEE Access, 2023.
-3. K. V. Kumar et al., *"Performance Analysis of Placement Prediction System using Support Vector Machine over Random Forest Algorithm,"* 14th International Conference on MACS, IEEE, 2022.
-4. S. Yao et al., *"ReAct: Synergizing Reasoning and Acting in Language Models,"* International Conference on Learning Representations (ICLR), 2023.
-5. Wheebox / AICTE / CII, *India Skills Report* & Mercer-Mettl, *India Graduate Skill Index* (2025–2026 Employability & Skills Gap Benchmarks).
+1. V. Hegde, A. M. R., & R. C., *"Predicting Student Placement using PCA and Machine Learning Technique,"* 14th International Conference on Computing Communication and Networking Technologies (ICCCNT), IEEE, 2023 — [https://doi.org/10.1109/ICCCNT56998.2023.10307185](https://doi.org/10.1109/ICCCNT56998.2023.10307185)
+2. N. Kathirisetty et al., *"Student Placement Probabilistic Assessment Using Emotional Quotient With Machine Learning,"* IEEE Access, Vol. 11, 2023 — [https://doi.org/10.1109/ACCESS.2023.3330320](https://doi.org/10.1109/ACCESS.2023.3330320)
+3. N. Divya, S. Namburu, & R. Raja, *"Student Placement Analysis Using Machine Learning,"* 8th International Conference on Communication and Electronics Systems (ICCES), IEEE, 2023 — [https://doi.org/10.1109/ICCES57224.2023.10192633](https://doi.org/10.1109/ICCES57224.2023.10192633)
+4. S. Yao et al., *"ReAct: Synergizing Reasoning and Acting in Language Models,"* International Conference on Learning Representations (ICLR), 2023 — [https://arxiv.org/abs/2210.03629](https://arxiv.org/abs/2210.03629)
+5. Wheebox / ETS / CII, *India Skills Report* & Mercer-Mettl, *India's Graduate Skill Index* (2025–2026) — [https://wheebox.com](https://wheebox.com) · [https://mettl.com](https://mettl.com)
 
 ---
 

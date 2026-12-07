@@ -2,6 +2,7 @@ import asyncHandler from "express-async-handler";
 import User from "../models/userModel.js";
 import CompanyRequirement, { normalizeIdentifier } from "../models/companyRequirementModel.js";
 import LeetCodeProfile from "../models/leetcodeProfileModel.js";
+import GitHubProfile from "../models/githubProfileModel.js";
 import { buildLevelComparison } from "../services/levelGapService.js";
 import mongoose from "mongoose";
 
@@ -41,17 +42,21 @@ export const getGapAnalysis = asyncHandler(async (req, res) => {
     }
   }
 
-  // Attempt to load LeetCode profile if connected
+  // Attempt to load LeetCode & GitHub profiles if connected
   let leetcodeProfile = null;
+  let githubProfile = null;
   if (mongoose.connection?.readyState === 1) {
     try {
-      leetcodeProfile = await LeetCodeProfile.findOne({ userId: req.user._id }).lean();
+      [leetcodeProfile, githubProfile] = await Promise.all([
+        LeetCodeProfile.findOne({ userId: req.user._id }).lean(),
+        GitHubProfile.findOne({ userId: req.user._id }).lean(),
+      ]);
     } catch (err) {
-      console.warn("Could not query LeetCodeProfile in levelGapController:", err.message);
+      console.warn("Could not query connected profiles in levelGapController:", err.message);
     }
   }
 
-  const comparisonData = buildLevelComparison(user, companyRequirement, leetcodeProfile);
+  const comparisonData = buildLevelComparison(user, companyRequirement, leetcodeProfile, githubProfile);
 
   res.status(200).json(comparisonData);
 });

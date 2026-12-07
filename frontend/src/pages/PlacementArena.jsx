@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import axios from "axios";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -46,7 +46,7 @@ export default function PlacementArena() {
   const [joinedChallenges, setJoinedChallenges] = useState({});
   const [copiedCode, setCopiedCode] = useState(false);
 
-  const fetchArenaData = async () => {
+  const fetchArenaData = useCallback(async () => {
     try {
       const [lbRes, squadRes, chalRes] = await Promise.allSettled([
         axios.get(`${NODE_API_URL}/api/arena/leaderboard?college=${searchCollege}`, {
@@ -70,11 +70,11 @@ export default function PlacementArena() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [searchCollege]);
 
   useEffect(() => {
     fetchArenaData();
-  }, [searchCollege]);
+  }, [fetchArenaData]);
 
   useGSAP(
     () => {

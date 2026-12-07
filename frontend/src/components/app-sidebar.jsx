@@ -20,6 +20,7 @@ import {
   findActiveGroupId,
   isNavItemActive,
 } from "@/config/navigationConfig";
+import { isDemoSession, exitDemoSession } from "@/utils/authUtils";
 
 export default function AppSidebar({ className = "" }) {
   const location = useLocation();
@@ -54,6 +55,12 @@ export default function AppSidebar({ className = "" }) {
   };
 
   useEffect(() => {
+    if (isDemoSession()) {
+      setUserName("Aarav Sharma (Demo)");
+      setTargetCompany("Microsoft");
+      return;
+    }
+
     try {
       const stored = localStorage.getItem("getplaced_user");
       if (stored) {
@@ -73,16 +80,26 @@ export default function AppSidebar({ className = "" }) {
       .catch(() => {});
   }, [location.pathname]);
 
+  const isDemo = isDemoSession();
+
   const handleLogout = async () => {
+    if (isDemo) {
+      exitDemoSession();
+      navigate("/login");
+      return;
+    }
+
     try {
       await axios.post(`${NODE_API_URL}/api/users/logout`, {}, { withCredentials: true });
       localStorage.removeItem("getplaced_token");
       localStorage.removeItem("getplaced_user");
+      exitDemoSession();
       navigate("/login");
     } catch (err) {
       console.warn("Logout note:", err);
       localStorage.removeItem("getplaced_token");
       localStorage.removeItem("getplaced_user");
+      exitDemoSession();
       navigate("/login");
     }
   };
@@ -272,7 +289,7 @@ export default function AppSidebar({ className = "" }) {
             className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-ink-muted hover:text-coral-ink hover:bg-coral-soft transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
-            <span>Sign Out</span>
+            <span>{isDemo ? "Exit Demo & Sign In" : "Sign Out"}</span>
           </button>
         </div>
       </SidebarContent>

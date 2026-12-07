@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import gsap from "gsap";
@@ -260,14 +260,7 @@ export default function HRPrep() {
     }
   }, []);
 
-  // Fetch Questions
-  useEffect(() => {
-    if (activeTab === "practice") {
-      fetchQuestions();
-    }
-  }, [selectedCompany, selectedCategory, selectedDifficulty, activeTab]);
-
-  const fetchQuestions = async () => {
+  const fetchQuestions = useCallback(async () => {
     setLoading(true);
     try {
       const companyClean =
@@ -291,7 +284,14 @@ export default function HRPrep() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [selectedCompany, selectedCategory, selectedDifficulty]);
+
+  // Fetch Questions
+  useEffect(() => {
+    if (activeTab === "practice") {
+      fetchQuestions();
+    }
+  }, [activeTab, fetchQuestions]);
 
   const handleToggleVoice = () => {
     if (!recognitionRef.current) {

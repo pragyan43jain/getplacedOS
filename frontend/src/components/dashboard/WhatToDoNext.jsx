@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { NODE_API_URL } from "@/config/api";
 import GpBadge from "@/components/gp/GpBadge";
+import { isDemoSession } from "@/utils/authUtils";
 
 const CATEGORY_ICONS = {
   dsa: Code2,
@@ -35,6 +36,12 @@ export default function WhatToDoNext({ userProfile }) {
   const [completedTaskIds, setCompletedTaskIds] = useState(new Set());
 
   useEffect(() => {
+    if (isDemoSession()) {
+      setRecommendations([]);
+      setStreakDays(6);
+      return;
+    }
+
     const fetchRecommendations = async () => {
       try {
         const res = await axios.get(`${NODE_API_URL}/api/recommendations/next-actions`, {
@@ -60,14 +67,16 @@ export default function WhatToDoNext({ userProfile }) {
       nextSet.delete(taskId);
     } else {
       nextSet.add(taskId);
-      try {
-        await axios.post(
-          `${NODE_API_URL}/api/recommendations/complete-task`,
-          { taskId },
-          { withCredentials: true }
-        );
-      } catch (err) {
-        console.warn("Could not record task completion:", err);
+      if (!isDemoSession()) {
+        try {
+          await axios.post(
+            `${NODE_API_URL}/api/recommendations/complete-task`,
+            { taskId },
+            { withCredentials: true }
+          );
+        } catch (err) {
+          console.warn("Could not record task completion:", err);
+        }
       }
     }
     setCompletedTaskIds(nextSet);

@@ -277,17 +277,31 @@ export default function JobDetailModal({
           {activeTab === "overview" && (
             <div className="space-y-6">
               {/* Highlight Match Bar */}
-              <div className="p-4 rounded-xl bg-emerald-soft border border-emerald-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div
+                className={`p-4 rounded-xl border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 ${
+                  matchScore != null
+                    ? "bg-emerald-soft border-emerald-line"
+                    : "bg-amber-soft border-amber-line"
+                }`}
+              >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-emerald-ink" />
-                    <span className="text-xs font-mono font-semibold text-emerald-ink uppercase">
+                    <Sparkles
+                      className={`w-4 h-4 ${matchScore != null ? "text-emerald-ink" : "text-amber-ink"}`}
+                    />
+                    <span
+                      className={`text-xs font-mono font-semibold uppercase ${
+                        matchScore != null ? "text-emerald-ink" : "text-amber-ink"
+                      }`}
+                    >
                       GetPlaced Match Score: {matchScore != null ? `${matchScore}%` : "Unassessed"}
                     </span>
                   </div>
                   <p className="text-xs text-ink-muted font-medium">
                     {job.readinessComparison?.summaryNote ||
-                      `Calibrated fit for your target role and skill profile.`}
+                      (matchScore != null
+                        ? "Calibrated fit for your target role and skill profile."
+                        : "Add skills or sync GitHub/LeetCode in your profile to unlock calibrated role-fit matching.")}
                   </p>
                 </div>
 

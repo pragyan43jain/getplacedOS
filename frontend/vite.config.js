@@ -27,15 +27,23 @@ export default defineConfig({
         target: "http://127.0.0.1:8000",
         changeOrigin: true,
       },
+      "/api/sheets": {
+        target: "http://127.0.0.1:8000",
+        changeOrigin: true,
+      },
+      "/api/resume/latest": {
+        target: "http://127.0.0.1:3000",
+        changeOrigin: true,
+      },
       "/api/resume": {
         target: "http://127.0.0.1:8000",
         changeOrigin: true,
       },
-      "/api/interview": {
+      "/resume": {
         target: "http://127.0.0.1:8000",
         changeOrigin: true,
       },
-      "/api/communication": {
+      "/api/interview": {
         target: "http://127.0.0.1:8000",
         changeOrigin: true,
       },

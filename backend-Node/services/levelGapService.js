@@ -4,6 +4,7 @@ import {
   calculateLeetCodeDsaLevel,
   getTopicProblemsSolved,
 } from "./leetcodeService.js";
+import { calculateGitHubProjectScore } from "./githubService.js";
 
 /**
  * Calculates the exact numerical gap between candidate current level and required level.
@@ -262,7 +263,12 @@ const getRoleTechStack = (targetJobRole, tier = "tier2") => {
  * @param {Object|null} companyRequirement - Specific company requirements from DB (optional)
  * @returns {Object} Structured level comparison & gap analysis payload
  */
-export const buildLevelComparison = (user, companyRequirement = null, leetcodeProfile = null) => {
+export const buildLevelComparison = (
+  user,
+  companyRequirement = null,
+  leetcodeProfile = null,
+  githubProfile = null
+) => {
   const targetCompany = user?.targetCompany?.trim() || "General Industry Target";
   const targetJobRole = user?.targetJobRole?.trim() || "Software Development Engineer";
   const targetCompanyNormalized =
@@ -367,10 +373,19 @@ export const buildLevelComparison = (user, companyRequirement = null, leetcodePr
     return dsaLevel !== null ? Math.max(0, Math.round((dsaLevel - 1.2) * 10) / 10) : null;
   };
 
+  const githubDerivedScore =
+    githubProfile && (githubProfile.syncStatus === "synced" || githubProfile.publicReposCount > 0)
+      ? (githubProfile.projectScore !== undefined && githubProfile.projectScore !== null
+          ? Number(githubProfile.projectScore)
+          : calculateGitHubProjectScore(githubProfile))
+      : null;
+
   const projectsLevel =
     user?.projectsScore !== undefined && user?.projectsScore !== null && !isNaN(Number(user.projectsScore))
       ? Math.round((Number(user.projectsScore) / 10) * 10) / 10
-      : null;
+      : githubDerivedScore !== null
+        ? Math.round((githubDerivedScore / 10) * 10) / 10
+        : null;
 
   const stories = Array.isArray(user?.behavioralStories) ? user.behavioralStories : [];
   const practiceEntries = user?.behavioralPracticeHistory && typeof user.behavioralPracticeHistory === "object"
@@ -1076,11 +1091,31 @@ export const buildLevelComparison = (user, companyRequirement = null, leetcodePr
 
       catRequiredSum += item.requiredLevel;
 
+      const sourceSignal =
+        category.id === "dsa"
+          ? dsaIsFromLeetcode
+            ? "LeetCode GraphQL"
+            : "Coding Benchmark"
+          : category.id === "technologies" || category.id === "projects"
+            ? githubDerivedScore !== null
+              ? "GitHub API"
+              : "Project Signal"
+            : category.id === "resume"
+              ? "FastAPI ATS Engine"
+              : category.id === "academics"
+                ? user?.vtopConnected
+                  ? "VTOP Live Sync"
+                  : "Academic Profile"
+                : category.id === "communication" || category.id === "hr" || category.id === "technical_interview"
+                  ? "Interview Simulation"
+                  : "Company Benchmark";
+
       const processedItem = {
         id: item.id,
         name: item.name,
         category: category.name,
         categoryId: category.id,
+        sourceSignal,
         currentLevel: item.currentLevel !== null ? Math.round(item.currentLevel * 10) / 10 : null,
         requiredLevel: Math.round(item.requiredLevel * 10) / 10,
         gap,

@@ -1,5 +1,6 @@
 import express from "express"
 import dotenv from "dotenv"
+import mongoose from "mongoose"
 import userRoutes from "./routes/userRoutes.js"
 import readinessRoutes from "./routes/readinessRoutes.js"
 import levelGapRoutes from "./routes/levelGapRoutes.js"
@@ -15,8 +16,7 @@ import arenaRoutes from "./routes/arenaRoutes.js"
 import coachRoutes from "./routes/coachRoutes.js"
 import vtopRoutes from "./routes/vtopRoutes.js"
 import jobRoutes from "./routes/jobRoutes.js"
-import Job from "./models/jobModel.js"
-import { seedJobsIfNeeded, normalizeRapidApiJob } from "./services/jobService.js"
+import { seedJobsIfNeeded } from "./services/jobService.js"
 
 import cookieParser from "cookie-parser"
 import cors from "cors"
@@ -66,6 +66,42 @@ app.use(express.json())
 
 app.use(cookieParser())
 
+const handleHealthCheck = async (req, res) => {
+  const pyBaseUrl = (process.env.PY_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+  const mongoReadyState = mongoose.connection?.readyState ?? 0;
+  const mongoConnected = mongoReadyState === 1;
+
+  let pyReachable = false;
+  let pyLatencyMs = null;
+  const pyStart = Date.now();
+  try {
+    const pyRes = await axios.get(`${pyBaseUrl}/health`, { timeout: 1500 });
+    pyReachable = pyRes.status >= 200 && pyRes.status < 300;
+    pyLatencyMs = Date.now() - pyStart;
+  } catch {
+    pyReachable = false;
+  }
+
+  const allHealthy = mongoConnected && pyReachable;
+  res.status(200).json({
+    status: allHealthy ? "ok" : "degraded",
+    service: "getplaced-node",
+    uptimeSeconds: Math.round(process.uptime()),
+    mongodb: {
+      connected: mongoConnected,
+      readyState: mongoReadyState,
+    },
+    pythonEngine: {
+      reachable: pyReachable,
+      latencyMs: pyLatencyMs,
+    },
+    timestamp: new Date().toISOString(),
+  });
+};
+
+app.get("/health", handleHealthCheck);
+app.get("/api/health", handleHealthCheck);
+
 // Do not let Mongoose buffer requests while Atlas is still connecting.
 app.use(async (req, res, next) => {
   try {
@@ -108,8 +144,6 @@ app.get("/api/resume/latest", protect, (req, res) => {
   })
 })
 
-
-import { getJobsList } from "./controllers/jobController.js"
 
 // Canonical jobs endpoints are mounted at /api/jobs and /api/jobs/recommendations
 // Legacy alias routes for backwards compatibility

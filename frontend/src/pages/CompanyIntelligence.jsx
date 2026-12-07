@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import axios from "axios";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useGSAP } from "@gsap/react";
@@ -66,12 +66,7 @@ export default function CompanyIntelligence() {
   const containerRef = useRef(null);
   const contentRef = useRef(null);
 
-  useEffect(() => {
-    fetchCompanyIntelligence(initialCompany);
-    fetchFeaturedCompanies();
-  }, []);
-
-  const fetchFeaturedCompanies = async () => {
+  const fetchFeaturedCompanies = useCallback(async () => {
     try {
       const res = await axios.get(`${PY_API_URL}/api/company/featured`);
       if (res.data?.companies) setFeaturedCompanies(res.data.companies);
@@ -79,9 +74,9 @@ export default function CompanyIntelligence() {
       console.warn("Could not fetch featured companies:", e);
       setFeaturedCompanies([]);
     }
-  };
+  }, []);
 
-  const fetchCompanyIntelligence = async (companyName) => {
+  const fetchCompanyIntelligence = useCallback(async (companyName) => {
     if (!companyName?.trim()) return;
     setLoading(true);
     setError(null);
@@ -104,7 +99,12 @@ export default function CompanyIntelligence() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [setSearchParams]);
+
+  useEffect(() => {
+    fetchCompanyIntelligence(initialCompany);
+    fetchFeaturedCompanies();
+  }, [initialCompany, fetchCompanyIntelligence, fetchFeaturedCompanies]);
 
   useGSAP(() => {
     if (contentRef.current && companyIntel) {

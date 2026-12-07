@@ -1,7 +1,8 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
+  Sparkles,
   Code2,
   FileText,
   BrainCog,
@@ -11,9 +12,15 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import GpBadge from "@/components/gp/GpBadge";
-import { getCtaHref } from "@/utils/authUtils";
+import { getCtaHref, enterDemoSession } from "@/utils/authUtils";
 
 export default function Hero() {
+  const navigate = useNavigate();
+
+  const handleOpenDemo = () => {
+    enterDemoSession();
+    navigate("/app");
+  };
   return (
     <section className="relative w-full pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-canvas text-ink border-b border-line">
       {/* Architectural Grid & Ambient Radial Spotlight */}
@@ -63,6 +70,15 @@ export default function Hero() {
               <span>Start Free Workspace</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
+
+            <button
+              type="button"
+              onClick={handleOpenDemo}
+              className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-indigo-soft hover:bg-indigo-accent/20 text-indigo-ink border border-indigo-line text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>Live Demo Workspace</span>
+            </button>
 
             <a
               href="#features"

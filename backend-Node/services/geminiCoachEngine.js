@@ -391,8 +391,13 @@ export async function executeCoachTool(toolName, args, userId, user) {
           }).lean();
         }
 
-        const lc = userId ? await LeetCodeProfile.findOne({ userId }).lean() : null;
-        const gapData = buildLevelComparison(userDoc, req, lc);
+        const [lc, gh] = userId
+          ? await Promise.all([
+              LeetCodeProfile.findOne({ userId }).lean(),
+              GitHubProfile.findOne({ userId }).lean(),
+            ])
+          : [null, null];
+        const gapData = buildLevelComparison(userDoc, req, lc, gh);
         const skillsAnalyzedCount = gapData.summary?.analyzedItems ?? gapData.allItems?.length ?? 0;
         telemetry.summary = `Analyzed level gaps for ${targetCompany} (${targetRole}): ${skillsAnalyzedCount} skills analyzed`;
         return { result: gapData, telemetry, mutations };
@@ -454,32 +459,42 @@ export async function executeCoachTool(toolName, args, userId, user) {
 
       case "get_github_project_analysis": {
         const gh = userId ? await GitHubProfile.findOne({ userId }).lean() : null;
-        const data = gh
+        const formattedGh = gh ? formatGitHubProfileResponse(gh) : null;
+        const data = formattedGh
           ? {
               connected: true,
-              username: gh.username,
-              publicRepos: gh.publicReposCount || 0,
-              projectScore: gh.projectScore ?? 75,
-              languages: gh.languages || [],
-              topRepositories: (gh.topRepositories || gh.repositories || []).slice(0, 5).map((r) => ({
+              username: formattedGh.username,
+              publicRepos: formattedGh.publicReposCount || 0,
+              projectScore: formattedGh.projectScore,
+              scoreTier: formattedGh.scoreTier,
+              languages: formattedGh.languages || [],
+              topRepositories: (formattedGh.topRepositories || gh.repositories || []).slice(0, 5).map((r) => ({
                 name: r?.name || "",
                 description: r?.description || "",
-                stars: r?.stars || 0,
+                stars: r?.stargazersCount ?? r?.stars ?? 0,
                 language: r?.language || "",
               })),
             }
           : { connected: false, message: "GitHub profile not linked yet" };
-        telemetry.summary = gh
-          ? `Fetched GitHub portfolio for @${gh.username} (${gh.publicReposCount || 0} repos, Project Score: ${gh.projectScore ?? 75}/100)`
+        telemetry.summary = formattedGh
+          ? `Fetched GitHub portfolio for @${formattedGh.username} (${formattedGh.publicReposCount || 0} repos, Project Score: ${formattedGh.projectScore ?? "Unassessed"}/100)`
           : "GitHub profile unlinked";
         return { result: data, telemetry, mutations };
       }
 
       case "get_academic_vtop_status": {
-        const vtop = userId ? await VtopProfile.findOne({ userId }).lean() : null;
+        const [vtop, academic, u] = userId
+          ? await Promise.all([
+              VtopProfile.findOne({ userId }).lean(),
+              AcademicProfile.findOne({ userId }).lean(),
+              User.findById(userId).lean(),
+            ])
+          : [null, null, null];
+        const manualCgpa = academic?.currentCgpa ?? u?.cgpa ?? user?.cgpa ?? null;
         const data = vtop
           ? {
               verified: true,
+              source: "vtop_live_sync",
               regNo: vtop.regNo,
               cgpa: vtop.currentCgpa,
               program: vtop.program,
@@ -489,10 +504,22 @@ export async function executeCoachTool(toolName, args, userId, user) {
               totalCredits: vtop.totalCreditsEarned || 0,
               lastSynced: vtop.lastSyncedAt,
             }
-          : { verified: false, message: "VTOP academic profile unlinked" };
+          : manualCgpa !== null
+            ? {
+                verified: false,
+                source: "manual_profile",
+                cgpa: manualCgpa,
+                branch: academic?.branch ?? u?.branch ?? user?.branch ?? "",
+                college: academic?.college ?? u?.college ?? user?.college ?? "",
+                activeBacklogs: academic?.activeBacklogs ?? u?.activeBacklogs ?? 0,
+                message: "Manual academic baseline loaded (VTOP portal not synced yet).",
+              }
+            : { verified: false, source: "none", message: "VTOP and academic profile unlinked" };
         telemetry.summary = vtop
           ? `Verified VTOP Academic Record: ${vtop.currentCgpa} CGPA, ${vtop.activeBacklogs} Backlogs (${vtop.program})`
-          : "VTOP unlinked";
+          : manualCgpa !== null
+            ? `Manual Academic Record: ${manualCgpa} CGPA (VTOP unlinked)`
+            : "VTOP unlinked";
         return { result: data, telemetry, mutations };
       }
 
@@ -588,24 +615,61 @@ export async function executeCoachTool(toolName, args, userId, user) {
       case "get_mock_interview_history": {
         const u = userId ? await User.findById(userId).lean() : null;
         const userObj = u || user || {};
-        const commScore = userObj?.communicationScore || 78;
-        const intScore = userObj?.interviewScore || 78;
-        const avg = Math.round((commScore + intScore) / 2);
+        const practiceEntries =
+          userObj?.behavioralPracticeHistory && typeof userObj.behavioralPracticeHistory === "object"
+            ? Object.values(userObj.behavioralPracticeHistory)
+            : [];
+        const stories = Array.isArray(userObj?.behavioralStories) ? userObj.behavioralStories : [];
+        const rawIntScore =
+          userObj?.interviewScore !== undefined && userObj?.interviewScore !== null && !isNaN(Number(userObj.interviewScore))
+            ? Number(userObj.interviewScore)
+            : null;
+        const rawCommScore =
+          userObj?.communicationScore !== undefined && userObj?.communicationScore !== null && !isNaN(Number(userObj.communicationScore))
+            ? Number(userObj.communicationScore)
+            : null;
+
+        if (practiceEntries.length === 0 && rawIntScore === null && rawCommScore === null && stories.length === 0) {
+          telemetry.summary = "No mock interview or STAR behavioral sessions recorded yet";
+          return {
+            result: {
+              assessed: false,
+              pastInterviewsCount: 0,
+              storiesCount: 0,
+              averageScore: null,
+              message: "No mock interviews or behavioral STAR practice recorded yet. Start a drill at /app/interview or /app/hr-prep.",
+              recommendedNextDrill: {
+                topic: "Technical + Behavioral Mock Interview",
+                url: "/app/interview",
+              },
+            },
+            telemetry,
+            mutations,
+          };
+        }
+
+        const practiceScores = practiceEntries.map((p) => Number(p?.score)).filter((n) => Number.isFinite(n));
+        const avgPractice = practiceScores.length > 0
+          ? Math.round(practiceScores.reduce((a, b) => a + b, 0) / practiceScores.length)
+          : null;
+        const scorePool = [rawIntScore, rawCommScore, avgPractice].filter((n) => n !== null);
+        const avg = scorePool.length > 0
+          ? Math.round(scorePool.reduce((a, b) => a + b, 0) / scorePool.length)
+          : null;
+
         const data = {
-          pastInterviewsCount: 3,
+          assessed: true,
+          pastInterviewsCount: practiceEntries.length + (rawIntScore !== null ? 1 : 0),
+          storiesCount: stories.length,
           averageScore: avg,
-          latestFeedback: {
-            clarity: commScore >= 80 ? "Exceptional" : "High",
-            posture: "Good eye-contact and posture",
-            speechSpeed: "135 words/min (Optimal)",
-            technicalDepth: "Strong on DSA; expand on System Design trade-offs",
-          },
+          communicationScore: rawCommScore,
+          technicalInterviewScore: rawIntScore,
           recommendedNextDrill: {
-            topic: "System Design & Distributed Caching",
+            topic: "System Design & STAR Behavioral Follow-Ups",
             url: "/app/interview",
           },
         };
-        telemetry.summary = `Fetched mock interview telemetry: Average Score ${avg}/100`;
+        telemetry.summary = `Fetched interview history: ${data.pastInterviewsCount} session(s), Avg ${avg ?? "N/A"}/100`;
         return { result: data, telemetry, mutations };
       }
 
@@ -1294,7 +1358,54 @@ export async function runGeminiCoachTurn({
           modelUsed: finalModelUsed || "getPlacedAI-fallback",
         };
       }
-      finalReplyText = "I encountered a transient connection issue with Google GenAI. Your request has been recorded.";
+
+      // Deterministic day-to-day Coach fallback: invoke relevant tools locally so responses remain grounded.
+      const lowerPrompt = (userMessage || "").toLowerCase();
+      const toolsToRun = ["get_placement_readiness"];
+      if (lowerPrompt.includes("gap") || lowerPrompt.includes("audit") || lowerPrompt.includes("benchmark") || lowerPrompt.includes("profile")) {
+        toolsToRun.push("get_company_gap_analysis");
+      }
+      if (lowerPrompt.includes("dsa") || lowerPrompt.includes("leetcode") || lowerPrompt.includes("problem") || lowerPrompt.includes("coding")) {
+        toolsToRun.push("get_dsa_analytics_and_problems");
+      }
+      if (lowerPrompt.includes("roadmap") || lowerPrompt.includes("milestone") || lowerPrompt.includes("sprint") || lowerPrompt.includes("plan")) {
+        toolsToRun.push("get_roadmap_and_milestones");
+      }
+      if (toolsToRun.length === 1) {
+        toolsToRun.push("get_company_gap_analysis");
+      }
+
+      const fallbackResults = {};
+      for (const tName of toolsToRun) {
+        const { result, telemetry } = await executeCoachTool(tName, {}, userId, user);
+        fallbackResults[tName] = result;
+        toolCallsExecuted.push({
+          name: tName,
+          args: {},
+          status: telemetry.status,
+          summary: telemetry.summary,
+        });
+        executionSummary.push(telemetry.summary);
+      }
+
+      const rData = fallbackResults.get_placement_readiness || {};
+      const gData = fallbackResults.get_company_gap_analysis || {};
+      const topGapList = (gData.allItems || [])
+        .filter((i) => i.gap !== null && i.gap < 0)
+        .sort((a, b) => a.gap - b.gap)
+        .slice(0, 3);
+      const topGapLines =
+        topGapList.length > 0
+          ? topGapList.map((g) => `- **${g.name}** (${g.category}): \`${g.currentLevel}/10\` vs \`${g.requiredLevel}/10\` (\`${g.gap}\`)`).join("\n")
+          : "- Sync LeetCode, GitHub, and Resume ATS in your profile to surface granular 0–10 skill gaps.";
+
+      finalReplyText =
+        `### Calibrated Placement Snapshot *(Deterministic Coach Fallback)*\n\n` +
+        `- **Target:** ${rData.targetCompany || user?.targetCompany || "General Tech"} — ${rData.targetJobRole || user?.targetJobRole || "Software Engineer"}\n` +
+        `- **Overall Readiness:** ${rData.overallScore !== null && rData.overallScore !== undefined ? `\`${rData.overallScore}/100\` (${rData.overallStatus?.label || "Calibrated"})` : "`Uncalibrated` — complete your baseline signals"}\n\n` +
+        `**Priority Focus Areas:**\n${topGapLines}\n\n` +
+        `[Open Placement Dashboard](/app) · [View Personalized Roadmap](/app/roadmap)`;
+      finalModelUsed = "getPlacedAI-fallback";
       break;
     }
 

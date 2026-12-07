@@ -124,7 +124,30 @@ export const calculatePlacementReadiness = async (user) => {
       ? Math.round(totalWeightedScore / totalAvailableWeight)
       : null;
 
-  const overallStatus = getStatusFromScore(overallScore);
+  // Compute Active Weight Coverage percentage and calibration confidence
+  const activeWeightCoveragePercent = Math.round(totalAvailableWeight * 1000) / 10;
+  const isProvisionalCoverage = overallScore !== null && activeWeightCoveragePercent < 40;
+  const calibrationConfidence =
+    overallScore === null
+      ? "None"
+      : activeWeightCoveragePercent >= 70
+        ? "High"
+        : activeWeightCoveragePercent >= 40
+          ? "Moderate"
+          : "Low (Provisional)";
+
+  const rawOverallStatus = getStatusFromScore(overallScore);
+  const overallStatus = isProvisionalCoverage
+    ? {
+        ...rawOverallStatus,
+        key: "provisional",
+        label: "Provisional Calibration",
+        color: "amber",
+        badgeClass: "bg-amber-950 text-amber-300 border-amber-800",
+        description: `Only ${activeWeightCoveragePercent}% framework weight calibrated (${activeDimensions.length}/7 signals). Connect DSA, Projects, or Resume ATS for reliable readiness.`,
+      }
+    : rawOverallStatus;
+
   const overallGap =
     overallScore !== null ? Math.max(0, targetBenchmarkScore - overallScore) : null;
 
@@ -150,13 +173,12 @@ export const calculatePlacementReadiness = async (user) => {
   // Compute Top 3 Weakness / Gap Areas for Next Focus
   const topGaps = computeTopGaps(dimensions, targetBenchmarkScore);
 
-  // Compute Active Weight Coverage percentage
-  const activeWeightCoveragePercent = Math.round(totalAvailableWeight * 1000) / 10;
-
   return {
     hasSufficientData: true,
     overallScore,
     overallStatus,
+    calibrationConfidence,
+    isProvisionalCoverage,
     targetScore: targetBenchmarkScore,
     overallGap,
     statusLevelLabel: overallStatus.label,
@@ -253,7 +275,9 @@ const evaluateAcademicsDimension = (user, companyRequirement) => {
     calculatedScore = 0.8 * (cgpaNum * 10) + 0.2 * Number(user.twelfthPercentage);
   }
 
-  const finalScore = Math.min(100, Math.max(0, Math.round(calculatedScore)));
+  const activeBacklogs = Number(user.activeBacklogs) || 0;
+  const backlogPenalty = activeBacklogs > 0 ? activeBacklogs * 20 : 0;
+  const finalScore = Math.min(100, Math.max(25, Math.round(calculatedScore) - backlogPenalty));
   const statusObj = getStatusFromScore(finalScore);
   const gap = Math.max(0, reqAcademicsScore - finalScore);
 
@@ -264,7 +288,7 @@ const evaluateAcademicsDimension = (user, companyRequirement) => {
     dataAvailability: "available",
     requiredScore: reqAcademicsScore,
     gap,
-    notes: `Calculated from CGPA (${cgpaNum}/10)${has12th ? " and percentage benchmarks" : ""}.`,
+    notes: `Calculated from CGPA (${cgpaNum}/10)${has12th ? " and percentage benchmarks" : ""}${activeBacklogs > 0 ? ` · ${activeBacklogs} active backlog(s) restrict eligibility (-${backlogPenalty} pts)` : ""}.`,
   };
 };
 
@@ -274,33 +298,48 @@ const evaluateAcademicsDimension = (user, companyRequirement) => {
 const evaluateSkillsDimension = (user, companyRequirement) => {
   const reqSkillsScore = 80;
 
-  if (!user.degree && !user.targetJobRole) {
+  if (
+    user.skillsScore !== null &&
+    user.skillsScore !== undefined &&
+    !isNaN(Number(user.skillsScore))
+  ) {
+    const explicitScore = Math.min(100, Math.max(0, Math.round(Number(user.skillsScore))));
+    const statusObj = getStatusFromScore(explicitScore);
+    return {
+      score: explicitScore,
+      status: statusObj.key,
+      statusLabel: statusObj.label,
+      dataAvailability: "available",
+      requiredScore: reqSkillsScore,
+      gap: Math.max(0, reqSkillsScore - explicitScore),
+      notes: "Scored from candidate skill proficiency benchmark.",
+    };
+  }
+
+  const verifiedSkills = Array.isArray(user.skills)
+    ? user.skills.map((s) => (typeof s === "string" ? s.trim() : s?.name?.trim())).filter(Boolean)
+    : [];
+
+  if (verifiedSkills.length === 0) {
     return {
       score: null,
       status: "not_analyzed",
       statusLabel: "Not Analyzed",
-      dataAvailability: "insufficient_data",
+      dataAvailability: "not_started",
       requiredScore: reqSkillsScore,
       gap: null,
-      notes: "Specify your degree and target role in your profile to unlock skills alignment.",
+      notes: "Add verified technical skills or sync GitHub/Resume to evaluate stack readiness.",
     };
   }
 
-  // Base score from degree foundation
-  let baseScore = 70;
+  let baseScore = Math.min(92, 48 + verifiedSkills.length * 5);
   const degree = (user.degree || "").toLowerCase();
-  if (degree.includes("b.tech") || degree.includes("b.e.") || degree.includes("m.tech") || degree.includes("m.e.")) {
-    baseScore = 78;
-  } else if (degree.includes("mca")) {
-    baseScore = 76;
-  } else if (degree.includes("bca") || degree.includes("b.sc")) {
-    baseScore = 72;
+  if (degree.includes("b.tech") || degree.includes("b.e.") || degree.includes("m.tech")) {
+    baseScore += 4;
   }
-
-  // Profile richness boosts
-  if (user.college?.trim()) baseScore += 4;
-  if (user.graduationYear) baseScore += 3;
-  if (user.targetJobRole?.trim()) baseScore += 3;
+  if (user.targetJobRole?.trim()) {
+    baseScore += 2;
+  }
 
   const finalScore = Math.min(100, Math.max(0, Math.round(baseScore)));
   const statusObj = getStatusFromScore(finalScore);
@@ -313,7 +352,7 @@ const evaluateSkillsDimension = (user, companyRequirement) => {
     dataAvailability: "available",
     requiredScore: reqSkillsScore,
     gap,
-    notes: `Domain readiness based on ${user.degree || "degree"} curriculum and target role alignment.`,
+    notes: `Evaluated from ${verifiedSkills.length} listed technical skills (${verifiedSkills.slice(0, 4).join(", ")}).`,
   };
 };
 

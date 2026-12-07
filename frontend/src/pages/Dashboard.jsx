@@ -20,6 +20,7 @@ import LevelComparisonTable from "@/components/ui/LevelComparisonTable";
 import DsaTopicAnalysis from "@/components/dsa/DsaTopicAnalysis";
 import WhatToDoNext from "@/components/dashboard/WhatToDoNext";
 import { SAMPLE_CANDIDATE_SNAPSHOT } from "@/data/sampleCandidateSnapshot";
+import { isDemoSession, enterDemoSession, exitDemoSession } from "@/utils/authUtils";
 
 export default function Dashboard() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -29,8 +30,8 @@ export default function Dashboard() {
   const [readiness, setReadiness] = useState(null);
   const [gapData, setGapData] = useState(null);
   const [githubProfile, setGithubProfile] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [demoMode, setDemoMode] = useState(false);
+  const [loading, setLoading] = useState(() => !isDemoSession());
+  const [demoMode, setDemoMode] = useState(() => isDemoSession());
 
   // Multi-Pillar Placement Audit / Celebration Modal State
   const [showAuditModal, setShowAuditModal] = useState(isOnboardingAudit);
@@ -75,6 +76,12 @@ export default function Dashboard() {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    if (isDemoSession()) {
+      setDemoMode(true);
+      setLoading(false);
+      return;
+    }
+
     const fetchDashboardData = async () => {
       setLoading(true);
       try {
@@ -237,7 +244,10 @@ export default function Dashboard() {
             {!demoMode && overallScore === null && (
               <button
                 type="button"
-                onClick={() => setDemoMode(true)}
+                onClick={() => {
+                  enterDemoSession();
+                  setDemoMode(true);
+                }}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-indigo-line bg-indigo-soft hover:bg-indigo-accent/20 text-xs font-semibold text-indigo-ink transition-colors cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5" />
@@ -248,7 +258,10 @@ export default function Dashboard() {
             {demoMode && (
               <button
                 type="button"
-                onClick={() => setDemoMode(false)}
+                onClick={() => {
+                  exitDemoSession();
+                  setDemoMode(false);
+                }}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-line bg-surface-2 hover:bg-surface-hover text-xs font-medium text-ink-muted hover:text-ink transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
@@ -259,7 +272,7 @@ export default function Dashboard() {
         </div>
 
         {/* Readiness Gauge Tile */}
-        <div className="flex flex-col items-center justify-center p-5 rounded-xl bg-surface-2 border border-line min-w-[190px] shrink-0 text-center space-y-1.5">
+        <div className="flex flex-col items-center justify-center p-5 rounded-xl bg-surface-2 border border-line min-w-[205px] shrink-0 text-center space-y-1.5">
           <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-ink-subtle">
             Overall Readiness
           </span>
@@ -269,18 +282,24 @@ export default function Dashboard() {
           <span
             className={`text-xs font-mono font-medium ${
               overallScore !== null
-                ? overallScore >= 80
-                  ? "text-emerald-ink"
-                  : "text-indigo-ink"
+                ? activeReadiness?.isProvisionalCoverage
+                  ? "text-amber-ink"
+                  : overallScore >= 80
+                    ? "text-emerald-ink"
+                    : "text-indigo-ink"
                 : "text-ink-muted"
             }`}
           >
             {overallScore !== null
-              ? overallScore >= 80
-                ? "High Offer Probability"
-                : "Competitive Standing"
+              ? activeReadiness?.overallStatus?.label ||
+                (overallScore >= 80 ? "High Offer Probability" : "Competitive Standing")
               : "Calibration Pending"}
           </span>
+          {activeReadiness?.activeWeightCoverage !== undefined && overallScore !== null && (
+            <span className="text-[10px] font-mono text-ink-subtle">
+              {activeReadiness.calibrationConfidence || "Moderate"} · {activeReadiness.activeWeightCoverage}% coverage
+            </span>
+          )}
         </div>
       </div>
 
@@ -438,7 +457,7 @@ export default function Dashboard() {
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs font-mono">
               <span className="text-ink font-semibold">
-                {hasCgpa ? `${Number(userProfile.cgpa).toFixed(2)} CGPA` : "Unset CGPA"}
+                {hasCgpa ? `${Number(activeUserProfile.cgpa).toFixed(2)} CGPA` : "Unset CGPA"}
               </span>
               <span className="text-ink-subtle">Cutoff: 8.00</span>
             </div>
@@ -580,7 +599,7 @@ export default function Dashboard() {
                 <div className="p-3 rounded-xl bg-surface-2 border border-line">
                   <span className="text-[10px] text-ink-subtle block">Academics</span>
                   <span className="font-semibold text-ink">
-                    {hasCgpa ? `${Number(userProfile.cgpa).toFixed(2)} CGPA` : "Unset"}
+                    {hasCgpa ? `${Number(activeUserProfile.cgpa).toFixed(2)} CGPA` : "Unset"}
                   </span>
                 </div>
               </div>

@@ -4,6 +4,8 @@ python-multipart
 python-dotenv
 pdfplumber
 pytesseract
+Pillow
+beautifulsoup4
 pdf2image
 google-genai
 requests
