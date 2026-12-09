@@ -102,8 +102,10 @@ try {
     assert.equal(result.replyText, "Fallback model response");
   });
 
-  await test("declares all 18 coach tools and returns honest unassessed interview state", async () => {
-    assert.equal(COACH_TOOL_DECLARATIONS.length, 18);
+  await test("declares all 20 coach tools (18 core + 2 consult) and returns honest unassessed interview state", async () => {
+    assert.equal(COACH_TOOL_DECLARATIONS.length, 20);
+    assert.ok(COACH_TOOL_DECLARATIONS.some((t) => t.name === "recommend_consultants"));
+    assert.ok(COACH_TOOL_DECLARATIONS.some((t) => t.name === "get_my_consultations"));
     const { result, telemetry } = await executeCoachTool("get_mock_interview_history", {}, null, {
       name: "Fresh Candidate",
     });

@@ -121,6 +121,14 @@ const userSchema = mongoose.Schema(
       type: mongoose.Schema.Types.Mixed,
       default: {},
     },
+    consultFreeChatsRemaining: {
+      type: Number,
+      default: 1,
+    },
+    consultProCredits: {
+      type: Number,
+      default: 0,
+    },
   },
   {
     timestamps: true,

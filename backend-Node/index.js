@@ -16,7 +16,9 @@ import arenaRoutes from "./routes/arenaRoutes.js"
 import coachRoutes from "./routes/coachRoutes.js"
 import vtopRoutes from "./routes/vtopRoutes.js"
 import jobRoutes from "./routes/jobRoutes.js"
+import consultRoutes from "./routes/consultRoutes.js"
 import { seedJobsIfNeeded } from "./services/jobService.js"
+import { seedConsultantsIfNeeded } from "./services/consultService.js"
 
 import cookieParser from "cookie-parser"
 import cors from "cors"
@@ -27,7 +29,7 @@ import axios from "axios"
 import connectDB from "./config/db.js"
 
 connectDB()
-  .then(() => seedJobsIfNeeded())
+  .then(() => Promise.all([seedJobsIfNeeded(), seedConsultantsIfNeeded()]))
   .catch((error) => {
     console.error(`Initial MongoDB connection failed: ${error.message}`)
   })
@@ -130,6 +132,7 @@ app.use("/api/arena", arenaRoutes)
 app.use("/api/coach", coachRoutes)
 app.use("/api/vtop", vtopRoutes)
 app.use("/api/jobs", jobRoutes)
+app.use("/api/consult", consultRoutes)
 
 app.get("/api/resume/latest", protect, (req, res) => {
   res.json({

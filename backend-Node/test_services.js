@@ -54,6 +54,12 @@ import { getProgressAnalytics, logUserActivity } from "./services/progressServic
 import { getNextRecommendedActions } from "./services/recommendationService.js";
 import { ACTIVE_WEEKLY_CHALLENGES, getArenaLeaderboard } from "./services/arenaService.js";
 import { queryJobs, normalizeRapidApiJob, calculateJobMatch } from "./services/jobService.js";
+import {
+  scoreConsultantMatch,
+  computeSessionPricing,
+  queryConsultants,
+  generatePreConsultBrief,
+} from "./services/consultService.js";
 
 console.log("==========================================");
 console.log("RUNNING GETPLACED BACKEND TEST SUITE");
@@ -611,6 +617,83 @@ async function runAllTests() {
     const summary = getVtopAuthProtocolSummary();
     assert.ok(summary.steps.length >= 6);
     assert.equal(summary.steps[0].endpoint, "POST /vtop/prelogin/setup");
+  });
+
+  await test("scoreConsultantMatch ranks matching gaps and target roles higher", () => {
+    const telemetry = {
+      targetRole: "Backend Engineer",
+      targetCompany: "Amazon",
+      topGaps: ["dsa", "system_design"],
+    };
+    const matched = scoreConsultantMatch(
+      {
+        company: "Amazon",
+        roleCategory: "SDE & Systems",
+        addressesGaps: ["dsa", "system_design"],
+        targetRoles: ["Backend Engineer"],
+        specialties: ["LLD"],
+        isAlumni: true,
+        almaMater: "VIT Vellore",
+      },
+      telemetry
+    );
+    const mismatched = scoreConsultantMatch(
+      {
+        company: "Bain",
+        roleCategory: "Product & Consulting",
+        addressesGaps: ["hr"],
+        targetRoles: ["Business Analyst"],
+        specialties: ["Cases"],
+        isAlumni: false,
+      },
+      telemetry
+    );
+    assert.ok(matched.matchScore > mismatched.matchScore);
+    assert.ok(matched.matchReasons.length >= 2);
+  });
+
+  await test("computeSessionPricing enforces First-Chat-Free quota, 402 upgrade gate, and CAMPUS100 promo", () => {
+    const consultant = { liveCallPriceInr: 499, asyncAuditPriceInr: 299 };
+
+    const freePass = computeSessionPricing({ consultant, sessionType: "advisor_chat", freeChatsRemaining: 1 });
+    assert.equal(freePass.requiresUpgrade, false);
+    assert.equal(freePass.pricingTier, "first_chat_free");
+    assert.equal(freePass.finalPriceInr, 0);
+    assert.equal(freePass.consumesFreeQuota, true);
+
+    const locked = computeSessionPricing({ consultant, sessionType: "advisor_chat", freeChatsRemaining: 0 });
+    assert.equal(locked.requiresUpgrade, true);
+    assert.equal(locked.finalPriceInr, 499);
+
+    const promo = computeSessionPricing({
+      consultant,
+      sessionType: "live_call",
+      freeChatsRemaining: 0,
+      promoCode: "campus100",
+    });
+    assert.equal(promo.requiresUpgrade, false);
+    assert.equal(promo.pricingTier, "promo_unlock");
+    assert.equal(promo.finalPriceInr, 0);
+
+    const pro = computeSessionPricing({
+      consultant,
+      sessionType: "async_review",
+      freeChatsRemaining: 0,
+      confirmProPass: true,
+    });
+    assert.equal(pro.requiresUpgrade, false);
+    assert.equal(pro.pricingTier, "pro_pass");
+    assert.equal(pro.finalPriceInr, 299);
+  });
+
+  await test("queryConsultants and generatePreConsultBrief operate cleanly offline with seed roster", async () => {
+    const result = await queryConsultants({ category: "SDE & Systems", alumniOnly: true });
+    assert.ok(result.consultants.length >= 1);
+    assert.equal(result.quota.firstChatFree, true);
+
+    const brief = await generatePreConsultBrief(null, result.consultants[0].slug, "System Design");
+    assert.equal(brief.consultantSlug, result.consultants[0].slug);
+    assert.ok(Array.isArray(brief.suggestedQuestions) && brief.suggestedQuestions.length >= 2);
   });
 
   console.log("\n==========================================");

@@ -45,7 +45,7 @@ export default function GpBadge({
       {dot && (
         <span className="w-1.5 h-1.5 rounded-full bg-current shrink-0 animate-pulse" />
       )}
-      <span>{children}</span>
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap">{children}</span>
     </div>
   );
 }

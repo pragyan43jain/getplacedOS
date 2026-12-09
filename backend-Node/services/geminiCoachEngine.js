@@ -17,6 +17,7 @@ import { fetchGitHubUserData, extractGitHubUsername, formatGitHubProfileResponse
 import { fetchLeetCodeStats, extractLeetCodeUsername } from "./leetcodeService.js";
 import { createPersonalizedRoadmap, getOrGenerateUserRoadmap, toggleRoadmapTask } from "./roadmapService.js";
 import { getUserMilestones, claimMilestoneReward } from "./milestoneService.js";
+import { queryConsultants, getMyConsultations } from "./consultService.js";
 import { DSA_TOPICS } from "../config/dsaTaxonomy.js";
 import {
   isSupportedCompany,
@@ -326,6 +327,25 @@ export const COACH_TOOL_DECLARATIONS = [
         priority: { type: Type.STRING, description: "Priority: 'high', 'medium', 'low'" },
       },
       required: ["taskTitle"],
+    },
+  },
+  {
+    name: "recommend_consultants",
+    description: "Find and rank verified industry mentors & alumni consultants matching the candidate's target role, skill gaps, and First-Chat-Free eligibility.",
+    parameters: {
+      type: Type.OBJECT,
+      properties: {
+        category: { type: Type.STRING, description: "Optional filter: 'ALL', 'SDE & Systems', 'ML & AI', 'Product & Consulting', 'Resume & HR', or 'Higher Studies'" },
+        search: { type: Type.STRING, description: "Optional keyword like company name or topic (e.g., 'Amazon', 'System Design', 'Resume')" },
+      },
+    },
+  },
+  {
+    name: "get_my_consultations",
+    description: "Fetch the candidate's remaining First-Chat-Free quota, active mentor chat threads, and upcoming/completed 1:1 consultations.",
+    parameters: {
+      type: Type.OBJECT,
+      properties: {},
     },
   },
 ];
@@ -927,6 +947,50 @@ export async function executeCoachTool(toolName, args, userId, user) {
             category,
             priority,
             message: `Action item added to your placement dashboard checklist.`,
+          },
+          telemetry,
+          mutations,
+        };
+      }
+
+      case "recommend_consultants": {
+        const filters = {
+          category: safeArgs.category || "ALL",
+          search: safeArgs.search || "",
+        };
+        const consultData = await queryConsultants(filters, userId, user);
+        const topConsultants = (consultData.consultants || []).slice(0, 4).map((c) => ({
+          slug: c.slug,
+          name: c.name,
+          headline: c.headline,
+          company: c.company,
+          roleCategory: c.roleCategory,
+          matchScore: c.matchScore,
+          matchReasons: c.matchReasons,
+          liveCallPriceInr: c.liveCallPriceInr,
+          firstChatEligible: c.firstChatEligible,
+        }));
+        telemetry.summary = `Matched ${topConsultants.length} verified mentors (1st chat free: ${consultData.quota?.firstChatFree ? "Yes" : "Used"})`;
+        return {
+          result: {
+            success: true,
+            quota: consultData.quota,
+            consultants: topConsultants,
+            consultRoute: "/app/consult",
+          },
+          telemetry,
+          mutations,
+        };
+      }
+
+      case "get_my_consultations": {
+        const myData = await getMyConsultations(userId);
+        telemetry.summary = `Fetched ${myData.consultations?.length || 0} consultation records (free chats left: ${myData.quota?.freeChatsRemaining ?? 0})`;
+        return {
+          result: {
+            success: true,
+            quota: myData.quota,
+            consultations: (myData.consultations || []).slice(0, 6),
           },
           telemetry,
           mutations,

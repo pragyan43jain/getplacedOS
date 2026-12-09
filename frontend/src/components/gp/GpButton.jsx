@@ -65,7 +65,7 @@ export default function GpButton({
   if (to) {
     return (
       <Link to={to} onClick={onClick} className={baseClasses}>
-        <span>{children}</span>
+        <span className="inline-flex items-center gap-1.5">{children}</span>
         {icon && <GpArrow className="w-3.5 h-3.5 shrink-0 opacity-85" />}
       </Link>
     );
@@ -74,7 +74,7 @@ export default function GpButton({
   if (href) {
     return (
       <a href={href} onClick={onClick} className={baseClasses}>
-        <span>{children}</span>
+        <span className="inline-flex items-center gap-1.5">{children}</span>
         {icon && <GpArrow className="w-3.5 h-3.5 shrink-0 opacity-85" />}
       </a>
     );
@@ -87,7 +87,7 @@ export default function GpButton({
       disabled={disabled}
       className={baseClasses}
     >
-      <span>{children}</span>
+      <span className="inline-flex items-center gap-1.5">{children}</span>
       {icon && <GpArrow className="w-3.5 h-3.5 shrink-0 opacity-85" />}
     </button>
   );

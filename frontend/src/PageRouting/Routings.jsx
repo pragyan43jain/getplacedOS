@@ -24,6 +24,7 @@ import Milestones from '@/pages/Milestones'
 import PlacementRoadmap from '@/pages/PlacementRoadmap'
 import PlacementArena from '@/pages/PlacementArena'
 import CareerCoach from '@/pages/CareerCoach'
+import ProfessionConsult from '@/pages/ProfessionConsult'
 import VtopDetails from '@/pages/VtopDetails'
 import PrivacyProtection from '@/pages/PrivacyProtection'
 import CanIApply from '@/pages/CanIApply'
@@ -160,6 +161,7 @@ function Routings() {
           <Route path="/role-fit" element={<WhichRoleFitsMe />} />
           <Route path="/which-role-fits-me" element={<WhichRoleFitsMe />} />
           <Route path="/can-i-apply" element={<CanIApply />} />
+          <Route path="/consult" element={<ProfessionConsult />} />
           <Route path="/onboarding" element={<CareerCoach />} />
           <Route path="/onboarding/coach" element={<CareerCoach />} />
           <Route path="/privacy" element={<div className="min-h-screen bg-canvas text-ink"><PrivacyProtection /></div>} />
@@ -196,6 +198,7 @@ function Routings() {
             <Route path="roadmap" element={<PlacementRoadmap />} />
             <Route path="arena" element={<PlacementArena />} />
             <Route path="coach" element={<CareerCoach />} />
+            <Route path="consult" element={<ProfessionConsult />} />
           </Route>
         </Routes>
       </Router>

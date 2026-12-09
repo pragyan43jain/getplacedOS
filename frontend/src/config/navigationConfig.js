@@ -17,6 +17,7 @@ import {
   Award,
   BrainCog,
   BookOpen,
+  Users,
 } from "lucide-react";
 
 export const OVERVIEW_NAV_ITEM = {
@@ -52,6 +53,14 @@ export const GENERALIZED_NAV_GROUPS = [
         badge: "AI",
         cta: "general",
         desc: "Interactive AI placement mentor & audit",
+      },
+      {
+        title: "Profession Consult",
+        url: "/app/consult",
+        icon: Users,
+        badge: "1st Free",
+        cta: "general",
+        desc: "1:1 industry mentors & readiness-briefed audits",
       },
       {
         title: "Progress Tracker",

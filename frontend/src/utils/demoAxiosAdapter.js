@@ -1,4 +1,5 @@
 import { SAMPLE_CANDIDATE_SNAPSHOT } from "@/data/sampleCandidateSnapshot";
+import { DEMO_CONSULTANTS } from "@/data/demoConsultants";
 
 const DEMO_REPOS = [
   {
@@ -124,6 +125,44 @@ const demoBehavioralPractice = {
 let demoGithubConnected = true;
 let demoLeetcodeConnected = true;
 let demoVtopActiveSemesterId = "SEM6";
+let demoConsultFreeRemaining = 1;
+let demoConsultations = [
+  {
+    _id: "demo-consult-1",
+    consultantSlug: "priya-subramanian-uber-bar-raiser",
+    consultantSnapshot: {
+      name: "Priya Subramanian",
+      headline: "Staff Technical Recruiter & Campus Bar-Raiser Specialist",
+      company: "Uber",
+      roleCategory: "Resume & HR",
+      avatarInitials: "PS",
+      sessionDurationMins: 30,
+    },
+    sessionType: "async_review",
+    topic: "Resume & ATS Audit",
+    status: "completed",
+    pricingTier: "pro_pass",
+    listPriceInr: 199,
+    discountInr: 0,
+    finalPriceInr: 199,
+    scheduledDate: "Completed Sample Review",
+    timeSlot: "Async 48h Audit",
+    mentorFeedback:
+      "Strong Distributed Task Queue metrics! Quantify p99 throughput in bullet 1 of your realtime-code-collab project and move Cloud/Docker skills higher in your top Skills row.",
+    actionItems: [
+      {
+        title: "Add latency/throughput numbers to top 2 GitHub bullets in Resume",
+        category: "resume",
+        syncedToRoadmap: false,
+      },
+      {
+        title: "Prepare 2 STAR stories around production trade-offs",
+        category: "hr",
+        syncedToRoadmap: false,
+      },
+    ],
+  },
+];
 const demoEnrolledChallenges = new Set(["chal-dp-sprint"]);
 const demoWorkspaceSolved = {
   "two-sum": {
@@ -1238,6 +1277,246 @@ export function resolveDemoApiResponse(config) {
       success: true,
       resumeScore: demoResumeState.resumeScore,
       resumeAnalysis: demoResumeState.resumeAnalysis,
+    };
+  } else if (pathOnly === "/api/consult/consultants") {
+    const qStr = rawUrl.includes("?") ? rawUrl.split("?")[1] : "";
+    const qp = new URLSearchParams(qStr);
+    const cat = qp.get("category") || "ALL";
+    const mode = qp.get("mode") || "ALL";
+    const alumniOnly = qp.get("alumniOnly") === "true";
+    const search = (qp.get("search") || "").trim().toLowerCase();
+
+    const filtered = DEMO_CONSULTANTS.filter((c) => {
+      if (cat !== "ALL" && c.roleCategory !== cat) return false;
+      if (mode !== "ALL" && !(c.modeSupported || []).includes(mode)) return false;
+      if (alumniOnly && !c.isAlumni) return false;
+      if (search) {
+        const blob = [c.name, c.headline, c.company, c.roleCategory, ...(c.specialties || [])]
+          .join(" ")
+          .toLowerCase();
+        if (!blob.includes(search)) return false;
+      }
+      return true;
+    }).map((c) => ({
+      ...c,
+      firstChatEligible: demoConsultFreeRemaining > 0,
+    }));
+
+    data = {
+      consultants: filtered,
+      quota: {
+        freeChatsRemaining: demoConsultFreeRemaining,
+        proCredits: 0,
+        firstChatFree: demoConsultFreeRemaining > 0,
+      },
+      candidateSnapshot: {
+        targetRole: "Software Development Engineer (SDE)",
+        targetCompany: "Microsoft",
+        cgpa: 8.64,
+        resumeScore: 84,
+        leetcodeSolved: 312,
+        githubRepos: 18,
+        overallReadinessScore: 81,
+        topGaps: ["system_design", "resume"],
+      },
+    };
+  } else if (pathOnly === "/api/consult/my") {
+    data = {
+      quota: {
+        freeChatsRemaining: demoConsultFreeRemaining,
+        proCredits: 0,
+        firstChatFree: demoConsultFreeRemaining > 0,
+      },
+      consultations: demoConsultations,
+      candidateSnapshot: {
+        targetRole: "Software Development Engineer (SDE)",
+        targetCompany: "Microsoft",
+        overallReadinessScore: 81,
+        topGaps: ["system_design", "resume"],
+      },
+    };
+  } else if (pathOnly === "/api/consult/brief-preview") {
+    const mentor =
+      DEMO_CONSULTANTS.find((c) => c._id === body?.consultantId || c.slug === body?.consultantId) ||
+      DEMO_CONSULTANTS[0];
+    data = {
+      consultantSlug: mentor.slug,
+      consultantName: mentor.name,
+      topic: body?.topic || "Career Strategy",
+      readinessSnapshot: {
+        targetRole: "Software Development Engineer (SDE)",
+        targetCompany: "Microsoft",
+        cgpa: 8.64,
+        resumeScore: 84,
+        leetcodeSolved: 312,
+        githubRepos: 18,
+        overallReadinessScore: 81,
+        topGaps: ["system_design", "resume"],
+      },
+      suggestedQuestions: mentor.sampleStarterPrompts || [
+        "Which system design or LLD gap matters most before Microsoft SDE loops?",
+      ],
+    };
+  } else if (pathOnly === "/api/consult/chat") {
+    const mentor =
+      DEMO_CONSULTANTS.find((c) => c._id === body?.consultantId || c.slug === body?.consultantId) ||
+      DEMO_CONSULTANTS[0];
+    const msgText = String(body?.message || "").trim();
+    const existing = demoConsultations.find(
+      (c) => c.consultantSlug === mentor.slug && c.sessionType === "advisor_chat" && c.status === "active_chat"
+    );
+    const promoValid = String(body?.promoCode || "").trim().toUpperCase() === "CAMPUS100";
+
+    if (!existing && demoConsultFreeRemaining <= 0 && !promoValid && !body?.confirmProPass) {
+      return Promise.reject({
+        response: {
+          status: 402,
+          data: {
+            message: "Free introductory chat already used. Apply Pro Pass or enter promo code CAMPUS100.",
+            requiresUpgrade: true,
+            listPriceInr: mentor.liveCallPriceInr || 499,
+            promoHint: "CAMPUS100",
+          },
+        },
+      });
+    }
+
+    const mentorReply = `Reviewed your Readiness Brief (81/100 score, 312 LeetCode solved, targeting Microsoft SDE).\n\nKey advice from ${mentor.company}:\n• Focus on **${mentor.specialties[0]}** this week — turn your distributed-task-queue into a benchmarked LLD/scale walkthrough.\n• Quantify p95/throughput trade-offs cleanly in your opening 90-second project pitch.`;
+
+    if (!existing) {
+      const usedFree = demoConsultFreeRemaining > 0;
+      if (usedFree) demoConsultFreeRemaining = 0;
+      const newThread = {
+        _id: `demo-chat-${Date.now()}`,
+        consultantSlug: mentor.slug,
+        consultantSnapshot: {
+          name: mentor.name,
+          headline: mentor.headline,
+          company: mentor.company,
+          roleCategory: mentor.roleCategory,
+          avatarInitials: mentor.avatarInitials,
+          sessionDurationMins: mentor.sessionDurationMins,
+        },
+        sessionType: "advisor_chat",
+        topic: body?.topic || "Career Strategy",
+        status: "active_chat",
+        pricingTier: usedFree ? "first_chat_free" : promoValid ? "promo_unlock" : "pro_pass",
+        listPriceInr: mentor.liveCallPriceInr,
+        discountInr: usedFree || promoValid ? mentor.liveCallPriceInr : 0,
+        finalPriceInr: usedFree || promoValid ? 0 : mentor.liveCallPriceInr,
+        messages: [
+          { sender: "student", content: msgText },
+          { sender: "consultant", content: mentorReply },
+        ],
+        actionItems: [
+          {
+            title: `Apply ${mentor.name}'s ${mentor.specialties[0]} benchmark framing to your top repo`,
+            category: "projects",
+            syncedToRoadmap: false,
+          },
+        ],
+      };
+      demoConsultations = [newThread, ...demoConsultations];
+      data = {
+        consultation: newThread,
+        quota: { freeChatsRemaining: demoConsultFreeRemaining, proCredits: 0, firstChatFree: demoConsultFreeRemaining > 0 },
+      };
+    } else {
+      existing.messages = [
+        ...(existing.messages || []),
+        { sender: "student", content: msgText },
+        { sender: "consultant", content: mentorReply },
+      ];
+      data = {
+        consultation: existing,
+        quota: { freeChatsRemaining: demoConsultFreeRemaining, proCredits: 0, firstChatFree: demoConsultFreeRemaining > 0 },
+      };
+    }
+  } else if (pathOnly === "/api/consult/book") {
+    const mentor =
+      DEMO_CONSULTANTS.find((c) => c._id === body?.consultantId || c.slug === body?.consultantId) ||
+      DEMO_CONSULTANTS[0];
+    const isLive = body?.sessionType !== "async_review";
+    const listPrice = isLive ? mentor.liveCallPriceInr : mentor.asyncAuditPriceInr;
+    const usedFree = demoConsultFreeRemaining > 0;
+    const promoValid = String(body?.promoCode || "").trim().toUpperCase() === "CAMPUS100";
+    if (usedFree) demoConsultFreeRemaining = 0;
+
+    const created = {
+      _id: `demo-book-${Date.now()}`,
+      consultantSlug: mentor.slug,
+      consultantSnapshot: {
+        name: mentor.name,
+        headline: mentor.headline,
+        company: mentor.company,
+        roleCategory: mentor.roleCategory,
+        avatarInitials: mentor.avatarInitials,
+        sessionDurationMins: mentor.sessionDurationMins,
+      },
+      sessionType: isLive ? "live_call" : "async_review",
+      topic: body?.topic || "Career Strategy",
+      status: isLive ? "scheduled" : "awaiting_review",
+      pricingTier: usedFree ? "first_chat_free" : promoValid ? "promo_unlock" : "pro_pass",
+      listPriceInr: listPrice,
+      discountInr: usedFree || promoValid ? listPrice : 0,
+      finalPriceInr: usedFree || promoValid ? 0 : listPrice,
+      scheduledDate: isLive ? body?.scheduledDate || "Tomorrow" : "Within 48 hrs",
+      timeSlot: isLive ? body?.timeSlot || "07:30 PM IST" : "Async Turnaround",
+      meetingUrl: isLive ? `https://meet.jit.si/getplaced-consult-demo-${Date.now().toString(36)}` : "",
+      artifactUrl: body?.artifactUrl || "",
+      studentNotes: body?.studentNotes || "",
+      actionItems: [
+        {
+          title: `Prepare 2 concrete ${mentor.specialties[0]} architecture questions`,
+          category: "system_design",
+          syncedToRoadmap: false,
+        },
+      ],
+    };
+    demoConsultations = [created, ...demoConsultations];
+    data = {
+      consultation: created,
+      quota: { freeChatsRemaining: demoConsultFreeRemaining, proCredits: 0, firstChatFree: demoConsultFreeRemaining > 0 },
+    };
+  } else if (pathOnly.startsWith("/api/consult/") && pathOnly.endsWith("/sync-actions")) {
+    const id = pathOnly.replace("/api/consult/", "").replace("/sync-actions", "");
+    let syncedCount = 0;
+    let updated = null;
+    demoConsultations = demoConsultations.map((c) => {
+      if (c._id !== id) return c;
+      const items = (c.actionItems || []).map((item) => {
+        if (!item.syncedToRoadmap) syncedCount += 1;
+        return { ...item, syncedToRoadmap: true };
+      });
+      updated = { ...c, actionItems: items };
+      return updated;
+    });
+    data = { syncedCount, consultation: updated };
+  } else if (pathOnly.startsWith("/api/consult/") && method === "patch") {
+    const id = pathOnly.replace("/api/consult/", "");
+    let updated = null;
+    demoConsultations = demoConsultations.map((c) => {
+      if (c._id !== id) return c;
+      if (body?.action === "cancel") {
+        updated = { ...c, status: "cancelled" };
+      } else if (body?.action === "complete") {
+        updated = {
+          ...c,
+          status: "completed",
+          mentorFeedback:
+            c.mentorFeedback ||
+            `${c.consultantSnapshot?.name} review completed: Crisp fundamentals; focus on quantified latency & 10 timed system problems over the next 2 weeks.`,
+        };
+      } else {
+        updated = c;
+      }
+      return updated;
+    });
+    data = { consultation: updated };
+  } else if (pathOnly === "/api/consult/apply-mentor") {
+    data = {
+      success: true,
+      message: `Thank you ${body?.name || "Mentor"}! Your application is queued in Demo Mode.`,
     };
   }
 
