@@ -11,7 +11,6 @@ import {
   ExternalLink,
   CheckCircle2,
   Star,
-  Clock,
   Award,
   UserPlus,
   RefreshCw,
@@ -26,6 +25,7 @@ import GpButton from "@/components/gp/GpButton";
 import GpModal from "@/components/gp/GpModal";
 import ConsultChatModal from "@/components/consult/ConsultChatModal";
 import ConsultBookingModal from "@/components/consult/ConsultBookingModal";
+import ConsultantAboutModal from "@/components/consult/ConsultantAboutModal";
 
 const CATEGORY_OPTIONS = [
   "ALL",
@@ -87,6 +87,7 @@ export default function ProfessionConsult() {
 
   const [chatConsultant, setChatConsultant] = useState(null);
   const [bookConsultant, setBookConsultant] = useState(null);
+  const [aboutConsultant, setAboutConsultant] = useState(null);
   const [applyOpen, setApplyOpen] = useState(false);
   const [applyForm, setApplyForm] = useState({ name: "", company: "", headline: "", email: "", specialties: "" });
 
@@ -485,11 +486,18 @@ export default function ProfessionConsult() {
                   );
 
                   return (
-                    <GpCard key={mentor.slug} theme="surface" shadow="sm" className="p-5 flex flex-col justify-between gap-4">
-                      <div className="space-y-3">
+                    <GpCard
+                      key={mentor.slug}
+                      theme="surface"
+                      shadow="sm"
+                      hoverEffect
+                      onClick={() => setAboutConsultant(mentor)}
+                      className="p-5 flex flex-col justify-between gap-4 cursor-pointer"
+                    >
+                      <div className="space-y-2.5">
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-11 h-11 rounded-xl bg-indigo-soft border border-indigo-line flex items-center justify-center font-heading font-bold text-sm text-indigo-ink shrink-0">
+                            <div className="w-10 h-10 rounded-xl bg-indigo-soft border border-indigo-line flex items-center justify-center font-heading font-bold text-sm text-indigo-ink shrink-0">
                               {mentor.avatarInitials}
                             </div>
                             <div className="min-w-0">
@@ -504,7 +512,7 @@ export default function ProfessionConsult() {
                                 )}
                               </div>
                               <p className="text-xs text-ink-muted mt-0.5 truncate">
-                                {mentor.company} • {mentor.yearsExperience}+ yrs exp
+                                {mentor.company} • {mentor.yearsExperience}+ yrs
                               </p>
                             </div>
                           </div>
@@ -514,57 +522,33 @@ export default function ProfessionConsult() {
                           </GpBadge>
                         </div>
 
-                        <p className="text-xs font-medium text-ink leading-snug">{mentor.headline}</p>
-                        <p className="text-xs text-ink-muted leading-relaxed line-clamp-3">{mentor.bio}</p>
-
-                        <div className="flex flex-wrap gap-1.5">
-                          {(mentor.specialties || []).slice(0, 4).map((tag) => (
-                            <span
-                              key={tag}
-                              className="px-2 py-0.5 rounded-md bg-surface-2 border border-line text-[11px] font-mono text-ink-muted"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-
-                        {mentor.matchReasons?.[0] && (
-                          <div className="text-[11px] text-emerald-ink bg-emerald-soft/60 border border-emerald-line/70 rounded-lg px-2.5 py-1.5">
-                            ✓ {mentor.matchReasons[0]}
-                          </div>
-                        )}
+                        <p className="text-xs font-medium text-ink-muted leading-snug line-clamp-2">
+                          {mentor.headline}
+                        </p>
                       </div>
 
                       <div className="space-y-3 pt-3 border-t border-line">
-                        <div className="flex items-center justify-between text-xs text-ink-muted font-mono">
+                        <div className="flex items-center justify-between text-xs font-mono">
                           <span className="inline-flex items-center gap-1 text-ink">
                             <Star className="w-3.5 h-3.5 text-amber-ink fill-current" />
-                            {mentor.rating} ({mentor.sessionsCompleted})
+                            {mentor.rating}
                           </span>
-                          <span className="inline-flex items-center gap-1">
-                            <Clock className="w-3.5 h-3.5" />
-                            Next: {mentor.availableSlots?.[0]?.dayLabel || "Tomorrow"}
-                          </span>
-                        </div>
-
-                        {/* Transparent First-Chat-Free vs Pro Pricing Row */}
-                        <div className="flex items-center justify-between text-xs bg-surface-2 px-3 py-2 rounded-lg border border-line">
-                          <span className="text-ink-muted">1st Chat / Discovery</span>
-                          {quota.firstChatFree || hasActiveThread ? (
-                            <div className="flex items-center gap-1.5 font-mono">
-                              <span className="line-through text-ink-subtle">₹{mentor.liveCallPriceInr}</span>
+                          <span className="text-ink-muted inline-flex items-center gap-2">
+                            {quota.firstChatFree || hasActiveThread ? (
                               <span className="font-bold text-emerald-ink">
-                                {hasActiveThread ? "OPEN THREAD" : "₹0 FREE"}
+                                {hasActiveThread ? "OPEN CHAT" : "₹0 1st FREE"}
                               </span>
-                            </div>
-                          ) : (
-                            <div className="font-mono font-semibold text-ink">
-                              ₹{mentor.asyncAuditPriceInr} Audit · ₹{mentor.liveCallPriceInr} Live
-                            </div>
-                          )}
+                            ) : (
+                              <span>From ₹{mentor.asyncAuditPriceInr}</span>
+                            )}
+                            <span className="text-indigo-ink">• About →</span>
+                          </span>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-2">
+                        <div
+                          className="grid grid-cols-2 gap-2"
+                          onClick={(e) => e.stopPropagation()}
+                        >
                           <GpButton
                             variant="secondary"
                             size="sm"
@@ -573,7 +557,7 @@ export default function ProfessionConsult() {
                             onClick={() => handleOpenChat(mentor)}
                           >
                             <MessageSquare className="w-3.5 h-3.5 text-indigo-ink" />
-                            <span>{hasActiveThread ? "Continue Chat" : quota.firstChatFree ? "Free Chat" : "Message"}</span>
+                            <span>{hasActiveThread ? "Continue" : quota.firstChatFree ? "Free Chat" : "Message"}</span>
                           </GpButton>
                           <GpButton
                             variant="indigo"
@@ -783,6 +767,23 @@ export default function ProfessionConsult() {
       </div>
 
       {/* Modals */}
+      <ConsultantAboutModal
+        isOpen={Boolean(aboutConsultant)}
+        onClose={() => setAboutConsultant(null)}
+        consultant={aboutConsultant}
+        quota={quota}
+        hasActiveThread={
+          Boolean(
+            aboutConsultant &&
+              myConsultations.some(
+                (c) => c.consultantSlug === aboutConsultant.slug && c.sessionType === "advisor_chat"
+              )
+          )
+        }
+        onStartChat={handleOpenChat}
+        onBookCall={handleOpenBook}
+      />
+
       <ConsultChatModal
         isOpen={Boolean(chatConsultant)}
         onClose={() => setChatConsultant(null)}
