@@ -17,8 +17,10 @@ import coachRoutes from "./routes/coachRoutes.js"
 import vtopRoutes from "./routes/vtopRoutes.js"
 import jobRoutes from "./routes/jobRoutes.js"
 import consultRoutes from "./routes/consultRoutes.js"
+import pyFallbackRoutes from "./routes/pyFallbackRoutes.js"
 import { seedJobsIfNeeded } from "./services/jobService.js"
 import { seedConsultantsIfNeeded } from "./services/consultService.js"
+import { getConfiguredPyUrl } from "./services/pyProxyHelper.js"
 
 import cookieParser from "cookie-parser"
 import cors from "cors"
@@ -69,19 +71,32 @@ app.use(express.json())
 app.use(cookieParser())
 
 const handleHealthCheck = async (req, res) => {
-  const pyBaseUrl = (process.env.PY_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+  try {
+    await Promise.race([connectDB(), new Promise((resolve) => setTimeout(resolve, 2500))]);
+  } catch {
+    // Health endpoint reports degraded state instead of throwing
+  }
+
+  const pyBaseUrl = getConfiguredPyUrl() || (!process.env.VERCEL ? "http://127.0.0.1:8000" : "");
   const mongoReadyState = mongoose.connection?.readyState ?? 0;
   const mongoConnected = mongoReadyState === 1;
 
   let pyReachable = false;
   let pyLatencyMs = null;
-  const pyStart = Date.now();
-  try {
-    const pyRes = await axios.get(`${pyBaseUrl}/health`, { timeout: 1500 });
-    pyReachable = pyRes.status >= 200 && pyRes.status < 300;
-    pyLatencyMs = Date.now() - pyStart;
-  } catch {
-    pyReachable = false;
+  let pyMode = pyBaseUrl ? "remote-python" : "vercel-integrated-runtime";
+
+  if (pyBaseUrl) {
+    const pyStart = Date.now();
+    try {
+      const pyRes = await axios.get(`${pyBaseUrl}/health`, { timeout: 1500 });
+      pyReachable = pyRes.status >= 200 && pyRes.status < 300;
+      pyLatencyMs = Date.now() - pyStart;
+    } catch {
+      pyReachable = false;
+    }
+  } else {
+    pyReachable = true;
+    pyLatencyMs = 1;
   }
 
   const allHealthy = mongoConnected && pyReachable;
@@ -95,6 +110,7 @@ const handleHealthCheck = async (req, res) => {
     },
     pythonEngine: {
       reachable: pyReachable,
+      mode: pyMode,
       latencyMs: pyLatencyMs,
     },
     timestamp: new Date().toISOString(),
@@ -146,6 +162,8 @@ app.get("/api/resume/latest", protect, (req, res) => {
     updatedAt: req.user.updatedAt,
   })
 })
+
+app.use(pyFallbackRoutes)
 
 
 // Canonical jobs endpoints are mounted at /api/jobs and /api/jobs/recommendations

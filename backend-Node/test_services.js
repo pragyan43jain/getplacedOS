@@ -60,6 +60,22 @@ import {
   queryConsultants,
   generatePreConsultBrief,
 } from "./services/consultService.js";
+import {
+  listFeaturedCompanies,
+  getCompanyIntelligence,
+  getSheetsOverview,
+  getSheetDetails,
+} from "./services/integratedCompanySheetsService.js";
+import {
+  listProblemsFallback,
+  getProblemBySlugFallback,
+  executeProblemCodeFallback,
+  getProblemAiAssistFallback,
+} from "./services/integratedProblemsService.js";
+import {
+  analyzeResumeFallback,
+  evaluateInterviewAnswerFallback,
+} from "./services/integratedCareerPyService.js";
 
 console.log("==========================================");
 console.log("RUNNING GETPLACED BACKEND TEST SUITE");
@@ -694,6 +710,43 @@ async function runAllTests() {
     const brief = await generatePreConsultBrief(null, result.consultants[0].slug, "System Design");
     assert.equal(brief.consultantSlug, result.consultants[0].slug);
     assert.ok(Array.isArray(brief.suggestedQuestions) && brief.suggestedQuestions.length >= 2);
+  });
+
+  await test("integrated serverless fallbacks serve Companies, Sheets, Coding IDE JS VM, Resume ATS & Interview", async () => {
+    const companies = listFeaturedCompanies();
+    assert.ok(companies.length >= 15);
+    const intel = await getCompanyIntelligence("Microsoft");
+    assert.equal(intel.name, "Microsoft");
+
+    const sheets = getSheetsOverview();
+    assert.ok(sheets.summary.total_sheets >= 20);
+    const striverSheet = getSheetDetails("strivers-sde-sheet");
+    assert.ok(striverSheet && striverSheet.total_problems > 50);
+
+    const probs = listProblemsFallback({ page: 1, pageSize: 10 });
+    assert.ok(probs.problems.length === 10 && probs.total >= 50);
+    const twoSum = getProblemBySlugFallback("two-sum");
+    assert.equal(twoSum.task_id, "two-sum");
+
+    const jsRun = await executeProblemCodeFallback(
+      "two-sum",
+      "class Solution { twoSum(nums, target) { const m = new Map(); for (let i=0;i<nums.length;i++){ if (m.has(target-nums[i])) return [m.get(target-nums[i]), i]; m.set(nums[i], i); } } }",
+      null,
+      false
+    );
+    assert.equal(jsRun.all_passed, true);
+
+    const aiHint = await getProblemAiAssistFallback("two-sum", { queryType: "hint", code: "" });
+    assert.ok(aiHint.response && aiHint.response.length > 20);
+
+    const ats = await analyzeResumeFallback("Engineered React Node.js Redis microservices reducing p95 latency by 42% for 50k users.", "Software Engineer React Node.js");
+    assert.ok(ats.ats_score >= 50 && ats.category_scores);
+
+    const ivEval = await evaluateInterviewAnswerFallback({
+      question: "Tell me about a tough bug.",
+      answer: "During production launch, I traced a Redis connection leak, implemented backoff retries, and cut errors by 95%.",
+    });
+    assert.ok(ivEval.score >= 50 && ivEval.star_compliance);
   });
 
   console.log("\n==========================================");
