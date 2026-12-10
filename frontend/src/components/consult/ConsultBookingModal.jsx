@@ -13,6 +13,7 @@ export default function ConsultBookingModal({
   onClose,
   consultant,
   quota,
+  initialSlotIdx = 0,
   onLoadBrief,
   onConfirmBooking,
   submitting,
@@ -33,7 +34,7 @@ export default function ConsultBookingModal({
     if (!isOpen || !consultant) return;
     setSessionType("live_call");
     setTopic("Career Strategy");
-    setSelectedSlotIdx(0);
+    setSelectedSlotIdx(initialSlotIdx || 0);
     setArtifactUrl("");
     setStudentNotes("");
     setAttachBrief(true);
@@ -58,7 +59,7 @@ export default function ConsultBookingModal({
     return () => {
       active = false;
     };
-  }, [isOpen, consultant, onLoadBrief]);
+  }, [isOpen, consultant, initialSlotIdx, onLoadBrief]);
 
   if (!consultant) return null;
 

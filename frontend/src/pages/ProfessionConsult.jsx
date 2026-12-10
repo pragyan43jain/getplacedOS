@@ -16,9 +16,11 @@ import {
   RefreshCw,
   ArrowRight,
   X,
+  BadgeCheck,
 } from "lucide-react";
 import { NODE_API_URL } from "@/config/api";
 import { isDemoSession, enterDemoSession } from "@/utils/authUtils";
+import { getConsultantVisual, humanizeConsultText, formatGapTag } from "@/utils/consultUiHelpers";
 import GpCard from "@/components/gp/GpCard";
 import GpBadge from "@/components/gp/GpBadge";
 import GpButton from "@/components/gp/GpButton";
@@ -87,6 +89,7 @@ export default function ProfessionConsult() {
 
   const [chatConsultant, setChatConsultant] = useState(null);
   const [bookConsultant, setBookConsultant] = useState(null);
+  const [initialBookSlotIdx, setInitialBookSlotIdx] = useState(0);
   const [aboutConsultant, setAboutConsultant] = useState(null);
   const [applyOpen, setApplyOpen] = useState(false);
   const [applyForm, setApplyForm] = useState({ name: "", company: "", headline: "", email: "", specialties: "" });
@@ -152,8 +155,9 @@ export default function ProfessionConsult() {
     setChatConsultant(consultant);
   };
 
-  const handleOpenBook = (consultant) => {
+  const handleOpenBook = (consultant, slotIdx = 0) => {
     if (!ensureAuthenticatedOrDemo()) return;
+    setInitialBookSlotIdx(Number.isFinite(slotIdx) ? slotIdx : 0);
     setBookConsultant(consultant);
   };
 
@@ -278,12 +282,13 @@ export default function ProfessionConsult() {
     : null;
 
   return (
-    <div className="min-h-screen bg-canvas gp-dot-bg text-ink p-4 sm:p-6 md:p-8 font-sans">
+    <div className="min-h-screen bg-canvas gp-dot-bg text-ink p-4 sm:p-6 md:p-8 pb-24 font-sans">
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Header & First-Chat-Free Quota Banner */}
-        <GpCard theme="surface" shadow="md" className="p-6 md:p-7">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div className="space-y-2.5 max-w-2xl">
+        {/* Hero & First-Chat-Free Quota Banner */}
+        <div className="relative rounded-3xl bg-surface border border-line-strong shadow-[var(--gp-shadow-md)] p-6 md:p-8 overflow-hidden">
+          <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-indigo-soft/50 blur-3xl" />
+          <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
               <div className="flex flex-wrap items-center gap-2">
                 <GpBadge theme="indigo" size="sm">
                   <Users className="w-3.5 h-3.5" />
@@ -291,20 +296,21 @@ export default function ProfessionConsult() {
                 </GpBadge>
                 {quota.firstChatFree ? (
                   <GpBadge theme="emerald" size="sm" dot>
-                    1st Chat Free Pass Active (₹0)
+                    1st Chat Free Pass Unlocked (₹0)
                   </GpBadge>
                 ) : (
                   <GpBadge theme="amber" size="sm">
-                    Free Chat Redeemed • Pro Pass / CAMPUS100 Ready
+                    Free Chat Used · Pro Pass / CAMPUS100
                   </GpBadge>
                 )}
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-heading font-bold tracking-tight text-ink">
-                Consult Verified Industry & Alumni Professionals
+                1:1 Mentorship from Engineers Who Cleared the Bar
               </h1>
               <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
-                Start your <strong className="text-ink">first mentor chat or 1:1 discovery consult completely free (₹0)</strong>. Your target role, CGPA, LeetCode, GitHub, and ATS gaps are bundled into an automatic Pre-Consult Readiness Brief so every minute counts.
+                Click any advisor card to read their full <strong className="text-ink">About</strong>, pick a time slot, or start your{" "}
+                <strong className="text-ink">first chat / discovery call free (₹0)</strong> with an auto-attached Readiness Brief.
               </p>
             </div>
 
@@ -324,7 +330,7 @@ export default function ProfessionConsult() {
                   <span>Try in Demo Mode</span>
                 </GpButton>
               )}
-              <GpButton variant="outline" size="sm" icon={false} onClick={() => setApplyOpen(true)}>
+              <GpButton variant="ghost" size="sm" icon={false} onClick={() => setApplyOpen(true)}>
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>Apply as Mentor</span>
               </GpButton>
@@ -332,16 +338,16 @@ export default function ProfessionConsult() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("browse")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     activeTab === "browse" ? "bg-surface text-ink shadow-xs" : "text-ink-muted hover:text-ink"
                   }`}
                 >
-                  Browse Experts ({consultants.length})
+                  Experts ({consultants.length})
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("my")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     activeTab === "my" ? "bg-surface text-ink shadow-xs" : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -359,45 +365,58 @@ export default function ProfessionConsult() {
               </button>
             </div>
           )}
-        </GpCard>
+        </div>
 
         {activeTab === "browse" ? (
           <>
-            {/* Top Readiness-Matched Mentor Highlight */}
+            {/* Top Readiness-Matched Mentor Spotlight */}
             {topMatch && !search && category === "ALL" && (
-              <GpCard theme="indigo" shadow="sm" className="p-5 md:p-6">
+              <div
+                onClick={() => setAboutConsultant(topMatch)}
+                className="group relative rounded-2xl bg-gradient-to-r from-indigo-soft/45 via-surface to-surface border border-indigo-line/80 hover:border-indigo-accent p-5 md:p-6 transition-all cursor-pointer shadow-[var(--gp-shadow-sm)]"
+              >
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <GpBadge theme="indigo" size="sm">
-                        <Sparkles className="w-3 h-3" />
-                        <span>#1 Readiness Match ({topMatch.matchScore}%)</span>
-                      </GpBadge>
-                      {candidateSnapshot?.topGaps?.length > 0 && (
-                        <span className="text-xs font-mono text-ink-muted">
-                          Priority focus: {candidateSnapshot.topGaps.slice(0, 2).join(" • ")}
-                        </span>
-                      )}
+                  <div className="flex items-start gap-4">
+                    <div
+                      className={`hidden sm:flex w-12 h-12 rounded-2xl bg-gradient-to-br ${getConsultantVisual(topMatch.roleCategory).avatarClass} items-center justify-center font-heading font-bold text-base shrink-0 shadow-sm`}
+                    >
+                      {topMatch.avatarInitials}
                     </div>
-                    <h2 className="text-base sm:text-lg font-heading font-bold text-ink">
-                      {topMatch.name} — {topMatch.headline} ({topMatch.company})
-                    </h2>
-                    <p className="text-xs text-ink-muted">
-                      {topMatch.matchReasons?.join(" · ")}
-                    </p>
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <GpBadge theme="indigo" size="sm">
+                          <Sparkles className="w-3 h-3" />
+                          <span>Top Match · {topMatch.matchScore}%</span>
+                        </GpBadge>
+                        {candidateSnapshot?.topGaps?.length > 0 && (
+                          <span className="text-xs font-mono text-ink-muted">
+                            Focus: {candidateSnapshot.topGaps.slice(0, 2).map(formatGapTag).join(" · ")}
+                          </span>
+                        )}
+                      </div>
+                      <h2 className="text-base sm:text-lg font-heading font-bold text-ink group-hover:text-indigo-ink transition-colors">
+                        {topMatch.name} — {topMatch.headline} ({topMatch.company})
+                      </h2>
+                      <p className="text-xs text-ink-muted">
+                        {humanizeConsultText(topMatch.matchReasons?.[0] || "")}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <div
+                    className="flex flex-wrap items-center gap-2.5 shrink-0"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <GpButton variant="secondary" size="sm" icon={false} onClick={() => handleOpenChat(topMatch)}>
                       <MessageSquare className="w-3.5 h-3.5 text-indigo-ink" />
                       <span>{quota.firstChatFree ? "Start Free Chat" : "Open Chat"}</span>
                     </GpButton>
                     <GpButton variant="indigo" size="sm" onClick={() => handleOpenBook(topMatch)}>
-                      <span>{quota.firstChatFree ? "Book 1st Free Call" : "Book 1:1 Session"}</span>
+                      <span>{quota.firstChatFree ? "Book 1st Free Call" : "Book 1:1"}</span>
                     </GpButton>
                   </div>
                 </div>
-              </GpCard>
+              </div>
             )}
 
             {/* Filters Bar */}
@@ -484,65 +503,74 @@ export default function ProfessionConsult() {
                   const hasActiveThread = myConsultations.some(
                     (c) => c.consultantSlug === mentor.slug && c.sessionType === "advisor_chat"
                   );
+                  const visual = getConsultantVisual(mentor.roleCategory);
 
                   return (
-                    <GpCard
+                    <div
                       key={mentor.slug}
-                      theme="surface"
-                      shadow="sm"
-                      hoverEffect
                       onClick={() => setAboutConsultant(mentor)}
-                      className="p-5 flex flex-col justify-between gap-4 cursor-pointer"
+                      className="group relative rounded-2xl bg-surface border border-line hover:border-indigo-accent/60 hover:-translate-y-0.5 shadow-[var(--gp-shadow-sm)] hover:shadow-[var(--gp-shadow-md)] p-5 flex flex-col justify-between gap-5 transition-all duration-200 cursor-pointer overflow-hidden"
                     >
-                      <div className="space-y-2.5">
+                      <div className={`absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r ${visual.stripClass} opacity-60 group-hover:opacity-100 transition-opacity`} />
+
+                      <div className="space-y-3">
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-10 h-10 rounded-xl bg-indigo-soft border border-indigo-line flex items-center justify-center font-heading font-bold text-sm text-indigo-ink shrink-0">
-                              {mentor.avatarInitials}
+                            <div className="relative shrink-0">
+                              <div
+                                className={`w-11 h-11 rounded-xl bg-gradient-to-br ${visual.avatarClass} flex items-center justify-center font-heading font-bold text-sm shadow-xs`}
+                              >
+                                {mentor.avatarInitials}
+                              </div>
+                              <BadgeCheck className="w-4 h-4 text-emerald-ink bg-surface rounded-full absolute -bottom-1 -right-1" />
                             </div>
                             <div className="min-w-0">
-                              <div className="flex flex-wrap items-center gap-1.5">
-                                <h3 className="font-heading font-bold text-sm sm:text-base text-ink leading-tight truncate">
+                              <div className="flex items-center gap-1.5">
+                                <h3 className="font-heading font-bold text-sm sm:text-base text-ink leading-tight truncate group-hover:text-indigo-ink transition-colors">
                                   {mentor.name}
                                 </h3>
                                 {mentor.isAlumni && (
-                                  <GpBadge theme="emerald" size="sm">
+                                  <span className="px-1.5 py-0.5 rounded-md bg-emerald-soft text-emerald-ink text-[10px] font-mono font-semibold shrink-0">
                                     Alumni
-                                  </GpBadge>
+                                  </span>
                                 )}
                               </div>
                               <p className="text-xs text-ink-muted mt-0.5 truncate">
-                                {mentor.company} • {mentor.yearsExperience}+ yrs
+                                <span className="text-ink font-medium">{mentor.company}</span> · {mentor.yearsExperience}+ yrs
                               </p>
                             </div>
                           </div>
 
-                          <GpBadge theme="indigo" size="sm" className="shrink-0">
-                            {mentor.matchScore}% Match
-                          </GpBadge>
+                          <span className="px-2 py-0.5 rounded-full bg-indigo-soft text-indigo-ink text-[11px] font-mono font-semibold shrink-0">
+                            {mentor.matchScore}%
+                          </span>
                         </div>
 
-                        <p className="text-xs font-medium text-ink-muted leading-snug line-clamp-2">
+                        <p className="text-xs sm:text-[13px] text-ink-muted leading-snug line-clamp-2">
                           {mentor.headline}
                         </p>
                       </div>
 
-                      <div className="space-y-3 pt-3 border-t border-line">
-                        <div className="flex items-center justify-between text-xs font-mono">
-                          <span className="inline-flex items-center gap-1 text-ink">
+                      <div className="space-y-3 pt-3 border-t border-line/70">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="inline-flex items-center gap-1 font-mono text-ink">
                             <Star className="w-3.5 h-3.5 text-amber-ink fill-current" />
-                            {mentor.rating}
+                            <span>{mentor.rating}</span>
+                            <span className="text-ink-subtle">({mentor.sessionsCompleted})</span>
                           </span>
-                          <span className="text-ink-muted inline-flex items-center gap-2">
+
+                          <div className="flex items-center gap-2 font-mono text-xs">
                             {quota.firstChatFree || hasActiveThread ? (
-                              <span className="font-bold text-emerald-ink">
-                                {hasActiveThread ? "OPEN CHAT" : "₹0 1st FREE"}
+                              <span className="font-semibold text-emerald-ink">
+                                {hasActiveThread ? "Active Chat" : "₹0 1st Free"}
                               </span>
                             ) : (
-                              <span>From ₹{mentor.asyncAuditPriceInr}</span>
+                              <span className="text-ink-muted">From ₹{mentor.asyncAuditPriceInr}</span>
                             )}
-                            <span className="text-indigo-ink">• About →</span>
-                          </span>
+                            <span className="text-indigo-ink/80 group-hover:text-indigo-ink font-medium">
+                              About →
+                            </span>
+                          </div>
                         </div>
 
                         <div
@@ -571,7 +599,7 @@ export default function ProfessionConsult() {
                           </GpButton>
                         </div>
                       </div>
-                    </GpCard>
+                    </div>
                   );
                 })}
               </div>
@@ -800,6 +828,7 @@ export default function ProfessionConsult() {
         onClose={() => setBookConsultant(null)}
         consultant={bookConsultant}
         quota={quota}
+        initialSlotIdx={initialBookSlotIdx}
         onLoadBrief={handleLoadBrief}
         onConfirmBooking={handleConfirmBooking}
         submitting={actionLoading}

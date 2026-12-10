@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
+  X,
   Star,
   Clock,
   GraduationCap,
@@ -8,15 +9,16 @@ import {
   Video,
   Sparkles,
   Globe,
-  Building2,
+  Calendar,
+  ArrowRight,
+  BadgeCheck,
 } from "lucide-react";
-import GpModal from "@/components/gp/GpModal";
 import GpBadge from "@/components/gp/GpBadge";
 import GpButton from "@/components/gp/GpButton";
+import { getConsultantVisual, humanizeConsultText } from "@/utils/consultUiHelpers";
 
 /**
- * Detailed "About" modal opened when clicking any consultant card, displaying full bio,
- * credentials, match rationale, specialties, slots, and direct booking/chat CTAs.
+ * Editorial-grade Consultant Profile & Quick-Slot modal opened on card click.
  */
 export default function ConsultantAboutModal({
   isOpen,
@@ -27,26 +29,73 @@ export default function ConsultantAboutModal({
   onStartChat,
   onBookCall,
 }) {
-  if (!consultant) return null;
+  const [selectedSlotIdx, setSelectedSlotIdx] = useState(0);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    if (isOpen) {
+      setSelectedSlotIdx(0);
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", onKeyDown);
+    }
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isOpen, onClose, consultant?.slug]);
+
+  if (!isOpen || !consultant) return null;
+
+  const visual = getConsultantVisual(consultant.roleCategory);
+  const slots = consultant.availableSlots?.length
+    ? consultant.availableSlots
+    : [{ dayLabel: "Tomorrow", timeSlot: "07:30 PM IST", timezone: "IST" }];
+  const freeEligible = Boolean(quota?.firstChatFree || hasActiveThread);
 
   return (
-    <GpModal
-      isOpen={isOpen}
-      onClose={onClose}
-      title={`About ${consultant.name}`}
-      subtitle={`${consultant.headline} • ${consultant.company}`}
-      maxWidth="max-w-2xl"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay backdrop-blur-md animate-in fade-in duration-150"
+      onClick={onClose}
     >
-      <div className="space-y-5">
-        {/* Identity & Quick Metrics Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-surface-2 border border-line">
-          <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-indigo-soft border border-indigo-line flex items-center justify-center font-heading font-bold text-base text-indigo-ink shrink-0">
-              {consultant.avatarInitials}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-2xl bg-surface text-ink border border-line-strong rounded-3xl shadow-[var(--gp-shadow-lg)] overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-150"
+      >
+        {/* Top Accent Header Band (no nested border boxes) */}
+        <div className="relative px-6 pt-6 pb-5 bg-gradient-to-br from-indigo-soft/45 via-surface to-surface border-b border-line">
+          <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${visual.stripClass}`} />
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="absolute top-4 right-4 p-2 rounded-full bg-surface/80 hover:bg-surface-hover border border-line text-ink-muted hover:text-ink transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 pr-8">
+            <div className="relative shrink-0">
+              <div
+                className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${visual.avatarClass} flex items-center justify-center font-heading font-bold text-xl shadow-md`}
+              >
+                {consultant.avatarInitials}
+              </div>
+              <span
+                title="Verified Industry Mentor"
+                className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-surface border border-line flex items-center justify-center shadow-xs"
+              >
+                <BadgeCheck className="w-4 h-4 text-emerald-ink" />
+              </span>
             </div>
-            <div>
+
+            <div className="space-y-1.5 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-heading font-bold text-base text-ink">{consultant.name}</span>
+                <h3 className="font-heading font-bold text-xl text-ink tracking-tight">
+                  {consultant.name}
+                </h3>
                 {consultant.isAlumni && (
                   <GpBadge theme="emerald" size="sm">
                     Alumni
@@ -56,150 +105,171 @@ export default function ConsultantAboutModal({
                   {consultant.matchScore}% Match
                 </GpBadge>
               </div>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-ink-muted mt-1 font-mono">
-                <span className="inline-flex items-center gap-1">
-                  <Building2 className="w-3.5 h-3.5" />
-                  {consultant.company} ({consultant.yearsExperience}+ yrs)
-                </span>
-                <span className="inline-flex items-center gap-1 text-ink">
+
+              <p className="text-xs sm:text-sm font-medium text-ink-muted leading-snug">
+                {consultant.headline} · <span className="text-ink font-semibold">{consultant.company}</span>
+              </p>
+
+              {/* Clean inline credentials strip */}
+              <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs text-ink-muted pt-0.5">
+                <span className="inline-flex items-center gap-1 text-ink font-medium">
                   <Star className="w-3.5 h-3.5 text-amber-ink fill-current" />
                   {consultant.rating} ({consultant.sessionsCompleted} sessions)
                 </span>
+                {consultant.almaMater && (
+                  <span className="inline-flex items-center gap-1">
+                    <GraduationCap className="w-3.5 h-3.5 text-indigo-ink" />
+                    {consultant.almaMater}
+                  </span>
+                )}
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-emerald-ink" />
+                  Replies ~{consultant.responseSlaHours || 12}h
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Globe className="w-3.5 h-3.5" />
+                  {(consultant.languages || ["English"]).join(", ")}
+                </span>
               </div>
-            </div>
-          </div>
-
-          <div className="text-right font-mono">
-            {quota?.firstChatFree || hasActiveThread ? (
-              <div className="flex items-center gap-2 text-xs">
-                <span className="line-through text-ink-subtle">₹{consultant.liveCallPriceInr}</span>
-                <GpBadge theme="emerald" size="sm">
-                  {hasActiveThread ? "Active Free Thread" : "1st Chat Free (₹0)"}
-                </GpBadge>
-              </div>
-            ) : (
-              <div className="text-xs font-semibold text-ink">
-                ₹{consultant.asyncAuditPriceInr} Audit · ₹{consultant.liveCallPriceInr} Live
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* About Section */}
-        <div className="space-y-2">
-          <h4 className="text-xs font-mono uppercase tracking-wider text-ink-muted font-semibold">
-            About the Professional
-          </h4>
-          <p className="text-xs sm:text-sm text-ink leading-relaxed bg-surface-2/50 border border-line rounded-xl p-4">
-            {consultant.bio}
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs pt-1">
-            {consultant.almaMater && (
-              <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-2 border border-line text-ink-muted">
-                <GraduationCap className="w-3.5 h-3.5 text-indigo-ink shrink-0" />
-                <span className="truncate text-ink">{consultant.almaMater}</span>
-              </div>
-            )}
-            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-2 border border-line text-ink-muted">
-              <Clock className="w-3.5 h-3.5 text-emerald-ink shrink-0" />
-              <span className="text-ink">Replies in ~{consultant.responseSlaHours || 12}h</span>
-            </div>
-            <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-2 border border-line text-ink-muted">
-              <Globe className="w-3.5 h-3.5 text-indigo-ink shrink-0" />
-              <span className="truncate text-ink">
-                {(consultant.languages || ["English"]).join(", ")}
-              </span>
             </div>
           </div>
         </div>
 
-        {/* Readiness Match Rationale */}
-        {consultant.matchReasons?.length > 0 && (
-          <div className="space-y-2">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-ink-muted font-semibold flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-ink" />
-              <span>Why Recommended For Your Profile</span>
+        {/* Scrollable Editorial Body */}
+        <div className="px-6 py-5 overflow-y-auto flex-1 space-y-6">
+          {/* About Narrative */}
+          <section className="space-y-2">
+            <h4 className="text-[11px] font-mono uppercase tracking-widest text-ink-subtle font-semibold">
+              About
             </h4>
-            <div className="space-y-1.5">
-              {consultant.matchReasons.map((reason, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center gap-2 text-xs text-emerald-ink bg-emerald-soft/50 border border-emerald-line/70 rounded-lg px-3 py-2"
-                >
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                  <span>{reason}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+            <p className="text-sm text-ink leading-relaxed">{consultant.bio}</p>
+          </section>
 
-        {/* Specialties & Upcoming Slots */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="space-y-2">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-ink-muted font-semibold">
-              Specialties & Topics
+          {/* Match Rationale Pills (Clean, airy inline items) */}
+          {consultant.matchReasons?.length > 0 && (
+            <section className="space-y-2.5">
+              <h4 className="text-[11px] font-mono uppercase tracking-widest text-ink-subtle font-semibold flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-indigo-ink" />
+                <span>Why Recommended For You</span>
+              </h4>
+              <div className="flex flex-wrap gap-2">
+                {consultant.matchReasons.map((reason, idx) => (
+                  <span
+                    key={idx}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-soft/60 text-emerald-ink text-xs font-medium"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                    <span>{humanizeConsultText(reason)}</span>
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Focus Areas */}
+          <section className="space-y-2.5">
+            <h4 className="text-[11px] font-mono uppercase tracking-widest text-ink-subtle font-semibold">
+              Focus Areas
             </h4>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {(consultant.specialties || []).map((tag) => (
                 <span
                   key={tag}
-                  className="px-2.5 py-1 rounded-md bg-surface-2 border border-line text-xs font-mono text-ink"
+                  className="px-3 py-1 rounded-lg bg-surface-2 text-xs font-medium text-ink"
                 >
                   {tag}
                 </span>
               ))}
             </div>
-          </div>
+          </section>
 
-          <div className="space-y-2">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-ink-muted font-semibold">
-              Next Available Slots (IST)
-            </h4>
-            <div className="flex flex-wrap gap-1.5">
-              {(consultant.availableSlots || []).map((slot, idx) => (
-                <span
-                  key={idx}
-                  className="px-2.5 py-1 rounded-md bg-surface-2 border border-line text-xs font-mono text-ink-muted"
-                >
-                  {slot.dayLabel} · {slot.timeSlot}
+          {/* Interactive Slot Selection */}
+          <section className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <h4 className="text-[11px] font-mono uppercase tracking-widest text-ink-subtle font-semibold flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-indigo-ink" />
+                <span>Select a 1:1 Time Slot (IST)</span>
+              </h4>
+              <span className="text-[11px] font-mono text-ink-muted">
+                {consultant.sessionDurationMins || 30} min call
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {slots.map((slot, idx) => {
+                const selected = idx === selectedSlotIdx;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSelectedSlotIdx(idx)}
+                    className={`px-3.5 py-2.5 rounded-xl text-left transition-all cursor-pointer border ${
+                      selected
+                        ? "bg-indigo-soft/70 border-indigo-accent text-ink shadow-xs"
+                        : "bg-surface-2/70 border-line hover:border-line-strong text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    <div className="text-xs font-heading font-semibold text-ink">
+                      {slot.dayLabel}
+                    </div>
+                    <div className="text-[11px] font-mono mt-0.5">{slot.timeSlot}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        </div>
+
+        {/* Sticky Conversion Footer */}
+        <div className="px-6 py-4 bg-surface-2/60 border-t border-line flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div>
+            <div className="text-[11px] font-mono text-ink-muted uppercase tracking-wider">
+              {hasActiveThread ? "Active Discovery Thread" : freeEligible ? "1st Chat Free Pass" : "Session Rate"}
+            </div>
+            <div className="flex items-center gap-2 mt-0.5">
+              {freeEligible ? (
+                <>
+                  <span className="text-base font-heading font-bold text-emerald-ink">₹0 Free</span>
+                  <span className="text-xs font-mono line-through text-ink-subtle">
+                    ₹{consultant.liveCallPriceInr}
+                  </span>
+                </>
+              ) : (
+                <span className="text-sm font-heading font-bold text-ink">
+                  ₹{consultant.asyncAuditPriceInr} Audit · ₹{consultant.liveCallPriceInr} Live
                 </span>
-              ))}
+              )}
             </div>
           </div>
-        </div>
 
-        {/* Direct Action Footer */}
-        <div className="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-line">
-          <GpButton variant="secondary" size="sm" icon={false} onClick={onClose}>
-            Close
-          </GpButton>
-          <GpButton
-            variant="secondary"
-            size="md"
-            icon={false}
-            onClick={() => {
-              onClose();
-              onStartChat(consultant);
-            }}
-          >
-            <MessageSquare className="w-4 h-4 text-indigo-ink" />
-            <span>{hasActiveThread ? "Continue Chat" : quota?.firstChatFree ? "Start Free Chat (₹0)" : "Message Mentor"}</span>
-          </GpButton>
-          <GpButton
-            variant="indigo"
-            size="md"
-            icon={false}
-            onClick={() => {
-              onClose();
-              onBookCall(consultant);
-            }}
-          >
-            <Video className="w-4 h-4" />
-            <span>{quota?.firstChatFree ? "Book 1st Free 1:1" : "Book 1:1 / Audit"}</span>
-          </GpButton>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <GpButton
+              variant="secondary"
+              size="md"
+              icon={false}
+              onClick={() => {
+                onClose();
+                onStartChat(consultant);
+              }}
+            >
+              <MessageSquare className="w-4 h-4 text-indigo-ink" />
+              <span>{hasActiveThread ? "Open Chat" : quota?.firstChatFree ? "Start Free Chat" : "Message"}</span>
+            </GpButton>
+            <GpButton
+              variant="indigo"
+              size="md"
+              icon={false}
+              onClick={() => {
+                onClose();
+                onBookCall(consultant, selectedSlotIdx);
+              }}
+            >
+              <Video className="w-4 h-4" />
+              <span>{quota?.firstChatFree ? "Book Free 1:1" : "Book 1:1 Call"}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </GpButton>
+          </div>
         </div>
       </div>
-    </GpModal>
+    </div>
   );
 }
